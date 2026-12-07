@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-label="Architecture: lessons and questions in YAML are checked by a Python checker and published as content packs to a Supabase bucket. The Expo app downloads the packs into SQLite on the phone, runs the pure TypeScript engine for scheduling, mastery and ranks, and pushes answers to an append-only log in Supabase. One JSON Schema is the contract for all of it">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="{{ .accent }}"/>
+    </marker>
+  </defs>
+  <rect width="720" height="440" fill="{{ .page }}"/>
+  <g fill="{{ .card }}" stroke="{{ .border }}" stroke-width="1.5">
+    <rect x="10" y="10" width="700" height="50" rx="10" stroke-dasharray="6 5"/>
+    <rect x="10" y="90" width="200" height="80" rx="10"/>
+    <rect x="10" y="200" width="200" height="80" rx="10"/>
+    <rect x="10" y="310" width="200" height="80" rx="10"/>
+    <rect x="300" y="90" width="410" height="200" rx="14" stroke="{{ .accent }}" stroke-width="2.5"/>
+    <rect x="300" y="330" width="410" height="80" rx="10"/>
+  </g>
+  <g fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5">
+    <rect x="320" y="130" width="175" height="140" rx="8"/>
+    <rect x="515" y="130" width="175" height="60" rx="8"/>
+    <rect x="515" y="210" width="175" height="60" rx="8"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" fill="{{ .text }}" text-anchor="middle">
+    <text x="360" y="41" font-size="16"><tspan font-weight="700">JSON Schema</tspan><tspan fill="{{ .secondary }}">: one contract for content, packs and the app (Zod generated)</tspan></text>
+    <g font-size="17" font-weight="700">
+      <text x="110" y="124">Content</text>
+      <text x="110" y="234">Python checker</text>
+      <text x="110" y="344">Content packs</text>
+      <text x="505" y="118">Expo app on the phone</text>
+      <text x="407" y="160">App screens</text>
+      <text x="602" y="157">Engine</text>
+      <text x="602" y="237">SQLite</text>
+      <text x="505" y="362">Supabase answer log</text>
+    </g>
+    <g font-size="14" fill="{{ .secondary }}">
+      <text x="110" y="146">161 lessons in YAML</text>
+      <text x="110" y="164">and Markdown</text>
+      <text x="110" y="256">schema, graph, bias,</text>
+      <text x="110" y="274">templates on 100s of draws</text>
+      <text x="110" y="366">Supabase bucket,</text>
+      <text x="110" y="384">only changed packs</text>
+      <text x="407" y="186">Expo Router</text>
+      <text x="407" y="206">path, lessons,</text>
+      <text x="407" y="226">5 question formats,</text>
+      <text x="407" y="246">rung done</text>
+      <text x="602" y="177">FSRS, mastery, ranks</text>
+      <text x="602" y="257">Drizzle, works offline</text>
+      <text x="505" y="384">append-only, insert and select only</text>
+    </g>
+  </g>
+  <g stroke="{{ .accent }}" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M110 170 L110 196"/>
+    <path d="M110 280 L110 306"/>
+    <path d="M210 350 C 260 350, 250 240, 296 240"/>
+    <path d="M497 200 L511 160"/>
+    <path d="M497 230 L511 240"/>
+    <path d="M560 270 L560 326"/>
+    <path d="M650 326 L650 274"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="{{ .secondary }}">
+    <text x="258" y="336" text-anchor="middle">download</text>
+    <text x="570" y="306">push</text>
+    <text x="660" y="306">pull</text>
+  </g>
+</svg>
