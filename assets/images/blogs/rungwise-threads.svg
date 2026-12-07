@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="One coordinator chat at the top. Below it, five threads run side by side: a content area, an app feature, sync, CI and this post. Each thread ends in a pull request that is reviewed, checked and merged into main">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="{{ .accent }}"/>
+    </marker>
+  </defs>
+  <rect width="720" height="420" fill="{{ .page }}"/>
+  <g fill="{{ .card }}" stroke="{{ .border }}" stroke-width="1.5">
+    <rect x="200" y="10" width="320" height="70" rx="10" stroke="{{ .accent }}" stroke-width="2.5"/>
+    <rect x="10" y="140" width="128" height="110" rx="10"/>
+    <rect x="152" y="140" width="128" height="110" rx="10"/>
+    <rect x="294" y="140" width="128" height="110" rx="10"/>
+    <rect x="436" y="140" width="128" height="110" rx="10"/>
+    <rect x="578" y="140" width="132" height="110" rx="10"/>
+    <rect x="10" y="300" width="700" height="50" rx="10"/>
+  </g>
+  <rect x="10" y="372" width="700" height="38" rx="10" fill="{{ .fill }}"/>
+  <g font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" fill="{{ .text }}" text-anchor="middle">
+    <text x="360" y="40" font-size="19" font-weight="700">Coordinator chat</text>
+    <text x="360" y="64" font-size="14" fill="{{ .secondary }}">I say what I want; it opens a thread per task</text>
+    <g font-size="16" font-weight="700">
+      <text x="74" y="176">Content</text>
+      <text x="216" y="176">App feature</text>
+      <text x="358" y="176">Sync</text>
+      <text x="500" y="176">CI</text>
+      <text x="644" y="176">This post</text>
+    </g>
+    <g font-size="14" fill="{{ .secondary }}">
+      <text x="74" y="204">RAG area,</text>
+      <text x="74" y="224">new lessons</text>
+      <text x="216" y="204">rung done,</text>
+      <text x="216" y="224">fireworks</text>
+      <text x="358" y="204">offline log,</text>
+      <text x="358" y="224">timeouts</text>
+      <text x="500" y="204">one job</text>
+      <text x="500" y="224">per event</text>
+      <text x="644" y="204">screenshots,</text>
+      <text x="644" y="224">diagrams</text>
+    </g>
+    <text x="360" y="331" font-size="15">Pull request: checks, one cheap-model code and security review, fixes</text>
+    <text x="360" y="397" font-size="16" font-weight="700" fill="{{ .text }}">Squash merge into main</text>
+  </g>
+  <g stroke="{{ .accent }}" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M300 80 L74 136"/>
+    <path d="M330 80 L216 136"/>
+    <path d="M360 80 L358 136"/>
+    <path d="M390 80 L500 136"/>
+    <path d="M420 80 L644 136"/>
+    <path d="M74 250 L74 296"/>
+    <path d="M216 250 L216 296"/>
+    <path d="M358 250 L358 296"/>
+    <path d="M500 250 L500 296"/>
+    <path d="M644 250 L644 296"/>
+    <path d="M360 350 L360 368"/>
+  </g>
+</svg>
