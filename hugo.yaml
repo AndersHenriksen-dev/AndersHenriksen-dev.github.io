@@ -15,8 +15,9 @@ taxonomies:
 
 enableRobotsTXT: true
 
+# The blog list grows downwards and only splits into pages after 50 posts.
 pagination:
-  pagerSize: 6
+  pagerSize: 50
 
 markup:
   goldmark:

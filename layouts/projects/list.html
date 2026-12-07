@@ -15,7 +15,8 @@
     <h1 class="text-center pb-2">{{ .Title }}</h1>
     {{ with .Description }}<p class="text-center list-intro">{{ . }}</p>{{ end }}
     <div class="row justify-content-center">
-        {{ range .Paginator.Pages }}
+        {{/* 24 cards (8 rows of 3) per page, in card weight order; one page needs no pager. */}}
+        {{ range (.Paginate .Pages 24).Pages }}
         {{- partial "project-card.html" . -}}
         {{ end }}
     </div>
