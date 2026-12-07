@@ -9,7 +9,7 @@ tags: ["AI", "Agents", "TypeScript", "Learning", "Side project"]
 toc: true
 ---
 
-I spend a lot of time commuting. I wanted to use some of it to get better at the two things my work sits between, finance and AI, and none of the learning apps I tried did it for me. So I built my own: [Rungwise](/projects/rungwise/), an Android app with 161 short lessons that works in flight mode.
+I spend a lot of time commuting. I wanted to use some of it to get better at the two things my work sits between, finance and AI, and none of the learning apps I tried did it for me. So I built my own: [Rungwise](/projects/rungwise/), an Android app with 177 short lessons that works in flight mode.
 
 <!--more-->
 
@@ -23,7 +23,7 @@ Every feature in the spec had to fix one of three complaints I had about existin
 2. **Shallow content.** Lessons with no numbers in them. Each Rungwise lesson has a worked example with real numbers, and every fact cites a source.
 3. **No sense of climbing.** A streak tells me I showed up, not that I got better. Rungwise shows a path of rungs, and a rank that drops when I forget.
 
-The first area was personal finance in Denmark. The app now covers 12 areas, from maths foundations and compound interest to RAG, AI security and the EU AI Act.
+The first area was personal finance in Denmark. The app now covers 14 areas, from maths foundations and compound interest to RAG, AI security and the EU AI Act.
 
 ![The path for personal finance in Denmark: a ladder of rungs from percentages and growth factors upwards, a checkpoint after every few rungs, and a Climb button for the next rung](/images/projects/rungwise-path.png)
 
@@ -41,7 +41,7 @@ What made it work was the rules in the repository, not the tool alone:
 
 ## Checking content with cheap checks first
 
-Most of the work in a learning app is the content: 3,186 questions over 161 lessons. A model wrote the first drafts, so I did not trust them by default.
+Most of the work in a learning app is the content: 3,186 questions over 177 lessons. A model wrote the first drafts, so I did not trust them by default.
 
 The most useful check turned out to be the simplest. I counted how often the longest option in a list was the right answer. It was 87% of 1,550 multiple choice questions and 98% of scenario reasons. Someone who never read a lesson would have passed most sittings by picking the longest answer.
 
@@ -79,7 +79,7 @@ I cut it to one job per event. A pull request runs one checks job that only test
 
 ## What I would do differently
 
-- **Run the bias check before generating content, not after.** I rewrote 1,550 lists because the check came late. A check that cheap belongs in the first commit.
+- **Run the bias check before generating content, not after.** I rewrote the options of 1,550 questions because the check came late. A check that cheap belongs in the first commit.
 - **Use the app on the commute from day 1.** The timeout bug and most of the game feel work came from real use, not from the spec.
 - **Write down the thresholds I guessed.** The detour rule and the checkpoint rules are assumptions. Logging them as assumptions from the start means I know what to test once I have a few weeks of answers.
 

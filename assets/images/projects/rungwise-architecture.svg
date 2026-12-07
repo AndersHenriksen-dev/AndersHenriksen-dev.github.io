@@ -31,7 +31,7 @@
       <text x="505" y="362">Supabase answer log</text>
     </g>
     <g font-size="14" fill="{{ .secondary }}">
-      <text x="110" y="146">161 lessons in YAML</text>
+      <text x="110" y="146">177 lessons in YAML</text>
       <text x="110" y="164">and Markdown</text>
       <text x="110" y="256">schema, graph, bias,</text>
       <text x="110" y="274">templates on 100s of draws</text>

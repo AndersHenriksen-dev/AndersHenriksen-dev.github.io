@@ -3,7 +3,7 @@ title: "Rungwise"
 date: 2026-12-07
 weight: 5
 author: "Anders Henriksen"
-description: "An offline-first Android app that teaches finance and AI in 5 minute lessons: 161 lessons in 12 areas, 3,186 questions at 5 depth levels, FSRS spaced repetition and a rank that drops when I forget."
+description: "An offline-first Android app that teaches finance and AI in 5 minute lessons: 177 lessons in 14 areas, 3,186 questions at 5 depth levels, FSRS spaced repetition and a rank that drops when I forget."
 image: /images/projects/rungwise-screens.png
 imageAlt: "Three screens of the app in dark mode: a maths lesson with a worked example, a multiple choice question answered right with its explanation, and a numeric question on the built-in number pad"
 thumbnail: /images/projects/rungwise-card.jpg
@@ -40,7 +40,7 @@ The main screen is a path: a ladder of lessons where every finished rung turns g
 
 ![The path for personal finance in Denmark: a ladder of rungs from percentages and growth factors upwards, a checkpoint after every few rungs, and a Climb button for the next rung](/images/projects/rungwise-path.png)
 
-- **161 lessons in 12 areas:** maths foundations, personal finance in Denmark, 9 AI areas (agents, RAG, evaluation, security, regulation and more) and projects, costs and people. Every fact cites one of 117 sources.
+- **177 lessons in 14 areas:** maths foundations, personal finance in Denmark, 11 AI areas (agents, RAG, evaluation, security, regulation and more) and projects, costs and people. Every fact cites one of 117 sources.
 - **3,186 questions in 5 formats:** multiple choice, numeric on a number pad, ordering, spot the error, and "which option wins, and why" scenarios. Numeric questions are templates that draw fresh numbers on every attempt.
 - **5 depth levels**, from remember to evaluate. A higher level cannot be passed by restating the lesson.
 - **FSRS spaced repetition** with one card per lesson, so reviews come back when I am about to forget.
@@ -65,8 +65,8 @@ It is one monorepo with four TypeScript packages and a Python package:
 
 | Measure | Result |
 |---|---|
-| Lessons, areas and questions | 161 lessons, 12 areas, 3,186 questions |
-| Lesson visuals (flow, bar, line and matrix charts) | 158 |
+| Lessons, areas and questions | 177 lessons, 14 areas, 3,186 questions |
+| Lesson visuals (flow, bar, line and matrix charts) | 161 |
 | Choice lists where the longest option is right | 20% after the bias check, down from 87% |
 | Automated tests | about 490 (Jest in 3 packages, pytest) |
 | Pull requests merged from the first commit to going public | 83, over 4 days |
