@@ -50,6 +50,9 @@
         {{- end -}}
         {{- end -}}
         {{- partial "card-carousel.html" (dict "label" "projects" "cards" ($cards | safeHTML)) -}}
+        <div class="text-center mt-3">
+            <a class="btn all-posts" href="{{ "projects/" | relURL }}">All projects</a>
+        </div>
     </div>
 </section>
 {{ end }}

@@ -383,13 +383,15 @@ footer .card,
     border-top: 1px solid var(--border-color);
 }
 
-#blog .all-posts {
+#blog .all-posts,
+#projects .all-posts {
     border: 1px solid var(--primary-color);
     color: var(--text-link-color) !important;
     border-radius: .5rem;
 }
 
-#blog .all-posts:hover {
+#blog .all-posts:hover,
+#projects .all-posts:hover {
     background-color: var(--accent-soft);
 }
 
