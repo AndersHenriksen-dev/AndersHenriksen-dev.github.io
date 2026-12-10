@@ -34,6 +34,11 @@ menus:
       title: Blog posts
       url: /blogs/
       weight: 1
+    - identifier: ai-games
+      name: AI Games
+      title: Games where you can watch AI solvers think
+      url: /ai-games/
+      weight: 2
 
 params:
   title: "Anders Henriksen"

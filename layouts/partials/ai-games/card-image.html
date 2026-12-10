@@ -1,0 +1,6 @@
+{{- /* The card picture, only when the file is in static/, so a game without one shows no broken image. */ -}}
+{{- with .Params.card_image }}
+{{- if fileExists (printf "static%s" .) }}
+<img src="{{ . | relURL }}" alt="" loading="lazy" width="480" height="270">
+{{- end }}
+{{- end }}

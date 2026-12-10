@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "name": "heuristic",
+      "file": "heuristic.bin",
+      "bytes": 34089,
+      "commit": "d90608a",
+      "settings": {
+        "costWeight": 0.6,
+        "raceBudget": 5000
+      }
+    },
+    {
+      "name": "policy",
+      "file": "policy.bin",
+      "bytes": 34188,
+      "commit": "4fe3b94",
+      "settings": {
+        "raceBudget": 5000
+      }
+    },
+    {
+      "name": "zero",
+      "file": "zero.bin",
+      "bytes": 132556,
+      "commit": "4fe3b94",
+      "settings": {
+        "exploration": 1.5,
+        "gamma": 0.98,
+        "raceBudget": 5000
+      }
+    }
+  ]
+}

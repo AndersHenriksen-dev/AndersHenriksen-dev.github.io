@@ -850,3 +850,119 @@ footer .text-secondary a {
     width: 100%;
     max-width: 420px;
 }
+
+/* ---------- AI Games ----------
+   The section at /ai-games/: a tab row, the overview cards and the game pages. The games inject their own
+   styles under .ai-game with --ag- tokens; the rules below point those tokens at this site's palette, so a
+   game follows params.color.base too. */
+
+/* Padding, not margin, at the bottom: a margin would collapse out of #content and show the body behind it. */
+.ai-games {
+    padding-bottom: 3rem;
+}
+
+.ai-games-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.ai-games-tabs a {
+    padding: 6px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-secondary-color);
+    text-decoration: none;
+}
+
+.ai-games-tabs a:hover,
+.ai-games-tabs a[aria-current="page"] {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--primary-color);
+}
+
+.ai-games-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 2rem;
+}
+
+.ai-games-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--secondary-background-color);
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.ai-games-card:hover {
+    border-color: var(--accent-line);
+    color: var(--text-color);
+}
+
+.ai-games-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.ai-games-card strong {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.ai-games-card span {
+    color: var(--text-secondary-color);
+}
+
+.ai-games-card em {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+}
+
+.ai-games-intro,
+.ai-games .list-intro {
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    color: var(--text-secondary-color);
+}
+
+.ai-games-placeholder {
+    padding: 48px 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    color: var(--muted-color);
+    text-align: center;
+}
+
+.ai-games-source {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    color: var(--muted-color);
+}
+
+.ai-games-source a {
+    color: var(--primary-color);
+}
+
+.ai-game-host .ai-game {
+    --ag-bg: var(--background-color);
+    --ag-frame: var(--secondary-background-color);
+    --ag-line: var(--border-color);
+    --ag-ink: var(--text-color);
+    --ag-muted: var(--muted-color);
+    --ag-accent-ink: var(--primary-color);
+}
+
+.ai-games-tabs small {
+    color: var(--muted-color);
+    font-size: 0.75em;
+}

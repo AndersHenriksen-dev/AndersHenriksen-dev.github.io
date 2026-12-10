@@ -1,0 +1,26 @@
+{{- /* /ai-games/<slug>/: the tabs, the intro, the mount point and the game's one script.
+   A game whose built files are not under static/ai-games/<slug>/ yet gets a placeholder instead. */ -}}
+{{ define "head" }}
+<meta name="description" content="{{ .Description | default (.Summary | plainify) }}">
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | AI Games | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<section class="ai-games container pt-5">
+  {{ partial "ai-games/tabs.html" . }}
+  <h1 class="text-center pb-2">{{ .Title }}</h1>
+  <div class="ai-games-intro">{{ .Content }}</div>
+  {{- if partial "ai-games/bundle-exists.html" . }}
+  <div class="ai-game-host" data-ai-game="{{ .Params.game }}"></div>
+  <script type="module" src="{{ printf "ai-games/%s/%s.js" .Params.game .Params.game | relURL }}"></script>
+  {{- else }}
+  <div class="ai-games-placeholder">Coming soon. I am still building this game.</div>
+  {{- end }}
+  {{- with .Params.repo }}
+  <p class="ai-games-source">Source code: <a href="{{ . }}">{{ . }}</a></p>
+  {{- end }}
+</section>
+{{ end }}

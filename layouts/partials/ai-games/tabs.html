@@ -1,0 +1,8 @@
+{{- /* The tab row on every AI Games page, built from the pages of the section by weight. Drafts get no tab. */ -}}
+{{- $section := site.GetPage "/ai-games" -}}
+<nav class="ai-games-tabs" aria-label="AI Games">
+  <a href="{{ $section.RelPermalink }}"{{ if eq $.RelPermalink $section.RelPermalink }} aria-current="page"{{ end }}>Overview</a>
+  {{- range $section.Pages.ByWeight }}
+  <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}{{ if not (partial "ai-games/bundle-exists.html" .) }} <small>Coming soon</small>{{ end }}</a>
+  {{- end }}
+</nav>
