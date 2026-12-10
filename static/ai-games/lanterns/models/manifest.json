@@ -1,0 +1,30 @@
+{
+ "models": [
+  {
+   "name": "heuristic",
+   "file": "heuristic.bin",
+   "bytes": 168210,
+   "commit": "fc82400",
+   "settings": {
+    "costWeight": 0.6
+   }
+  },
+  {
+   "name": "policy",
+   "file": "policy.bin",
+   "bytes": 168207,
+   "commit": "fc82400",
+   "settings": {}
+  },
+  {
+   "name": "zero",
+   "file": "zero.bin",
+   "bytes": 168271,
+   "commit": "fc82400",
+   "settings": {
+    "exploration": 1.5,
+    "gamma": 0.98
+   }
+  }
+ ]
+}
