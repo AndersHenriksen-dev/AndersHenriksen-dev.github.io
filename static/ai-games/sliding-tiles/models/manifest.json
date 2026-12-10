@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "name": "tiles-heuristic",
+      "file": "tiles-heuristic.bin",
+      "bytes": 39850,
+      "commit": "dc480c7",
+      "settings": {
+        "costWeight": 0.6,
+        "raceBudget": 20000
+      }
+    },
+    {
+      "name": "tiles-policy",
+      "file": "tiles-policy.bin",
+      "bytes": 39949,
+      "commit": "dc480c7",
+      "settings": {
+        "raceBudget": 20000
+      }
+    },
+    {
+      "name": "tiles-zero",
+      "file": "tiles-zero.bin",
+      "bytes": 39981,
+      "commit": "dc480c7",
+      "settings": {
+        "exploration": 1.5,
+        "gamma": 0.98,
+        "raceBudget": 20000
+      }
+    },
+    {
+      "name": "blocks-heuristic",
+      "file": "blocks-heuristic.bin",
+      "bytes": 35241,
+      "commit": "dc480c7",
+      "settings": {
+        "costWeight": 0.6,
+        "raceBudget": 20000
+      }
+    },
+    {
+      "name": "blocks-policy",
+      "file": "blocks-policy.bin",
+      "bytes": 35340,
+      "commit": "dc480c7",
+      "settings": {
+        "raceBudget": 20000
+      }
+    },
+    {
+      "name": "blocks-zero",
+      "file": "blocks-zero.bin",
+      "bytes": 35372,
+      "commit": "dc480c7",
+      "settings": {
+        "exploration": 1.5,
+        "gamma": 0.98,
+        "raceBudget": 20000
+      }
+    }
+  ]
+}
