@@ -4,7 +4,7 @@ summary: "The 8-puzzle, the 15-puzzle and sliding blocks, with a solver that pro
 weight: 20
 game: sliding-tiles
 repo: https://github.com/AndersHenriksen-dev/sokoban-solvers
-card_image: /ai-games/sliding-tiles/card.png
+card_image: /images/ai-games/sliding-tiles.svg
 draft: false
 ---
 

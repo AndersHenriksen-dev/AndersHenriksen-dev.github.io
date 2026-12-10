@@ -1,6 +1,13 @@
-{{- /* The card picture, only when the file is in static/, so a game without one shows no broken image. */ -}}
+{{- /* The card picture, only when its file exists, so a game without one shows no broken image. A picture under
+   /images/ is a palette graphic from assets/images/; any other path is a fixed-colour file in static/. */ -}}
 {{- with .Params.card_image }}
-{{- if fileExists (printf "static%s" .) }}
+{{- $exists := false }}
+{{- if hasPrefix . "/images/" }}
+{{- $exists = resources.Get (strings.TrimPrefix "/" .) }}
+{{- else }}
+{{- $exists = fileExists (printf "static%s" .) }}
+{{- end }}
+{{- if $exists }}
 <img src="{{ . | relURL }}" alt="" loading="lazy" width="480" height="270">
 {{- end }}
 {{- end }}

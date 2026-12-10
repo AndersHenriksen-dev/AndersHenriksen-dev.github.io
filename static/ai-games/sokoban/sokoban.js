@@ -212,7 +212,7 @@ function g(e) {
 	let n = Math.max(...t.map((e) => e.length));
 	return t.map((e) => e.padEnd(n, " "));
 }
-function ee(e, t) {
+function _(e, t) {
 	let n = e.length, r = e[0].length, i = new Uint8Array(r * n);
 	i[t] = 1;
 	let a = [t];
@@ -231,7 +231,7 @@ function ee(e, t) {
 	}
 	return i;
 }
-function _(e, t = "") {
+function v(e, t = "") {
 	let n = g(e), r = n[0].length, i = n.length, a = r * i, o = new Uint8Array(a), s = new Uint8Array(a), c = [], l = [], u = 0;
 	if (n.forEach((e, t) => {
 		[...e].forEach((e, n) => {
@@ -243,7 +243,7 @@ function _(e, t = "") {
 	if (l.length > 1) throw new m("multiple-players", `The level has ${l.length} players.`);
 	if (!c.length) throw new m("no-boxes", "The level has no boxes.");
 	if (c.length !== u) throw new m("box-goal-mismatch", `The level has ${c.length} boxes and ${u} goals.`);
-	let d = ee(n, l[0]);
+	let d = _(n, l[0]);
 	for (let e = 0; e < a; e++) if ((s[e] || c.includes(e)) && !d[e]) throw new m("outside-object", "A box or goal is outside the walls the player can reach.");
 	return {
 		level: {
@@ -260,7 +260,7 @@ function _(e, t = "") {
 		}
 	};
 }
-function te(e, t) {
+function ee(e, t) {
 	let n = new Set(t.boxes), r = [];
 	for (let i = 0; i < e.height; i++) {
 		let a = "";
@@ -274,13 +274,13 @@ function te(e, t) {
 	for (; r.length && !r[r.length - 1];) r.pop();
 	return r.join("\n");
 }
-function v(e) {
+function y(e) {
 	let t = [], n = [], r = "";
 	for (let i of [...e.split("\n").map((e) => e.replace(/\r$/, "")), ""]) if (i.startsWith(";")) !n.length && !r && (r = i.slice(1).trim());
 	else if (i.trim()) n.push(i);
 	else if (n.length) {
 		try {
-			t.push(_(n.join("\n"), r));
+			t.push(v(n.join("\n"), r));
 		} catch (e) {
 			throw e instanceof m ? new m(e.code, `Level ${t.length + 1} "${r}": ${e.message}`) : e;
 		}
@@ -289,25 +289,25 @@ function v(e) {
 	return t;
 }
 // src/shell/dom.ts
-function y(e, t = {}, ...n) {
+function b(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function b(e, t, n = {}) {
-	let r = y("button", {
+function x(e, t, n = {}) {
+	let r = b("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-var ne = 0;
-function x(e) {
-	return ne += 1, `${e}-${ne}`;
+var te = 0;
+function S(e) {
+	return te += 1, `${e}-${te}`;
 }
-function S(e, t, n, r) {
-	let i = x("ag-field"), a = y("input", {
+function C(e, t, n, r) {
+	let i = S("ag-field"), a = b("input", {
 		id: i,
 		type: "number",
 		inputmode: "numeric",
@@ -317,15 +317,21 @@ function S(e, t, n, r) {
 		value: String(t)
 	});
 	return {
-		wrap: y("div", { class: "ag-field" }, y("label", { for: i }, e), a),
+		wrap: b("div", { class: "ag-field" }, b("label", { for: i }, e), a),
 		input: a
 	};
 }
-function C(e, ...t) {
-	return y("section", { class: "ag-panel" }, y("h3", { class: "ag-panel-title" }, e), ...t);
+function w(e, ...t) {
+	return b("section", { class: "ag-panel" }, b("h3", { class: "ag-panel-title" }, e), ...t);
+}
+function ne(e, t) {
+	return b("div", { class: "ag-stat" }, b("strong", {}, e), b("span", {}, t));
+}
+function T(e, ...t) {
+	return b("figure", { class: "ag-figure" }, b("h4", { class: "ag-figure-title" }, e), ...t);
 }
 // src/shell/theme.ts
-var w = "#3b74b8", re = {
+var re = "#3b74b8", ie = {
 	"--ag-bg": "#0d141d",
 	"--ag-frame": "#111b27",
 	"--ag-panel": "#16222f",
@@ -333,12 +339,12 @@ var w = "#3b74b8", re = {
 	"--ag-ink": "#e4ebf3",
 	"--ag-muted": "#9aabbd",
 	"--ag-line": "#2a3b4f",
-	"--ag-accent": w,
+	"--ag-accent": re,
 	"--ag-accent-ink": "#8fb5e4",
 	"--ag-good": "#3fb59f",
 	"--ag-bad": "#e06a78",
 	"--ag-warn": "#e0a43a",
-	"--ag-series-1": w,
+	"--ag-series-1": re,
 	"--ag-series-2": "#e0a43a",
 	"--ag-series-3": "#3fb59f",
 	"--ag-series-4": "#c27bd6",
@@ -347,13 +353,13 @@ var w = "#3b74b8", re = {
 	"--ag-gap": "12px",
 	"--ag-radius": "8px"
 };
-function ie() {
-	return Object.entries(re).map(([e, t]) => `${e}: ${t};`).join("\n  ");
+function ae() {
+	return Object.entries(ie).map(([e, t]) => `${e}: ${t};`).join("\n  ");
 }
 // src/shell/styles.ts
-var ae = `
+var oe = `
 .ai-game {
-  ${ie()}
+  ${ae()}
   container-type: inline-size;
   box-sizing: border-box;
   display: block;
@@ -378,6 +384,18 @@ var ae = `
 .ai-game .ag-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ag-gap); }
 .ai-game .ag-stage { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .ai-game .ag-side { display: flex; flex-direction: column; gap: var(--ag-gap); min-width: 0; }
+.ai-game .ag-wide { display: flex; flex-direction: column; gap: var(--ag-gap); min-width: 0; margin-top: var(--ag-gap); }
+.ai-game .ag-wide:empty { display: none; }
+.ai-game .ag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--ag-gap); }
+.ai-game .ag-figure { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }
+.ai-game .ag-figure-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--ag-ink); }
+.ai-game .ag-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--ag-gap); }
+.ai-game .ag-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+  border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-bg);
+}
+.ai-game .ag-stat strong { font-size: 28px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ai-game .ag-stat span { font-size: 13px; color: var(--ag-muted); }
 .ai-game .ag-select, .ai-game input, .ai-game textarea {
   font: inherit; color: var(--ag-ink); background: var(--ag-bg);
   border: 1px solid var(--ag-line); border-radius: 6px; padding: 6px 8px; margin: 0; max-width: 100%;
@@ -418,25 +436,26 @@ var ae = `
 .ai-game .ag-meter > span { display: block; height: 100%; width: 0; background: var(--ag-accent); }
 .ai-game .ag-chart { display: block; width: 100%; height: auto; }
 .ai-game .ag-chart text { fill: var(--ag-muted); font: 11px var(--ag-font); }
+.ai-game .ag-chart .ag-hit:hover { fill: var(--ag-ink); fill-opacity: 0.35; }
 @container (min-width: 760px) {
   .ai-game .ag-main { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 }
 `;
-function T(e, t, n) {
+function se(e, t, n) {
 	if (e.head.querySelector(`style[data-ai-game-css="${t}"]`)) return;
 	let r = e.createElement("style");
 	r.setAttribute("data-ai-game-css", t), r.textContent = n, e.head.append(r);
 }
-function oe(e) {
-	T(e, "base", ae);
+function ce(e) {
+	se(e, "base", oe);
 }
 // src/shell/mount.ts
 var E = /* @__PURE__ */ new WeakMap();
-function se(e, t) {
+function le(e, t) {
 	let n = (e, n = {}) => {
 		let r = E.get(e);
 		if (r) return r;
-		oe(e.ownerDocument);
+		ce(e.ownerDocument);
 		let i = t(e, n), a = { destroy: () => {
 			i.destroy(), E.delete(e);
 		} };
@@ -450,36 +469,37 @@ function se(e, t) {
 	}
 	return n;
 }
-function ce(e) {
+function ue(e) {
 	let t = e.getBoundingClientRect(), n = e.ownerDocument.defaultView;
 	return n !== null && t.bottom > 0 && t.right > 0 && t.top < n.innerHeight && t.left < n.innerWidth;
 }
-function le(e) {
+function de(e) {
 	let t = e.ownerDocument, n = t.activeElement;
 	if (n !== null && n !== t.body && n !== t.documentElement) return !1;
-	for (let n of t.querySelectorAll(".ai-game")) if (E.has(n) && ce(n)) return n === e;
+	for (let n of t.querySelectorAll(".ai-game")) if (E.has(n) && ue(n)) return n === e;
 	return !1;
 }
 // src/shell/page.ts
-function ue(e, t) {
+function fe(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: y("div", { class: "ag-top" }),
-		stage: y("div", { class: "ag-stage" }),
-		side: y("div", { class: "ag-side" }),
-		live: y("div", {
+		top: b("div", { class: "ag-top" }),
+		stage: b("div", { class: "ag-stage" }),
+		side: b("div", { class: "ag-side" }),
+		wide: b("div", { class: "ag-wide" }),
+		live: b("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, y("div", { class: "ag-main" }, n.stage, n.side), n.live), n;
+	return e.replaceChildren(n.top, b("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function de(e, t) {
+function pe(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/lab/editor-grid.ts
-var fe = [
+var me = [
 	{
 		id: "wall",
 		name: "Wall"
@@ -598,7 +618,7 @@ var fe = [
 		let e = [];
 		for (let t = 0; t < this.height; t++) {
 			let n = "";
-			for (let e = 0; e < this.width; e++) n += pe(this.cell(t * this.width + e));
+			for (let e = 0; e < this.width; e++) n += he(this.cell(t * this.width + e));
 			e.push(n.trimEnd());
 		}
 		return e.join("\n");
@@ -607,7 +627,7 @@ var fe = [
 		try {
 			return {
 				ok: !0,
-				puzzle: _(this.toText(), e)
+				puzzle: v(this.toText(), e)
 			};
 		} catch (e) {
 			return e instanceof m ? {
@@ -622,7 +642,7 @@ var fe = [
 		}
 	}
 };
-function pe({ terrain: e, goal: t, thing: n }) {
+function he({ terrain: e, goal: t, thing: n }) {
 	return e === "wall" ? "#" : e === "empty" ? " " : n === "box" ? t ? "*" : "$" : n === "player" ? t ? "+" : "@" : t ? "." : " ";
 }
 // src/lab/numbers.ts
@@ -631,20 +651,20 @@ function k(e, t, n, r) {
 	return Number.isFinite(i) ? Math.min(n, Math.max(t, i)) : r;
 }
 // src/lab/editor-panel.ts
-var me = "Your own level", he = 2e4;
-function ge(e) {
-	if (e.length > 2e4) throw new m("too-large", `The text is over ${he.toLocaleString("en")} characters.`);
-	let t = v(e)[0];
+var ge = "Your own level", _e = 2e4;
+function ve(e) {
+	if (e.length > 2e4) throw new m("too-large", `The text is over ${_e.toLocaleString("en")} characters.`);
+	let t = y(e)[0];
 	if (t === void 0) throw new m("empty", "The level has no rows.");
 	if (t.level.width > 50 || t.level.height > 50) throw new m("too-large", "Levels can be at most 50 by 50 cells.");
 	return t;
 }
-var _e = class {
+var ye = class {
 	host;
 	element;
 	grid = O.room(8, 8);
 	tool = "wall";
-	title = me;
+	title = ge;
 	validation = this.grid.validate();
 	toolButtons = /* @__PURE__ */ new Map();
 	width;
@@ -655,35 +675,35 @@ var _e = class {
 	textMessage;
 	constructor(e) {
 		this.host = e;
-		let t = y("div", {
+		let t = b("div", {
 			class: "sl-tools",
 			role: "group",
 			"aria-label": "Tools"
 		});
-		for (let { id: e, name: n } of fe) {
-			let r = b(n, () => this.selectTool(e), { class: "ag-button sl-tool" });
+		for (let { id: e, name: n } of me) {
+			let r = x(n, () => this.selectTool(e), { class: "ag-button sl-tool" });
 			this.toolButtons.set(e, r), t.append(r);
 		}
-		let n = S("Width", 8, 5, 20), r = S("Height", 8, 5, 20);
+		let n = C("Width", 8, 5, 20), r = C("Height", 8, 5, 20);
 		this.width = n.input, this.height = r.input;
 		for (let e of [this.width, this.height]) e.addEventListener("change", () => this.resize());
-		this.status = y("p", {
+		this.status = b("p", {
 			class: "sl-message",
 			"aria-live": "polite"
-		}), this.playButton = b("Play this level", () => this.play(), { class: "ag-button ag-primary" });
-		let i = x("sl-xsb");
-		this.text = y("textarea", {
+		}), this.playButton = x("Play this level", () => this.play(), { class: "ag-button ag-primary" });
+		let i = S("sl-xsb");
+		this.text = b("textarea", {
 			id: i,
 			class: "sl-xsb",
 			rows: "8",
 			spellcheck: "false",
 			autocomplete: "off"
-		}), this.textMessage = y("p", { class: "sl-message" }), this.element = C("Edit", t, y("div", { class: "ag-fields" }, n.wrap, r.wrap), y("div", { class: "ag-row" }, b("Clear", () => this.clear())), this.status, y("div", { class: "ag-row" }, this.playButton, b("Cancel", () => this.host.cancel())), y("label", {
+		}), this.textMessage = b("p", { class: "sl-message" }), this.element = w("Edit", t, b("div", { class: "ag-fields" }, n.wrap, r.wrap), b("div", { class: "ag-row" }, x("Clear", () => this.clear())), this.status, b("div", { class: "ag-row" }, this.playButton, x("Cancel", () => this.host.cancel())), b("label", {
 			for: i,
 			class: "sl-xsb-label"
-		}, "XSB text"), this.text, y("div", { class: "ag-row" }, b("Export to text", () => this.exportText()), b("Import from text", () => this.importText())), this.textMessage), this.selectTool(this.tool);
+		}, "XSB text"), this.text, b("div", { class: "ag-row" }, x("Export to text", () => this.exportText()), x("Import from text", () => this.importText())), this.textMessage), this.selectTool(this.tool);
 	}
-	start(e, t = me) {
+	start(e, t = ge) {
 		this.grid = e, this.title = t, this.textMessage.textContent = "", this.syncSize(), this.changed(), this.exportText();
 	}
 	paint(e) {
@@ -714,11 +734,11 @@ var _e = class {
 	}
 	exportText() {
 		let { validation: e } = this;
-		this.text.value = e.ok ? te(e.puzzle.level, e.puzzle.start) : this.grid.toText();
+		this.text.value = e.ok ? ee(e.puzzle.level, e.puzzle.start) : this.grid.toText();
 	}
 	importText() {
 		try {
-			let e = ge(this.text.value);
+			let e = ve(this.text.value);
 			this.start(O.fromPuzzle(e), e.level.title || "Your own level"), this.textMessage.textContent = "Imported.", this.textMessage.classList.remove("ag-error");
 		} catch (e) {
 			let t = `Could not import: ${e instanceof Error ? e.message : String(e)}`;
@@ -733,7 +753,7 @@ var _e = class {
 	floorShare: .45,
 	turnChance: .4,
 	pulls: 1500
-}, ve = [5, 20], j = [1, 10], M = 2 ** 31 - 1;
+}, be = [5, 20], j = [1, 10], M = 2 ** 31 - 1;
 function N(e, t, n, r) {
 	return {
 		width: e,
@@ -745,10 +765,10 @@ function N(e, t, n, r) {
 		seed: r
 	};
 }
-function ye(e, t) {
-	let n = A, [r, i] = ve, a = S("Width", n.width, r, i), o = S("Height", n.height, r, i), s = S("Boxes", n.boxes, j[0], j[1]), c = S("Seed", n.seed, 0, M), l = y("p", { class: "sl-message" }), u = b("Random seed", () => {
+function xe(e, t) {
+	let n = A, [r, i] = be, a = C("Width", n.width, r, i), o = C("Height", n.height, r, i), s = C("Boxes", n.boxes, j[0], j[1]), c = C("Seed", n.seed, 0, M), l = b("p", { class: "sl-message" }), u = x("Random seed", () => {
 		c.input.value = String(Math.floor(Math.random() * M));
-	}), d = b("Generate", () => {
+	}), d = x("Generate", () => {
 		let u = k(a.input.value, r, i, n.width), d = k(o.input.value, r, i, n.height), f = k(s.input.value, j[0], j[1], n.boxes), m = k(c.input.value, 0, M, n.seed);
 		a.input.value = String(u), o.input.value = String(d), s.input.value = String(f), c.input.value = String(m);
 		try {
@@ -759,10 +779,10 @@ function ye(e, t) {
 			l.textContent = n, l.classList.add("ag-error"), t(n);
 		}
 	}, { class: "ag-button ag-primary" });
-	return C("Generate", y("div", { class: "ag-fields" }, a.wrap, o.wrap, s.wrap, c.wrap), y("div", { class: "ag-row" }, d, u), l);
+	return w("Generate", b("div", { class: "ag-fields" }, a.wrap, o.wrap, s.wrap, c.wrap), b("div", { class: "ag-row" }, d, u), l);
 }
 // src/lab/keys.ts
-var be = {
+var Se = {
 	ArrowUp: "u",
 	ArrowDown: "d",
 	ArrowLeft: "l",
@@ -772,16 +792,16 @@ var be = {
 	a: "l",
 	d: "r"
 };
-function xe(e, t = !1) {
+function Ce(e, t = !1) {
 	if (t) return null;
-	let n = e.length === 1 ? e.toLowerCase() : e, r = be[n];
+	let n = e.length === 1 ? e.toLowerCase() : e, r = Se[n];
 	return r ? {
 		kind: "move",
 		direction: r
 	} : n === "z" || e === "Backspace" ? { kind: "undo" } : n === "y" ? { kind: "redo" } : n === "r" ? { kind: "restart" } : null;
 }
 // src/lab/picker.ts
-var Se = class {
+var we = class {
 	titles;
 	element;
 	select;
@@ -791,14 +811,14 @@ var Se = class {
 	index = 0;
 	constructor(e, t) {
 		this.titles = e;
-		let n = x("sl-level");
-		this.custom = y("option", {
+		let n = S("sl-level");
+		this.custom = b("option", {
 			value: "-1",
 			disabled: ""
-		}, "Your own level"), this.select = y("select", {
+		}, "Your own level"), this.select = b("select", {
 			id: n,
 			class: "ag-select"
-		}), e.forEach((e, t) => this.select.append(y("option", { value: String(t) }, e))), this.select.append(this.custom), this.select.addEventListener("change", () => t(Number(this.select.value))), this.previous = b("Previous", () => t(Math.max(0, this.index - 1)), { "aria-label": "Previous level" }), this.next = b("Next", () => t(Math.min(e.length - 1, this.index + 1)), { "aria-label": "Next level" }), this.element = y("div", { class: "sl-picker" }, y("label", {
+		}), e.forEach((e, t) => this.select.append(b("option", { value: String(t) }, e))), this.select.append(this.custom), this.select.addEventListener("change", () => t(Number(this.select.value))), this.previous = x("Previous", () => t(Math.max(0, this.index - 1)), { "aria-label": "Previous level" }), this.next = x("Next", () => t(Math.min(e.length - 1, this.index + 1)), { "aria-label": "Next level" }), this.element = b("div", { class: "sl-picker" }, b("label", {
 			for: n,
 			class: "sl-picker-label"
 		}, "Level"), this.select, this.previous, this.next);
@@ -806,7 +826,7 @@ var Se = class {
 	show(e) {
 		e !== null && (this.index = e), this.custom.hidden = e !== null, this.select.value = String(e ?? -1), this.previous.disabled = e === null ? this.titles.length === 0 : this.index <= 0, this.next.disabled = e === null ? this.titles.length === 0 : this.index >= this.titles.length - 1;
 	}
-}, Ce = class {
+}, Te = class {
 	less;
 	items = [];
 	constructor(e) {
@@ -839,7 +859,7 @@ var Se = class {
 	}
 };
 // src/core/astar.ts
-function we(e) {
+function Ee(e) {
 	let t = [];
 	for (let n = e; n?.action != null; n = n.parent) t.push(n.action);
 	return t.reverse();
@@ -848,7 +868,7 @@ var P = class {
 	problem;
 	budget;
 	costWeight;
-	frontier = new Ce((e, t) => {
+	frontier = new Te((e, t) => {
 		let n = this.costWeight * e.cost + e.h, r = this.costWeight * t.cost + t.h;
 		return n === r ? e.h === t.h ? e.sequence < t.sequence : e.h < t.h : n < r;
 	});
@@ -905,7 +925,7 @@ var P = class {
 			if (this.examined >= this.budget) return this.finish("budget");
 			let t = this.frontier.pop(), n = e.key(t.state);
 			if (!this.closed.has(n)) {
-				if (this.closed.add(n), this.examined += 1, this.latest = t.state, this.onExamine?.(t.state), e.isGoal(t.state)) return this.finish("solved", we(t));
+				if (this.closed.add(n), this.examined += 1, this.latest = t.state, this.onExamine?.(t.state), e.isGoal(t.state)) return this.finish("solved", Ee(t));
 				for (let [n, r] of e.successors(t.state)) {
 					let i = e.key(r), a = t.cost + 1;
 					if (this.closed.has(i) || (this.bestCost.get(i) ?? a + 1) <= a) continue;
@@ -925,7 +945,7 @@ var P = class {
 	}
 };
 // src/core/matching.ts
-function Te(e) {
+function De(e) {
 	let t = e.length, n = 2 ** 50, r = Array(t + 1).fill(0), i = Array(t + 1).fill(0), a = Array(t + 1).fill(0), o = Array(t + 1).fill(0);
 	for (let s = 1; s <= t; s++) {
 		a[0] = s;
@@ -963,30 +983,30 @@ function F(e, r) {
 	}
 	return i;
 }
-function Ee(e) {
+function Oe(e) {
 	let t = new Uint8Array(e.inside);
 	for (let n = 0; n < e.goals.length; n++) if (e.goals[n]) for (let r of F(e, n).keys()) t[r] = 0;
 	return t;
 }
 function I(e, t, n, r, i, a) {
 	let o = r - i, s = r + i;
-	return e.walls[o] || e.walls[s] || a.includes(o) || a.includes(s) || t[o] && t[s] ? !0 : [o, s].some((r) => n.has(r) && L(e, t, n, r, a));
+	return e.walls[o] || e.walls[s] || a.includes(o) || a.includes(s) || t[o] && t[s] ? !0 : [o, s].some((r) => n.has(r) && ke(e, t, n, r, a));
 }
-function L(e, t, n, r, i) {
+function ke(e, t, n, r, i) {
 	let a = i.length;
 	return i.push(r), I(e, t, n, r, 1, i) && I(e, t, n, r, e.width, i) ? !0 : (i.length = a, !1);
 }
-function De(e, t, n, r) {
+function Ae(e, t, n, r) {
 	let i = [];
-	return L(e, t, new Set(n), r, i) ? i.some((t) => !e.goals[t]) : !1;
+	return ke(e, t, new Set(n), r, i) ? i.some((t) => !e.goals[t]) : !1;
 }
 // src/sokoban/game.ts
-var R = [
+var je = [
 	"inside",
 	"goal",
 	"box",
 	"player"
-], Oe = class {
+], Me = class {
 	puzzle;
 	level;
 	constructor(e) {
@@ -1025,19 +1045,19 @@ var R = [
 		return `${e.player}:${e.boxes.join(",")}`;
 	}
 	encode(e) {
-		let { level: t } = this, n = t.width * t.height, i = new Float32Array(R.length * n);
+		let { level: t } = this, n = t.width * t.height, i = new Float32Array(je.length * n);
 		for (let e = 0; e < n; e++) i[e] = t.inside[e], i[n + e] = t.goals[e];
 		for (let t of e.boxes) i[2 * n + t] = 1;
 		for (let a of r(t, new Set(e.boxes), e.player)) i[3 * n + a] = 1;
 		return {
-			channels: R.length,
+			channels: je.length,
 			rows: t.height,
 			cols: t.width,
 			data: i
 		};
 	}
-}, z = 1e6;
-function B(e, r, i, a) {
+}, Ne = 1e6;
+function Pe(e, r, i, a) {
 	let o = /* @__PURE__ */ new Map(), s = [i], c = /* @__PURE__ */ new Set([i]);
 	for (; s.length && !c.has(a);) {
 		let i = [];
@@ -1055,7 +1075,7 @@ function B(e, r, i, a) {
 	}
 	return l.reverse().join("");
 }
-var V = class {
+var L = class {
 	puzzle;
 	game;
 	dead;
@@ -1063,7 +1083,7 @@ var V = class {
 	constructor(e) {
 		this.puzzle = e;
 		let { level: t } = e;
-		this.game = new Oe(e), this.dead = Ee(t);
+		this.game = new Me(e), this.dead = Oe(t);
 		let n = [];
 		t.goals.forEach((e, t) => e && n.push(t)), this.distances = n.map((e) => F(t, e));
 	}
@@ -1082,39 +1102,39 @@ var V = class {
 			let i = r.box + n(t, r.direction);
 			if (this.dead[i]) continue;
 			let a = this.game.apply(e, r);
-			De(t, this.dead, a.boxes, i) || (yield [r, a]);
+			Ae(t, this.dead, a.boxes, i) || (yield [r, a]);
 		}
 	}
 	heuristic(e) {
-		let t = Te(e.boxes.map((e) => this.distances.map((t) => t.get(e) ?? z)));
-		return t >= z ? null : t;
+		let t = De(e.boxes.map((e) => this.distances.map((t) => t.get(e) ?? Ne)));
+		return t >= Ne ? null : t;
 	}
 };
-function H(e, t) {
+function R(e, t) {
 	let { level: r } = e, i = e.start.player, a = e.start.boxes, o = "";
 	for (let e of t) {
 		let t = n(r, e.direction);
-		o += B(r, new Set(a), i, e.box - t) + e.direction.toUpperCase(), i = e.box, a = a.map((n) => n === e.box ? n + t : n).sort((e, t) => e - t);
+		o += Pe(r, new Set(a), i, e.box - t) + e.direction.toUpperCase(), i = e.box, a = a.map((n) => n === e.box ? n + t : n).sort((e, t) => e - t);
 	}
 	return o;
 }
-var ke = class {
+var Fe = class {
 	puzzle;
 	search;
 	constructor(e, t) {
-		this.puzzle = e, this.search = new P(new V(e), t);
+		this.puzzle = e, this.search = new P(new L(e), t);
 	}
 	run(e = 1e400) {
 		let t = this.search.run(e);
 		return t === null ? null : {
 			status: t.status,
-			moves: t.status === "solved" ? H(this.puzzle, t.actions) : "",
+			moves: t.status === "solved" ? R(this.puzzle, t.actions) : "",
 			pushes: t.actions.length,
 			positionsExamined: t.positionsExamined,
 			positionsGenerated: t.positionsGenerated
 		};
 	}
-}, U = class {
+}, Ie = class {
 	puzzle;
 	states;
 	letters = [];
@@ -1159,16 +1179,16 @@ var ke = class {
 		this.states.length = 1, this.letters.length = 0, this.cursor = 0;
 	}
 };
-function Ae(e, a, o) {
+function Le(e, a, o) {
 	if (o < 0 || o >= e.width * e.height || o === a.player) return null;
 	let s = new Set(a.boxes);
 	if (s.has(o)) {
 		for (let r of t) if (a.player + n(e, r) === o && i(e, a, r)) return r;
 		return null;
 	}
-	return e.walls[o] || !r(e, s, a.player).has(o) ? null : B(e, s, a.player, o);
+	return e.walls[o] || !r(e, s, a.player).has(o) ? null : Pe(e, s, a.player, o);
 }
-var je = class {
+var Re = class {
 	index = 0;
 	directions;
 	constructor(e) {
@@ -1190,7 +1210,7 @@ var je = class {
 		let e = this.directions[this.index];
 		return e === void 0 ? null : (this.index += 1, e);
 	}
-}, W = {
+}, z = {
 	floor: "#16233a",
 	floorLine: "rgba(143, 181, 228, 0.07)",
 	wall: "#2e4058",
@@ -1210,16 +1230,16 @@ var je = class {
 	harder: "#e0604a",
 	easier: "#4a9be0",
 	arrow: "#f2f6fb"
-}, Me = {
+}, ze = {
 	u: [0, -1],
 	d: [0, 1],
 	l: [-1, 0],
 	r: [1, 0]
-}, Ne = 48, Pe = 10;
-function Fe(e) {
+}, Be = 48, Ve = 10;
+function He(e) {
 	return 1 - (1 - e) * (1 - e);
 }
-var Ie = class {
+var Ue = class {
 	host;
 	handlers;
 	canvas;
@@ -1292,7 +1312,7 @@ var Ie = class {
 		let [e, t] = this.size();
 		this.lastWidth = this.host.clientWidth;
 		let n = this.lastWidth || 320, r = Math.max(220, window.innerHeight * .62);
-		this.cellSize = Math.max(Pe, Math.floor(Math.min(n / e, r / t, Ne))), this.ratio = window.devicePixelRatio || 1;
+		this.cellSize = Math.max(Ve, Math.floor(Math.min(n / e, r / t, Be))), this.ratio = window.devicePixelRatio || 1;
 		let i = this.cellSize * e, a = this.cellSize * t;
 		this.canvas.style.width = `${i}px`, this.canvas.style.height = `${a}px`, this.canvas.width = Math.round(i * this.ratio), this.canvas.height = Math.round(a * this.ratio), this.draw();
 	}
@@ -1341,7 +1361,7 @@ var Ie = class {
 			let [n, i] = this.origin(e, t.width);
 			t.walls[e] ? this.drawWall(n, i, r) : t.inside[e] && this.drawFloor(n, i, r), t.goals[e] && this.drawGoal(n, i, r);
 		}
-		let i = this.tween, a = i ? Fe(Math.min(1, Math.max(0, (e - i.start) / i.duration))) : 1, o = a >= 1 ? this.currentOverlay(n) : null;
+		let i = this.tween, a = i ? He(Math.min(1, Math.max(0, (e - i.start) / i.duration))) : 1, o = a >= 1 ? this.currentOverlay(n) : null;
 		o?.shares && this.drawShares(t, o.shares);
 		let s = (e, n) => {
 			let [r, i] = this.origin(e, t.width), [o, s] = this.origin(n, t.width);
@@ -1369,7 +1389,7 @@ var Ie = class {
 				let o = t[a];
 				if (!e.inside[a] || o === 0) continue;
 				let [s, c] = this.origin(a, e.width);
-				n.globalAlpha = .7 * Math.sqrt(Math.abs(o) / i), n.fillStyle = o > 0 ? W.harder : W.easier, n.fillRect(s, c, r, r);
+				n.globalAlpha = .7 * Math.sqrt(Math.abs(o) / i), n.fillStyle = o > 0 ? z.harder : z.easier, n.fillRect(s, c, r, r);
 			}
 			n.globalAlpha = 1;
 		}
@@ -1377,8 +1397,8 @@ var Ie = class {
 	drawArrows(e, t) {
 		let { context: n } = this, r = this.cellSize;
 		for (let { cell: i, direction: a, weight: o } of t) {
-			let [t, s] = this.origin(i, e.width), [c, l] = Me[a], u = t + r / 2 + c * r * .5, d = s + r / 2 + l * r * .5, f = r * (.15 + .2 * o);
-			n.globalAlpha = .35 + .65 * o, n.fillStyle = W.arrow, n.beginPath(), n.moveTo(u + c * f, d + l * f), n.lineTo(u - c * f * .6 - l * f, d - l * f * .6 + c * f), n.lineTo(u - c * f * .6 + l * f, d - l * f * .6 - c * f), n.closePath(), n.fill();
+			let [t, s] = this.origin(i, e.width), [c, l] = ze[a], u = t + r / 2 + c * r * .5, d = s + r / 2 + l * r * .5, f = r * (.15 + .2 * o);
+			n.globalAlpha = .35 + .65 * o, n.fillStyle = z.arrow, n.beginPath(), n.moveTo(u + c * f, d + l * f), n.lineTo(u - c * f * .6 - l * f, d - l * f * .6 + c * f), n.lineTo(u - c * f * .6 + l * f, d - l * f * .6 - c * f), n.closePath(), n.fill();
 		}
 		n.globalAlpha = 1;
 	}
@@ -1388,9 +1408,9 @@ var Ie = class {
 		let { context: t } = this, n = this.cellSize;
 		for (let r = 0; r < e.width * e.height; r++) {
 			let [i, a] = this.origin(r, e.width), { terrain: o, goal: s, thing: c } = e.cell(r);
-			o === "wall" ? this.drawWall(i, a, n) : o === "floor" ? this.drawFloor(i, a, n) : (t.fillStyle = W.empty, t.fillRect(i, a, n, n)), s && this.drawGoal(i, a, n), c === "box" && this.drawBox(i, a, n, s), c === "player" && this.drawPlayer(i, a, n);
+			o === "wall" ? this.drawWall(i, a, n) : o === "floor" ? this.drawFloor(i, a, n) : (t.fillStyle = z.empty, t.fillRect(i, a, n, n)), s && this.drawGoal(i, a, n), c === "box" && this.drawBox(i, a, n, s), c === "player" && this.drawPlayer(i, a, n);
 		}
-		t.strokeStyle = W.grid, t.lineWidth = 1, t.beginPath();
+		t.strokeStyle = z.grid, t.lineWidth = 1, t.beginPath();
 		for (let r = 0; r <= e.width; r++) {
 			let i = Math.min(r * n + .5, e.width * n - .5);
 			t.moveTo(i, 0), t.lineTo(i, e.height * n);
@@ -1403,108 +1423,175 @@ var Ie = class {
 	}
 	drawFloor(e, t, n) {
 		let { context: r } = this;
-		r.fillStyle = W.floor, r.fillRect(e, t, n, n), r.strokeStyle = W.floorLine, r.lineWidth = 1, r.strokeRect(e + .5, t + .5, n - 1, n - 1);
+		r.fillStyle = z.floor, r.fillRect(e, t, n, n), r.strokeStyle = z.floorLine, r.lineWidth = 1, r.strokeRect(e + .5, t + .5, n - 1, n - 1);
 	}
 	drawWall(e, t, n) {
 		let { context: r } = this;
-		r.fillStyle = W.wallEdge, r.fillRect(e, t, n, n);
+		r.fillStyle = z.wallEdge, r.fillRect(e, t, n, n);
 		let i = Math.max(1, n * .06);
-		r.fillStyle = W.wall, r.beginPath(), r.roundRect(e + i, t + i, n - 2 * i, n - 2 * i, n * .12), r.fill(), r.fillStyle = W.wallTop, r.beginPath(), r.roundRect(e + i, t + i, n - 2 * i, (n - 2 * i) * .38, n * .12), r.fill();
+		r.fillStyle = z.wall, r.beginPath(), r.roundRect(e + i, t + i, n - 2 * i, n - 2 * i, n * .12), r.fill(), r.fillStyle = z.wallTop, r.beginPath(), r.roundRect(e + i, t + i, n - 2 * i, (n - 2 * i) * .38, n * .12), r.fill();
 	}
 	drawGoal(e, t, n) {
 		let { context: r } = this, i = e + n / 2, a = t + n / 2;
-		r.strokeStyle = W.goal, r.lineWidth = Math.max(1.5, n * .07), r.beginPath(), r.arc(i, a, n * .2, 0, Math.PI * 2), r.stroke(), r.fillStyle = W.goal, r.beginPath(), r.arc(i, a, n * .07, 0, Math.PI * 2), r.fill();
+		r.strokeStyle = z.goal, r.lineWidth = Math.max(1.5, n * .07), r.beginPath(), r.arc(i, a, n * .2, 0, Math.PI * 2), r.stroke(), r.fillStyle = z.goal, r.beginPath(), r.arc(i, a, n * .07, 0, Math.PI * 2), r.fill();
 	}
 	drawBox(e, t, n, r) {
 		let { context: i } = this, a = n * .11, o = n - 2 * a;
-		i.fillStyle = r ? W.boxDone : W.box, i.strokeStyle = r ? W.boxDoneEdge : W.boxEdge, i.lineWidth = Math.max(1.5, n * .06), i.beginPath(), i.roundRect(e + a, t + a, o, o, n * .12), i.fill(), i.stroke(), i.strokeStyle = W.mark, i.globalAlpha = .55, i.lineWidth = Math.max(1, n * .045), i.beginPath(), i.roundRect(e + n * .24, t + n * .24, n * .52, n * .52, n * .06), i.stroke(), i.globalAlpha = 1, r && (i.strokeStyle = W.mark, i.lineWidth = Math.max(1.5, n * .08), i.lineCap = "round", i.lineJoin = "round", i.beginPath(), i.moveTo(e + n * .36, t + n * .52), i.lineTo(e + n * .46, t + n * .62), i.lineTo(e + n * .65, t + n * .4), i.stroke());
+		i.fillStyle = r ? z.boxDone : z.box, i.strokeStyle = r ? z.boxDoneEdge : z.boxEdge, i.lineWidth = Math.max(1.5, n * .06), i.beginPath(), i.roundRect(e + a, t + a, o, o, n * .12), i.fill(), i.stroke(), i.strokeStyle = z.mark, i.globalAlpha = .55, i.lineWidth = Math.max(1, n * .045), i.beginPath(), i.roundRect(e + n * .24, t + n * .24, n * .52, n * .52, n * .06), i.stroke(), i.globalAlpha = 1, r && (i.strokeStyle = z.mark, i.lineWidth = Math.max(1.5, n * .08), i.lineCap = "round", i.lineJoin = "round", i.beginPath(), i.moveTo(e + n * .36, t + n * .52), i.lineTo(e + n * .46, t + n * .62), i.lineTo(e + n * .65, t + n * .4), i.stroke());
 	}
 	drawPlayer(e, t, n) {
 		let { context: r } = this, i = e + n / 2, a = t + n / 2;
-		r.fillStyle = W.player, r.strokeStyle = W.playerEdge, r.lineWidth = Math.max(1.5, n * .05), r.beginPath(), r.arc(i, a, n * .32, 0, Math.PI * 2), r.fill(), r.stroke();
-		let [o, s] = Me[this.mode === "edit" ? "d" : this.facing];
-		r.fillStyle = W.mark, r.beginPath(), r.arc(i + o * n * .14, a + s * n * .14, n * .085, 0, Math.PI * 2), r.fill();
+		r.fillStyle = z.player, r.strokeStyle = z.playerEdge, r.lineWidth = Math.max(1.5, n * .05), r.beginPath(), r.arc(i, a, n * .32, 0, Math.PI * 2), r.fill(), r.stroke();
+		let [o, s] = ze[this.mode === "edit" ? "d" : this.facing];
+		r.fillStyle = z.mark, r.beginPath(), r.arc(i + o * n * .14, a + s * n * .14, n * .085, 0, Math.PI * 2), r.fill();
 	}
-}, Le = "http://www.w3.org/2000/svg";
-function G(e, t) {
-	let n = document.createElementNS(Le, e);
+}, We = "http://www.w3.org/2000/svg", B = {
+	left: 44,
+	right: 8,
+	top: 8,
+	bottom: 22
+}, Ge = 6.2;
+function V(e) {
+	return `var(--ag-series-${e % 4 + 1})`;
+}
+function H(e) {
+	return Math.ceil(e.length * Ge);
+}
+function U(e, t) {
+	let n = document.createElementNS(We, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
-function K(e, t, n, r = "start") {
-	let i = G("text", {
+function W(e, t, n, r = "start") {
+	let i = U("text", {
 		x: e,
 		y: t,
 		"text-anchor": r
 	});
 	return i.textContent = n, i;
 }
-var q = 320, J = {
-	left: 44,
-	right: 8,
-	top: 8,
-	bottom: 22
-};
-function Re(e, t = 160, n = "", r = "") {
-	let i = G("svg", {
+function Ke(e, t) {
+	let n = U("title", {});
+	return n.textContent = t, e.append(n), e;
+}
+function qe(e, t, n) {
+	let r = t, i = 0;
+	return e.map((e) => {
+		let a = 14 + H(e) + 12;
+		r > t && r + a > n && (r = t, i += 1);
+		let o = {
+			x: r,
+			row: i
+		};
+		return r += a, o;
+	});
+}
+function Je(e, t = {}) {
+	let { xLabel: n = "", yLabel: r = "", yUnit: i = "" } = t, a = t, o = a.width ?? 320, s = a.height ?? 160, c = qe(e.map((e) => e.name), B.left, o - B.right), l = U("svg", {
 		class: "ag-chart",
-		viewBox: `0 0 ${q} ${t + 18}`,
+		viewBox: `0 0 ${o} ${s + 18 * Math.max(1, ...c.map((e) => e.row + 1))}`,
 		role: "img"
-	}), a = e.flatMap((e) => e.points.map(([e]) => e)), o = e.flatMap((e) => e.points.map(([, e]) => e)), s = Math.max(1, ...a), c = Math.max(1, ...o), l = q - J.left - J.right, u = t - J.top - J.bottom, d = (e) => J.left + e / s * l, f = (e) => J.top + u - e / c * u;
-	return i.append(G("line", {
-		x1: J.left,
-		y1: J.top + u,
-		x2: q - J.right,
-		y2: J.top + u,
+	}), u = e.flatMap((e) => e.points.map(([e]) => e)), d = e.flatMap((e) => e.points.map(([, e]) => e)), f = Math.max(1, ...u), p = Math.max(1, ...d), m = o - B.left - B.right, h = s - B.top - B.bottom, g = (e) => B.left + e / f * m, _ = (e) => B.top + h - e / p * h;
+	return l.append(U("line", {
+		x1: B.left,
+		y1: B.top + h,
+		x2: o - B.right,
+		y2: B.top + h,
 		stroke: "var(--ag-line)"
-	}), G("line", {
-		x1: J.left,
-		y1: J.top,
-		x2: J.left,
-		y2: J.top + u,
+	}), U("line", {
+		x1: B.left,
+		y1: B.top,
+		x2: B.left,
+		y2: B.top + h,
 		stroke: "var(--ag-line)"
-	}), K(J.left - 4, J.top + 8, String(Math.round(c)), "end"), K(J.left - 4, J.top + u, "0", "end"), K(q - J.right, t - 6, `${Math.round(s)}${n ? ` ${n}` : ""}`, "end")), r && i.append(K(J.left + 4, J.top + 8, r)), e.forEach((e, n) => {
-		let r = `var(--ag-series-${n % 4 + 1})`;
+	}), W(B.left - 4, B.top + 8, String(Math.round(p)), "end"), W(B.left - 4, B.top + h, "0", "end"), W(o - B.right, s - 6, `${Math.round(f)}${n ? ` ${n}` : ""}`, "end")), r && l.append(W(B.left + 4, B.top + 8, r)), e.forEach((e, t) => {
+		let r = e.colour ?? V(t);
 		if (e.points.length) {
-			let t = e.points.map(([e, t], n) => `${n ? "L" : "M"}${d(e).toFixed(1)},${f(t).toFixed(1)}`).join("");
-			i.append(G("path", {
+			let t = e.points.map(([e, t], n) => `${n ? "L" : "M"}${g(e).toFixed(1)},${_(t).toFixed(1)}`).join("");
+			l.append(U("path", {
 				d: t,
 				fill: "none",
 				stroke: r,
-				"stroke-width": 2
+				"stroke-width": 2,
+				"stroke-linejoin": "round"
 			}));
+			for (let [t, r] of e.points) {
+				let a = U("circle", {
+					cx: g(t).toFixed(1),
+					cy: _(r).toFixed(1),
+					r: 6,
+					fill: "transparent",
+					class: "ag-hit"
+				});
+				l.append(Ke(a, `${e.name}, ${n || "x"} ${t}: ${r}${i}`));
+			}
 		}
-		let a = J.left + n * 120;
-		i.append(G("rect", {
+		let { x: a, row: o } = c[t], u = s + 6 + o * 18;
+		l.append(U("rect", {
 			x: a,
-			y: t + 6,
+			y: u,
 			width: 10,
 			height: 10,
 			fill: r,
 			rx: 2
-		}), K(a + 14, t + 15, e.name));
-	}), i.setAttribute("aria-label", e.map((e) => e.name).join(", ")), i;
+		}), W(a + 14, u + 9, e.name));
+	}), l.setAttribute("aria-label", e.map((e) => e.name).join(", ")), l;
 }
-function ze(e, t) {
-	let n = G("svg", {
+function Ye(e, t, n = 320) {
+	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => H(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => H(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
+	return {
+		labelEnd: i,
+		barStart: a,
+		bars: e.map((e) => {
+			let t = Math.max(1, Math.min(e.value, r) / r * s);
+			return {
+				length: t,
+				noteX: a + t + 4
+			};
+		})
+	};
+}
+function Xe(e, t, n = {}) {
+	let r = n.width ?? 320, i = U("svg", {
 		class: "ag-chart",
-		viewBox: `0 0 ${q} ${e.length * 22 + 4}`,
+		viewBox: `0 0 ${r} ${e.length * 22 + 4}`,
 		role: "img"
-	}), r = Math.max(1, t ?? Math.max(...e.map((e) => e.value)));
+	}), a = Ye(e, t, r);
 	return e.forEach((e, t) => {
-		let i = 2 + t * 22, a = `var(--ag-series-${t % 4 + 1})`;
-		n.append(K(104, i + 14, e.label, "end"), G("rect", {
-			x: 110,
-			y: i + 3,
-			width: Math.max(1, e.value / r * 140),
-			height: 14,
-			fill: a,
+		let n = 2 + t * 22, r = e.colour ?? V(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
+			fill: "none",
+			stroke: r,
+			"stroke-width": 1.5,
+			x: a.barStart + .75,
+			y: n + 3.75,
+			width: Math.max(1, o - 1.5),
+			height: 12.5
+		} : {
+			fill: r,
+			x: a.barStart,
+			y: n + 3,
+			width: o,
+			height: 14
+		}, l = e.note ?? String(e.value);
+		i.append(W(a.labelEnd, n + 14, e.label, "end"), Ke(U("rect", {
+			...c,
 			rx: 2
-		}), K(110 + Math.max(1, e.value / r * 140) + 4, i + 14, e.note ?? String(e.value)));
-	}), n.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), n;
+		}), `${e.label}: ${l}`), W(s, n + 14, l));
+	}), i.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), i;
+}
+function Ze(e, t) {
+	let n = 0, r = () => {
+		let r = Math.round(e.clientWidth) || 320;
+		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
+	};
+	r();
+	let i = e.ownerDocument.defaultView;
+	if (!i || !("ResizeObserver" in i)) return () => void 0;
+	let a = new i.ResizeObserver(r);
+	return a.observe(e), () => a.disconnect();
 }
 // src/shell/models.ts
-var Be = class {
+var Qe = class {
 	base;
 	fetcher;
 	manifestPromise = null;
@@ -1550,14 +1637,32 @@ var Be = class {
 		return s.buffer;
 	}
 };
-function Y(e) {
+function G(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
+// src/lab/colours.ts
+var $e = [
+	"classical",
+	"learned",
+	"policy",
+	"zero"
+];
+function K(e) {
+	if (e === "weighted") return {
+		colour: V(0),
+		outline: !0
+	};
+	let t = $e.indexOf(e);
+	return {
+		colour: V(t < 0 ? $e.length : t),
+		outline: !1
+	};
+}
 // src/lab/mini-board.ts
-function Ve(e, t, n) {
+function et(e, t, n) {
 	return n > 0 ? Math.sqrt(e[t] / n) : 0;
 }
-function X(e, t, n, r = 14, i = null) {
+function q(e, t, n, r = 14, i = null) {
 	let a = globalThis.devicePixelRatio || 1;
 	e.width = t.width * r * a, e.height = t.height * r * a, e.style.aspectRatio = `${t.width} / ${t.height}`;
 	let o = e.getContext("2d");
@@ -1567,24 +1672,24 @@ function X(e, t, n, r = 14, i = null) {
 	if (i) for (let e = 0; e < i.length; e++) c = Math.max(c, i[e]);
 	for (let e = 0; e < t.width * t.height; e++) {
 		let n = e % t.width * r, a = Math.floor(e / t.width) * r;
-		if (t.walls[e]) o.fillStyle = W.wallTop, o.fillRect(n, a, r, r);
+		if (t.walls[e]) o.fillStyle = z.wallTop, o.fillRect(n, a, r, r);
 		else if (t.inside[e]) {
-			o.fillStyle = W.floor, o.fillRect(n, a, r, r);
-			let t = i ? Ve(i, e, c) : 0;
-			t > 0 && (o.fillStyle = W.heat, o.globalAlpha = .15 + .7 * t, o.fillRect(n, a, r, r), o.globalAlpha = 1);
+			o.fillStyle = z.floor, o.fillRect(n, a, r, r);
+			let t = i ? et(i, e, c) : 0;
+			t > 0 && (o.fillStyle = z.heat, o.globalAlpha = .15 + .7 * t, o.fillRect(n, a, r, r), o.globalAlpha = 1);
 		}
-		t.goals[e] && (o.strokeStyle = W.goal, o.lineWidth = Math.max(1, r / 8), o.strokeRect(n + r * .3, a + r * .3, r * .4, r * .4)), s.has(e) && (o.fillStyle = t.goals[e] ? W.boxDone : W.box, o.fillRect(n + r * .12, a + r * .12, r * .76, r * .76));
+		t.goals[e] && (o.strokeStyle = z.goal, o.lineWidth = Math.max(1, r / 8), o.strokeRect(n + r * .3, a + r * .3, r * .4, r * .4)), s.has(e) && (o.fillStyle = t.goals[e] ? z.boxDone : z.box, o.fillRect(n + r * .12, a + r * .12, r * .76, r * .76));
 	}
-	o.fillStyle = W.player, o.beginPath();
+	o.fillStyle = z.player, o.beginPath();
 	let l = n.player % t.width * r + r / 2, u = Math.floor(n.player / t.width) * r + r / 2;
 	o.arc(l, u, r * .3, 0, Math.PI * 2), o.fill();
 }
 // src/learned/policy.ts
-function He(e, n, r, i) {
+function tt(e, n, r, i) {
 	let a = e.forward(n.game.encode(r));
 	return i.map((e) => a[e.box * 4 + t.indexOf(e.direction)]);
 }
-var Ue = class {
+var nt = class {
 	puzzle;
 	net;
 	budget;
@@ -1595,7 +1700,7 @@ var Ue = class {
 	result = null;
 	onExamine = null;
 	constructor(e, t, n) {
-		this.puzzle = e, this.net = t, this.budget = n, this.problem = new V(e), this.state = this.problem.start(), this.seen.add(this.problem.key(this.state));
+		this.puzzle = e, this.net = t, this.budget = n, this.problem = new L(e), this.state = this.problem.start(), this.seen.add(this.problem.key(this.state));
 	}
 	get current() {
 		return this.state;
@@ -1613,7 +1718,7 @@ var Ue = class {
 		let e = [...this.problem.successors(this.state)].filter(([, e]) => !this.seen.has(this.problem.key(e)));
 		if (this.problem.isGoal(this.state)) return this.finish("solved");
 		if (e.length === 0) return this.finish("stuck");
-		let t = He(this.net, this.problem, this.state, e.map(([e]) => e)), n = 0;
+		let t = tt(this.net, this.problem, this.state, e.map(([e]) => e)), n = 0;
 		for (let e = 1; e < t.length; e++) t[e] > t[n] && (n = e);
 		let [r, i] = e[n];
 		this.state = i, this.seen.add(this.problem.key(i)), this.pushes.push(r);
@@ -1622,7 +1727,7 @@ var Ue = class {
 		let t = e === "solved";
 		this.result = {
 			status: e,
-			moves: t ? H(this.puzzle, this.pushes) : "",
+			moves: t ? R(this.puzzle, this.pushes) : "",
 			pushes: t ? this.pushes.length : 0,
 			positionsExamined: this.seen.size,
 			positionsGenerated: this.seen.size
@@ -1630,11 +1735,11 @@ var Ue = class {
 	}
 };
 // src/learned/zero.ts
-function We(e) {
+function rt(e) {
 	let t = Math.max(...e), n = Float64Array.from(e, (e) => Math.exp(e - t)), r = n.reduce((e, t) => e + t, 0);
 	return n.map((e) => e / r);
 }
-var Ge = class {
+var it = class {
 	problem;
 	net;
 	settings;
@@ -1662,7 +1767,7 @@ var Ge = class {
 		};
 		if (!u.terminal) {
 			let { scores: n, logit: r } = this.net.forward(this.problem.game.encode(e));
-			u.prior = We(a.map((e) => n[e.box * 4 + t.indexOf(e.direction)])), u.value = 1 / (1 + Math.exp(-r));
+			u.prior = rt(a.map((e) => n[e.box * 4 + t.indexOf(e.direction)])), u.value = 1 / (1 + Math.exp(-r));
 		}
 		return this.nodes.set(n, u), u;
 	}
@@ -1712,7 +1817,7 @@ var Ge = class {
 		}
 		return !0;
 	}
-}, Ke = class {
+}, at = class {
 	puzzle;
 	budget;
 	tree;
@@ -1720,8 +1825,8 @@ var Ge = class {
 	result = null;
 	constructor(e, t, n, r) {
 		this.puzzle = e, this.budget = n;
-		let i = new V(e);
-		this.tree = new Ge(i, t, r), this.start = i.start();
+		let i = new L(e);
+		this.tree = new it(i, t, r), this.start = i.start();
 	}
 	get positionsExamined() {
 		return this.tree.examined;
@@ -1742,19 +1847,19 @@ var Ge = class {
 		let t = this.tree.solution ?? [];
 		return this.result = {
 			status: e,
-			moves: e === "solved" ? H(this.puzzle, t) : "",
+			moves: e === "solved" ? R(this.puzzle, t) : "",
 			pushes: t.length,
 			positionsExamined: this.tree.examined,
 			positionsGenerated: this.tree.examined
 		}, this.result;
 	}
-}, qe = class {
+}, ot = class {
 	net;
 	classical;
 	children = /* @__PURE__ */ new Map();
 	evaluations = 0;
 	constructor(e, t) {
-		this.net = t, this.classical = new V(e);
+		this.net = t, this.classical = new L(e);
 	}
 	start() {
 		return this.classical.start();
@@ -1777,29 +1882,29 @@ var Ge = class {
 		let t = this.classical.heuristic(e);
 		return t === null ? null : (this.evaluations += 1, Math.max(0, t + this.net.forward(this.classical.game.encode(e))));
 	}
-}, Je = class {
+}, st = class {
 	puzzle;
 	search;
 	problem;
 	constructor(e, t, n, r) {
-		this.puzzle = e, this.problem = new qe(e, t), this.search = new P(this.problem, n, r);
+		this.puzzle = e, this.problem = new ot(e, t), this.search = new P(this.problem, n, r);
 	}
 	run(e = 1e400) {
 		let t = this.search.run(e);
 		return t === null ? null : {
 			status: t.status,
-			moves: t.status === "solved" ? H(this.puzzle, t.actions) : "",
+			moves: t.status === "solved" ? R(this.puzzle, t.actions) : "",
 			pushes: t.actions.length,
 			positionsExamined: t.positionsExamined,
 			positionsGenerated: t.positionsGenerated
 		};
 	}
-}, Z = [
+}, J = [
 	{
 		id: "classical",
 		name: "Classical A*",
 		create(e, t) {
-			let n = new ke(e, t);
+			let n = new Fe(e, t);
 			return {
 				run: (e) => n.run(e),
 				get positionsExamined() {
@@ -1820,7 +1925,7 @@ var Ge = class {
 		model: "heuristic",
 		create(e, t, n) {
 			if (!n?.net) throw Error("The learned solver needs its model loaded first.");
-			let r = new Je(e, n.net, t, n.costWeight);
+			let r = new st(e, n.net, t, n.costWeight);
 			return {
 				run: (e) => r.run(e),
 				get positionsExamined() {
@@ -1841,7 +1946,7 @@ var Ge = class {
 		model: "policy",
 		create(e, t, n) {
 			if (!n?.policy) throw Error("The policy solver needs its model loaded first.");
-			let r = new Ue(e, n.policy, t);
+			let r = new nt(e, n.policy, t);
 			return {
 				run: (e) => r.run(e),
 				get positionsExamined() {
@@ -1862,7 +1967,7 @@ var Ge = class {
 		model: "zero",
 		create(e, t, n) {
 			if (!n?.zero || !n.search) throw Error("The tree search needs its model loaded first.");
-			let r = new Ke(e, n.zero, t, n.search);
+			let r = new at(e, n.zero, t, n.search);
 			return {
 				run: (e) => r.run(e),
 				get positionsExamined() {
@@ -1877,18 +1982,18 @@ var Ge = class {
 			};
 		}
 	}
-], Ye = {
+], ct = {
 	exploration: 1.5,
 	gamma: .98
 };
-async function Xe(e, t, n) {
+async function lt(e, t, n) {
 	if (!e.model) return { costWeight: 1 };
 	let r = await t.entry(e.model), i = r.settings?.costWeight ?? .6;
 	return e.model === "zero" ? {
 		zero: await t.load(e.model, async (e) => (await import("./chunks/net-HprEkyQs.js")).parseZero(e), n),
 		search: {
-			exploration: r.settings?.exploration ?? Ye.exploration,
-			gamma: r.settings?.gamma ?? Ye.gamma
+			exploration: r.settings?.exploration ?? ct.exploration,
+			gamma: r.settings?.gamma ?? ct.gamma
 		},
 		costWeight: i
 	} : e.model === "policy" ? {
@@ -1899,11 +2004,11 @@ async function Xe(e, t, n) {
 		costWeight: i
 	};
 }
-var Q = (e) => {
+var Y = (e) => {
 	let t = requestAnimationFrame(e);
 	return () => cancelAnimationFrame(t);
 };
-function Ze(e, t, n, r = Q, i = 0, a = () => performance.now()) {
+function ut(e, t, n, r = Y, i = 0, a = () => performance.now()) {
 	let o = null, s = !1, c = () => {
 		if (o = null, s) return;
 		let l = a(), u = e.run(t);
@@ -1915,17 +2020,17 @@ function Ze(e, t, n, r = Q, i = 0, a = () => performance.now()) {
 	};
 }
 // src/lab/race-panel.ts
-var Qe = 5e3, $e = 1e5, et = 4, tt = 14;
-function nt(e, t) {
+var dt = 5e3, ft = 1e5, pt = 4, mt = 14;
+function ht(e, t) {
 	t.fill(0), e.watch((e) => {
 		for (let n of e.boxes) t[n] += 1;
 	});
 }
-function rt(e, t) {
+function gt(e, t) {
 	for (let n of e) n.done === null && (n.done = n.run.run(t));
 	return e.every((e) => e.done !== null);
 }
-function it(e, t) {
+function _t(e, t) {
 	let n = e.positionsExamined.toLocaleString("en");
 	switch (e.status) {
 		case "solved": return `Solved in ${n} positions, ${e.pushes} pushes.`;
@@ -1934,7 +2039,15 @@ function it(e, t) {
 		case "stuck": return `Stuck after ${n} positions: every push left leads back or is lost.`;
 	}
 }
-var at = class {
+function vt(e) {
+	switch (e.status) {
+		case "solved": return e.positionsExamined.toLocaleString("en");
+		case "stuck": return "stuck";
+		case "unsolvable": return "no solution";
+		case "budget": return "out of budget";
+	}
+}
+var yt = class {
 	host;
 	loader;
 	schedule;
@@ -1943,40 +2056,44 @@ var at = class {
 	budget;
 	startButton;
 	stopButton;
-	message = y("p", { class: "sl-message ag-muted" });
-	chart = y("div");
+	message = b("p", { class: "sl-message ag-muted" });
+	chart = b("div", { class: "sl-race-chart" });
+	stopChart = null;
 	cancel = null;
 	generation = 0;
-	constructor(e, t, n = Q) {
+	constructor(e, t, n = Y) {
 		this.host = e, this.loader = t, this.schedule = n;
-		let r = S("Budget for each (positions examined)", Qe, 1, $e);
-		this.budget = r.input, this.startButton = b("Race", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = b("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = Z.map((e) => ({
+		let r = C("Budget for each (positions examined)", dt, 1, ft);
+		this.budget = r.input, this.startButton = x("Race", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = x("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = J.map((e) => ({
 			entry: e,
-			canvas: y("canvas", { "aria-hidden": "true" }),
-			meter: y("span"),
-			result: y("p", { class: "sl-lane-result" }),
+			canvas: b("canvas", { "aria-hidden": "true" }),
+			meter: b("span"),
+			result: b("p", { class: "sl-lane-result" }),
 			run: null,
 			solution: null,
 			heat: /* @__PURE__ */ new Uint32Array()
-		})), this.element = C("Race", y("p", { class: "ag-muted" }, "Every solver gets the same budget of positions examined on this board. The fewer positions a solver needs, the better it knows where to look. The policy does not search at all: it walks its favourite push each time. The pink tint shows where each solver put boxes in the positions it examined: the wider it spreads, the more it wandered."), r.wrap, y("div", { class: "ag-row" }, this.startButton, this.stopButton), y("div", { class: "sl-race" }, ...this.lanes.map((e) => y("div", { class: "sl-lane" }, y("span", { class: "sl-lane-name" }, e.entry.name), e.canvas, y("div", { class: "ag-meter" }, e.meter), e.result))), this.message, this.chart);
+		})), this.element = w("Race", b("p", { class: "ag-muted" }, "Every solver gets the same budget of positions examined on this board. The fewer positions a solver needs, the better it knows where to look. The policy does not search at all: it walks its favourite push each time. The pink tint shows where each solver put boxes in the positions it examined: the wider it spreads, the more it wandered."), b("div", { class: "sl-race-controls" }, r.wrap, b("div", { class: "ag-row" }, this.startButton, this.stopButton)), b("div", { class: "sl-race" }, ...this.lanes.map((e) => b("div", { class: "sl-lane" }, b("span", { class: "sl-lane-name" }, b("span", {
+			class: "sl-swatch",
+			style: `background: ${K(e.entry.id).colour}`
+		}), e.entry.name), e.canvas, b("div", { class: "ag-meter" }, e.meter), e.result))), this.message, this.chart);
 	}
 	reset() {
-		this.generation += 1, this.cancel?.(), this.cancel = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.chart.replaceChildren();
+		this.generation += 1, this.cancel?.(), this.cancel = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.stopChart?.(), this.stopChart = null, this.chart.replaceChildren();
 		let e = this.host.puzzle();
-		for (let t of this.lanes) t.run = null, t.solution = null, t.result.textContent = "", t.result.classList.remove("sl-won"), t.meter.style.width = "0", t.heat = new Uint32Array(e.level.width * e.level.height), X(t.canvas, e.level, e.start);
+		for (let t of this.lanes) t.run = null, t.solution = null, t.result.textContent = "", t.result.classList.remove("sl-won"), t.meter.style.width = "0", t.heat = new Uint32Array(e.level.width * e.level.height), q(t.canvas, e.level, e.start);
 	}
 	async start() {
 		this.reset();
-		let e = this.generation, t = k(this.budget.value, 1, $e, Qe);
+		let e = this.generation, t = k(this.budget.value, 1, ft, dt);
 		this.budget.value = String(t), this.startButton.disabled = !0, this.stopButton.disabled = !1;
 		let n = this.host.puzzle();
 		try {
 			for (let r of this.lanes) {
 				let i = r.entry.model;
-				i && !this.loader.isLoaded(i) && (this.message.textContent = `Loading the ${r.entry.name.toLowerCase()} model (${Y((await this.loader.entry(i)).bytes)}).`);
-				let a = await Xe(r.entry, this.loader);
+				i && !this.loader.isLoaded(i) && (this.message.textContent = `Loading the ${r.entry.name.toLowerCase()} model (${G((await this.loader.entry(i)).bytes)}).`);
+				let a = await lt(r.entry, this.loader);
 				if (e !== this.generation) return;
-				r.run = r.entry.create(n, t, a), nt(r.run, r.heat);
+				r.run = r.entry.create(n, t, a), ht(r.run, r.heat);
 			}
 		} catch (t) {
 			e === this.generation && (this.reset(), this.message.textContent = t instanceof Error ? t.message : String(t));
@@ -1988,8 +2105,8 @@ var at = class {
 			done: null
 		})), i = () => {
 			this.cancel = null;
-			let e = performance.now(), a = rt(r, et);
-			for (; !a && performance.now() - e < tt;) a = rt(r, et);
+			let e = performance.now(), a = gt(r, pt);
+			for (; !a && performance.now() - e < mt;) a = gt(r, pt);
 			this.lanes.forEach((e, i) => this.draw(e, r[i].done, n, t)), a ? this.finish(n, t) : this.cancel = this.schedule(i);
 		};
 		this.cancel = this.schedule(i);
@@ -1998,7 +2115,7 @@ var at = class {
 		let i = e.run;
 		e.meter.style.width = `${Math.min(100, i.positionsExamined / r * 100)}%`;
 		let a = i.lastExamined;
-		a && X(e.canvas, n.level, a, 14, e.heat), t && !e.solution ? (e.solution = t, e.result.textContent = it(t, r)) : t || (e.result.textContent = `${i.positionsExamined.toLocaleString("en")} positions examined`);
+		a && q(e.canvas, n.level, a, 14, e.heat), t && !e.solution ? (e.solution = t, e.result.textContent = _t(t, r)) : t || (e.result.textContent = `${i.positionsExamined.toLocaleString("en")} positions examined`);
 	}
 	finish(e, t) {
 		this.startButton.disabled = !1, this.stopButton.disabled = !0;
@@ -2006,15 +2123,18 @@ var at = class {
 		if (n.length === 1) n[0].result.classList.add("sl-won");
 		else for (let e of n) e.solution.positionsExamined === r && e.result.classList.add("sl-won");
 		let i = n.filter((e) => e.solution.positionsExamined === r), a = i.length === 0 ? "No solver found a solution within the budget." : i.length > 1 ? "A tie: the fastest needed the same number of positions." : `${i[0].entry.name} needed the fewest positions.`;
-		this.message.textContent = a, this.host.announce(a), this.chart.replaceChildren(ze(this.lanes.map((e) => ({
+		this.message.textContent = a, this.host.announce(a);
+		let o = this.lanes.map((e) => ({
 			label: e.entry.name,
 			value: e.solution.positionsExamined,
-			note: e.solution.status === "solved" ? void 0 : e.solution.status === "stuck" ? "stuck" : "out of budget"
-		})), t));
-		for (let t of this.lanes) X(t.canvas, e.level, t.run.lastExamined ?? e.start, 14, t.heat);
+			note: vt(e.solution),
+			colour: K(e.entry.id).colour
+		}));
+		this.stopChart = Ze(this.chart, (e) => Xe(o, t, { width: e }));
+		for (let t of this.lanes) q(t.canvas, e.level, t.run.lastExamined ?? e.start, 14, t.heat);
 	}
-}, ot = 2e5, st = 1e6;
-function ct(e) {
+}, bt = 2e5, xt = 1e6;
+function St(e) {
 	let t = `${e.positionsExamined.toLocaleString("en")} positions examined`;
 	switch (e.status) {
 		case "solved": return `Solved: ${e.moves.length} moves, ${e.pushes} pushes, ${t}.`;
@@ -2023,7 +2143,7 @@ function ct(e) {
 		case "stuck": return `Stuck with no fresh push left: ${t}.`;
 	}
 }
-var lt = class {
+var Ct = class {
 	host;
 	loader;
 	element;
@@ -2040,16 +2160,16 @@ var lt = class {
 	generation = 0;
 	constructor(e, t) {
 		this.host = e, this.loader = t;
-		let n = x("sl-solver");
-		this.choice = y("select", {
+		let n = S("sl-solver");
+		this.choice = b("select", {
 			id: n,
 			class: "ag-select"
 		});
-		for (let e of Z) this.choice.append(y("option", { value: e.id }, e.name));
-		let r = S("Budget (positions examined)", ot, 1, st);
-		r.input.step = "1000", this.budget = r.input, this.solveButton = b("Solve", () => void this.solve(), { class: "ag-button ag-primary" }), this.stopButton = b("Stop", () => {
+		for (let e of J) this.choice.append(b("option", { value: e.id }, e.name));
+		let r = C("Budget (positions examined)", bt, 1, xt);
+		r.input.step = "1000", this.budget = r.input, this.solveButton = x("Solve", () => void this.solve(), { class: "ag-button ag-primary" }), this.stopButton = x("Stop", () => {
 			this.generation += 1, this.cancel("Stopped.");
-		}), this.stopButton.disabled = !0, this.playButton = b("Play solution", () => this.togglePlayback()), this.playButton.hidden = !0, this.progress = y("p", { class: "sl-progress" }), this.result = y("p", { class: "sl-message" }), this.element = C("Solve", y("div", { class: "ag-fields" }, y("div", { class: "ag-field" }, y("label", { for: n }, "Solver"), this.choice), r.wrap), y("div", { class: "ag-row" }, this.solveButton, this.stopButton, this.playButton), this.progress, this.result);
+		}), this.stopButton.disabled = !0, this.playButton = x("Play solution", () => this.togglePlayback()), this.playButton.hidden = !0, this.progress = b("p", { class: "sl-progress" }), this.result = b("p", { class: "sl-message" }), this.element = w("Solve", b("div", { class: "ag-fields" }, b("div", { class: "ag-field" }, b("label", { for: n }, "Solver"), this.choice), r.wrap), b("div", { class: "ag-row" }, this.solveButton, this.stopButton, this.playButton), this.progress, this.result);
 	}
 	reset() {
 		this.generation += 1, this.stop?.(), this.stop = null, this.solution = null, this.setRunning(!1), this.setPlaying(!1), this.progress.textContent = "", this.result.textContent = "";
@@ -2059,16 +2179,16 @@ var lt = class {
 	}
 	async solve() {
 		this.reset();
-		let e = this.generation, t = Z.find((e) => e.id === this.choice.value) ?? Z[0], n = k(this.budget.value, 1, st, ot);
+		let e = this.generation, t = J.find((e) => e.id === this.choice.value) ?? J[0], n = k(this.budget.value, 1, xt, bt);
 		this.budget.value = String(n), this.setRunning(!0);
 		let r;
 		try {
 			if (t.model && !this.loader.isLoaded(t.model)) {
 				let e = (await this.loader.entry(t.model)).bytes;
-				this.progress.textContent = `Loading the model (${Y(e)}).`;
+				this.progress.textContent = `Loading the model (${G(e)}).`;
 			}
-			r = await Xe(t, this.loader, (e, t) => {
-				this.progress.textContent = `Loading the model: ${Y(e)} of ${Y(t)}.`;
+			r = await lt(t, this.loader, (e, t) => {
+				this.progress.textContent = `Loading the model: ${G(e)} of ${G(t)}.`;
 			});
 		} catch (t) {
 			e === this.generation && this.cancel(t instanceof Error ? t.message : String(t));
@@ -2083,11 +2203,11 @@ var lt = class {
 			},
 			onDone: (e) => {
 				this.stop = null, this.solution = e, this.setRunning(!1), this.progress.textContent = "";
-				let t = ct(e);
+				let t = St(e);
 				this.result.textContent = t, this.host.announce(t), this.setPlaying(!1);
 			}
 		};
-		this.stop = Ze(i, 200, a, Q, 12);
+		this.stop = ut(i, 200, a, Y, 12);
 	}
 	cancel(e) {
 		this.stop?.(), this.stop = null, this.setRunning(!1), this.progress.textContent = "", this.result.textContent = e, this.host.announce(e);
@@ -2100,16 +2220,16 @@ var lt = class {
 	}
 };
 // src/lab/insight.ts
-function ut(e) {
+function wt(e) {
 	let t = Math.max(...e), n = e.map((e) => Math.exp(e - t)), r = n.reduce((e, t) => e + t, 0);
 	return n.map((e) => e / r);
 }
-function dt(e, t, n, r) {
+function Tt(e, t, n, r) {
 	let i = e.heuristic(t), a = e.game.encode(t), o = null, s = null;
 	n && i !== null && (o = n.maps(a), s = o.reduce((e, t) => e + t, 0));
 	let c = [], l = null, u = 0, d = [...e.successors(t)].map(([e]) => e);
 	if (r && d.length > 0) {
-		let n = ut(He(r, e, t, d)), i = n.indexOf(Math.max(...n));
+		let n = wt(tt(r, e, t, d)), i = n.indexOf(Math.max(...n));
 		l = d[i], u = n[i], d.forEach((e, t) => c.push({
 			cell: e.box,
 			direction: e.direction,
@@ -2128,13 +2248,13 @@ function dt(e, t, n, r) {
 	};
 }
 // src/lab/insight-panel.ts
-var ft = {
+var Et = {
 	u: "up",
 	d: "down",
 	l: "left",
 	r: "right"
 };
-function pt(e, t) {
+function Dt(e, t) {
 	if (e.matching === null) return "The matching proves this position lost: some box can never reach a goal.";
 	let n = [];
 	if (e.correction !== null) {
@@ -2143,16 +2263,16 @@ function pt(e, t) {
 	}
 	if (e.favourite) {
 		let [r, i] = [Math.floor(e.favourite.box / t), e.favourite.box % t];
-		n.push(`Policy: push the box at row ${r + 1}, column ${i + 1} ${ft[e.favourite.direction]} (${Math.round(e.confidence * 100)}% sure).`);
+		n.push(`Policy: push the box at row ${r + 1}, column ${i + 1} ${Et[e.favourite.direction]} (${Math.round(e.confidence * 100)}% sure).`);
 	} else e.correction === null && n.push("No push is left that the pruning keeps.");
 	return n.join(" ");
 }
-var mt = class {
+var Ot = class {
 	host;
 	loader;
 	element;
 	toggle;
-	text = y("p", {
+	text = b("p", {
 		class: "sl-message ag-muted",
 		"aria-live": "polite"
 	});
@@ -2161,7 +2281,7 @@ var mt = class {
 	problem = null;
 	problemFor = null;
 	constructor(e, t) {
-		this.host = e, this.loader = t, this.toggle = b("Show what the nets see", () => void this.flip(), { "aria-pressed": "false" }), this.element = C("Inside the nets", y("p", { class: "ag-muted" }, "Red cells add to the heuristic's estimate, blue cells take from it. Arrows are the pushes the policy would make, brighter for the ones it favours."), this.toggle, this.text);
+		this.host = e, this.loader = t, this.toggle = x("Show what the nets see", () => void this.flip(), { "aria-pressed": "false" }), this.element = w("Inside the nets", b("p", { class: "ag-muted" }, "Red cells add to the heuristic's estimate, blue cells take from it. Arrows are the pushes the policy would make, brighter for the ones it favours."), this.toggle, this.text);
 	}
 	reset() {
 		this.on = !1, this.toggle.setAttribute("aria-pressed", "false"), this.toggle.textContent = "Show what the nets see", this.text.textContent = "", this.host.setOverlay(null);
@@ -2187,33 +2307,67 @@ var mt = class {
 	look(e) {
 		if (this.nets === null) return null;
 		let t = this.host.puzzle();
-		this.problemFor !== t && (this.problem = new V(t), this.problemFor = t);
-		let n = dt(this.problem, e, this.nets.heuristic, this.nets.policy);
-		return this.text.textContent = pt(n, t.level.width), n.overlay;
+		this.problemFor !== t && (this.problem = new L(t), this.problemFor = t);
+		let n = Tt(this.problem, e, this.nets.heuristic, this.nets.policy);
+		return this.text.textContent = Dt(n, t.level.width), n.overlay;
 	}
 };
 // src/lab/dashboard-panel.ts
-function ht(e) {
-	let t = Object.keys(e.solvers);
+function X(e) {
+	return e.groups.find((e) => e.name.startsWith("classical fails"));
+}
+var Z = (e) => `${Math.round(e * 100)}%`;
+function kt(e) {
+	let t = [], n = e.budget.toLocaleString("en"), r = X(e), i = e.groups.find((e) => e.name === "all"), a = (t) => e.solvers[t] ?? t;
+	if (r) {
+		let [e] = Object.entries(r.cells).sort(([, e], [, t]) => t.solved - e.solved);
+		if (e) {
+			let i = r.cells.classical, o = i ? ` (classical A*: ${Z(i.solved)})` : "";
+			t.push({
+				value: Z(e[1].solved),
+				label: `of the ${r.count} levels classical A* cannot finish in ${n} positions, solved by the ${a(e[0]).toLowerCase()}${o}`
+			});
+		}
+	}
+	return i && i.cells.learned && i.cells.classical && t.push({
+		value: Z(i.cells.learned.solved),
+		label: `of all ${i.count} test levels solved by the learned heuristic, against ${Z(i.cells.classical.solved)} for classical A*`
+	}), e.optimal_gap !== null && t.push({
+		value: `${(e.optimal_gap * 100).toFixed(1)}%`,
+		label: `longer than optimal, in pushes, are the learned heuristic's solutions, over the ${e.both_solved} levels both solved`
+	}), t;
+}
+function At(e, t) {
+	return Object.entries(e.solvers).flatMap(([e, n]) => {
+		let r = t.cells[e];
+		return r ? [{
+			label: n,
+			value: Math.round(r.solved * 100),
+			note: Z(r.solved),
+			...K(e)
+		}] : [];
+	});
+}
+function jt(e) {
 	return {
-		head: ["Levels", ...t.map((t) => e.solvers[t])],
-		rows: e.groups.map((e) => [`${e.name} (${e.count})`, ...t.map((t) => {
-			let n = e.cells[t], r = n.solved > 0 ? `, median ${n.median_examined.toLocaleString("en")}` : "";
-			return `${Math.round(n.solved * 100)}%${r}`;
+		head: ["Solver", ...e.groups.map((e) => `${e.name} (${e.count})`)],
+		rows: Object.entries(e.solvers).map(([t, n]) => [n, ...e.groups.map((e) => {
+			let n = e.cells[t];
+			return [`${Math.round(n.solved * 100)}%`, n.solved > 0 ? `median ${n.median_examined.toLocaleString("en")}` : ""];
 		})])
 	};
 }
-function gt(e) {
-	let { head: t, rows: n } = ht(e);
-	return y("table", { class: "sl-table" }, y("thead", {}, y("tr", {}, ...t.map((e) => y("th", {}, e)))), y("tbody", {}, ...n.map(([e, ...t]) => y("tr", {}, y("th", { scope: "row" }, e), ...t.map((e) => y("td", {}, e))))));
+function Mt(e) {
+	let { head: t, rows: n } = jt(e);
+	return b("div", { class: "sl-table-scroll" }, b("table", { class: "sl-table" }, b("thead", {}, b("tr", {}, ...t.map((e) => b("th", {}, e)))), b("tbody", {}, ...n.map(([e, ...t]) => b("tr", {}, b("th", { scope: "row" }, e), ...t.map(([e, t]) => b("td", {}, e, ...t ? [b("small", {}, t)] : [])))))));
 }
-function _t(e) {
+function Nt(e) {
 	return [...new Set(e.rounds.flatMap((e) => Object.keys(e.solved)))].map((t) => ({
 		name: t,
 		points: e.rounds.map((e) => [e.round, Math.round((e.solved[t] ?? 0) * 100)])
 	}));
 }
-async function vt(e) {
+async function Q(e) {
 	try {
 		let t = await fetch(e);
 		return t.ok ? await t.json() : null;
@@ -2221,55 +2375,87 @@ async function vt(e) {
 		return null;
 	}
 }
-var yt = class {
+var Pt = class {
 	host;
 	base;
 	element;
-	body = y("div", { class: "sl-dashboard" });
+	body = b("div", { class: "sl-dashboard" });
 	openButton;
 	opened = !1;
+	stops = [];
 	constructor(e, t) {
-		this.host = e, this.base = t, this.openButton = b("Show the results", () => void this.open()), this.element = C("Results", this.openButton, this.body);
+		this.host = e, this.base = t, this.openButton = x("Show the results", () => void this.open()), this.element = w("Results", this.openButton, this.body), this.element.classList.add("sl-results");
+		let n = this.element.ownerDocument.defaultView;
+		if (n && "IntersectionObserver" in n) {
+			let e = new n.IntersectionObserver((t) => {
+				t.some((e) => e.isIntersecting) && (e.disconnect(), this.open());
+			}, { rootMargin: "200px" });
+			e.observe(this.element), this.stops.push(() => e.disconnect());
+		}
+	}
+	destroy() {
+		for (let e of this.stops.splice(0)) e();
+	}
+	chart(e) {
+		let t = b("div", { class: "sl-chart" });
+		return requestAnimationFrame(() => this.stops.push(Ze(t, e))), t;
 	}
 	async open() {
 		if (this.opened) return;
 		this.opened = !0, this.openButton.hidden = !0, this.body.textContent = "Loading the results.";
-		let [e, t] = await Promise.all([vt(new URL("benchmark.json", this.base)), vt(new URL("zero-training.json", this.base))]);
-		this.body.replaceChildren(), e && this.body.append(y("h4", {}, "Benchmark"), y("p", { class: "ag-muted" }, `Held-out generated levels, ${e.budget.toLocaleString("en")} positions examined per solver per level. Share solved, and the median positions examined on the levels solved.`), gt(e)), t && t.rounds.length > 0 && this.showTraining(t), !e && !t && (this.body.textContent = "No results are published yet.");
+		let [e, t] = await Promise.all([Q(new URL("benchmark.json", this.base)), Q(new URL("zero-training.json", this.base))]);
+		this.body.replaceChildren(), e && this.showBenchmark(e), t && t.rounds.length > 0 && this.showTraining(t), e && this.body.append(T("Every number", b("p", { class: "ag-muted" }, "Share solved, and under it the median positions examined on the levels that solver solved."), Mt(e))), !e && !t && (this.body.textContent = "No results are published yet.");
+	}
+	showBenchmark(e) {
+		let t = e.budget.toLocaleString("en");
+		this.body.append(b("p", { class: "ag-muted" }, `Every solver ran on the same held-out generated levels with the same budget: ${t} positions examined per level. None of these levels was used in training.`), b("div", { class: "ag-stats" }, ...kt(e).map(({ value: e, label: t }) => ne(e, t))), b("div", { class: "ag-grid sl-groups" }, ...Ft(e).map((n) => T(`${It(n.name, t)}: share solved (${n.count} levels)`, this.chart((t) => Xe(At(e, n), 100, { width: t }))))));
 	}
 	showTraining(e) {
-		let t = _t(e), n = e.rounds.flatMap((e) => e.replays), r = y("select", {
+		let t = Nt(e), n = e.rounds.flatMap((e) => e.replays), r = b("select", {
 			class: "ag-select",
 			"aria-label": "Replay"
 		});
-		n.forEach((e, t) => r.append(y("option", { value: String(t) }, `Round ${e.round}, ${e.tier}: ${e.solved ? "solved" : "failed"} in ${bt(e.moves)} pushes`)));
-		let i = b("Play on the board", () => {
+		n.forEach((e, t) => r.append(b("option", { value: String(t) }, `Round ${e.round}, ${e.tier}: ${e.solved ? "solved" : "failed"} in ${Lt(e.moves)} pushes`)));
+		let i = x("Play on the board", () => {
 			let e = n[Number(r.value)];
-			e && this.host.replay(_(e.xsb), e.moves);
+			e && this.host.replay(v(e.xsb), e.moves);
 		});
-		this.body.append(y("h4", {}, "Self-play"), y("p", { class: "ag-muted" }, "The tree search net starts knowing nothing and learns only from its own games. Share of each round's games solved, per tier:"), Re(t, 160, "round", "% solved"), y("p", { class: "ag-muted" }, "Watch a game from any round:"), y("div", { class: "ag-row" }, r, i));
+		this.body.append(T(`Self-play: share of each round's games solved, per level size (${e.rounds.length} rounds)`, b("p", { class: "ag-muted" }, "The tree search net starts knowing nothing and learns only from its own games."), this.chart((e) => Je(t, {
+			width: e,
+			height: 220,
+			xLabel: "round",
+			yLabel: "% solved",
+			yUnit: "%"
+		})), b("div", { class: "ag-row" }, b("span", { class: "ag-muted" }, "Watch a game from any round:"), r, i)));
 	}
 };
-function bt(e) {
+function Ft(e) {
+	let t = X(e);
+	return t ? [t, ...e.groups.filter((e) => e !== t)] : e.groups;
+}
+function It(e, t) {
+	return e === "all" ? "All levels" : e.startsWith("classical fails") ? `Levels classical A* cannot finish in ${t} positions` : `${e.charAt(0).toUpperCase()}${e.slice(1)} levels`;
+}
+function Lt(e) {
 	let t = 0;
 	for (let n of e) n !== n.toLowerCase() && (t += 1);
 	return t;
 }
 // src/lab/styles.ts
-var xt = "\n.ai-game--sokoban .sl-picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ai-game--sokoban .sl-picker-label { font-weight: 600; }\n.ai-game--sokoban .sl-title { font-weight: 600; }\n.ai-game--sokoban .sl-board {\n  position: relative; display: flex; justify-content: center; min-width: 0;\n  padding: 8px; border-radius: var(--ag-radius); background: var(--ag-bg); outline: 3px solid transparent;\n  transition: outline-color 200ms ease;\n}\n.ai-game--sokoban .sl-board.sl-solved { outline-color: var(--ag-good); }\n.ai-game--sokoban .sl-canvas { display: block; max-width: 100%; border-radius: 4px; }\n.ai-game--sokoban .sl-badge {\n  display: none; position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;\n  background: var(--ag-good); color: #08130f; font-weight: 600; font-size: 13px; pointer-events: none;\n}\n.ai-game--sokoban .sl-board.sl-solved .sl-badge { display: block; }\n.ai-game--sokoban .sl-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-hint { font-size: 13px; }\n.ai-game--sokoban .sl-message:empty, .ai-game--sokoban .sl-progress:empty { display: none; }\n.ai-game--sokoban .sl-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }\n.ai-game--sokoban .sl-dpad {\n  display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 44px); gap: 4px;\n}\n.ai-game--sokoban .sl-dpad .ag-button { padding: 0; font-size: 20px; min-height: 0; }\n.ai-game--sokoban .sl-dpad-u { grid-column: 2; grid-row: 1; }\n.ai-game--sokoban .sl-dpad-l { grid-column: 1; grid-row: 2; }\n.ai-game--sokoban .sl-dpad-r { grid-column: 3; grid-row: 2; }\n.ai-game--sokoban .sl-dpad-d { grid-column: 2; grid-row: 3; }\n.ai-game--sokoban .sl-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.ai-game--sokoban .sl-progress { color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-xsb-label { font-size: 13px; color: var(--ag-muted); }\n.ai-game--sokoban .sl-xsb {\n  width: 100%; font-family: var(--ag-mono); font-size: 13px; line-height: 1.2; white-space: pre; resize: vertical;\n}\n.ai-game--sokoban .sl-race { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.ai-game--sokoban .sl-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-table th, .ai-game--sokoban .sl-table td {\n  padding: 4px 6px; border-bottom: 1px solid var(--ag-line); text-align: left; vertical-align: top;\n}\n.ai-game--sokoban .sl-table thead th { color: var(--ag-muted); font-weight: 600; }\n.ai-game--sokoban .sl-dashboard h4 { margin: 12px 0 4px; font-size: 14px; }\n.ai-game--sokoban .sl-lane { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.ai-game--sokoban .sl-lane-name { font-weight: 600; font-size: 14px; }\n.ai-game--sokoban .sl-lane canvas { width: 100%; height: auto; border-radius: 4px; background: var(--ag-bg); }\n.ai-game--sokoban .sl-lane-result { font-size: 13px; color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-lane-result.sl-won { color: var(--ag-good); font-weight: 600; }\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--sokoban .sl-board { transition: none; }\n}\n";
-function St(e) {
-	T(e, "sokoban", xt);
+var Rt = "\n.ai-game--sokoban .sl-picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ai-game--sokoban .sl-picker-label { font-weight: 600; }\n.ai-game--sokoban .sl-title { font-weight: 600; }\n.ai-game--sokoban .sl-board {\n  position: relative; display: flex; justify-content: center; min-width: 0;\n  padding: 8px; border-radius: var(--ag-radius); background: var(--ag-bg); outline: 3px solid transparent;\n  transition: outline-color 200ms ease;\n}\n.ai-game--sokoban .sl-board.sl-solved { outline-color: var(--ag-good); }\n.ai-game--sokoban .sl-canvas { display: block; max-width: 100%; border-radius: 4px; }\n.ai-game--sokoban .sl-badge {\n  display: none; position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;\n  background: var(--ag-good); color: #08130f; font-weight: 600; font-size: 13px; pointer-events: none;\n}\n.ai-game--sokoban .sl-board.sl-solved .sl-badge { display: block; }\n.ai-game--sokoban .sl-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-hint { font-size: 13px; }\n.ai-game--sokoban .sl-message:empty, .ai-game--sokoban .sl-progress:empty { display: none; }\n.ai-game--sokoban .sl-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }\n.ai-game--sokoban .sl-dpad {\n  display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 44px); gap: 4px;\n}\n.ai-game--sokoban .sl-dpad .ag-button { padding: 0; font-size: 20px; min-height: 0; }\n.ai-game--sokoban .sl-dpad-u { grid-column: 2; grid-row: 1; }\n.ai-game--sokoban .sl-dpad-l { grid-column: 1; grid-row: 2; }\n.ai-game--sokoban .sl-dpad-r { grid-column: 3; grid-row: 2; }\n.ai-game--sokoban .sl-dpad-d { grid-column: 2; grid-row: 3; }\n.ai-game--sokoban .sl-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.ai-game--sokoban .sl-progress { color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-xsb-label { font-size: 13px; color: var(--ag-muted); }\n.ai-game--sokoban .sl-xsb {\n  width: 100%; font-family: var(--ag-mono); font-size: 13px; line-height: 1.2; white-space: pre; resize: vertical;\n}\n.ai-game--sokoban .sl-race { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 10px; }\n.ai-game--sokoban .sl-race-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }\n.ai-game--sokoban .sl-race-controls .ag-field { width: 16em; max-width: 100%; }\n.ai-game--sokoban .sl-race-chart { max-width: 720px; }\n.ai-game--sokoban .sl-swatch {\n  display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: baseline;\n}\n.ai-game--sokoban .sl-results .ag-panel-title + .ag-button { align-self: start; }\n.ai-game--sokoban .sl-dashboard { display: flex; flex-direction: column; gap: var(--ag-gap); }\n.ai-game--sokoban .sl-chart { min-width: 0; }\n.ai-game--sokoban .ag-grid.sl-groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }\n.ai-game--sokoban .sl-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-table th, .ai-game--sokoban .sl-table td {\n  padding: 4px 6px; border-bottom: 1px solid var(--ag-line); text-align: left; vertical-align: top;\n}\n.ai-game--sokoban .sl-table thead th { color: var(--ag-muted); font-weight: 600; }\n.ai-game--sokoban .sl-table td small { display: block; color: var(--ag-muted); font-size: 11px; white-space: nowrap; }\n.ai-game--sokoban .sl-table-scroll { overflow-x: auto; }\n.ai-game--sokoban .sl-dashboard h4 { margin: 12px 0 4px; font-size: 14px; }\n.ai-game--sokoban .sl-lane { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.ai-game--sokoban .sl-lane-name { font-weight: 600; font-size: 14px; }\n.ai-game--sokoban .sl-lane canvas { width: 100%; height: auto; border-radius: 4px; background: var(--ag-bg); }\n.ai-game--sokoban .sl-lane-result { font-size: 13px; color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--sokoban .sl-lane-result.sl-won { color: var(--ag-good); font-weight: 600; }\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--sokoban .sl-board { transition: none; }\n}\n";
+function zt(e) {
+	se(e, "sokoban", Rt);
 }
 // src/lab/lab.ts
-var $ = 100, Ct = 60, wt = 110;
-function Tt(e, t = {}) {
-	St(e.ownerDocument);
-	let n = new Dt(e, t);
+var $ = 100, Bt = 60, Vt = 110;
+function Ht(e, t = {}) {
+	zt(e.ownerDocument);
+	let n = new Wt(e, t);
 	return { destroy: () => n.destroy() };
 }
-function Et() {
+function Ut() {
 	try {
-		let e = [...v("; Showcase levels for the sokoban-solvers lab. All original: the first six are hand-made teaching levels, the rest\n; come from the lab's own generator with the settings noted under each title. Ordered from easiest to hardest for the\n; classical solver.\n\n; First push\n#######\n#@ $ .#\n#######\n\n; Mind the corner\n ######\n #    #\n## $  #\n#@  # #\n# .   #\n#######\n\n; Round the pillar\n #######\n #  .  #\n##$# # #\n#  @   #\n#      #\n########\n\n; Two boxes, one door\n#########\n#.  #  .#\n#   #   #\n# $   $ #\n#   @   #\n#########\n\n; Side by side\n #######\n #  .  #\n## $$  #\n#   .  #\n#  @   #\n########\n\n; Swap places\n #######\n #. @ .#\n # $ $ #\n ## # ##\n  #   #\n  #####\n\n; Crossroads\n; Generated: 10x10, 4 boxes, 38 floor cells, turn chance 0.5, 1500 pulls, seed 100\n########\n#. .   #\n#    $##\n#  $  ###\n# ##  # #\n#@$  $ .#\n# .     #\n# ##### #\n# #   # #\n###   ###\n\n; Back rooms\n; Generated: 11x11, 5 boxes, 48 floor cells, turn chance 0.5, 2000 pulls, seed 136\n   #######\n   #  .  #\n   # ##  #\n#### ##  #\n#@$ .## .##\n# ### $   #\n# ### $ $ #\n#.       ##\n# $   ##.#\n# ###    #\n### ######\n\n; Warehouse\n; Generated: 13x11, 6 boxes, 60 floor cells, turn chance 0.45, 3000 pulls, seed 4610\n ############\n #          #\n # ##.$  $. #\n #      $   #\n ##### #    #\n     #     .#\n     # #    #\n    ##$* .# #\n    #@$.    #\n    ####    #\n       ######\n\n; Long gallery\n; Generated: 11x11, 5 boxes, 48 floor cells, turn chance 0.5, 2000 pulls, seed 2764\n###########\n#       . #\n# $ $  $@ #\n##      $.#\n ###$#  . #\n  ##      #\n  #  ..   #\n  ####### #\n       ## #\n       #  #\n       ####\n\n; The long haul\n; Generated: 13x11, 6 boxes, 60 floor cells, turn chance 0.45, 3000 pulls, seed 4357\n#############\n#     .     #\n# ## $..  . #\n# ## #.#  $ #\n# ##   ##.$@#\n# $  $ ##   #\n##### ### $ #\n   #  # # # #\n   #  # # # #\n   #  # #   #\n   #### #####\n"), ...v("; Race levels: held-out generated levels where classical A* runs out of its budget and the learned heuristic\n; does not. Written by `learned race-levels` from the benchmark results; do not edit by hand.\n\n; Race 1\n; crowded tier, seed 1000005: classical A* uses all 5000 positions, the learned heuristic solves it in 25 (24 pushes)\n##############\n#         .  #\n# $##*#  ..###\n#  ## #*$#.###\n# .          #\n# $      #$###\n#      $ #@#\n# . ###  #$#\n#.$ #### # #\n#   #### # #\n#.       # #\n# $ ###    #\n#        ###\n##########\n\n; Race 2\n; crowded tier, seed 1000006: classical A* uses all 5000 positions, the learned heuristic solves it in 31 (21 pushes)\n     #########\n     #       #\n #####$#$#$# #\n #   . . .   #\n##$#######   #\n# .#####   # #\n#   ####     #\n# $ ###   .  #\n#   ###  .   #\n#  .#   $ $  #\n#   #$##  @# #\n# # #.##$# * #\n#    .     # #\n##############\n\n; Race 3\n; crowded tier, seed 1000100: classical A* uses all 5000 positions, the learned heuristic solves it in 33 (32 pushes)\n    ###    ###\n##### ###### #\n# $     .  # #\n# . $ ###### #\n# $#  ###### #\n#    .###### #\n# *$# ##     #\n#.  # $     .#\n#.$ . $      #\n#     #  .   #\n# ###$########\n# ###@$      #\n#   .       ##\n#############\n\n; Race 4\n; crowded tier, seed 1000085: classical A* uses all 5000 positions, the learned heuristic solves it in 38 (22 pushes)\n############\n#  ##      #\n# .## ###  #\n#     ###  ###\n# $######   .#\n#    ####  # #\n# *$.####  # #\n#  .$   . $  #\n#   ####   #$#\n# ######     #\n# .  $@$   $ #\n# ######  .  #\n#     $. .   #\n##############\n\n; Race 5\n; crowded tier, seed 1000125: classical A* uses all 5000 positions, the learned heuristic solves it in 51 (30 pushes)\n #############\n #    .      #\n## $         #\n# . $  *.$   #\n#            #\n#       $ $..#\n# #. $.$    ##\n#   .      ##\n#### ###.  #\n   # ### # #\n   ##### #$#\n     #   $@#\n     #   ###\n     #####\n\n; Race 6\n; crowded tier, seed 1000156: classical A* uses all 5000 positions, the learned heuristic solves it in 74 (24 pushes)\n##############\n#        #   #\n#    $ $.$   #\n# # .##.### ##\n#    ## ###$#\n# #  ## ### ##\n# # ###.# .* #\n# #.   $$    #\n# # ### # #  #\n#          $.#\n######  .    #\n     ##  $@$ #\n     #      .#\n     #########\n\n; Race 7\n; crowded tier, seed 1000043: classical A* uses all 5000 positions, the learned heuristic solves it in 87 (29 pushes)\n###########\n#.        ####\n#.$          #\n#  #   $ $ $ #\n#  #  ..  .  #\n##*$ $  $   ##\n #@#..  .   ##\n #### $      #\n    ##.   #  #\n     # ##$#  #\n     # ## #  #\n     #       #\n     ####    #\n        ######\n\n; Race 8\n; large tier, seed 1000159: classical A* uses all 5000 positions, the learned heuristic solves it in 288 (22 pushes)\n############\n#          #\n#   $. $@  #\n#* #  # $  #\n# $#. $.  .#\n# .#####  ##\n## ###   .#\n # ##### ###\n## ##  $   #\n#.    $    #\n############\n")];
+		let e = [...y("; Showcase levels for the sokoban-solvers lab. All original: the first six are hand-made teaching levels, the rest\n; come from the lab's own generator with the settings noted under each title. Ordered from easiest to hardest for the\n; classical solver.\n\n; First push\n#######\n#@ $ .#\n#######\n\n; Mind the corner\n ######\n #    #\n## $  #\n#@  # #\n# .   #\n#######\n\n; Round the pillar\n #######\n #  .  #\n##$# # #\n#  @   #\n#      #\n########\n\n; Two boxes, one door\n#########\n#.  #  .#\n#   #   #\n# $   $ #\n#   @   #\n#########\n\n; Side by side\n #######\n #  .  #\n## $$  #\n#   .  #\n#  @   #\n########\n\n; Swap places\n #######\n #. @ .#\n # $ $ #\n ## # ##\n  #   #\n  #####\n\n; Crossroads\n; Generated: 10x10, 4 boxes, 38 floor cells, turn chance 0.5, 1500 pulls, seed 100\n########\n#. .   #\n#    $##\n#  $  ###\n# ##  # #\n#@$  $ .#\n# .     #\n# ##### #\n# #   # #\n###   ###\n\n; Back rooms\n; Generated: 11x11, 5 boxes, 48 floor cells, turn chance 0.5, 2000 pulls, seed 136\n   #######\n   #  .  #\n   # ##  #\n#### ##  #\n#@$ .## .##\n# ### $   #\n# ### $ $ #\n#.       ##\n# $   ##.#\n# ###    #\n### ######\n\n; Warehouse\n; Generated: 13x11, 6 boxes, 60 floor cells, turn chance 0.45, 3000 pulls, seed 4610\n ############\n #          #\n # ##.$  $. #\n #      $   #\n ##### #    #\n     #     .#\n     # #    #\n    ##$* .# #\n    #@$.    #\n    ####    #\n       ######\n\n; Long gallery\n; Generated: 11x11, 5 boxes, 48 floor cells, turn chance 0.5, 2000 pulls, seed 2764\n###########\n#       . #\n# $ $  $@ #\n##      $.#\n ###$#  . #\n  ##      #\n  #  ..   #\n  ####### #\n       ## #\n       #  #\n       ####\n\n; The long haul\n; Generated: 13x11, 6 boxes, 60 floor cells, turn chance 0.45, 3000 pulls, seed 4357\n#############\n#     .     #\n# ## $..  . #\n# ## #.#  $ #\n# ##   ##.$@#\n# $  $ ##   #\n##### ### $ #\n   #  # # # #\n   #  # # # #\n   #  # #   #\n   #### #####\n"), ...y("; Race levels: held-out generated levels where classical A* runs out of its budget and the learned heuristic\n; does not. Written by `learned race-levels` from the benchmark results; do not edit by hand.\n\n; Race 1\n; crowded tier, seed 1000005: classical A* uses all 5000 positions, the learned heuristic solves it in 25 (24 pushes)\n##############\n#         .  #\n# $##*#  ..###\n#  ## #*$#.###\n# .          #\n# $      #$###\n#      $ #@#\n# . ###  #$#\n#.$ #### # #\n#   #### # #\n#.       # #\n# $ ###    #\n#        ###\n##########\n\n; Race 2\n; crowded tier, seed 1000006: classical A* uses all 5000 positions, the learned heuristic solves it in 31 (21 pushes)\n     #########\n     #       #\n #####$#$#$# #\n #   . . .   #\n##$#######   #\n# .#####   # #\n#   ####     #\n# $ ###   .  #\n#   ###  .   #\n#  .#   $ $  #\n#   #$##  @# #\n# # #.##$# * #\n#    .     # #\n##############\n\n; Race 3\n; crowded tier, seed 1000100: classical A* uses all 5000 positions, the learned heuristic solves it in 33 (32 pushes)\n    ###    ###\n##### ###### #\n# $     .  # #\n# . $ ###### #\n# $#  ###### #\n#    .###### #\n# *$# ##     #\n#.  # $     .#\n#.$ . $      #\n#     #  .   #\n# ###$########\n# ###@$      #\n#   .       ##\n#############\n\n; Race 4\n; crowded tier, seed 1000085: classical A* uses all 5000 positions, the learned heuristic solves it in 38 (22 pushes)\n############\n#  ##      #\n# .## ###  #\n#     ###  ###\n# $######   .#\n#    ####  # #\n# *$.####  # #\n#  .$   . $  #\n#   ####   #$#\n# ######     #\n# .  $@$   $ #\n# ######  .  #\n#     $. .   #\n##############\n\n; Race 5\n; crowded tier, seed 1000125: classical A* uses all 5000 positions, the learned heuristic solves it in 51 (30 pushes)\n #############\n #    .      #\n## $         #\n# . $  *.$   #\n#            #\n#       $ $..#\n# #. $.$    ##\n#   .      ##\n#### ###.  #\n   # ### # #\n   ##### #$#\n     #   $@#\n     #   ###\n     #####\n\n; Race 6\n; crowded tier, seed 1000156: classical A* uses all 5000 positions, the learned heuristic solves it in 74 (24 pushes)\n##############\n#        #   #\n#    $ $.$   #\n# # .##.### ##\n#    ## ###$#\n# #  ## ### ##\n# # ###.# .* #\n# #.   $$    #\n# # ### # #  #\n#          $.#\n######  .    #\n     ##  $@$ #\n     #      .#\n     #########\n\n; Race 7\n; crowded tier, seed 1000043: classical A* uses all 5000 positions, the learned heuristic solves it in 87 (29 pushes)\n###########\n#.        ####\n#.$          #\n#  #   $ $ $ #\n#  #  ..  .  #\n##*$ $  $   ##\n #@#..  .   ##\n #### $      #\n    ##.   #  #\n     # ##$#  #\n     # ## #  #\n     #       #\n     ####    #\n        ######\n\n; Race 8\n; large tier, seed 1000159: classical A* uses all 5000 positions, the learned heuristic solves it in 288 (22 pushes)\n############\n#          #\n#   $. $@  #\n#* #  # $  #\n# $#. $.  .#\n# .#####  ##\n## ###   .#\n # ##### ###\n## ##  $   #\n#.    $    #\n############\n")];
 		return e.forEach((e, t) => {
 			e.level.title || (e.level.title = `Level ${t + 1}`);
 		}), {
@@ -2283,7 +2469,7 @@ function Et() {
 		};
 	}
 }
-var Dt = class {
+var Wt = class {
 	root;
 	puzzles;
 	session;
@@ -2299,18 +2485,18 @@ var Dt = class {
 	dashboard;
 	editor;
 	frame;
-	title = y("p", { class: "sl-title" });
-	board = y("div", { class: "sl-board" });
-	badge = y("span", {
+	title = b("p", { class: "sl-title" });
+	board = b("div", { class: "sl-board" });
+	badge = b("span", {
 		class: "sl-badge",
 		"aria-hidden": "true"
 	}, "Solved");
-	moves = y("span");
-	pushes = y("span");
-	status = y("p", { class: "sl-status" });
-	undoButton = b("Undo", () => this.act({ kind: "undo" }));
-	redoButton = b("Redo", () => this.act({ kind: "redo" }));
-	editButton = b("Edit level", () => this.enterEdit());
+	moves = b("span");
+	pushes = b("span");
+	status = b("p", { class: "sl-status" });
+	undoButton = x("Undo", () => this.act({ kind: "undo" }));
+	redoButton = x("Redo", () => this.act({ kind: "redo" }));
+	editButton = x("Edit level", () => this.enterEdit());
 	playOnly;
 	onKey = (e) => this.handleKey(e);
 	onPageKey = (e) => this.handlePageKey(e);
@@ -2320,27 +2506,27 @@ var Dt = class {
 			/* @vite-ignore */
 			"./models/",
 			import.meta.url
-		), r = new Be(n), { puzzles: i, error: a } = Et();
-		this.puzzles = i, this.picker = new Se(i.map((e) => e.level.title), (e) => {
+		), r = new Qe(n), { puzzles: i, error: a } = Ut();
+		this.puzzles = i, this.picker = new we(i.map((e) => e.level.title), (e) => {
 			let t = this.puzzles[e];
 			t && this.load(t, e);
-		}), this.view = new Ie(this.board, {
+		}), this.view = new Ue(this.board, {
 			onCell: (e) => this.walkTo(e),
 			onPaint: (e) => this.editor.paint(e)
-		}), this.solver = new lt({
+		}), this.solver = new Ct({
 			puzzle: () => this.session.puzzle,
 			playSolution: (e) => this.playSolution(e),
 			stopPlayback: () => this.stopSequence(),
 			announce: (e) => this.announce(e)
-		}, r), this.race = new at({
+		}, r), this.race = new yt({
 			puzzle: () => this.session.puzzle,
 			announce: (e) => this.announce(e)
-		}, r), this.dashboard = new yt({ replay: (e, t) => {
+		}, r), this.dashboard = new Pt({ replay: (e, t) => {
 			this.load(e, null), this.playSolution(t);
-		} }, n), this.insight = new mt({
+		} }, n), this.insight = new Ot({
 			puzzle: () => this.session.puzzle,
 			setOverlay: (e) => this.view.setOverlay(e)
-		}, r), this.editor = new _e({
+		}, r), this.editor = new ye({
 			show: (e) => this.view.showEditor(e),
 			play: (e) => {
 				this.exitEdit(), this.load(e, null);
@@ -2350,9 +2536,9 @@ var Dt = class {
 			},
 			announce: (e) => this.announce(e)
 		}), this.editor.element.hidden = !0;
-		let o = ye((e) => this.load(e, null), (e) => this.announce(e)), s = y("div", { class: "ag-row" }, this.picker.element, this.editButton), c = y("p", { class: "sl-stats" }, this.moves, this.pushes, y("span", { class: "sl-hint" }, "Arrows or WASD to move, Z to undo, R to restart"));
+		let o = xe((e) => this.load(e, null), (e) => this.announce(e)), s = b("div", { class: "ag-row" }, this.picker.element, this.editButton), c = b("p", { class: "sl-stats" }, this.moves, this.pushes, b("span", { class: "sl-hint" }, "Arrows or WASD to move, Z to undo, R to restart"));
 		this.board.append(this.badge);
-		let l = y("div", { class: "sl-controls" }, y("div", { class: "ag-row" }, this.undoButton, this.redoButton, b("Restart", () => this.act({ kind: "restart" }))), this.buildDpad());
+		let l = b("div", { class: "sl-controls" }, b("div", { class: "ag-row" }, this.undoButton, this.redoButton, x("Restart", () => this.act({ kind: "restart" }))), this.buildDpad());
 		this.playOnly = [
 			s,
 			c,
@@ -2363,19 +2549,19 @@ var Dt = class {
 			this.race.element,
 			this.insight.element,
 			this.dashboard.element
-		], this.frame = ue(e, "sokoban"), this.frame.top.append(s), this.frame.stage.append(this.title, this.board, c, this.status, l), this.frame.side.append(this.race.element, this.insight.element, this.solver.element, o, this.dashboard.element, this.editor.element), e.addEventListener("keydown", this.onKey), e.ownerDocument.addEventListener("keydown", this.onPageKey);
+		], this.frame = fe(e, "sokoban"), this.frame.top.append(s), this.frame.stage.append(this.title, this.board, c, this.status, l), this.frame.side.append(this.insight.element, this.solver.element, o, this.editor.element), this.frame.wide.append(this.race.element, this.dashboard.element), e.addEventListener("keydown", this.onKey), e.ownerDocument.addEventListener("keydown", this.onPageKey);
 		let u = i[0];
-		this.session = new U(u ?? this.fallbackPuzzle()), this.load(this.session.puzzle, u ? 0 : null), a && this.setStatus(a, !0);
+		this.session = new Ie(u ?? this.fallbackPuzzle()), this.load(this.session.puzzle, u ? 0 : null), a && this.setStatus(a, !0);
 	}
 	destroy() {
-		this.stopSequence(), this.solver.reset(), this.race.reset(), this.view.destroy(), this.root.removeEventListener("keydown", this.onKey), this.root.ownerDocument.removeEventListener("keydown", this.onPageKey), de(this.root, "sokoban");
+		this.stopSequence(), this.solver.reset(), this.race.reset(), this.dashboard.destroy(), this.view.destroy(), this.root.removeEventListener("keydown", this.onKey), this.root.ownerDocument.removeEventListener("keydown", this.onPageKey), pe(this.root, "sokoban");
 	}
 	fallbackPuzzle() {
 		let e = A;
 		return p(N(e.width, e.height, e.boxes, e.seed));
 	}
 	buildDpad() {
-		let e = y("div", {
+		let e = b("div", {
 			class: "sl-dpad",
 			role: "group",
 			"aria-label": "Move"
@@ -2402,7 +2588,7 @@ var Dt = class {
 				"Move down"
 			]
 		]) {
-			let i = b(n, () => this.act({
+			let i = x(n, () => this.act({
 				kind: "move",
 				direction: t
 			}), {
@@ -2414,16 +2600,16 @@ var Dt = class {
 		return e;
 	}
 	load(e, t) {
-		this.stopSequence(), this.solver.reset(), this.session = new U(e), this.race.reset(), this.wasSolved = this.session.solved, this.picker.show(t), this.title.textContent = e.level.title || "Untitled level", this.view.showPlay(e.level, e.start), this.setStatus("", !1), this.update();
+		this.stopSequence(), this.solver.reset(), this.session = new Ie(e), this.race.reset(), this.wasSolved = this.session.solved, this.picker.show(t), this.title.textContent = e.level.title || "Untitled level", this.view.showPlay(e.level, e.start), this.setStatus("", !1), this.update();
 	}
 	handlePageKey(e) {
-		!e.defaultPrevented && le(this.root) && this.handleKey(e);
+		!e.defaultPrevented && de(this.root) && this.handleKey(e);
 	}
 	handleKey(e) {
 		if (this.mode !== "play") return;
 		let t = e.target;
 		if (t instanceof Element && t.closest("input, textarea, select")) return;
-		let n = xe(e.key, e.ctrlKey || e.metaKey || e.altKey);
+		let n = Ce(e.key, e.ctrlKey || e.metaKey || e.altKey);
 		n !== null && (e.preventDefault(), this.act(n));
 	}
 	act(e) {
@@ -2448,15 +2634,15 @@ var Dt = class {
 	}
 	walkTo(e) {
 		if (this.stopSequence(), this.session.solved) return;
-		let { level: t } = this.session.puzzle, n = Ae(t, this.session.state, e);
-		n && this.sequence(n, n.length === 1 ? $ : Ct);
+		let { level: t } = this.session.puzzle, n = Le(t, this.session.state, e);
+		n && this.sequence(n, n.length === 1 ? $ : Bt);
 	}
 	playSolution(e) {
-		this.stopSequence(), this.session.restart(), this.view.showPlay(this.session.puzzle.level, this.session.state), this.update(), this.solver.setPlaying(!0), this.sequence(e, wt, () => this.solver.setPlaying(!1)), this.view.focus();
+		this.stopSequence(), this.session.restart(), this.view.showPlay(this.session.puzzle.level, this.session.state), this.update(), this.solver.setPlaying(!0), this.sequence(e, Vt, () => this.solver.setPlaying(!1)), this.view.focus();
 	}
 	sequence(e, t, n) {
 		this.stopSequence(), this.sequenceEnd = n ?? null;
-		let r = new je(e), i = () => {
+		let r = new Re(e), i = () => {
 			this.timer = 0;
 			let e = r.next();
 			e === null || !this.step(e, t) || r.done ? this.stopSequence() : this.timer = window.setTimeout(i, t);
@@ -2496,12 +2682,12 @@ var Dt = class {
 			this.frame.live.textContent = e;
 		}, 50);
 	}
-}, Ot = new URL(
+}, Gt = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), kt = se("sokoban", (e, t) => Tt(e, {
-	modelBase: Ot,
+), Kt = le("sokoban", (e, t) => Ht(e, {
+	modelBase: Gt,
 	...t
 }));
-export { kt as mount };
+export { Kt as mount };

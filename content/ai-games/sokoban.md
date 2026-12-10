@@ -4,7 +4,7 @@ summary: "Push boxes onto goals, draw your own levels, and race four solvers on 
 weight: 10
 game: sokoban
 repo: https://github.com/AndersHenriksen-dev/sokoban-solvers
-card_image: /ai-games/sokoban/card.png
+card_image: /images/ai-games/sokoban.svg
 draft: false
 ---
 
