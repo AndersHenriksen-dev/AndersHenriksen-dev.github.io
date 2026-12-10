@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A two-legged creature with jointed legs walking right along the ground, with fainter copies of its earlier poses behind it">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <path d="M20 222 H460" stroke="{{ .border }}" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="{{ .border }}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6">
+    <ellipse cx="130" cy="146" rx="44" ry="18" fill="{{ .card }}"/>
+    <circle cx="184" cy="124" r="13" fill="{{ .card }}"/>
+    <path d="M168 136 L174 130"/>
+    <path d="M100 160 L90 192 L94 222"/>
+    <circle cx="90" cy="192" r="4" fill="{{ .border }}"/>
+    <path d="M160 160 L170 192 L164 222"/>
+    <circle cx="170" cy="192" r="4" fill="{{ .border }}"/>
+  </g>
+  <g stroke="{{ .muted }}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8">
+    <ellipse cx="230" cy="146" rx="44" ry="18" fill="{{ .card }}"/>
+    <circle cx="284" cy="124" r="13" fill="{{ .card }}"/>
+    <path d="M268 136 L274 130"/>
+    <path d="M200 160 L182 192 L174 222"/>
+    <circle cx="182" cy="192" r="4" fill="{{ .muted }}"/>
+    <path d="M260 160 L277 192 L284 222"/>
+    <circle cx="277" cy="192" r="4" fill="{{ .muted }}"/>
+  </g>
+  <g stroke="{{ .accent }}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="1">
+    <ellipse cx="340" cy="146" rx="44" ry="18" fill="{{ .card }}"/>
+    <circle cx="394" cy="124" r="13" fill="{{ .card }}"/>
+    <path d="M378 136 L384 130"/>
+    <path d="M310 160 L298 192 L301 222"/>
+    <circle cx="298" cy="192" r="4" fill="{{ .accent }}"/>
+    <path d="M370 160 L381 192 L377 222"/>
+    <circle cx="381" cy="192" r="4" fill="{{ .accent }}"/>
+  </g>
+  <circle cx="398" cy="121" r="3.5" fill="{{ .text }}"/>
+  <path d="M420 70 H462 M450 60 L462 70 L450 80" stroke="{{ .accent }}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

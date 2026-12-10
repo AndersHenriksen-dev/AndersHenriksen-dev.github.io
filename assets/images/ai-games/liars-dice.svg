@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A dice cup hiding the other player's dice, five dice of your own with two fives marked, and a bid of four fives">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <path d="M70 70 H190 L176 200 H84 Z" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 200 H198" stroke="{{ .border }}" stroke-width="6" stroke-linecap="round"/>
+  <text x="130" y="150" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="{{ .muted }}" text-anchor="middle">?</text>
+  <rect x="225" y="170" width="40" height="40" rx="7" fill="{{ .border }}"/>
+  <circle cx="235.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="245.0" cy="190.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="255.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <rect x="273" y="170" width="40" height="40" rx="7" fill="{{ .border }}"/>
+  <circle cx="283.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="303.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="293.0" cy="190.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="283.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="303.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <rect x="321" y="170" width="40" height="40" rx="7" fill="{{ .border }}"/>
+  <circle cx="331.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="351.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="341.0" cy="190.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="331.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="351.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <rect x="369" y="170" width="40" height="40" rx="7" fill="{{ .border }}"/>
+  <circle cx="379.0" cy="180.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="399.0" cy="200.0" r="3.2" fill="{{ .text }}"/>
+  <rect x="417" y="170" width="40" height="40" rx="7" fill="{{ .border }}"/>
+  <circle cx="427.0" cy="178.8" r="3.2" fill="{{ .text }}"/>
+  <circle cx="447.0" cy="178.8" r="3.2" fill="{{ .text }}"/>
+  <circle cx="427.0" cy="190.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="447.0" cy="190.0" r="3.2" fill="{{ .text }}"/>
+  <circle cx="427.0" cy="201.2" r="3.2" fill="{{ .text }}"/>
+  <circle cx="447.0" cy="201.2" r="3.2" fill="{{ .text }}"/>
+  <rect x="271" y="168" width="44" height="44" rx="8" fill="none" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <rect x="319" y="168" width="44" height="44" rx="8" fill="none" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <path d="M240 48 H440 a12 12 0 0 1 12 12 V112 a12 12 0 0 1 -12 12 H300 L282 142 L284 124 H240 a12 12 0 0 1 -12 -12 V60 a12 12 0 0 1 12 -12 Z" fill="{{ .card }}" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <text x="252" y="82" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="{{ .text }}">Four fives</text>
+  <rect x="398" y="62" width="28" height="28" rx="5" fill="{{ .fill }}"/>
+  <circle cx="405.0" cy="69.0" r="2.2" fill="{{ .text }}"/>
+  <circle cx="419.0" cy="69.0" r="2.2" fill="{{ .text }}"/>
+  <circle cx="412.0" cy="76.0" r="2.2" fill="{{ .text }}"/>
+  <circle cx="405.0" cy="83.0" r="2.2" fill="{{ .text }}"/>
+  <circle cx="419.0" cy="83.0" r="2.2" fill="{{ .text }}"/>
+  <text x="252" y="110" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="{{ .secondary }}">Call it a lie?</text>
+</svg>
