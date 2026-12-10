@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A three by three grid of line drawings where each outline gains a side along the row, with the last tile missing">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <rect x="131" y="26" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="164.0,42.0 180.5,70.5 147.5,70.5" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="140.0" cy="35.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="207" y="26" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="240.0,40.0 259.0,59.0 240.0,78.0 221.0,59.0" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="216.0" cy="35.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="283" y="26" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="316.0,40.0 334.1,53.1 327.2,74.4 304.8,74.4 297.9,53.1" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="292.0" cy="35.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="131" y="102" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="164.0,120.0 178.7,145.5 149.3,145.5" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="188.0" cy="111.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="207" y="102" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="240.0,118.0 257.0,135.0 240.0,152.0 223.0,135.0" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="264.0" cy="111.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="283" y="102" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="316.0,118.0 332.2,129.7 326.0,148.8 306.0,148.8 299.8,129.7" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="340.0" cy="111.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="131" y="178" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="164.0,198.0 177.0,220.5 151.0,220.5" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="188.0" cy="235.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="207" y="178" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polygon points="240.0,196.0 255.0,211.0 240.0,226.0 225.0,211.0" fill="none" stroke="{{ .text }}" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="264.0" cy="235.0" r="3.5" fill="{{ .secondary }}"/>
+  <rect x="283" y="178" width="66" height="66" rx="8" fill="{{ .card }}" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <text x="316" y="223" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="{{ .accent }}" text-anchor="middle">?</text>
+</svg>

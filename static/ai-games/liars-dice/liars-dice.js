@@ -1,0 +1,1108 @@
+// src/shell/dom.ts
+function e(e, t = {}, ...n) {
+	let r = document.createElement(e);
+	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
+	return r.append(...n), r;
+}
+function t(t, n, r = {}) {
+	let i = e("button", {
+		type: "button",
+		class: "ag-button",
+		...r
+	}, t);
+	return i.addEventListener("click", n), i;
+}
+function n(t, ...n) {
+	return e("section", { class: "ag-panel" }, e("h3", { class: "ag-panel-title" }, t), ...n);
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
+function r(e) {
+	"@babel/helpers - typeof";
+	return r = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+		return typeof e;
+	} : function(e) {
+		return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
+	}, r(e);
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
+function i(e, t) {
+	if (r(e) != "object" || !e) return e;
+	var n;
+	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
+		var i = n.call(e, t || "default");
+		if (r(i) != "object") return i;
+		throw TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return (t === "string" ? String : Number)(e);
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
+function a(e) {
+	var t = i(e, "string");
+	return r(t) == "symbol" ? t : t + "";
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
+function o(e, t, n) {
+	return (t = a(t)) in e ? Object.defineProperty(e, t, {
+		value: n,
+		enumerable: !0,
+		configurable: !0,
+		writable: !0
+	}) : e[t] = n, e;
+}
+// src/shell/models.ts
+var s = class {
+	constructor(e, t = (...e) => fetch(...e)) {
+		o(this, "base", void 0), o(this, "fetcher", void 0), o(this, "manifestPromise", null), o(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
+	}
+	manifest() {
+		return this.manifestPromise ??= this.fetcher(new URL("manifest.json", this.base)).then(async (e) => {
+			if (!e.ok) throw Error(`The model list could not be loaded (HTTP ${e.status}).`);
+			return await e.json();
+		}), this.manifestPromise;
+	}
+	async entry(e) {
+		let t = (await this.manifest()).models.find((t) => t.name === e);
+		if (!t) throw Error(`No model called ${e}.`);
+		return t;
+	}
+	isLoaded(e) {
+		return this.loaded.has(e);
+	}
+	load(e, t, n) {
+		let r = this.loaded.get(e);
+		if (r) return r;
+		let i = (async () => {
+			let r = await this.entry(e);
+			return t(await this.download(new URL(r.file, this.base), r.bytes, n));
+		})();
+		return this.loaded.set(e, i), i.catch(() => this.loaded.delete(e)), i;
+	}
+	async download(e, t, n) {
+		let r = await this.fetcher(e);
+		if (!r.ok) throw Error(`The model could not be downloaded (HTTP ${r.status}).`);
+		if (!r.body || !n) return r.arrayBuffer();
+		let i = r.body.getReader(), a = [], o = 0;
+		for (;;) {
+			let { done: e, value: r } = await i.read();
+			if (e) break;
+			a.push(r), o += r.length, n(o, Math.max(t, o));
+		}
+		let s = new Uint8Array(o), c = 0;
+		for (let e of a) s.set(e, c), c += e.length;
+		return s.buffer;
+	}
+};
+function c(e) {
+	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
+}
+// src/shell/compat.ts
+function l(e) {
+	if (e === void 0) return 0;
+	if (typeof e == "number") return e;
+	if (Symbol.iterator in Object(e)) {
+		for (let t of e) return l(t);
+		return 0;
+	}
+	return e.x ?? 0;
+}
+function u(e, t, n, r, i, a) {
+	let o = Math.max(0, Math.min(l(a), Math.abs(r) / 2, Math.abs(i) / 2));
+	e.moveTo(t + o, n), e.arcTo(t + r, n, t + r, n + i, o), e.arcTo(t + r, n + i, t, n + i, o), e.arcTo(t, n + i, t, n, o), e.arcTo(t, n, t + r, n, o), e.closePath();
+}
+function d() {
+	if (typeof CanvasRenderingContext2D > "u") return;
+	let e = CanvasRenderingContext2D.prototype;
+	typeof e.roundRect != "function" && (e.roundRect = function(e, t, n, r, i) {
+		u(this, e, t, n, r, i);
+	});
+}
+// src/shell/theme.ts
+var f = "#3b74b8", p = {
+	"--ag-bg": "#0d141d",
+	"--ag-frame": "#111b27",
+	"--ag-panel": "#16222f",
+	"--ag-raised": "#1d2b3b",
+	"--ag-ink": "#e4ebf3",
+	"--ag-muted": "#9aabbd",
+	"--ag-line": "#2a3b4f",
+	"--ag-accent": f,
+	"--ag-accent-ink": "#8fb5e4",
+	"--ag-good": "#3fb59f",
+	"--ag-bad": "#e06a78",
+	"--ag-warn": "#e0a43a",
+	"--ag-series-1": f,
+	"--ag-series-2": "#e0a43a",
+	"--ag-series-3": "#3fb59f",
+	"--ag-series-4": "#c27bd6",
+	"--ag-font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+	"--ag-mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+	"--ag-gap": "12px",
+	"--ag-radius": "8px"
+};
+function m() {
+	return Object.entries(p).map(([e, t]) => `${e}: ${t};`).join("\n  ");
+}
+// src/shell/styles.ts
+var ee = `
+.ai-game {
+  ${m()}
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  padding: var(--ag-gap);
+  border: 1px solid var(--ag-line);
+  border-radius: calc(var(--ag-radius) + 2px);
+  background: var(--ag-frame);
+  color: var(--ag-ink);
+  font: 15px/1.4 var(--ag-font);
+  text-align: left;
+}
+.ai-game *, .ai-game *::before, .ai-game *::after { box-sizing: border-box; }
+.ai-game [hidden] { display: none !important; }
+.ai-game p { margin: 0; }
+.ai-game .ag-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.ai-game .ag-top, .ai-game .ag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ai-game .ag-top { justify-content: space-between; margin-bottom: 10px; }
+.ai-game .ag-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ag-gap); }
+.ai-game .ag-stage { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ai-game .ag-side { display: flex; flex-direction: column; gap: var(--ag-gap); min-width: 0; }
+.ai-game .ag-select, .ai-game input, .ai-game textarea {
+  font: inherit; color: var(--ag-ink); background: var(--ag-bg);
+  border: 1px solid var(--ag-line); border-radius: 6px; padding: 6px 8px; margin: 0; max-width: 100%;
+}
+.ai-game .ag-select { min-width: 0; max-width: 16em; }
+.ai-game .ag-button {
+  font: inherit; font-size: 14px; line-height: 1.2; color: var(--ag-ink); background: var(--ag-raised);
+  border: 1px solid var(--ag-line); border-radius: 6px; padding: 8px 12px; margin: 0;
+  min-height: 36px; cursor: pointer; touch-action: manipulation;
+}
+.ai-game .ag-button:hover:not(:disabled) { border-color: var(--ag-accent-ink); }
+.ai-game .ag-button:disabled { opacity: 0.45; cursor: default; }
+.ai-game .ag-button.ag-primary, .ai-game .ag-button[aria-pressed="true"] {
+  background: var(--ag-accent); border-color: var(--ag-accent); color: #fff;
+}
+.ai-game :focus-visible { outline: 3px solid var(--ag-warn); outline-offset: 2px; }
+.ai-game .ag-panel {
+  display: flex; flex-direction: column; gap: 8px; padding: var(--ag-gap);
+  border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-panel);
+}
+.ai-game .ag-panel-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--ag-ink); }
+.ai-game .ag-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ai-game .ag-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ai-game .ag-field label { font-size: 13px; color: var(--ag-muted); }
+.ai-game .ag-field input, .ai-game .ag-field .ag-select { width: 100%; max-width: none; }
+.ai-game .ag-muted { color: var(--ag-muted); }
+.ai-game .ag-numbers { font-variant-numeric: tabular-nums; }
+.ai-game .ag-status:empty { display: none; }
+.ai-game .ag-status { color: var(--ag-good); font-weight: 600; }
+.ai-game .ag-error, .ai-game .ag-status.ag-error { color: var(--ag-bad); font-weight: 400; }
+.ai-game .ag-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--ag-line); }
+.ai-game .ag-tab {
+  font: inherit; font-size: 14px; color: var(--ag-muted); background: none; border: 0;
+  border-bottom: 2px solid transparent; padding: 6px 10px; cursor: pointer;
+}
+.ai-game .ag-tab[aria-selected="true"] { color: var(--ag-ink); border-bottom-color: var(--ag-accent); }
+.ai-game .ag-meter { height: 8px; border-radius: 4px; background: var(--ag-bg); overflow: hidden; }
+.ai-game .ag-meter > span { display: block; height: 100%; width: 0; background: var(--ag-accent); }
+.ai-game .ag-chart { display: block; width: 100%; height: auto; }
+.ai-game .ag-chart text { fill: var(--ag-muted); font: 11px var(--ag-font); }
+.ai-game .ag-touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .ai-game .ag-keys-only { display: none; }
+  .ai-game .ag-touch-only { display: revert; }
+}
+.ag-start-error {
+  margin: 0; padding: 12px; border: 1px solid #e06a78; border-radius: 8px;
+  background: #16222f; color: #e06a78; font: 15px/1.4 system-ui, -apple-system, sans-serif;
+}
+@container (min-width: 760px) {
+  .ai-game .ag-main { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+}
+`;
+function h(e, t, n) {
+	if (e.head.querySelector(`style[data-ai-game-css="${t}"]`)) return;
+	let r = e.createElement("style");
+	r.setAttribute("data-ai-game-css", t), r.textContent = n, e.head.append(r);
+}
+function te(e) {
+	h(e, "base", ee);
+}
+// src/shell/mount.ts
+var g = /* @__PURE__ */ new WeakMap();
+function ne(e, t) {
+	let n = (e, n = {}) => {
+		let r = g.get(e);
+		if (r) return r;
+		d(), te(e.ownerDocument);
+		let i;
+		try {
+			i = t(e, n);
+		} catch (t) {
+			throw re(e, t), t;
+		}
+		let a = { destroy: () => {
+			i.destroy(), g.delete(e);
+		} };
+		return g.set(e, a), a;
+	};
+	if (typeof document < "u") {
+		let t = () => {
+			for (let t of document.querySelectorAll(`[data-ai-game="${e}"]`)) n(t);
+		};
+		document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", t, { once: !0 }) : t();
+	}
+	return n;
+}
+function re(e, t) {
+	let n = t instanceof Error ? t.message : String(t), r = e.ownerDocument.createElement("p");
+	r.className = "ag-start-error", r.setAttribute("role", "alert"), r.textContent = `The game could not start in this browser. ${n}`, e.replaceChildren(r);
+}
+function ie(e) {
+	let t = e.getBoundingClientRect(), n = e.ownerDocument.defaultView;
+	return n !== null && t.bottom > 0 && t.right > 0 && t.top < n.innerHeight && t.left < n.innerWidth;
+}
+function ae(e) {
+	let t = e.ownerDocument, n = t.activeElement;
+	if (n !== null && n !== t.body && n !== t.documentElement) return !1;
+	for (let n of t.querySelectorAll(".ai-game")) if (g.has(n) && ie(n)) return n === e;
+	return !1;
+}
+// src/shell/page.ts
+function oe(t, n) {
+	t.classList.add("ai-game", `ai-game--${n}`);
+	let r = {
+		top: e("div", { class: "ag-top" }),
+		stage: e("div", { class: "ag-stage" }),
+		side: e("div", { class: "ag-side" }),
+		live: e("div", {
+			class: "ag-sr-only",
+			role: "status",
+			"aria-live": "polite"
+		})
+	};
+	return t.replaceChildren(r.top, e("div", { class: "ag-main" }, r.stage, r.side), r.live), r;
+}
+function se(e, t) {
+	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
+}
+// src/liars/charts.ts
+var _ = "http://www.w3.org/2000/svg", v = 320, y = {
+	left: 40,
+	right: 16,
+	top: 8,
+	bottom: 22
+};
+function b(e, t) {
+	let n = document.createElementNS(_, e);
+	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
+	return n;
+}
+function x(e, t, n, r = "start") {
+	let i = b("text", {
+		x: e,
+		y: t,
+		"text-anchor": r
+	});
+	return i.textContent = n, i;
+}
+function S(e) {
+	return e >= 1e9 ? `${e / 1e9}B` : e >= 1e6 ? `${e / 1e6}M` : e >= 1e3 ? `${e / 1e3}K` : e < .001 ? `1e${Math.round(Math.log10(e))}` : String(Number(e.toPrecision(3)));
+}
+function ce(e, t, n, r = 180) {
+	let i = b("svg", {
+		class: "ag-chart",
+		viewBox: `0 0 ${v} ${r + Math.ceil(e.length / 2) * 16 + 14}`,
+		role: "img"
+	}), a = e.flatMap((e) => e.points.map((e) => Math.log10(e[0]))), o = e.flatMap((e) => e.points.map((e) => Math.log10(Math.max(e[1], 1e-9)))), s = Math.floor(Math.min(...a)), c = Math.ceil(Math.max(...a)), l = Math.floor(Math.min(...o)), u = Math.max(l + 1, Math.ceil(Math.max(...o))), d = v - y.left - y.right, f = r - y.top - y.bottom, p = (e) => y.left + (Math.log10(e) - s) / Math.max(1, c - s) * d, m = (e) => y.top + f - (Math.log10(Math.max(e, 1e-9)) - l) / (u - l) * f;
+	for (let e = l; e <= u; e++) {
+		let t = m(10 ** e);
+		i.append(b("line", {
+			x1: y.left,
+			y1: t,
+			x2: v - y.right,
+			y2: t,
+			stroke: "var(--ag-line)",
+			"stroke-width": e === l ? 1 : .5
+		}), x(y.left - 4, t + 3, S(10 ** e), "end"));
+	}
+	for (let e = s; e <= c; e++) i.append(x(p(10 ** e), r - 8, S(10 ** e), "middle"));
+	return i.append(b("line", {
+		x1: y.left,
+		y1: y.top,
+		x2: y.left,
+		y2: y.top + f,
+		stroke: "var(--ag-line)"
+	}), x(v - y.right, r + 6, t, "end")), e.forEach((e, t) => {
+		let n = `var(--ag-series-${e.colour})`, a = e.points.map((e, t) => `${t ? "L" : "M"}${p(e[0]).toFixed(1)},${m(e[1]).toFixed(1)}`).join("");
+		i.append(b("path", {
+			d: a,
+			fill: "none",
+			stroke: n,
+			"stroke-width": 2,
+			"stroke-linejoin": "round"
+		}));
+		for (let [t, r] of e.points) {
+			let a = b("circle", {
+				cx: p(t).toFixed(1),
+				cy: m(r).toFixed(1),
+				r: 3,
+				fill: n,
+				stroke: "var(--ag-panel)",
+				"stroke-width": 1.5
+			}), o = b("title", {});
+			o.textContent = `${e.name}: ${r} after ${t.toLocaleString("en")} states`, a.append(o), i.append(a);
+		}
+		let o = y.left + t % 2 * 140, s = r + 14 + Math.floor(t / 2) * 16;
+		i.append(b("rect", {
+			x: o,
+			y: s,
+			width: 10,
+			height: 10,
+			fill: n,
+			rx: 2
+		}), x(o + 14, s + 9, e.name));
+	}), i.setAttribute("aria-label", `${n} against ${t}, log scales: ${e.map((e) => e.name).join(", ")}`), i;
+}
+var le = {
+	commit: "9d4017a",
+	games: {
+		"1v1": {
+			label: "One die each",
+			dice: [1, 1],
+			faces: 6,
+			onesWild: !1,
+			kind: "table",
+			exploitability: 0,
+			curves: {
+				cfr_plus: [
+					[589752, .8803],
+					[1179504, .5501],
+					[1769256, .3531],
+					[2948760, .179],
+					[5897520, .06381],
+					[0xb3fa60, .0188],
+					[29487600, .003096],
+					[58975200, 7816e-7],
+					[0x707c7c0, 1964e-7],
+					[294876e3, 3151e-8],
+					[589752e3, 7886e-9]
+				],
+				external: [
+					[100054, .5101],
+					[300027, .213],
+					[0xf4242, .0657],
+					[3000087, .02155],
+					[0x98968a, .008325],
+					[30000058, .002926]
+				],
+				outcome: [
+					[100002, .5711],
+					[300004, .3288],
+					[0xf4242, .23],
+					[3000002, .09068],
+					[0x989685, .02838],
+					[30000005, .01189]
+				]
+			},
+			value: -.1111,
+			ladder: [
+				["cfr_plus", 1440.1],
+				["external", 1436.4],
+				["outcome", 1427.7],
+				["truthful", 1357.2],
+				["probabilist", 1322.8],
+				["random", 1e3]
+			]
+		},
+		"2v1": {
+			label: "Two dice against one",
+			dice: [2, 1],
+			faces: 6,
+			onesWild: !1,
+			kind: "network",
+			exploitability: .08471,
+			curves: {
+				cfr_plus: [
+					[0x7dfff04, .9413],
+					[0xfbffe08, .6529],
+					[396360972, .4217],
+					[660601620, .2754],
+					[0x4ebff628, .1055],
+					[0x9d7fec50, .04449],
+					[6606016200, .01195],
+					[0x3137f9d90, .003576],
+					[0x626ff3b20, 95e-5],
+					[0xc4dfe7640, 2464e-7]
+				],
+				external: [
+					[0xf4248, .6289],
+					[3000131, .3615],
+					[0x9896d1, .1747],
+					[30000317, .06622],
+					[0x5f5e147, .02454]
+				],
+				outcome: [
+					[0xf424a, .5798],
+					[3000003, .4272],
+					[0x989686, .3077],
+					[3e7, .2311],
+					[0x5f5e106, .159]
+				],
+				deep_cfr: [
+					[1631969, .3043],
+					[2961075, .1514],
+					[5725322, .09796],
+					[0xb0317c, .08469]
+				]
+			},
+			value: .2747,
+			ladder: [
+				["cfr_plus", 1457.2],
+				["external", 1448.4],
+				["outcome", 1440.2],
+				["deep_cfr", 1437.2],
+				["truthful", 1373.4],
+				["probabilist", 1351.1],
+				["random", 1e3]
+			],
+			matches: [
+				[
+					"random",
+					.9207,
+					.8414
+				],
+				[
+					"probabilist",
+					.6047,
+					.2094
+				],
+				[
+					"truthful",
+					.5968,
+					.1936
+				]
+			],
+			networkStates: 0xb0317c
+		},
+		"2v2": {
+			label: "Two dice each",
+			dice: [2, 2],
+			faces: 6,
+			onesWild: !1,
+			kind: "network",
+			exploitability: null,
+			matches: [
+				[
+					"random",
+					.9564,
+					.9128
+				],
+				[
+					"probabilist",
+					.57,
+					.14
+				],
+				[
+					"truthful",
+					.5606,
+					.1212
+				]
+			],
+			networkStates: 0x8356532
+		}
+	}
+};
+// src/liars/results.ts
+function ue(e, t) {
+	let n = e[t];
+	if (!n) throw Error(`No results for ${t}.`);
+	return {
+		dice: [n.dice[0], n.dice[1]],
+		faces: n.faces,
+		onesWild: n.onesWild
+	};
+}
+// src/liars/rules.ts
+function C(e) {
+	return e.dice[0] + e.dice[1];
+}
+function w(e) {
+	let t = e.onesWild ? 2 : 1;
+	return Array.from({ length: e.faces - t + 1 }, (e, n) => t + n);
+}
+function T(e) {
+	return C(e) * w(e).length;
+}
+function E(e) {
+	return T(e);
+}
+function D(e, t) {
+	if (!Number.isInteger(t) || t < 0 || t >= T(e)) throw Error(`${t} is not a bid in a game with ${T(e)} bids`);
+	let n = w(e);
+	return [Math.floor(t / n.length) + 1, n[t % n.length]];
+}
+function O(e, t) {
+	return t.length > 0 && t[t.length - 1] === E(e);
+}
+function k(e) {
+	return e.length % 2;
+}
+function A(e, t) {
+	if (O(e, t)) return [];
+	let n = t.length ? t[t.length - 1] + 1 : 0, r = [];
+	for (let t = n; t < T(e); t++) r.push(t);
+	return t.length && r.push(E(e)), r;
+}
+function j(e, t, n) {
+	return t.filter((t) => t === n || e.onesWild && t === 1 && n !== 1).length;
+}
+function de(e, t, n) {
+	let [r, i] = D(e, t);
+	return j(e, n[0], i) + j(e, n[1], i) >= r;
+}
+function fe(e, t, n) {
+	if (!O(e, t) || t.length < 2) throw Error(`${t.join(",")} is not a finished round`);
+	let r = k(t.slice(0, -1));
+	return (de(e, t[t.length - 2], n) ? r : 1 - r) === 1 ? 1 : -1;
+}
+function M(e, t) {
+	let n = [], r = (i, a) => {
+		if (i.length === e.dice[t]) n.push(i);
+		else for (let t = a; t <= e.faces; t++) r([...i, t], t);
+	};
+	return r([], 1), n;
+}
+function N(e) {
+	return e <= 1 ? 1 : e * N(e - 1);
+}
+function P(e, t) {
+	let n = /* @__PURE__ */ new Map();
+	for (let e of t) n.set(e, (n.get(e) ?? 0) + 1);
+	let r = N(t.length);
+	for (let e of n.values()) r /= N(e);
+	return r / e.faces ** t.length;
+}
+// src/liars/encoding.ts
+function F(e) {
+	return 2 * e.faces + 2 * T(e) + 3;
+}
+function pe(e, t, n, r) {
+	let i = e.faces, a = T(e), o = new Float32Array(F(e));
+	for (let e = 1; e <= i; e++) o[e - 1] = n.filter((t) => t === e).length / n.length;
+	for (let e of r) o[i + e] = 1;
+	if (r.length) {
+		let t = r[r.length - 1], [s, c] = D(e, t), l = i + 2 * a;
+		o[i + a + t] = 1, o[l] = s / C(e), o[l + c] = 1, o[l + i + 1] = j(e, n, c) / n.length;
+	}
+	return o[o.length - 1] = t, o;
+}
+// src/liars/strategy.ts
+function I(e) {
+	return e.join("");
+}
+function me(e) {
+	let t = 0;
+	for (let n = e; n; n &= n - 1) t++;
+	return t;
+}
+function L(e, t) {
+	return t === 0 ? e : e - t + 1;
+}
+var R = class {
+	constructor(e, t) {
+		o(this, "game", void 0), o(this, "bytes", void 0), o(this, "bids", void 0), o(this, "hands", void 0), o(this, "offsets", [[], []]), o(this, "ranks", []), o(this, "acting", []), this.game = e, this.bytes = new Uint8Array(t), this.bids = T(e), this.hands = [0, 1].map((t) => new Map(M(e, t).map((e, t) => [I(e), t])));
+		for (let e = 0; e <= this.bids; e++) {
+			let t = e === 0 ? 1 : 2 ** (e - 1), n = e === 0 ? 0 : 2 ** (e - 1), r = new Int32Array(t), i = [0, 0];
+			for (let e = 0; e < t; e++) {
+				let t = me(n + e) % 2;
+				r[e] = i[t], i[t] += 1;
+			}
+			this.ranks.push(r), this.acting.push(i);
+		}
+		let n = 0;
+		for (let e of [0, 1]) for (let t = 0; t <= this.bids; t++) this.offsets[e].push(n), n += this.acting[t][e] * this.hands[e].size * L(this.bids, t);
+		if (n !== this.bytes.length) throw Error(`The strategy file has ${this.bytes.length} bytes, expected ${n}.`);
+	}
+	probabilities(e, t) {
+		let n = k(t), r = t.length ? t[t.length - 1] + 1 : 0, i = r === 0 ? 0 : 2 ** (r - 1), a = 0;
+		for (let e of t) a += 2 ** e;
+		let o = this.hands[n].get(I(e));
+		if (o === void 0) throw Error(`${e.join(",")} is not a hand for player ${n}`);
+		let s = L(this.bids, r), c = (this.ranks[r][a - i] * this.hands[n].size + o) * s, l = this.offsets[n][r] + c, u = A(this.game, t), d = new Float64Array(this.bids + 1), f = 0;
+		for (let e = 0; e < s; e++) f += this.bytes[l + e];
+		return u.forEach((e, t) => {
+			d[e] = f > 0 ? this.bytes[l + t] / f : 1 / s;
+		}), d;
+	}
+};
+function he(e) {
+	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
+	return n === 0 ? t * 2 ** -14 * (r / 1024) : n === 31 ? r ? NaN : t * 1e400 : t * 2 ** (n - 15) * (1 + r / 1024);
+}
+var ge = class {
+	constructor(e, t, n, r) {
+		o(this, "game", void 0), o(this, "layers", []), this.game = e;
+		let i = [
+			F(e),
+			...Array(r).fill(n),
+			T(e) + 1
+		], a = new DataView(t), s = i.slice(1).reduce((e, t, n) => e + (i[n] + 1) * t, 0);
+		if (a.byteLength !== 2 * s) throw Error(`The network file has ${a.byteLength} bytes, expected ${2 * s}.`);
+		let c = 0, l = (e) => {
+			let t = new Float32Array(e);
+			for (let n = 0; n < e; n++) t[n] = he(a.getUint16(2 * (c + n), !0));
+			return c += e, t;
+		};
+		for (let e = 1; e < i.length; e++) {
+			let t = i[e - 1], n = i[e], r = l(t * n);
+			this.layers.push({
+				inputs: t,
+				outputs: n,
+				weights: r,
+				bias: l(n)
+			});
+		}
+	}
+	probabilities(e, t) {
+		let n = pe(this.game, k(t), e, t);
+		this.layers.forEach((e, t) => {
+			let r = new Float32Array(e.outputs);
+			r.set(e.bias);
+			for (let t = 0; t < e.inputs; t++) {
+				let i = n[t];
+				if (i === 0) continue;
+				let a = t * e.outputs;
+				for (let t = 0; t < e.outputs; t++) r[t] += i * e.weights[a + t];
+			}
+			if (t < this.layers.length - 1) for (let e = 0; e < r.length; e++) r[e] = Math.max(0, r[e]);
+			n = r;
+		});
+		let r = A(this.game, t), i = Math.max(...r.map((e) => n[e])), a = new Float64Array(T(this.game) + 1), o = 0;
+		for (let e of r) a[e] = Math.exp(n[e] - i), o += a[e];
+		for (let e of r) a[e] /= o;
+		return a;
+	}
+};
+function z(e, t, n, r) {
+	let i = M(e, n), a = new Float64Array(i.length), o = 0;
+	return i.forEach((i, s) => {
+		let c = P(e, i);
+		for (let e = n; e < r.length && c > 0; e += 2) c *= t.probabilities(i, r.slice(0, e))[r[e]];
+		a[s] = c, o += c;
+	}), o <= 0 ? null : a.map((e) => e / o);
+}
+function B(e, t, n, r) {
+	return z(e, t, n, r) ?? Float64Array.from(M(e, n), (t) => P(e, t));
+}
+function V(e, t, n, r, i) {
+	let [a, o] = D(e, t), s = j(e, n, o), c = 0;
+	return M(e, r).forEach((t, n) => {
+		s + j(e, t, o) >= a && (c += i[n]);
+	}), c;
+}
+function _e(e, t, n) {
+	let r = M(e, t);
+	return Array.from({ length: e.faces }, (t, i) => r.reduce((t, r, a) => t + (j(e, r, i + 1) > 0 ? n[a] : 0), 0));
+}
+// src/liars/styles.ts
+var ve = "\n.ai-game--liars-dice {\n  --ld-die: #e9eef5;\n  --ld-pip: #0d141d;\n  --ld-hidden: var(--ag-raised);\n}\n.ai-game--liars-dice .ld-table {\n  display: flex; flex-direction: column; gap: 10px; padding: var(--ag-gap);\n  border-radius: var(--ag-radius); background: var(--ag-bg);\n}\n.ai-game--liars-dice .ld-hand { display: flex; align-items: center; gap: 8px; min-height: 44px; }\n.ai-game--liars-dice .ld-who { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-die { width: 40px; height: 40px; flex: none; }\n.ai-game--liars-dice .ld-die-small { width: 18px; height: 18px; vertical-align: -4px; }\n.ai-game--liars-dice .ld-log {\n  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-height: 28px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-log li { display: flex; gap: 8px; align-items: center; }\n.ai-game--liars-dice .ld-log .ld-by { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-odds { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-liar { color: var(--ag-warn); font-weight: 600; }\n.ai-game--liars-dice .ld-grid { display: grid; gap: 4px; }\n.ai-game--liars-dice .ld-grid .ag-button {\n  min-height: 36px; padding: 4px 2px; display: flex; align-items: center; justify-content: center; gap: 2px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-score { font-variant-numeric: tabular-nums; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-score strong { color: var(--ag-ink); }\n.ai-game--liars-dice .ld-hint { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-bars { display: grid; grid-template-columns: 22px minmax(0, 1fr) 42px; gap: 4px 8px; align-items: center; }\n.ai-game--liars-dice .ld-bars.ld-named { grid-template-columns: 112px minmax(0, 1fr) 42px; }\n.ai-game--liars-dice .ld-bars.ld-named > span:nth-child(3n + 1) { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-bars .ag-meter > span { transition: width 250ms ease; }\n.ai-game--liars-dice .ld-bars .ld-pct { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-win { color: var(--ag-good); }\n.ai-game--liars-dice .ld-loss { color: var(--ag-bad); }\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--liars-dice .ld-bars .ag-meter > span { transition: none; }\n}\n";
+function H(e) {
+	h(e, "liars-dice", ve);
+}
+// src/liars/page.ts
+var U = "liars-dice", ye = 600, W = le.games, G = [
+	"zero",
+	"one",
+	"two",
+	"three",
+	"four",
+	"five",
+	"six",
+	"seven",
+	"eight",
+	"nine",
+	"ten"
+], K = [
+	"",
+	"one",
+	"two",
+	"three",
+	"four",
+	"five",
+	"six",
+	"seven",
+	"eight",
+	"nine"
+], q = [
+	"",
+	"ones",
+	"twos",
+	"threes",
+	"fours",
+	"fives",
+	"sixes",
+	"sevens",
+	"eights",
+	"nines"
+], J = {
+	cfr_plus: "CFR+",
+	external: "MCCFR external",
+	outcome: "MCCFR outcome",
+	deep_cfr: "Deep CFR",
+	truthful: "Truthful",
+	probabilist: "Probabilist",
+	random: "Random"
+}, be = {
+	cfr_plus: 1,
+	external: 2,
+	outcome: 3,
+	deep_cfr: 4
+};
+function Y(e, t) {
+	let [n, r] = D(e, t);
+	return `${G[n] ?? n} ${n === 1 ? K[r] : q[r]}`;
+}
+function X(e) {
+	return `${Math.round(100 * e)}%`;
+}
+var xe = {
+	1: [[20, 20]],
+	2: [[12, 12], [28, 28]],
+	3: [
+		[11, 11],
+		[20, 20],
+		[29, 29]
+	],
+	4: [
+		[12, 12],
+		[28, 12],
+		[12, 28],
+		[28, 28]
+	],
+	5: [
+		[11, 11],
+		[29, 11],
+		[20, 20],
+		[11, 29],
+		[29, 29]
+	],
+	6: [
+		[12, 10],
+		[28, 10],
+		[12, 20],
+		[28, 20],
+		[12, 30],
+		[28, 30]
+	]
+};
+function Z(e, t = !1) {
+	let n = "http://www.w3.org/2000/svg", r = document.createElementNS(n, "svg");
+	r.setAttribute("viewBox", "0 0 40 40"), r.setAttribute("class", t ? "ld-die ld-die-small" : "ld-die"), r.setAttribute("aria-hidden", "true");
+	let i = document.createElementNS(n, "rect");
+	for (let [e, t] of Object.entries({
+		x: 1,
+		y: 1,
+		width: 38,
+		height: 38,
+		rx: 8
+	})) i.setAttribute(e, String(t));
+	i.setAttribute("fill", e === null ? "var(--ld-hidden)" : "var(--ld-die)"), r.append(i);
+	let a = e === null ? void 0 : xe[e];
+	if (a) for (let [e, t] of a) {
+		let i = document.createElementNS(n, "circle");
+		i.setAttribute("cx", String(e)), i.setAttribute("cy", String(t)), i.setAttribute("r", "3.8"), i.setAttribute("fill", "var(--ld-pip)"), r.append(i);
+	}
+	else {
+		let t = document.createElementNS(n, "text");
+		for (let [e, n] of Object.entries({
+			x: 20,
+			y: 27,
+			"text-anchor": "middle",
+			"font-size": 20,
+			"font-weight": 700
+		})) t.setAttribute(e, String(n));
+		t.setAttribute("fill", e === null ? "var(--ag-muted)" : "var(--ld-pip)"), t.textContent = e === null ? "?" : String(e), r.append(t);
+	}
+	return r;
+}
+function Q(e, t) {
+	let n = new Uint32Array(e);
+	return crypto.getRandomValues(n), Array.from(n, (e) => e % t + 1).sort((e, t) => e - t);
+}
+function Se(e) {
+	let t = Math.random(), n = 0;
+	for (let r = 0; r < e.length; r++) {
+		let i = e[r];
+		if (!(i <= 0) && (n = r, t -= i, t < 0)) return r;
+	}
+	return n;
+}
+function $(t, n = 1, r = !1) {
+	let i = e("div", { class: r ? "ld-bars ld-named" : "ld-bars" });
+	for (let r of t) {
+		let t = e("span");
+		t.style.width = `${Math.max(0, Math.min(1, r.value / n)) * 100}%`, i.append(e("span", {}, r.label), e("div", {
+			class: "ag-meter",
+			"aria-hidden": "true"
+		}, t), e("span", { class: "ld-pct" }, r.text));
+	}
+	return i;
+}
+var Ce = class {
+	constructor(r, i) {
+		o(this, "root", void 0), o(this, "frame", void 0), o(this, "loader", void 0), o(this, "strategies", /* @__PURE__ */ new Map()), o(this, "variant", "1v1"), o(this, "round", null), o(this, "roundsPlayed", 0), o(this, "humanSeat", 0), o(this, "score", {
+			you: 0,
+			bot: 0
+		}), o(this, "timer", 0), o(this, "loading", !1), o(this, "variantButtons", /* @__PURE__ */ new Map()), o(this, "scoreText", e("p", {
+			class: "ld-score",
+			"aria-live": "polite"
+		})), o(this, "botHand", e("div", { class: "ld-hand" })), o(this, "yourHand", e("div", { class: "ld-hand" })), o(this, "log", e("ol", {
+			class: "ld-log",
+			"aria-label": "Bids so far"
+		})), o(this, "status", e("p", {
+			class: "ag-status",
+			role: "status"
+		})), o(this, "grid", e("div", {
+			class: "ld-grid",
+			role: "group",
+			"aria-label": "Your bid"
+		})), o(this, "liarButton", t("Liar!", () => this.humanAct(E(this.game)), { class: "ag-button ag-primary" })), o(this, "dealButton", t("Deal", () => void this.deal(), {})), o(this, "beliefPanel", e("div", { class: "ag-panel-body" })), o(this, "oddsPanel", e("div", { class: "ag-panel-body" })), o(this, "learnedPanel", e("div", { class: "ag-panel-body" })), o(this, "onKey", (e) => {
+			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+			let t = e.target;
+			if (t instanceof Element && t.closest("input, textarea, select")) return;
+			let n = this.root.ownerDocument.activeElement;
+			if (!(n !== null && this.root.contains(n)) && !ae(this.root)) return;
+			let r = e.key.toLowerCase();
+			r === "l" && this.humanToAct && this.round.history.length ? (e.preventDefault(), this.humanAct(E(this.game))) : r === "n" && (this.round === null || this.over) && (e.preventDefault(), this.deal());
+		}), this.root = r, this.loader = new s(i), this.frame = oe(r, U);
+		let a = e("div", {
+			class: "ag-row",
+			role: "group",
+			"aria-label": "Game"
+		});
+		for (let [e, n] of Object.entries(W)) {
+			let r = t(n.label, () => this.setVariant(e), { "aria-pressed": "false" });
+			this.variantButtons.set(e, r), a.append(r);
+		}
+		this.frame.top.append(a, this.scoreText);
+		let c = e("div", { class: "ld-table" }, this.botHand, this.log, this.yourHand);
+		this.frame.stage.append(c, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false: whoever was wrong loses the round. Keys: L calls liar, N deals.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
+	}
+	destroy() {
+		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, U);
+	}
+	get game() {
+		return ue(W, this.variant);
+	}
+	get results() {
+		return W[this.variant];
+	}
+	get botSeat() {
+		return 1 - this.humanSeat;
+	}
+	setVariant(e) {
+		clearTimeout(this.timer), this.variant = e, this.round = null, this.score = {
+			you: 0,
+			bot: 0
+		}, this.roundsPlayed = 0;
+		for (let [t, n] of this.variantButtons) n.setAttribute("aria-pressed", String(t === e));
+		this.renderLearned(), this.render(), this.describeDownload();
+	}
+	async describeDownload() {
+		let e = this.variant;
+		if (!this.strategies.has(e)) try {
+			let t = await this.loader.entry(e);
+			this.variant === e && !this.strategies.has(e) && (this.dealButton.textContent = `Deal (loads the bot, ${c(t.bytes)})`);
+		} catch {}
+	}
+	async strategy() {
+		let e = this.variant, t = this.strategies.get(e);
+		if (t) return t;
+		let n = this.game;
+		this.loading = !0, this.render();
+		try {
+			let t = await this.loader.entry(e), r = await this.loader.load(e, (e) => t.settings ? new ge(n, e, t.settings.hidden, t.settings.hiddenLayers) : new R(n, e), (e, t) => this.setStatus(`Loading the bot: ${c(e)} of ${c(t)}`, !1));
+			return this.strategies.set(e, r), r;
+		} catch (e) {
+			return this.setStatus(e instanceof Error ? e.message : "The bot could not be loaded.", !0), null;
+		} finally {
+			this.loading = !1;
+		}
+	}
+	async deal() {
+		if (this.loading || this.round && !this.over) return;
+		let e = this.variant;
+		if (!await this.strategy() || e !== this.variant) return;
+		let t = this.game;
+		this.humanSeat = this.roundsPlayed % 2, this.round = {
+			hands: [Q(t.dice[0], t.faces), Q(t.dice[1], t.faces)],
+			history: [],
+			botOdds: /* @__PURE__ */ new Map()
+		}, this.setStatus("", !1), this.render(), this.scheduleBot();
+	}
+	get over() {
+		return this.round !== null && O(this.game, this.round.history);
+	}
+	get humanToAct() {
+		return this.round !== null && !this.over && k(this.round.history) === this.humanSeat;
+	}
+	humanAct(e) {
+		let t = this.round;
+		t && this.humanToAct && A(this.game, t.history).includes(e) && (t.history.push(e), this.afterMove());
+	}
+	scheduleBot() {
+		let e = this.round;
+		e && !this.over && k(e.history) === this.botSeat && (clearTimeout(this.timer), this.timer = window.setTimeout(() => {
+			let t = this.strategies.get(this.variant);
+			if (!t || this.round !== e) return;
+			let n = t.probabilities(e.hands[this.botSeat], e.history), r = Se(n);
+			e.botOdds.set(e.history.length, n[r]), e.history.push(r), this.afterMove();
+		}, ye));
+	}
+	afterMove() {
+		let e = this.round;
+		if (this.over) {
+			let t = fe(this.game, e.history, e.hands), n = (this.humanSeat === 0 ? t : -t) > 0;
+			n ? this.score.you += 1 : this.score.bot += 1, this.roundsPlayed += 1, this.setStatus(this.outcome(n), !1), this.frame.live.textContent = this.status.textContent;
+		} else {
+			let t = e.history[e.history.length - 1], n = k(e.history) === this.humanSeat ? "The bot" : "You";
+			this.frame.live.textContent = `${n} bid ${Y(this.game, t)}.`;
+		}
+		this.render(), this.scheduleBot();
+	}
+	outcome(e) {
+		let t = this.round, n = this.game, r = t.history[t.history.length - 2], [i, a] = D(n, r), o = j(n, t.hands[0], a) + j(n, t.hands[1], a), s = k(t.history.slice(0, -1)) === this.humanSeat ? "You" : "The bot", c = `${G[o] ?? o} ${o === 1 ? K[a] : q[a]}`, l = o >= i ? "so the bid was true" : "so the bid was false";
+		return `${s} called liar on ${Y(n, r)}. The table shows ${c}, ${l}. ${e ? "You win the round." : "The bot wins the round."}`;
+	}
+	setStatus(e, t) {
+		this.status.textContent = e, this.status.classList.toggle("ag-error", t);
+	}
+	render() {
+		let t = this.game, n = this.round;
+		this.scoreText.replaceChildren("You ", e("strong", {}, String(this.score.you)), " : ", e("strong", {}, String(this.score.bot)), " Bot");
+		let r = n !== null && this.over, i = n ? n.hands[this.botSeat] : Array(t.dice[this.botSeat]).fill(0), a = n ? n.hands[this.humanSeat] : Array(t.dice[this.humanSeat]).fill(0);
+		this.botHand.replaceChildren(e("span", { class: "ld-who" }, "Bot"), ...i.map((e) => Z(r ? e : null)), e("span", { class: "ag-sr-only" }, r ? `The bot held ${i.join(", ")}.` : `The bot holds ${i.length} hidden dice.`)), this.yourHand.replaceChildren(e("span", { class: "ld-who" }, "You"), ...a.map((e) => Z(n ? e : null)), e("span", { class: "ag-sr-only" }, n ? `You hold ${a.join(", ")}.` : "No dice dealt yet.")), this.renderLog(), this.renderGrid(), this.liarButton.disabled = !this.humanToAct || n.history.length === 0;
+		let o = !this.loading && (n === null || this.over);
+		if (this.dealButton.disabled = !o, this.strategies.has(this.variant) && (this.dealButton.textContent = n === null ? "Deal" : "Next round"), this.dealButton.classList.toggle("ag-primary", o), n && !this.over) {
+			let e = this.humanSeat === 0 ? "You open." : "The bot opens.";
+			this.setStatus(this.humanToAct ? `${n.history.length ? "" : `${e} `}Your turn: raise the bid or call liar.` : "The bot is thinking...", !1);
+		} else n || this.loading || this.status.classList.contains("ag-error") || this.setStatus("", !1);
+		this.renderBelief(), this.renderOdds();
+	}
+	renderLog() {
+		let t = this.round, n = this.game;
+		if (!t || t.history.length === 0) {
+			this.log.replaceChildren(e("li", { class: "ld-odds" }, t ? "No bids yet." : "Press Deal to roll the dice."));
+			return;
+		}
+		let r = this.over;
+		this.log.replaceChildren(...t.history.map((i, a) => {
+			let o = e("li", {}, e("span", { class: "ld-by" }, a % 2 === this.humanSeat ? "You" : "Bot"));
+			if (i === E(n)) o.append(e("span", { class: "ld-liar" }, "Liar!"));
+			else {
+				let [t, r] = D(n, i);
+				o.append(e("span", {}, `${t} × `), Z(r, !0), e("span", { class: "ag-sr-only" }, Y(n, i)));
+			}
+			let s = t.botOdds.get(a);
+			return r && s !== void 0 && o.append(e("span", {
+				class: "ld-odds",
+				title: "How often the bot makes this move with the dice it held"
+			}, `(chose this ${X(s)} of the time)`)), o;
+		}));
+	}
+	renderGrid() {
+		let e = this.game, n = this.round, r = new Set(n && this.humanToAct ? A(e, n.history) : []), i = T(e) / C(e);
+		this.grid.style.gridTemplateColumns = `repeat(${i}, minmax(0, 1fr))`;
+		let a = [];
+		for (let n = 0; n < T(e); n++) {
+			let [i, o] = D(e, n), s = t(`${i}×`, () => this.humanAct(n), { "aria-label": `Bid ${Y(e, n)}` });
+			s.append(Z(o, !0)), s.disabled = !r.has(n), a.push(s);
+		}
+		this.grid.replaceChildren(...a);
+	}
+	renderBelief() {
+		let t = this.round, n = this.strategies.get(this.variant), r = this.game;
+		if (!t || !n || !t.history.some((e, t) => t % 2 === this.humanSeat)) {
+			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would. Every bid you make is likelier from some dice than others, so it updates its guess at your dice after each one."));
+			return;
+		}
+		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = _e(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `Chance you hold at least one of each face${r.onesWild ? " (ones count for every face)" : ""}, from your bids so far:` : "You made a bid the bot itself never makes, so your bids tell it nothing. It falls back to the plain dice odds:"), $(o.map((e, t) => ({
+			label: Z(t + 1, !0),
+			value: e,
+			text: X(e)
+		})))];
+		if (this.over) {
+			let i = [...t.history.keys()].filter((e) => e % 2 === this.humanSeat && t.history[e] !== E(r)).pop();
+			if (i !== void 0) {
+				let a = t.history[i], o = B(r, n, this.humanSeat, t.history.slice(0, i + 1)), c = V(r, a, t.hands[this.botSeat], this.humanSeat, o);
+				s.push(e("p", {}, `Holding ${t.hands[this.botSeat].join(" and ")}, the bot put the chance that your bid of ${Y(r, a)} was a bluff at `, e("strong", {}, X(1 - c)), "."));
+			}
+		}
+		this.beliefPanel.replaceChildren(...s);
+	}
+	renderOdds() {
+		let t = this.round, n = this.strategies.get(this.variant), r = this.game, i = t ? [...t.history.keys()].filter((e) => e % 2 === this.botSeat && t.history[e] !== E(r)) : [];
+		if (!t || !n || i.length === 0) {
+			this.oddsPanel.replaceChildren(e("p", { class: "ag-muted" }, "When the bot bids, this shows the chance its bid is true: from your dice and the odds alone, and once its way of bidding is taken into account."));
+			return;
+		}
+		let a = t.history[i[i.length - 1]], o = t.hands[this.humanSeat], s = Float64Array.from(M(r, this.botSeat), (e) => P(r, e)), c = B(r, n, this.botSeat, t.history), l = V(r, a, o, this.botSeat, s), u = V(r, a, o, this.botSeat, c);
+		this.oddsPanel.replaceChildren(e("p", {}, `The bot's last bid: ${Y(r, a)}. Chance it is true:`), $([{
+			label: "Dice",
+			value: l,
+			text: X(l)
+		}, {
+			label: "Read",
+			value: u,
+			text: X(u)
+		}], 1, !0), e("p", { class: "ld-hint" }, "Dice: from your dice and the odds of the roll alone. Read: also weighing how likely the bot was to bid this way with each hand it could hold."));
+	}
+	renderLearned() {
+		let t = this.results, n = [], r = t.exploitability, i = t.kind === "table" ? "the CFR+ solution, stored at one byte per probability" : "a Deep CFR policy network, stored as 16-bit weights";
+		if (r !== null) {
+			let t = r < 1e-4 ? "less than 0.0001" : r.toFixed(3);
+			n.push(e("p", {}, `This bot plays ${i}. A perfect counter-strategy would gain ${t} points per round against it, on top of the game's value.`));
+		} else n.push(e("p", {}, `This bot plays ${i}. The game is too big to measure exactly how far it is from perfect play, so it is judged by its results against fixed opponents.`));
+		if (t.value !== void 0) {
+			let r = t.value < 0 ? "loses" : "wins";
+			n.push(e("p", { class: "ag-muted" }, `With perfect play on both sides, the player who opens ${r} ${Math.abs(t.value).toFixed(3)} points per round.`));
+		}
+		if (t.curves) {
+			let r = Object.entries(t.curves).map(([e, t]) => ({
+				name: J[e] ?? e,
+				colour: be[e] ?? 1,
+				points: t
+			}));
+			n.push(e("p", { class: "ld-hint" }, "Exploitability (how far each solver was from perfect play, in points per round) as its budget grew. Lower is better; both scales are logarithmic."), ce(r, "states touched", "exploitability"));
+		}
+		if (t.ladder) {
+			let r = Math.max(...t.ladder.map((e) => Number(e[1]) - 1e3));
+			n.push(e("p", { class: "ld-hint" }, "Elo ladder from head-to-head matches, with the random bot fixed at 1000:"), $(t.ladder.map(([e, t]) => ({
+				label: J[String(e)] ?? String(e),
+				value: Number(t) - 1e3,
+				text: String(Math.round(Number(t)))
+			})), r, !0));
+		}
+		t.matches && !t.ladder && n.push(e("p", { class: "ld-hint" }, "Share of rounds the network wins against each fixed bot:"), $(t.matches.map(([e, t]) => ({
+			label: J[String(e)] ?? String(e),
+			value: Number(t),
+			text: X(Number(t))
+		})), 1, !0)), this.learnedPanel.replaceChildren(...n);
+	}
+};
+function we(e, t, n) {
+	H(e.ownerDocument);
+	let r = new Ce(e, t.modelBase ?? n);
+	return { destroy: () => r.destroy() };
+}
+// src/games/liars-dice.ts
+var Te = new URL(
+	/* @vite-ignore */
+	"./models/",
+	import.meta.url
+), Ee = ne(U, (e, t) => we(e, t, Te));
+export { Ee as mount };

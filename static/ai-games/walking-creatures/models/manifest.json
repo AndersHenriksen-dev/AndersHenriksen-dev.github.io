@@ -1,0 +1,10 @@
+{
+ "models": [
+  {
+   "name": "walkers",
+   "file": "walkers.json",
+   "bytes": 73887,
+   "commit": "bd276af"
+  }
+ ]
+}

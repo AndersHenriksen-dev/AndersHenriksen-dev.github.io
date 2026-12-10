@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "name": "1v1",
+      "file": "1v1-table.bin",
+      "bytes": 49140,
+      "commit": "9d4017a"
+    },
+    {
+      "name": "2v1",
+      "file": "2v1-network.bin",
+      "bytes": 51238,
+      "commit": "f7755e5",
+      "settings": {
+        "hidden": 128,
+        "hiddenLayers": 2
+      }
+    },
+    {
+      "name": "2v2",
+      "file": "2v2-network.bin",
+      "bytes": 55858,
+      "commit": "470f519",
+      "settings": {
+        "hidden": 128,
+        "hiddenLayers": 2
+      }
+    }
+  ]
+}

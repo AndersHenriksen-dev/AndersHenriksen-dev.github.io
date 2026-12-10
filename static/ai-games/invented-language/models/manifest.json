@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "name": "receiver",
+      "file": "receiver.bin",
+      "bytes": 287488,
+      "commit": "c3bb493",
+      "settings": {
+        "vocab": 10,
+        "embedding": 32,
+        "hidden": 128,
+        "candidate_dim": 64,
+        "inputs": 16
+      }
+    },
+    {
+      "name": "language",
+      "file": "language.json",
+      "bytes": 66960,
+      "commit": "c3bb493"
+    }
+  ]
+}
