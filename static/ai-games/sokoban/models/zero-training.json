@@ -1703,6 +1703,1302 @@
      "moves": "ruurUdddllllLulDrrrrruL"
     }
    ]
+  },
+  {
+   "round": 25,
+   "solved": {
+    "large": 0.8866666666666667,
+    "medium": 0.92,
+    "small": 0.9466666666666667
+   },
+   "mean_pushes": {
+    "large": 16.93233082706767,
+    "medium": 14.492753623188406,
+    "small": 10.577464788732394
+   },
+   "positions": 31168,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.5058399595198084,
+     "value_loss": 0.4456169219290624
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.495173170918324,
+     "value_loss": 0.3461165750612978
+    }
+   ],
+   "seconds": 145.0309999999954,
+   "replays": [
+    {
+     "round": 25,
+     "tier": "large",
+     "xsb": "        ####\n     ####  #\n######    *#\n# .$.  **#*#\n##  $  # # #\n#          #\n#      #.# #\n# ## #     #\n# ##*# # # #\n# #### #$# #\n#      #@# #\n############",
+     "solved": true,
+     "moves": "UUUlluuuullLddrU"
+    },
+    {
+     "round": 25,
+     "tier": "large",
+     "xsb": "        ####\n ###   ##  #\n## #####  .#\n#  .  .    #\n# $#   $  .#\n#  ### #   #\n#    *$$   #\n#.   $@#.  #\n# .#####$$ #\n#          #\n############",
+     "solved": true,
+     "moves": "ULrRlUUdddLLLulldddrrrrrrrrruuuuuulllLLdrdddllluRlluluurDlddrDlddrrrrrrrrruullUlldllullluurDlddrrrrruuuulLrrrrdLrrddllluUddrrUdlldllllluurDrdLrrrrurrdrrddlUUUllluurRRlddrruUUdddlUluRdddddlU"
+    },
+    {
+     "round": 25,
+     "tier": "medium",
+     "xsb": "         ###\n         # #\n ###     # #\n # #   ### #\n #.#####   #\n #        .#\n##$ ##.$*  #\n#  *##  @  #\n# $ ##     #\n#    *     #\n#          #\n############",
+     "solved": true,
+     "moves": "dddlllluluUdddrrruuurrULddddllluluuUddddrrruuuruuRllDurrurDDlddddlllluluulUURddlldRddrrrruuUdddllulUluuurRRRRdddrrUluluRRlddrruL"
+    },
+    {
+     "round": 25,
+     "tier": "medium",
+     "xsb": "         ###\n         #@#\n         #$#\n########## #\n#  *       #\n# ## ####  #\n#.   #    .#\n# * $    $ #\n#     .  #*#\n#  ####  # #\n#          #\n############",
+     "solved": true,
+     "moves": "DDDlddldlllLrrurrrrdLLuruurDlddlLulDldllUruLL"
+    },
+    {
+     "round": 25,
+     "tier": "small",
+     "xsb": "       ###\n       # #\n       # #\n######## #\n#    #   #\n# # .  $ #\n# $    *@#\n#      $ #\n##  ..   #\n #########",
+     "solved": true,
+     "moves": "ddllullllluRddrrrrrruuLrddllulllluRurrrDuurDrdLLullDurrdLddrrUdlluurDrdLLuuullddRluurrdDlU"
+    },
+    {
+     "round": 25,
+     "tier": "small",
+     "xsb": "       ###\n   ##### #\n####     #\n#@### ## #\n#$### # *#\n# ### #  #\n#      * #\n#.#  *   #\n#        #\n##########",
+     "solved": true,
+     "moves": "DDD"
+    }
+   ]
+  },
+  {
+   "round": 26,
+   "solved": {
+    "large": 0.88,
+    "medium": 0.8333333333333334,
+    "small": 0.9533333333333334
+   },
+   "mean_pushes": {
+    "large": 15.530303030303031,
+    "medium": 12.848,
+    "small": 10.265734265734265
+   },
+   "positions": 30981,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.5111034170525972,
+     "value_loss": 0.5414612481340033
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.4925651306011638,
+     "value_loss": 0.3784365605135433
+    }
+   ],
+   "seconds": 128.45300000000134,
+   "replays": [
+    {
+     "round": 26,
+     "tier": "large",
+     "xsb": "         ###\n         # #\n ######### #\n #    ##.$ #\n # ##. . # #\n # ##  $ # #\n #   $   # #\n # $  . $. #\n##       $@#\n#. .$ $  # #\n## .       #\n ###########",
+     "solved": true,
+     "moves": "ulLulldllulDrdrrrrurrdLrddlluUruruuuuLrdddddlllluurUdlddrURdllldLurrrdLuurUruuLLddrUllDldRdldLLdrrrruLulDrdLuuulD"
+    },
+    {
+     "round": 26,
+     "tier": "large",
+     "xsb": "       ###\n    #### #\n    #    ###\n #### .    #\n #.##    # #\n## *   $.$ #\n#    $@ ## #\n# *# #  ## #\n#  $ #  ## #\n# .     ## #\n# .  $  $. #\n############",
+     "solved": true,
+     "moves": "ddddrRluuuulullLrrurrrdLulldldllUrrrurrddlLrdddlluuUrrUlLrrUrurrrddLruulldlddddddlLullluRdrrdLurruuulldDuurrdddlLLrdL"
+    },
+    {
+     "round": 26,
+     "tier": "medium",
+     "xsb": "         ###\n         # #\n ######### #\n #  * ##   #\n # ##    # #\n # ##    # #\n #       #*#\n # $# $   .#\n #   .   # #\n # .#  # #$#\n #   .   $@#\n ###########",
+     "solved": true,
+     "moves": "UUddLLuuuulllllDDrrrrrddLruuulLulDrdrrddlL"
+    },
+    {
+     "round": 26,
+     "tier": "medium",
+     "xsb": "         ###\n     ##### #\n     # @## #\n###  ##$## #\n# ##### ## #\n#        . #\n# ####  .$ #\n# ####     #\n#  #     $.#\n#*$        #\n# .    . $ #\n############",
+     "solved": true,
+     "moves": "DDDldRulllllldddrDrrurrurrrUdldRdrdLL"
+    },
+    {
+     "round": 26,
+     "tier": "small",
+     "xsb": "       ###\n       # #\n   ### # #\n   #@### #\n####$*   #\n#        #\n#   . #  #\n#        #\n#  $.  $.#\n##########",
+     "solved": true,
+     "moves": "DDlddldRurrdrR"
+    },
+    {
+     "round": 26,
+     "tier": "small",
+     "xsb": "      ###\n      #@#\n  #####$#\n###     ##\n#.    .  #\n###  $#  #\n##   .   #\n#  $ ##$##\n#.       #\n##########",
+     "solved": true,
+     "moves": "DDldllddrrruruLddllldLuuurrDldllDrdLuuruuurrrrdddlLullddrUruLdddrrrUdllluuuuurrrddrdLLrddllluulUruLL"
+    }
+   ]
+  },
+  {
+   "round": 27,
+   "solved": {
+    "large": 0.8533333333333334,
+    "medium": 0.94,
+    "small": 0.9666666666666667
+   },
+   "mean_pushes": {
+    "large": 14.6328125,
+    "medium": 13.02836879432624,
+    "small": 9.772413793103448
+   },
+   "positions": 29529,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.4691346256897366,
+     "value_loss": 0.42831863051858443
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.4605880903786626,
+     "value_loss": 0.3482582561414817
+    }
+   ],
+   "seconds": 107.90600000000268,
+   "replays": [
+    {
+     "round": 27,
+     "tier": "large",
+     "xsb": "         ###\n         # #\n### ######*#\n#@# #    .*#\n#$### *.$$ #\n# ## # #   #\n# ## # #   #\n#  #  ##   #\n#.   *     #\n#  *       #\n#          #\n############",
+     "solved": true,
+     "moves": "DDDDrdrrdrrurruuurUL"
+    },
+    {
+     "round": 27,
+     "tier": "large",
+     "xsb": "       #####\n      ##   #\n####### $$ #\n#          #\n# #.##.$$# #\n# # ###  . #\n# #  *@. # #\n# # #  $   #\n# # # #  $ #\n#     # #$.#\n# #####. . #\n###   ######",
+     "solved": true,
+     "moves": "rurUdrruuuulDrdddlldlldlddlluuuuuurrrruRDDLuururrddLruulldDlddRluurDDDuuurrdddddddllluurRuruuuulldddDrdDuurDullulldRuuuurrrdddddlLruruuuulldddldDDurruLdlUruuuurruLulDDDDuurrddddlllluLdrrrrruuuullddDuuurrdddddlllululLrdrrdrruLLLrruuuulllllllddddddrrrruUddlluuUU"
+    },
+    {
+     "round": 27,
+     "tier": "medium",
+     "xsb": "         ###\n         #*#\n########## #\n# .  $@$.  #\n# ## ##### #\n#  # #####*#\n#      ### #\n#          #\n# # $#####*#\n#   .      #\n#          #\n############",
+     "solved": true,
+     "moves": "RlLLddddDuuuuuL"
+    },
+    {
+     "round": 27,
+     "tier": "medium",
+     "xsb": "         ###\n         #@#\n##########$#\n#        # #\n# #  ##  # #\n#  *  .$ # #\n# # .#     #\n### $# # #.#\n## # # # # #\n# *# # # # #\n#        * #\n############",
+     "solved": true,
+     "moves": "DDDDDllddddlllluuUdddrruuuurruL"
+    },
+    {
+     "round": 27,
+     "tier": "small",
+     "xsb": "       ###\n###### #.#\n# .$@### #\n# ## .   #\n#  . #   #\n# $      #\n## ####  #\n #$####$ #\n #       #\n #########",
+     "solved": true,
+     "moves": "dddrrrdrddllllllUdrrrrrruuullllullldRurrdrrrdrddlUruullllLrrrrrddlUUUdlllullldRurruuLrdddrrrdddllllluUUluRdRldddrrrrruuuuruLddllLrruruLddrdddllllluuuRRRRurrddlUUluRdrUU"
+    },
+    {
+     "round": 27,
+     "tier": "small",
+     "xsb": "       ###\n######## #\n#      # #\n##    *  #\n # ##  # #\n## ##  # #\n#* ##  # #\n# ###  # #\n#.$@*    #\n##########",
+     "solved": true,
+     "moves": "L"
+    }
+   ]
+  },
+  {
+   "round": 28,
+   "solved": {
+    "large": 0.8733333333333333,
+    "medium": 0.8666666666666667,
+    "small": 0.9533333333333334
+   },
+   "mean_pushes": {
+    "large": 16.022900763358777,
+    "medium": 14.76923076923077,
+    "small": 10.853146853146853
+   },
+   "positions": 29813,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.455591938434503,
+     "value_loss": 0.5509471213206266
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.4376981564057179,
+     "value_loss": 0.37000145769526815
+    }
+   ],
+   "seconds": 127.0940000000046,
+   "replays": [
+    {
+     "round": 28,
+     "tier": "large",
+     "xsb": "      ######\n      #    #\n      # # .#\n    ### #  #\n    #   . $#\n##### #    #\n# .    $ * #\n#  $  $.   #\n##   .@$ $##\n##  $     ##\n#    ##  ..#\n############",
+     "solved": true,
+     "moves": "lllUdrrdrrruurDldlluluulLddrrrRurrdDuuruuUlllllddrRdrUUrurUddddllldllllddrUluRuurrrdrDuullldRddrdrRlluRurD"
+    },
+    {
+     "round": 28,
+     "tier": "large",
+     "xsb": "      ######\n###   #.  .#\n# ##### ## #\n#@$      # #\n# #####  #$#\n# ####    .#\n#   $ * $$ #\n# ####    .#\n# #### $ # #\n#  ##  $ ..#\n#   .      #\n############",
+     "solved": true,
+     "moves": "dddddddrrrrurRluuruurrDulldRdRllldddlllluluuurrRlllddddrrrruruuruurrrUdllddllddrRRluuuurruUUdddllddlDldRRuurUluRddldddlllllluluuuuuuRRRRRllllldddddddrrrruruuruuuUUdddlDDuuruulllllldddrrrRlllluuurrrrrrddddlDDrdLL"
+    },
+    {
+     "round": 28,
+     "tier": "medium",
+     "xsb": "         ###\n###   #### #\n# ##### ## #\n#       ## #\n# #####*## #\n# ####     #\n#  .$@$.   #\n# #### *   #\n# ####   #*#\n#  ##      #\n#      *   #\n############",
+     "solved": true,
+     "moves": "RlL"
+    },
+    {
+     "round": 28,
+     "tier": "medium",
+     "xsb": "        ###\n#########.##\n#          #\n# $  $ .   #\n##### ###$ #\n    #      #\n##### $  $@#\n#  .    $. #\n##### ##.  #\n    # ##   #\n    #    . #\n    ########",
+     "solved": true,
+     "moves": "ulUdlllDurrrDDulldLLuurrrruruulllllldRddddLruurrrruUUlllldRurrdrddddDuuuuuulllllllldRRRurrdRullldRurrdRullldRurrrDDDDlDurrddlD"
+    },
+    {
+     "round": 28,
+     "tier": "small",
+     "xsb": "       ###\n  ###### #\n###      #\n#@$  .   #\n# # $    #\n###  ##  #\n## ** #  #\n#  .     #\n##########",
+     "solved": true,
+     "moves": "RRddDuuuurrddLruulldDDuuR"
+    },
+    {
+     "round": 28,
+     "tier": "small",
+     "xsb": "      ###\n ######@##\n##    $* #\n#  ####.##\n#  #### #\n#     # ##\n#  #.    #\n#  .$ $  #\n#  ###   #\n#### #####",
+     "solved": true,
+     "moves": "DLLrrDullLrrrdDDDrddllUdrruulLLdLruullluuuRRRRlllldddrrrddrdrUUUU"
+    }
+   ]
+  },
+  {
+   "round": 29,
+   "solved": {
+    "large": 0.9066666666666666,
+    "medium": 0.8933333333333333,
+    "small": 0.94
+   },
+   "mean_pushes": {
+    "large": 13.301470588235293,
+    "medium": 14.32089552238806,
+    "small": 10.957446808510639
+   },
+   "positions": 29559,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.4318695530809205,
+     "value_loss": 0.6103025307429248
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.4095958666554813,
+     "value_loss": 0.4238816923622427
+    }
+   ],
+   "seconds": 111.42199999999866,
+   "replays": [
+    {
+     "round": 29,
+     "tier": "large",
+     "xsb": "       ####\n       #  ##\n########   #\n# **       #\n#.######*# #\n#$#######  #\n#@$.     * #\n#$     ## ##\n#. #       #\n#*     ##  #\n#          #\n############",
+     "solved": true,
+     "moves": "RlUdD"
+    },
+    {
+     "round": 29,
+     "tier": "large",
+     "xsb": "      ######\n      #    #\n      #.$ .#\n ###### $ .#\n #    $.   #\n #      $  #\n # ###  .* #\n##         #\n#        $ #\n# ## ##$## #\n# *  ##@##.#\n############",
+     "solved": true,
+     "moves": "UUluuuruuuRldddlluRddddrrRurDuuuuuuulldRddlUdrdrdddDuulluUdlldRuurUruuullddRluurrdLdRddldlddrU"
+    },
+    {
+     "round": 29,
+     "tier": "medium",
+     "xsb": "         ###\n         #@#\n ####    #$#\n #  ###### #\n #         #\n #  # #*# .#\n #  #    $ #\n #  #    . #\n #$        #\n #. #  *## #\n #        *#\n ###########",
+     "solved": true,
+     "moves": "DDDldDlddlllllulD"
+    },
+    {
+     "round": 29,
+     "tier": "medium",
+     "xsb": "       #####\n######## # #\n#        # #\n# ######## #\n# #######  #\n#     .  . #\n#  * * ##$##\n#  #   . $ #\n#      ##$ #\n#     .  $@#\n############",
+     "solved": true,
+     "moves": "LruuLLLrrrddlLLrrruulllLuulldRlddrUrrrrUdlllUdrrrrddlUruLL"
+    },
+    {
+     "round": 29,
+     "tier": "small",
+     "xsb": "       ###\n ###   # #\n## #   # #\n#  #  ## #\n# $####  #\n#   # #$ #\n#@$    $ #\n#.     . #\n#   . .  #\n##########",
+     "solved": true,
+     "moves": "drrrrrrruLdllullLulDuuurDlddrdrrrrruruulDDrddllululllluurDldRurDldRurDurRddrruLruulDlD"
+    },
+    {
+     "round": 29,
+     "tier": "small",
+     "xsb": "      ###\n     ## #\n #####  ##\n #   # @ #\n # #$# $ #\n## # .   #\n#  # ##. #\n# #.*  $ #\n#        #\n##########",
+     "solved": true,
+     "moves": "rdLddrddllllllluuruuurrDulldddlddrrrruLdrrrruuuuullDrddrddllllllluuruuurrdDDuuulldddlddrrrrrrruuulLrdrddlU"
+    }
+   ]
+  },
+  {
+   "round": 30,
+   "solved": {
+    "large": 0.8933333333333333,
+    "medium": 0.9266666666666666,
+    "small": 0.9133333333333333
+   },
+   "mean_pushes": {
+    "large": 17.276119402985074,
+    "medium": 14.388489208633093,
+    "small": 10.313868613138686
+   },
+   "positions": 29586,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.4043668950426167,
+     "value_loss": 0.5148243618936374
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.3886105335991958,
+     "value_loss": 0.38006663476598673
+    }
+   ],
+   "seconds": 122.84300000000076,
+   "replays": [
+    {
+     "round": 30,
+     "tier": "large",
+     "xsb": "       #####\n   #####@* #\n####   #$# #\n#      .   #\n###$ #$$   #\n ## $#   $ #\n #  . .    #\n #    ..##.#\n## # # $   #\n#    .     #\n############",
+     "solved": true,
+     "moves": "DDllDurrrdDuullDlDuulllDDurDlDldRuuuurrrdrDrruLdlUdrdRurDuullllullddlddRRlluuuurrrddrDuulullddlddrddrrrruLUUruulldRddddllluurRDrdLuullluuuurrrdrrrdLulDlDurrdL"
+    },
+    {
+     "round": 30,
+     "tier": "large",
+     "xsb": "      ######\n      #    #\n#######    #\n#..$@     ##\n#  $$  .  ##\n## .       #\n ##. #$$# ##\n### $.     #\n# #$ #### ##\n#.  .  $  #\n#    ######\n######",
+     "solved": true,
+     "moves": "rddldldDuuurrrrrrddddlLrruuuullllldlddrUrrrrrddllLrrruuuuuulllllLLddrdddrdLuurrrrrrddlllLrrrruullllldldLruurrrrUdlllluurrrDrUddLuulllUdrruulLrrdLulDrdDlddrUUUruulDlDurrdL"
+    },
+    {
+     "round": 30,
+     "tier": "medium",
+     "xsb": "       #####\n  ###  #   #\n  # #  #  $#\n  # #  #  .#\n  # #### #*#\n### # ## # #\n#  *      .#\n##   .## # #\n#    $   # #\n#   # #  #$#\n#      . $@#\n############",
+     "solved": true,
+     "moves": "UdLLuuuuuuuuurrDldldddllldldlddrruUrrdrdrruUU"
+    },
+    {
+     "round": 30,
+     "tier": "medium",
+     "xsb": "      ######\n      #    #\n      #    #\n###   #### #\n# ######## #\n#          #\n# $  $@### #\n# $###$### #\n#  .  .  $ #\n# *  .  ## #\n#  .  .    #\n############",
+     "solved": true,
+     "moves": "ulllllddddRuluuurrrrrdLullllddddrRdrrrrrrruuLruuullllllldRurrdDDuuulldRurDDuurrrrdddlLrrddllluLdrrrruuuuullllddDDrdrrruullLrrruuullllllllldRDuurrdLulDlddRluurDDlddrrrrULdllluuuurrrrrdDuullllddlddrrruuRddlllluuuuurrrrrrrrrdddllldLrurrruuulllldllllddRDuRlluuurrrrrrrrdddllldlULLrrrrrruuulllldD"
+    },
+    {
+     "round": 30,
+     "tier": "small",
+     "xsb": "       ###\n       # #\n       # #\n######## #\n#   .    #\n# $      #\n# $## .# #\n# $   $  #\n#    .@. #\n##########",
+     "solved": true,
+     "moves": "ruLuuullllldRldddrrurRdlllluRRRllluurRurrddDlllUluurrdRRddllluUluRRdrrurDlddRlldRRuluurrrddLLrruullldD"
+    },
+    {
+     "round": 30,
+     "tier": "small",
+     "xsb": "       ###\n       # #\n     ### #\n###### # #\n# ##   #.#\n# #      #\n#  .   *$#\n# $  $  @#\n#       .#\n##########",
+     "solved": true,
+     "moves": "dllllllUdrrrUruurrDullddllllluRdrruurrrrdDlllluRdrrUdlluurRdrUllldR"
+    }
+   ]
+  },
+  {
+   "round": 31,
+   "solved": {
+    "crowded": 0.8066666666666666,
+    "large": 0.9066666666666666,
+    "medium": 0.8666666666666667,
+    "small": 0.9466666666666667
+   },
+   "mean_pushes": {
+    "crowded": 21.50413223140496,
+    "large": 14.507352941176471,
+    "medium": 15.53076923076923,
+    "small": 9.82394366197183
+   },
+   "positions": 56792,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.732755799014289,
+     "value_loss": 0.522433192880304
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.7188442596444138,
+     "value_loss": 0.3802754515194678
+    }
+   ],
+   "seconds": 559.25,
+   "replays": [
+    {
+     "round": 31,
+     "tier": "crowded",
+     "xsb": "          ####\n          #@.#\n###########$$#\n# *       #  #\n# #####   #  #\n#         #  #\n# # ### # # $#\n# # ##    .$ #\n#       *   .#\n# .$     .$  #\n# ##         #\n# #  #  ####.#\n# . $   #  #*#\n#########  ###",
+     "solved": true,
+     "moves": "DDrUdlDDrDDLdddllllddllLLuruuLrrrrrrurrurDuuulDrddDDuuuulDrdddllluurRdL"
+    },
+    {
+     "round": 31,
+     "tier": "crowded",
+     "xsb": "        ###\n        # #\n   #### # #\n   #  ### ####\n   #         #\n####* ##   # #\n#  *  ## * #.#\n# ##       . #\n#   $    .$$ #\n#   .    . $ #\n#        #$# #\n#        # #$#\n#        ..$@#\n##############",
+     "solved": true,
+     "moves": "LLrrUUUUUlllddrDDuuluulllllDurrrrrrrrddLLrUL"
+    },
+    {
+     "round": 31,
+     "tier": "large",
+     "xsb": "         ###\n##########@#\n# *      #$#\n#  *#### # #\n# # ####.$ #\n# # ### *  #\n# # ##   * #\n#         .#\n#       *  #\n# ###      #\n# # #  * ###\n### ######",
+     "solved": true,
+     "moves": "DDDDuLdrD"
+    },
+    {
+     "round": 31,
+     "tier": "large",
+     "xsb": "        ###\n ######## ##\n #       . #\n #$######$ #\n #.######@ #\n## ###  #$ #\n# *# $  #  #\n# #   . .  #\n# .     $ *#\n#  . $ ### #\n#          #\n############",
+     "solved": true,
+     "moves": "rdddllldldLuurrrruruuuullllllllDurrrrrrrrdddddldLLurruruulUdDDrdLdllullddLuuuRdrruulDrddLLLL"
+    },
+    {
+     "round": 31,
+     "tier": "medium",
+     "xsb": "         ###\n  ######## #\n  #  .   @ #\n### ##  $$.#\n# # ## ##  #\n# #        #\n# $     # $#\n# #  ##### #\n#    #####.#\n#  # #####.#\n#  # $   .*#\n############",
+     "solved": true,
+     "moves": "rdddDDuullldlllddllluuRlddrruruulDrddddRRRRlllluulUruLurrrrrrdrdDuuuuuulDDuulldlddrrRurDDDuuuuullldRRddlldlllddllluuRRdrUluRRdrUUUruL"
+    },
+    {
+     "round": 31,
+     "tier": "medium",
+     "xsb": "        ###\n        #@#\n        #$#\n     #### ##\n######   . #\n# #    .$  #\n# # #  ##  #\n# #.#     *#\n#*#$       #\n#          #\n#  $.      #\n############",
+     "solved": true,
+     "moves": "DDDlldlddddlllldRurururrrruULulldddddlllU"
+    },
+    {
+     "round": 31,
+     "tier": "small",
+     "xsb": "       ###\n       # #\n######## #\n#  .     #\n### #### #\n##  *@   #\n#   .    #\n#*#$#  $ #\n# #      #\n##########",
+     "solved": true,
+     "moves": "dddllUdrruuurrruulllllddldRddrruuuLrdddlluuUUdrrdrrrdLdlUruLdlUruL"
+    },
+    {
+     "round": 31,
+     "tier": "small",
+     "xsb": "       ###\n   ### #.#\n  ## ### #\n###  @  .#\n#  . $   #\n# $ $    #\n# #   .$ #\n#        #\n##########",
+     "solved": true,
+     "moves": "ldRlllldRurrDrddlluUrurRdrUluRddlllldRRdrUUrurUUdllldRdrUluRddrdL"
+    }
+   ]
+  },
+  {
+   "round": 32,
+   "solved": {
+    "crowded": 0.9066666666666666,
+    "large": 0.88,
+    "medium": 0.96,
+    "small": 0.9533333333333334
+   },
+   "mean_pushes": {
+    "crowded": 22.073529411764707,
+    "large": 16.446969696969695,
+    "medium": 14.069444444444445,
+    "small": 10.006993006993007
+   },
+   "positions": 55004,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.7092210658760958,
+     "value_loss": 0.43209171350612197
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6981140358503475,
+     "value_loss": 0.33183575619098754
+    }
+   ],
+   "seconds": 501.0619999999981,
+   "replays": [
+    {
+     "round": 32,
+     "tier": "crowded",
+     "xsb": "           ###\n        #### #\n#########  . #\n#..    $ $   #\n# #### $  #  #\n#$.  $@   .  #\n# #### #######\n# ####  # ####\n# ## #  # . .#\n#          $ #\n#     $ $. $ #\n#          * #\n#  .   ###   #\n######## #####",
+     "solved": true,
+     "moves": "rruuRddlllddddlddrUluRddrrruuurrrdLullddrUddlllulullllluuuUUdddddrrrrruuuuLLrruuRRddrrruuullDRurrddlUllDldRlllllLrrrddddddrrruulLulDrdLLLulDDurrrrRuluuluurruLdlUruLLLLrrrddddddrrrrdRlddrruUU"
+    },
+    {
+     "round": 32,
+     "tier": "crowded",
+     "xsb": "        ######\n      ###    #\n      #.$ #  #\n     ##.#   .#\n  ####       #\n  #      $   #\n###.### #    #\n# $. $ $#  * #\n#      $. *  #\n# # ### # @  #\n# # #####    #\n# . * $ #  # #\n#            #\n##############",
+     "solved": true,
+     "moves": "lulLrrddddlllluLdrrrrruuuullUdrrRllluUUUrruuLrddldllllldddlluRdlddddrrrrrrrruuuullulLdllUdrruLdrRRuuuurrrddlUluRRddddddddlllllulLdrrrruLLdrrrruuurrruLruuulUluR"
+    },
+    {
+     "round": 32,
+     "tier": "large",
+     "xsb": "         ###\n   ####### #\n  ##   ##  #\n  #  #$##  #\n  #   . $  #\n ##$ #*##  #\n## . #*##. #\n# $ $####  #\n#   .      #\n##    $@ . #\n#       .  #\n############",
+     "solved": true,
+     "moves": "ulllluulDurruulDrdDuuurrrRlllldddlddrrurrrruuuruulDrddddllllldRllluuruuuuurrDulldddddlddrrurrrruuruulDrdddlllldRurruruulDrddllldlllluurDullldRdrRRllluRdrrRurrDulldRurrUdlldR"
+    },
+    {
+     "round": 32,
+     "tier": "large",
+     "xsb": "       #####\n       #   #\n       # * #\n       # * #\n  ######   #\n###   ## * #\n#@$. # #   #\n#$#        #\n# $. .     #\n#.  $      #\n#  $.      #\n############",
+     "solved": true,
+     "moves": "DDRluuRlddrddRuRurrddlU"
+    },
+    {
+     "round": 32,
+     "tier": "medium",
+     "xsb": "         ###\n      #### #\n      #  # #\n  #####    #\n  #@  #. # #\n  #$#*#$ # #\n### # *    #\n# *        #\n#  .       #\n### # #    #\n  #    *   #\n  ##########",
+     "solved": true,
+     "moves": "DDDrrrruU"
+    },
+    {
+     "round": 32,
+     "tier": "medium",
+     "xsb": "         ###\n   ####### #\n  ##   ##  #\n  #  # ##  #\n  #  $     #\n ## .# ##  #\n##+  # ##  #\n# $$ ####  #\n#  . ##### #\n## *.$ $.  #\n#          #\n############",
+     "solved": true,
+     "moves": "rDrdddlluuUdddrrrruLdrrrurruuuuullllLruulldDldddldddrrrurR"
+    },
+    {
+     "round": 32,
+     "tier": "small",
+     "xsb": "       ###\n   ##### #\n   #.  # #\n####$ ## #\n#.   @## #\n#  ##$## #\n#   $    #\n#.  # $# #\n#     .  #\n##########",
+     "solved": true,
+     "moves": "lUdllddddrrruurDldlluuRlddrrRuuLLLLrrrrrrddLruullllldllUUrurrrDulllddddrrruruLLLdlluurDrdL"
+    },
+    {
+     "round": 32,
+     "tier": "small",
+     "xsb": "       ###\n######## #\n#.  $ ## #\n# ###@$ .#\n# ### ## #\n#*### ## #\n#        #\n#*#      #\n# #      #\n##########",
+     "solved": true,
+     "moves": "uLrdRRllulLL"
+    }
+   ]
+  },
+  {
+   "round": 33,
+   "solved": {
+    "crowded": 0.8266666666666667,
+    "large": 0.9066666666666666,
+    "medium": 0.9266666666666666,
+    "small": 0.9333333333333333
+   },
+   "mean_pushes": {
+    "crowded": 20.741935483870968,
+    "large": 14.404411764705882,
+    "medium": 14.762589928057555,
+    "small": 10.45
+   },
+   "positions": 54329,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.7193733353010365,
+     "value_loss": 0.3908978391421233
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.7083526883326785,
+     "value_loss": 0.3191199863740536
+    }
+   ],
+   "seconds": 465.984000000004,
+   "replays": [
+    {
+     "round": 33,
+     "tier": "crowded",
+     "xsb": "          ###\n          # #\n  ####    # #\n###. #### # #\n# #$ ## # # ##\n#       ###. #\n#   * #    $ #\n#            #\n#         . .#\n#     . ##$* #\n#     $ ##   #\n# #     ##$*$#\n#       . .$@#\n##############",
+     "solved": true,
+     "moves": "LLrrUUllUdrrddllLrrruullDurrUUluUllllullllUdrrrrdrrrrrDllldlldddlU"
+    },
+    {
+     "round": 33,
+     "tier": "crowded",
+     "xsb": "        ####\n######  #  ###\n#@$ .####    #\n#*#    *   ###\n#*#          #\n# #   #      #\n#*#   #      #\n#*  # ###*   #\n#  *# ###    #\n#   # #     *#\n### #  # .$  #\n#      #     #\n##############",
+     "solved": true,
+     "moves": "RRddrrrrddrrrdddrdL"
+    },
+    {
+     "round": 33,
+     "tier": "large",
+     "xsb": "         ###\n###      # #\n# ########.#\n#        *$#\n#*         #\n#   *.     #\n#.##$ #### #\n# #      * #\n#$#        #\n#@$.       #\n############",
+     "solved": true,
+     "moves": "UUddRRuurruuurrrrrUddddddlllllLuuruuulldRurrdrrrrdddllullllU"
+    },
+    {
+     "round": 33,
+     "tier": "large",
+     "xsb": "         ###\n####   ###@#\n#  #####.#$#\n# $ ..##$# #\n# ### ## * #\n# ##  ## # #\n# $ .      #\n# ## $## $.#\n# #       .#\n#     ##  $#\n#      .   #\n############",
+     "solved": true,
+     "moves": "DDDDDlluuUdddddllldlllluuuuuuRRlldddRRlldddrrurrrrruulllDurrrrDulllldldRdlllluuurrRddddrrrruulLrrurDuulllLdlddrUddrrrrrULulDulllUUUUddddrrrdrdL"
+    },
+    {
+     "round": 33,
+     "tier": "medium",
+     "xsb": "         ###\n         #.#\n #### #### #\n##  ###    #\n# $. #  # $#\n# # ##     #\n# # ## $@  #\n# # ##.  # #\n# # # $  *.#\n# ####.   $#\n#          #\n############",
+     "solved": true,
+     "moves": "ulDurrrUddlllldDuuurrrurUdddlldLuuuurrrUddddllddddrrUdllllllllluuuuuuR"
+    },
+    {
+     "round": 33,
+     "tier": "medium",
+     "xsb": "         ###\n###      #@#\n# ########$#\n#          #\n# $$ $  $  #\n#  ...     #\n# ##. #### #\n# ##   ###.#\n# ##       #\n#      .$  #\n############",
+     "solved": true,
+     "moves": "DDDDDuulLLullllDurrrDrdLuulllllddrRuurrrdLulllDldRurRDuurrddLruulDllldlddddrrrurrrrrdL"
+    },
+    {
+     "round": 33,
+     "tier": "small",
+     "xsb": "       ###\n       #.#\n  ###### #\n ##      #\n #  ##@#$#\n##. $ $  #\n#        #\n#$###    #\n#.     . #\n##########",
+     "solved": true,
+     "moves": "DldllllDurrrrurDulLLrrrrrUUUddddllldRurD"
+    },
+    {
+     "round": 33,
+     "tier": "small",
+     "xsb": "       ###\n   ##### #\n  ## ##  #\n  #  ##  #\n###$ ##  #\n# .. @#  #\n###$#$$. #\n#.       #\n#        #\n##########",
+     "solved": true,
+     "moves": "luulDrdLrrDRdLLLUdL"
+    }
+   ]
+  },
+  {
+   "round": 34,
+   "solved": {
+    "crowded": 0.8933333333333333,
+    "large": 0.9266666666666666,
+    "medium": 0.9266666666666666,
+    "small": 0.9666666666666667
+   },
+   "mean_pushes": {
+    "crowded": 22.23134328358209,
+    "large": 14.136690647482014,
+    "medium": 14.964028776978417,
+    "small": 10.324137931034484
+   },
+   "positions": 51830,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.6915291606499057,
+     "value_loss": 0.4213512745396844
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6794455691511407,
+     "value_loss": 0.3200329697778072
+    }
+   ],
+   "seconds": 379.2350000000006,
+   "replays": [
+    {
+     "round": 34,
+     "tier": "crowded",
+     "xsb": "          ####\n   ########  #\n####     @#$ #\n#      $.$*  #\n##      .. $ #\n####.    #   #\n#.  .   ##$$ #\n#  $. .      #\n# ##  # ## ###\n# ##$ # ##$#\n#     # ## #\n# ##    ##.##\n# ##        #\n#############",
+     "solved": true,
+     "moves": "lddrrdrruLLdrrddlldDuullllllLrrrrrrrrruuullLrdrrddllllluuuluurrrDullldddddrrrrrruullDurrddlLLrddDuuulLrruuuruLLrrruulDrdLddlddllLulldllLurruuuurrrDldddlddddlllluuUrurruuurrrDlddrdLullddrddlUruUruLuurrDlddlddlUruuurrDDrrrrUdllllllddddrruuUUrrrurUruLdddllllluuuuurrrdLLddlddrrrruuruuLLrrddlUdddlllluuuruLulDDrdLrrDldRRRRurrdLLLLL"
+    },
+    {
+     "round": 34,
+     "tier": "crowded",
+     "xsb": "         ####\n ###     #  #\n # #######* ##\n # ##   *    #\n #  #  *##   #\n##     $.#   #\n#   *        #\n# #*  $.##   #\n# #   $      #\n#     . ## ###\n# #   . ## #\n# #    $@$.#\n#       ####\n#########",
+     "solved": true,
+     "moves": "RlLuuuuulullDrddddrrdLuuluuuurRdddddllldRdrUluuuuRDllU"
+    },
+    {
+     "round": 34,
+     "tier": "large",
+     "xsb": "         ###\n         #@#\n       ###$#\n########.$ #\n# # ##   # #\n#  *       #\n#      *  .#\n#  *       #\n# ### ## # #\n# *     *  #\n# *        #\n############",
+     "solved": true,
+     "moves": "DDDDuuL"
+    },
+    {
+     "round": 34,
+     "tier": "large",
+     "xsb": "        ####\n      ###  #\n####  #    #\n#. #  # #  #\n# ##### #$ #\n#      *   #\n#.####  ## #\n#$#     .  #\n#@#.$  .## #\n#$$   $    #\n#    .   * #\n############",
+     "solved": true,
+     "moves": "UUUrrrrrdddlddllllUdrruuurrrrrrruuuuulllddDllllllUdrrrrrdddlddlllluUddrruuurrruuruuurrdDrdddddlldllllllluuUdddrruuurrruurDuuuurrddrdLuuullddddldRuuuuurrdddLrrddddlldllllllluRdrruruulldRddlUruurrdDlluRRdrdL"
+    },
+    {
+     "round": 34,
+     "tier": "medium",
+     "xsb": "         ###\n         # #\n       ### #\n######## $.#\n# # ##   # #\n#   *    @.#\n#  $  $  $ #\n# .   $    #\n# ### ## # #\n# # # ## # #\n#    .  .  #\n############",
+     "solved": true,
+     "moves": "lddlLruulldlLrrDDDuuuururruRlddllldllulDrdrrrrurRdrUdllllluRurDldRurDDD"
+    },
+    {
+     "round": 34,
+     "tier": "medium",
+     "xsb": "         ###\n   #######@#\n####      $#\n# ##$####$ #\n# ## ####  #\n#    #### .#\n# $   .##  #\n# .      . #\n#.#### $.  #\n# ####   $ #\n# ##       #\n############",
+     "solved": true,
+     "moves": "DllllllDurrrrrDurDlDurDlDuuullllldDDllDurruuurrrrrdddDrddllullulLdlLulDrrrrrdddrrrUluLdrrruLdlllUUlulLulD"
+    },
+    {
+     "round": 34,
+     "tier": "small",
+     "xsb": "       ###\n     ###.#\n     #@$ #\n     #$# #\n######   #\n#      $ #\n## .     #\n# $  .   #\n#      . #\n##########",
+     "solved": true,
+     "moves": "DDDurDDLddllllluRdrUrrrurDuuuluuRlddrruUdddlllD"
+    },
+    {
+     "round": 34,
+     "tier": "small",
+     "xsb": "       ###\n###### # #\n#    ### #\n#@  #    #\n#$    ## #\n#     #  #\n# #####  #\n#.#####$ #\n#  *.$ . #\n##########",
+     "solved": true,
+     "moves": "DDDuurrrrurrrdddddllLrrruulD"
+    }
+   ]
+  },
+  {
+   "round": 35,
+   "solved": {
+    "crowded": 0.8933333333333333,
+    "large": 0.8866666666666667,
+    "medium": 0.92,
+    "small": 0.9466666666666667
+   },
+   "mean_pushes": {
+    "crowded": 21.44776119402985,
+    "large": 15.19548872180451,
+    "medium": 13.797101449275363,
+    "small": 10.211267605633802
+   },
+   "positions": 50798,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.6887186645862444,
+     "value_loss": 0.46649603148800645
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6693021652087494,
+     "value_loss": 0.33156583132456297
+    }
+   ],
+   "seconds": 427.2810000000027,
+   "replays": [
+    {
+     "round": 35,
+     "tier": "crowded",
+     "xsb": "           ###\n   ######### #\n#### *       #\n#@$  . .  .  #\n# $ $##### # #\n##$      $   #\n # #.## #    #\n # # ## #    #\n##.#  # #   $#\n# . $      * #\n#    $    ##.#\n#   .        #\n##############",
+     "solved": true,
+     "moves": "dRluRdDrrdddrdLuuuulluuRRRlllddDurrrrrrRllllllluurrDDrrrddddlllLrrrruuuullllldDuurrrrrrrddrrrDDulldldlllLulDurrrrruuurUlllllluurRlllldRdrUluRddrrrrrrU"
+    },
+    {
+     "round": 35,
+     "tier": "crowded",
+     "xsb": "           ###\n###    ### # #\n# #    # # # #\n# # #### ### #\n# ### @$..   #\n# .  $ $     #\n#.$  *    ## #\n# ###     ## #\n#  ##.   ### #\n#  ## $$ ### #\n# *       $  #\n#  $.  .     #\n#        .   #\n##############",
+     "solved": true,
+     "moves": "RRddllLrrUluRddddllddddllluluuuuuurrdRullldddddddrrruuruuuruuLLLdLrurrrdddlddddllluRurruurDDldRurruLdlUruLddrrdrrruLLddllluuurrDDullddrR"
+    },
+    {
+     "round": 35,
+     "tier": "large",
+     "xsb": "        ####\n#####   #* #\n#.@ ###### #\n#$$$#   ## #\n#  .# #### #\n#.  # #### #\n#   #  ### #\n#.$ #  $. .#\n#   #   ##$#\n#          #\n# $.       #\n############",
+     "solved": true,
+     "moves": "rDullDurrdDuulDlDurrdDldldddrrrruurRddllllulluuruUddlddrruUdddrrrrrrrUdllllllluuLurUluluurrdLdlUdrdddddldR"
+    },
+    {
+     "round": 35,
+     "tier": "large",
+     "xsb": "      ######\n      #    #\n      #### #\n########## #\n#          #\n#  $. $    #\n#  *#      #\n#    . ### #\n# $.## ##@$#\n#   *.  $$ #\n#     ###..#\n####### ####",
+     "solved": true,
+     "moves": "DLLLuullllldRurrrurrrrrdDDlllluulllluuRurrrDrdLulD"
+    },
+    {
+     "round": 35,
+     "tier": "medium",
+     "xsb": "        ###\n### ### # ##\n#.###.# #  #\n#     ###$ #\n#.  *    . #\n# $      $ #\n# @      $ #\n#  $   ##  #\n#     .    #\n############",
+     "solved": true,
+     "moves": "ddrrrrrrruruLLLulldlllUruLdrrrrrdLrrrruLuruulDrddlLLulldDldRurDuUruLdlUUddllllUUdddrrrdLdlUUUruL"
+    },
+    {
+     "round": 35,
+     "tier": "medium",
+     "xsb": "        ####\n#####   #  #\n# . #   ## #\n#   #    # #\n# $$#    # #\n# @ #### # #\n# $ #  ### #\n#   #.$  $ #\n#.  #.  ## #\n#        $ #\n#.    .    #\n############",
+     "solved": true,
+     "moves": "rdddddrrrrrrruLdllulllluuuulUdrdddddrrrrrruLdllullluuuuluUrDldDuurDDDDlddrrururruLddllLuuulDrdddrrrrruLulldlluLDrdLurrruruulDrdDrrrruuLLLL"
+    },
+    {
+     "round": 35,
+     "tier": "small",
+     "xsb": "       ###\n    #### #\n   ##@$ .#\n  ## ##  #\n  #     *#\n####     #\n#.$   ## #\n# #      #\n#     $ .#\n##########",
+     "solved": true,
+     "moves": "RRdddlldddRulullLrddrrrR"
+    },
+    {
+     "round": 35,
+     "tier": "small",
+     "xsb": "       ###\n###### # #\n#    ### #\n#  .     #\n# ## ### #\n# ##   $@#\n# ## ### #\n# ##$*.$ #\n#   .    #\n##########",
+     "solved": true,
+     "moves": "uulllldddDuuuurrrrddddLruuLLLrrruulllldDrrrrdddlllLuUUrrrruullllllldddddrRlluuuuurrrrrrrddllllUdrrrruulllL"
+    }
+   ]
+  },
+  {
+   "round": 36,
+   "solved": {
+    "crowded": 0.88,
+    "large": 0.9066666666666666,
+    "medium": 0.9333333333333333,
+    "small": 0.9666666666666667
+   },
+   "mean_pushes": {
+    "crowded": 22.651515151515152,
+    "large": 15.610294117647058,
+    "medium": 14.092857142857143,
+    "small": 10.73103448275862
+   },
+   "positions": 50853,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.6728773105084596,
+     "value_loss": 0.3745728732653
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6629428647870395,
+     "value_loss": 0.32276039926250977
+    }
+   ],
+   "seconds": 382.96800000000803,
+   "replays": [
+    {
+     "round": 36,
+     "tier": "crowded",
+     "xsb": "           ###\n  ####     # #\n### +#######.#\n# #.$$       #\n# ## ## # $  #\n#  . ## # ## #\n#     # #### #\n# $    .     #\n#  # # # ##$ #\n#    # # ##  #\n#  $.#$#.##  #\n#  . $ $.$.  #\n#            #\n##############",
+     "solved": true,
+     "moves": "DDDlddrrrruuuulLrrddddlllluuruUddlddrdddddrruUddrruuuuuluuuurrdRRullllddddrrrrruuUUddddddddllLdllllluuulluUrrruLdlUdlluurRdrUUdddrrruuuullLdddddddddrruuUUddddlluuuuurRdddddrrrurruuruulDDDrddllllUdlluLdlluluRddrruLdlluuuuuUluRddrrrrddddRdrrrrruL"
+    },
+    {
+     "round": 36,
+     "tier": "crowded",
+     "xsb": "          ####\n         ## @#\n ###     # $$#\n # ####### ..#\n##*##        #\n#      * *   #\n#  #  # .$   #\n#     #  ##  #\n# ##  ## ##  #\n# ## *## #   #\n#  #         #\n#  #    *#   #\n#     *     *#\n##############",
+     "solved": true,
+     "moves": "DulDlddddL"
+    },
+    {
+     "round": 36,
+     "tier": "large",
+     "xsb": "         ###\n   #######*#\n   #       #\n#### ##  * #\n#     $ .# #\n# .#.##    #\n#  #$# $ . #\n#      . $ #\n## ### #   #\n #$### #   #\n #@# . $   #\n ###########",
+     "solved": true,
+     "moves": "UUUrrrruRdlllllUdrrrrrrdddLLuuuuruuuulllddrRRdrrdLulDldllUdrrurrddrU"
+    },
+    {
+     "round": 36,
+     "tier": "large",
+     "xsb": "        ###\n###     #@#\n# ###   #$#\n#*# ##### #\n#*# ## ## #\n#.# ##    ##\n#     .  . #\n#$ *  $    #\n#      #   #\n#  *       #\n#        $.#\n############",
+     "solved": true,
+     "moves": "DDDDldddddRulllulllllUUddrrrrrU"
+    },
+    {
+     "round": 36,
+     "tier": "medium",
+     "xsb": "         ###\n         # #\n       ### #\n  ######.# #\n###      $ #\n# # #### # #\n# # #. $   #\n# # #@$    #\n#.$ ##     #\n#      $ ..#\n#       $ .#\n############",
+     "solved": true,
+     "moves": "urRddldllluLddrrrrrRRlllullluuuuurrrrrdDlddldRRullUruLdddrrRuuulDDldRuuurruuLrddlluU"
+    },
+    {
+     "round": 36,
+     "tier": "medium",
+     "xsb": "         ###\n   #######.#\n   #       #\n#### ##  *$#\n#       .#+#\n# ##.##$  $#\n# ##$#     #\n#          #\n###### #   #\n   ### #   #\n   #   *   #\n   #########",
+     "solved": true,
+     "moves": "UdDuuUdddlddrUdllllllUdrrurUruuullllddrrRddrrrU"
+    },
+    {
+     "round": 36,
+     "tier": "small",
+     "xsb": "       ###\n      ## #\n      #  #\n ######  #\n##   ##  #\n# * $ #  #\n# @$ .#  #\n# $ ..   #\n#        #\n##########",
+     "solved": true,
+     "moves": "RlldRRuRluurDrDulldR"
+    },
+    {
+     "round": 36,
+     "tier": "small",
+     "xsb": "       ###\n      ## #\n ######  #\n##  . .  #\n# $ #.   #\n#.$      #\n# #  $@$ #\n#        #\n##########",
+     "solved": true,
+     "moves": "dllllluuuRurrrddllLrrrrrrdLdllUdrUUdllulUluRdddrrruUddlU"
+    }
+   ]
+  },
+  {
+   "round": 37,
+   "solved": {
+    "crowded": 0.8266666666666667,
+    "large": 0.8866666666666667,
+    "medium": 0.8933333333333333,
+    "small": 0.9333333333333333
+   },
+   "mean_pushes": {
+    "crowded": 21.06451612903226,
+    "large": 15.646616541353383,
+    "medium": 13.865671641791044,
+    "small": 10.342857142857143
+   },
+   "positions": 51633,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.6823402117974688,
+     "value_loss": 0.5903900941409687
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6552804165547437,
+     "value_loss": 0.38701904483950966
+    }
+   ],
+   "seconds": 427.8600000000006,
+   "replays": [
+    {
+     "round": 37,
+     "tier": "crowded",
+     "xsb": "       ###\n      ## ####\n      #   *@#\n  #####  ##$##\n ##        . #\n #         . #\n## # ##$ ##  #\n#      .     #\n# ## ##$###$ #\n#  ..  $     #\n# ## ### * $ #\n#      * *  .#\n#    #       #\n##############",
+     "solved": true,
+     "moves": "DDrdddddllllLLrrrrrruulllllUdrrrruUddrddllllllLrrrrrrUruuullulllldRurrdrrdrddlUddllllllLuurrrDurrrrddlllLLLrruuuuurDlddddrrrrDldRuuuulllluurDurrrrddlUdllL"
+    },
+    {
+     "round": 37,
+     "tier": "crowded",
+     "xsb": "      ######\n      #@$ .###\n   ####$## # #\n####*## ##*# #\n#       ##   #\n# #### .## * #\n#     $ $.   #\n##      #### #\n#      .###  #\n#   ###  ##  #\n#       $ .  #\n#   ###  $ $ #\n#        . . #\n##############",
+     "solved": true,
+     "moves": "DuRRlldDDldDrRlddddddrrruulDlluuuuulDrdddRRdrdrruulDllululuulldR"
+    },
+    {
+     "round": 37,
+     "tier": "large",
+     "xsb": "        ####\n        # .#\n########## #\n# .        #\n# # #### $ #\n#   $@$. . #\n# # ## ##$ #\n#.# ##  $ .#\n# # ## ##  #\n#   $ $ $  #\n#    .    .#\n############",
+     "solved": true,
+     "moves": "LrRllLdddddrruLdlluluuuuuurrddrrrddrRlluullluulldddddddrrruLuuuurrrdddDrdrruuruuulUluRdrUUddddddddllluluurrRUdlllddldRurRlldRuluurrrdrdLLruullldddrRRulLrruullldDrdLulllLdlUUdrruuuuuullddRluurrrrrrrdrrddldddlllllluuuUUdrrrddrrruruuullllllL"
+    },
+    {
+     "round": 37,
+     "tier": "large",
+     "xsb": "       #####\n       #   #\n       #   #\n########   #\n#+$        #\n#$#$#### $ #\n# # ##   . #\n# #.*  $   #\n# # ##.# * #\n#      #$  #\n#.    .    #\n############",
+     "solved": true,
+     "moves": "RRRlDDuurRRRRddddDrdLuuuulldddllllluuuUddddrrrrruuurrdLrdddLruuuullDurrrruLruulldDrddldddlLrruuuluRurUUddldddddllLLLLrrrrrruuuuuuurruLulDDDDDurrddlLulldDDuuurrdLulD"
+    },
+    {
+     "round": 37,
+     "tier": "medium",
+     "xsb": "         ###\n    ###### #\n    #      #\n  ###  $   #\n  # # #### #\n  # #. .## #\n  #@$      #\n#####.#  #.#\n#   $ ## # #\n# $      $ #\n#   . .$   #\n############",
+     "solved": true,
+     "moves": "RRuuuurrrdLLulDrrrrrdddlllulldRlddddlllluRurRdrrrruulUdrdddLullUdrrruuurruuulllllDurrrrrdddlldddlllullDldRurrrrrRdrUU"
+    },
+    {
+     "round": 37,
+     "tier": "medium",
+     "xsb": "        ####\n        #  #\n   ######$ #\n####       #\n#.      ##.#\n# ## # ###.#\n# $       $#\n#   #  . # #\n# # ## # # #\n#    $$$ . #\n######@#.  #\n     #######",
+     "solved": true,
+     "moves": "URRdrruuuUllllllldddrRRRlllluuurrdrrrdDllUdllluuurrdRuuuurrrruulDrdLLLdlluRRRRurDllldlddlllLdlUU"
+    },
+    {
+     "round": 37,
+     "tier": "small",
+     "xsb": "       ###\n   ##### #\n ###     #\n # $     #\n## # # $ #\n#@$ .    #\n#### $ . #\n   #     #\n   ##. . #\n    ######",
+     "solved": true,
+     "moves": "RuuRlddRluurRurrdrDldlDldRurDuuurDuuullldRurDDDldddRuluurDurrddlLulD"
+    },
+    {
+     "round": 37,
+     "tier": "small",
+     "xsb": "       ###\n###    # #\n# ###### #\n# ##@$.  #\n# ##$$## #\n#    .## #\n# $   ## #\n#.#      #\n#   .    #\n##########",
+     "solved": true,
+     "moves": "RDulDrDDllLrddrrruLulDuluRlllD"
+    }
+   ]
+  },
+  {
+   "round": 38,
+   "solved": {
+    "crowded": 0.9,
+    "large": 0.9866666666666667,
+    "medium": 0.9266666666666666,
+    "small": 0.9066666666666666
+   },
+   "mean_pushes": {
+    "crowded": 23.362962962962964,
+    "large": 16.716216216216218,
+    "medium": 13.424460431654676,
+    "small": 10.169117647058824
+   },
+   "positions": 51653,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.678095765633158,
+     "value_loss": 0.4051904668017189
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6662834499141959,
+     "value_loss": 0.3296975509660079
+    }
+   ],
+   "seconds": 398.57799999999406,
+   "replays": [
+    {
+     "round": 38,
+     "tier": "crowded",
+     "xsb": "           ###\n   ######### #\n#### *  * ##*#\n#    #### ## #\n# ## $.      #\n# ## ####    #\n#          $ #\n#    ##  #*. #\n#.#  ##. # # #\n#$         #.#\n#    #     #$#\n#   ##$#     #\n#  . $@##### #\n########   ###",
+     "solved": true,
+     "moves": "LLrrUUruuuurrurrDllllllldddrRdrrdrrrrUdllulllUllluuuuuRlddddddlllU"
+    },
+    {
+     "round": 38,
+     "tier": "crowded",
+     "xsb": "          ####\n          #*@#\n########  ##$#\n#      #   # #\n# ## ###   # #\n#### ####### #\n#   .$    ## #\n# #          #\n# $.  *   $  #\n# #         .#\n#          . #\n#         $**#\n#         . *#\n##############",
+     "solved": true,
+     "moves": "DDDDDDllDldRdDuuurDuurDullllllllulllddRluurrdrrruL"
+    },
+    {
+     "round": 38,
+     "tier": "large",
+     "xsb": "         ###\n####     # #\n#  ##    # #\n#   #  ### #\n# ###### #.#\n#  $ . .$. #\n#.     #   #\n# #  $## $ #\n# @$  .    #\n# $   *  $.#\n###        #\n  ##########",
+     "solved": true,
+     "moves": "luurrdrdrrrruuruLdddddllUluluullldddRuluurrdrdddrrrrrUlllluluullldddrRRurRlldlluRdrRurRlldlluuuruLddddrUrrrdrrruuulldDldRdrruuLrddlluRllullULuurDlddrrrdrruUddlluRdrUddlllUruLLdllulluurrrrDDrddlluRlluRuullluRdlddrrUdlluuurRldlddrruruLLurRdddRddrruuruuRlddrUrUUddlU"
+    },
+    {
+     "round": 38,
+     "tier": "large",
+     "xsb": "        ####\n###     #. #\n# #######  #\n#.$    @$  #\n# ## #  .  #\n#.## # $  $#\n#    #   # #\n#$$      # #\n#  . . $##.#\n#       *  #\n# ##########\n###",
+     "solved": true,
+     "moves": "drrrDullluRddddllddrUluurrurrDuullulllllLrrdddddlllUUrrdrrruuurrrUddrdDuullddLulDuuuurrrUdllllldddllldRurrdrrurUdddLullulDrrruuuR"
+    },
+    {
+     "round": 38,
+     "tier": "medium",
+     "xsb": "         ###\n         # #\n         # #\n###    ### #\n#@######*# #\n#$$.       #\n#.   * #   #\n# #   ##   #\n#       $  #\n#    *  .  #\n###        #\n  ##########",
+     "solved": true,
+     "moves": "DRdrddddrrUrurRurDrdLulldllluurD"
+    },
+    {
+     "round": 38,
+     "tier": "medium",
+     "xsb": "        ###\n        # #\n######### #\n#@$    .  ##\n#*####     #\n# ### $  .##\n# #        #\n# # #  ##*$#\n#         .#\n# $.## ## ##\n#      ## #\n###########",
+     "solved": true,
+     "moves": "RRRRRdrddlluRRdrrrDullluRdllddllllldR"
+    },
+    {
+     "round": 38,
+     "tier": "small",
+     "xsb": "       ###\n      ##.#\n    ###. #\n#####    #\n#     .  #\n# $ . $  #\n### #    #\n  #  $ $ #\n  #  @   #\n  ########",
+     "solved": true,
+     "moves": "luluuulldRurrdrdrddrUdllUrrruLdllUUlulldRurRRurrddlUllddRUruUddlddrUUUdlluurRdrUU"
+    },
+    {
+     "round": 38,
+     "tier": "small",
+     "xsb": "       ###\n###    # #\n# # #### #\n# ### .  #\n# #  $.$ #\n#   # .# #\n#  #   $ #\n#  ##$## #\n#    +   #\n##########",
+     "solved": true,
+     "moves": "rrruuuuulldLurrrdddddlllUUddrrruuLrddlllllluuuruRRlldldddrrruuUrUdldddllluuururRddddrrruulLulDDuuuuRDlddrrruuuLrdL"
+    }
+   ]
+  },
+  {
+   "round": 39,
+   "solved": {
+    "crowded": 0.8933333333333333,
+    "large": 0.9333333333333333,
+    "medium": 0.9,
+    "small": 0.96
+   },
+   "mean_pushes": {
+    "crowded": 23.17910447761194,
+    "large": 15.07857142857143,
+    "medium": 13.903703703703703,
+    "small": 11.222222222222221
+   },
+   "positions": 51345,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.6799475707818026,
+     "value_loss": 0.5521229217894634
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6615937218737247,
+     "value_loss": 0.36086550147379215
+    }
+   ],
+   "seconds": 413.0460000000021,
+   "replays": [
+    {
+     "round": 39,
+     "tier": "crowded",
+     "xsb": "       ######\n       #@## ##\n       #*$.  #\n ###  ## $ $ #\n## #  #.     #\n# .#### #$.  #\n#      .$    #\n#    * $.  * #\n#  $#.  # ## #\n#            #\n# ###        #\n#  ##  ## ## #\n#         ## #\n##############",
+     "solved": true,
+     "moves": "DDRdrrruullLddLrrUdrruulDldlDDurrruLddldLuLruuurDldddddllllllUluurrdLdlUUrrrDrddrrruuuuurDldRdlddllllUdrrrrrrruuuLrdLLrrddllllluluuRRlDDlddrruLdlUruLdrrrrrruullUdrrddllllluuurRRdrruulDrdddllluUruLL"
+    },
+    {
+     "round": 39,
+     "tier": "crowded",
+     "xsb": "       #######\n       #* *  #\n ##### #. #. #\n #  *###$ #$ #\n##    *      #\n#  # #       #\n#  # ###   $.#\n#         $  #\n#    # #   . #\n#  ### #   . #\n#  #   ## ## #\n#* ### ##$## #\n#      ##@## #\n##############",
+     "solved": true,
+     "moves": "UUUluuuuuUdddddRRdrruulDlluurDldRuuRuuU"
+    },
+    {
+     "round": 39,
+     "tier": "large",
+     "xsb": "       #####\n###  ###   #\n# #  #  $ .#\n# #  ##    #\n# #####   .#\n#.*        #\n#       $ .#\n# #####*#  #\n#*#####@$  #\n#      $   #\n#*###      #\n### ########",
+     "solved": true,
+     "moves": "UUluRdRluuuuRddlddrRuuuluRddddlUluRRddddddllUUUddrruuulLrrddLdlUUULrruulDDlLullLdrRurrdrDuullldRurrdrrdddllUUUruLLLLLdrrRurD"
+    },
+    {
+     "round": 39,
+     "tier": "large",
+     "xsb": "      ###\n      # ####\n #### # # @#\n## *###  #$#\n#  .## $   #\n# $ ##     #\n#      # # #\n#$####.# #.#\n#      . $ #\n#      .$  #\n#.##.$     #\n############",
+     "solved": true,
+     "moves": "DDldldddlddrruruLddlluuluuurrurrDlllldddddrrruuLrdLuuuurrDulllldlllllDDDuuurrrrrurruulDrdLulDDurrdddddllLuulllluuuRdrU"
+    },
+    {
+     "round": 39,
+     "tier": "medium",
+     "xsb": "        ####\n   ###  #  #\n   # #  #$ #\n   # ####  #\n   #       #\n######*##* #\n# ## .     #\n# $   $ #  #\n#    .  .  #\n# #$ ## ## #\n#  @  .    #\n############",
+     "solved": true,
+     "moves": "ruurrUrurrruulDrdddllluuLddrrruruulDuuuruulDDDrddlDrdLuullddlllllluRRRRdrruulDldllDullddrRRuuurrrdLulldddR"
+    },
+    {
+     "round": 39,
+     "tier": "medium",
+     "xsb": "       ###\n       # #\n  #### # #\n  #* # # #\n###  ### ###\n#    .   $@#\n# #      #$#\n#*         #\n#     .$ #.#\n###        #\n  ##     $.#\n   #########",
+     "solved": true,
+     "moves": "LLLddrdddRuluuuurrDDlldLuuuL"
+    },
+    {
+     "round": 39,
+     "tier": "small",
+     "xsb": "      ###\n      #@##\n      #$ #\n    ###. #\n#####    #\n#       .#\n#  $ #   #\n# $ *    #\n#    .   #\n##########",
+     "solved": true,
+     "moves": "DrdddlllllldRdRRdlllluRdrrurRuullDurrdddrUluulldDullddrRlluRuurrrddrUluR"
+    },
+    {
+     "round": 39,
+     "tier": "small",
+     "xsb": "      ####\n      #  #\n###   #  #\n# ##  #  #\n#  ####  #\n#$  $ .  #\n#  @$ .  #\n#.#$#    #\n# #.     #\n##########",
+     "solved": true,
+     "moves": "RluRllulDDrrDuurRldR"
+    }
+   ]
+  },
+  {
+   "round": 40,
+   "solved": {
+    "crowded": 0.8666666666666667,
+    "large": 0.9133333333333333,
+    "medium": 0.9533333333333334,
+    "small": 0.9733333333333334
+   },
+   "mean_pushes": {
+    "crowded": 22.484615384615385,
+    "large": 14.941605839416058,
+    "medium": 15.72027972027972,
+    "small": 10.554794520547945
+   },
+   "positions": 51284,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.676214670660484,
+     "value_loss": 0.4886907095932842
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.6565448354132732,
+     "value_loss": 0.35190183161503047
+    }
+   ],
+   "seconds": 418.2659999999887,
+   "replays": [
+    {
+     "round": 40,
+     "tier": "crowded",
+     "xsb": "           ###\n     ###   # #\n   ###.#   # #\n   #   ##### #\n   # # .     #\n#### #   $*. #\n#      . # # #\n#  # @$  # # #\n# ##$ .$ # . #\n#      $ . $ #\n# ##  $   $ .#\n# ##      $  #\n#.           #\n##############",
+     "solved": true,
+     "moves": "dddddrrrrrruuUllddlllluuurUUdddlddrUrrrRlddrUlulllURUUluUUUddddrUUddddlUddrrruLdlUluUluRdllDuulldlddrrRdrUddrrrrrURlluluuuulluRdlddlldRurrDrddrrruruuuuulllLddddddlluRdrUluulDrdLuurrDlddrruLdlUluuuurDlddlDrrruuLullddrRurDlddrruLulDulluRddrrdLdlUdlluurRddlUluRdrURdrUllluuurrrdLdLrurDllUluRddLddrrrruLuullllDDDDrdLLLrruurrrruLuuruLddddrrrruLdllllUluuuRurrurrDulldRRurrdddddlluuU"
+    },
+    {
+     "round": 40,
+     "tier": "crowded",
+     "xsb": "           ###\n ########### #\n #.##@$.     #\n # ##$## # # #\n # ## ## #   #\n##$## *    . #\n#  ## #### $ #\n#  ##.#.##   #\n#  ## #$##   #\n#  # *       #\n#  .   *     #\n#  $  #  # $ #\n#         .  #\n##############",
+     "solved": true,
+     "moves": "DuRldDDDuuuurRRdddrrddddlllldlllluuuuUUddddddrrrrurUdldlllluuuuuuUdddddddrrrrurrrruuuuuuuLLdddrrdddddrrdLdllllllllUdrrrrururrDuuuurU"
+    },
+    {
+     "round": 40,
+     "tier": "large",
+     "xsb": "         ###\n         # #\n ######### #\n #       # #\n ##     .  #\n  # ## #$  #\n### ##.    #\n#*      $* #\n#.#.       #\n#$$   * ## #\n#@*      # #\n############",
+     "solved": true,
+     "moves": "URRdrUruLurrurrUdlddrUdrruulLL"
+    },
+    {
+     "round": 40,
+     "tier": "large",
+     "xsb": "         ###\n    ###### #\n    #      #\n### ### ##.#\n#@###  *##$#\n#$ ##  ### #\n# $##  ##  #\n#..  .     #\n#     $ $  #\n#        * #\n#.$.       #\n############",
+     "solved": true,
+     "moves": "DDurDDrrrrrrruruUdddllldLddlllLuruurrrrrrdLulldLurrrdLLdllllUrurDurrddlLulDrrU"
+    },
+    {
+     "round": 40,
+     "tier": "medium",
+     "xsb": "         ###\n     ### #@#\n###### # #$#\n#. .## # # #\n# # ## # # #\n#$# ## ### #\n# #.$ $.   #\n#  $  ###  #\n#     $    #\n#    .#  #.#\n#          #\n############",
+     "solved": true,
+     "moves": "DDDDDlddlddllluuuuRlddddrruuLrddllululluluUdddrrUlluuUdddrrUUUdddrruLdrDrrrruurDD"
+    },
+    {
+     "round": 40,
+     "tier": "medium",
+     "xsb": "         ###\n     ##### #\n     #     #\n   ### .## #\n   # #  $  #\n  ## #  # ##\n  # .      #\n  ##$# $   #\n####   * . #\n#   $. . $@#\n#          #\n############",
+     "solved": true,
+     "moves": "ulldlluRluurDldllUdrruuuurRldddldddllluRurruuuuuurrrrddLLrddlluUdddrDrrddlUL"
+    },
+    {
+     "round": 40,
+     "tier": "small",
+     "xsb": "       ###\n   ##### #\n   #.*@$ #\n######$# #\n# #### # #\n# ###    #\n#     .  #\n#  *     #\n#        #\n##########",
+     "solved": true,
+     "moves": "DuLrdDDrruuuLL"
+    },
+    {
+     "round": 40,
+     "tier": "small",
+     "xsb": "      ###\n      # #\n    ### ##\n    #*   #\n#####    #\n#@$ .    #\n# *#     #\n#  #     #\n# *      #\n##########",
+     "solved": true,
+     "moves": "RR"
+    }
+   ]
   }
  ]
 }
