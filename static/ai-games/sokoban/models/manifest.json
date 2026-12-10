@@ -23,7 +23,7 @@
       "name": "zero",
       "file": "zero.bin",
       "bytes": 132556,
-      "commit": "4fe3b94",
+      "commit": "10291db",
       "settings": {
         "exploration": 1.5,
         "gamma": 0.98,
