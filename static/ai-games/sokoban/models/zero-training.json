@@ -1,0 +1,146 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "solved": {
+    "large": 0.0,
+    "medium": 0.0,
+    "small": 1.0
+   },
+   "mean_pushes": {
+    "large": 0.0,
+    "medium": 0.0,
+    "small": 6.5
+   },
+   "positions": 241,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.5966764688491821,
+     "value_loss": 0.6931471824645996
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.5960859060287476,
+     "value_loss": 0.25730207562446594
+    }
+   ],
+   "seconds": 15.509321692000412,
+   "replays": [
+    {
+     "round": 1,
+     "tier": "large",
+     "xsb": "###      ###\n#.########.#\n#*         #\n#. . $  $  #\n#  ### ### #\n#.$###     #\n#* $   ### #\n#@$ ## ### #\n##  #  ### #\n#  #    ## #\n##   # $ . #\n ###########",
+     "solved": false,
+     "moves": "UrUdldRdddrrururuuuuuLrddddddlldlluuuulUddrdddrrururuuuuurRRllllLLLrrrrdddllLrrrdddlldlluurUdlddrrurrdRuluuuuuuurrrrDDullllddddddlldlluuuluurDldRdddrrururuuuuurrrrdDuullllllllDurrrrdddllLLrrrruuulllldDDDurrrrurrrrDulllldlllldDrUluuuurrrrddrrrrdDuuuulllllllldddRluuurrrrddddddlldllUdrrururuuurrrrddDuuuuulllllllldddrRlluuurrrrddddddlldlluUruurRllddlUdddrrururuUUUUdddllldlUrrrruuuluRRRRdrUdlllllllldDDDDuurrrrddddrRlullldllUUUUUUddrrrruuuullllDrrrrdddlllluUddrrrruuuullllDrrrrdddlllluU"
+    },
+    {
+     "round": 1,
+     "tier": "large",
+     "xsb": "############\n# *+$ .    #\n# $## ###  #\n#  ## ###  #\n#  ## ###  #\n#  .$ ###  #\n#    $    *#\n# * #.##   #\n#   # .$   #\n#   ###### #\n#  ##    # #\n####     ###",
+     "solved": false,
+     "moves": "RRRlddddDrrrdrrUllllluLLdlluurDrrruuuurRlldddddrrrrrUdlllllulllldRurrruuuurrRlllddddllluuluuRRRRRlddddllldlddrruUlldRuuuuUddddrrrrrrrurUUdddlllllulLdlUdddrUUluRRdrUUUddlllluurDDldRRRRRRRdrUUUddllllullluuuluRRRlldddddrrrrrrruuUdddddlL"
+    },
+    {
+     "round": 1,
+     "tier": "medium",
+     "xsb": "         ###\n##########@#\n#. $     *$#\n#          #\n# *### ### #\n#  ###    .#\n#      ### #\n# * ## ### #\n## ##  ### #\n#  #  $ ## #\n######.    #\n     #######",
+     "solved": false,
+     "moves": "DLdlllddrrrrdddddllllUdrrrruuuuulllluuullLdlDDuurrrrdddlllLuuuruLdrrrrddrrrruUluLdlldddllllDuuuurrrrrruLLdddrrrrdddddlllulUUdddrrrruuuuuuululllLdrddrrrrdddddllluluuUlllluuuurRdlldddrrrrUUdrrrruulllLLLrruLdlLulDDurrruLdlldDuurrrrdddllldllURuuuuRdldlDrdRluuurrruLdllddddlUrrRlluuuuRdldddlUruuurRRRRRdlllllllDDuurrrrrdddLruuullllddddlUUruurrrrdddlLrruuulllllDDuurrrrrdddllLdllUUddrUrrrruuulllllDDuurrrrrdddllllUddlU"
+    },
+    {
+     "round": 1,
+     "tier": "medium",
+     "xsb": "############\n#  .       #\n#. ## ###  #\n#* ##$###$ #\n#  ##@###  #\n#   $$### .#\n#     ..   #\n##  # ## $ #\n #  #      #\n #  ###### #\n ####    # #\n         ###",
+     "solved": false,
+     "moves": "DDlluluuulDrdddrrrrrrdRulllllluluulDrddrrruuUUddddlluRdrrrrruuruuullllLdddDuuuuLLrrrrrrdrddlUUruLdddddlllLrrrruuuuuLrdddddllllLulldlUrrrdrrrrruuuuulLLrrrdddddllllullDuluuuluRdddddrDurrrrrddlllUdrrruullLLullddrUdlddrUluurruLdlUUUlDrddddrUUluRRdlllUdrrrrUllluuluurDDlDurDDrdrrrrrrrDullllllldlUlUUrDldRRRRuUUdddRRRdrU"
+    },
+    {
+     "round": 1,
+     "tier": "small",
+     "xsb": " #######\n #     ##\n ##    .#\n### #$ ##\n#.     #\n#  . $ ###\n#  .##   #\n#$$### # #\n# @# #   #\n#### #####",
+     "solved": true,
+     "moves": "UdlUURlUrurrrrdLuUdlluurRdddLuruuR"
+    },
+    {
+     "round": 1,
+     "tier": "small",
+     "xsb": "###    ###\n# ###### #\n#        #\n#  *#### #\n# # ####*#\n# # #@## #\n# # #$## #\n# #      #\n#*  .    #\n##########",
+     "solved": true,
+     "moves": "DDrdL"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "solved": {
+    "large": 0.0,
+    "medium": 0.0,
+    "small": 1.0
+   },
+   "mean_pushes": {
+    "large": 0.0,
+    "medium": 0.0,
+    "small": 7.5
+   },
+   "positions": 378,
+   "epochs": [
+    {
+     "epoch": 1,
+     "policy_loss": 1.4844815135002136,
+     "value_loss": 0.26144372671842575
+    },
+    {
+     "epoch": 2,
+     "policy_loss": 1.4823521971702576,
+     "value_loss": 0.15826598182320595
+    }
+   ],
+   "seconds": 14.983049747999758,
+   "replays": [
+    {
+     "round": 2,
+     "tier": "large",
+     "xsb": "     #######\n###  #@$  .#\n# #  #$##$ #\n# #  # ##  #\n# #### ##. #\n#     .    #\n#  ##.  #  #\n#  ## $    #\n#* *    $  #\n#######$#  #\n#      . . #\n############",
+     "solved": false,
+     "moves": "DuRldDuurRRlllddDuuurrrDrddlUddlldlUdlddrUUluRRdddRuluulUUddddrrrrddlUluluuRldddrrruulUdrddlUUdlluurRdrUUddddddlllUUUUluRRRllllllldddRRRRurrdrddlluUUUluRR"
+    },
+    {
+     "round": 2,
+     "tier": "large",
+     "xsb": "#####    ###\n#** ######@#\n##  #.    $#\n #  #####$ #\n #$ #####  #\n##. #####$ #\n#   ## ##  #\n#  .$      #\n# $  #### .#\n#  #       #\n# .      . #\n############",
+     "solved": false,
+     "moves": "DDDlDuUruLLLLrrrddrDlDurDDLddllllluluuulUdddrRdddlluUUUddrrdrrrrrrUUUUUUddddddlllllluuRlluuulDrddlluRdrUUUU"
+    },
+    {
+     "round": 2,
+     "tier": "medium",
+     "xsb": "     #######\n     #@$.  #\n###  #$##  #\n# #  # ##  #\n# #### ##  #\n#          #\n# $## . #  #\n##.## $   .#\n # ## $  $ #\n#######.#  #\n# .        #\n############",
+     "solved": false,
+     "moves": "DuRldDuurRllddDDldRurrrddllUlldRuuRRRddldlUUluRRldddddrruUruulUdrddlUUrUddllllldRurrdrddlluUUrruruUdddlllluurrRUdddllUdrruuuUdrUdldddlluluRddrrurUddllluuRlddrruUlllllllD"
+    },
+    {
+     "round": 2,
+     "tier": "medium",
+     "xsb": " ####    ###\n # *###### #\n #  #  ..$ #\n # ######$ #\n #.######. #\n## ######$ #\n#  ### ##  #\n# .  $@$   #\n#    ####  #\n#  #       #\n#          #\n############",
+     "solved": false,
+     "moves": "LLddrrrrruulLrrddlllllulluRdrdrrrrruuuruuuuLLrrddlUdrddlUUruuLDDDDrdL"
+    },
+    {
+     "round": 2,
+     "tier": "small",
+     "xsb": "  ########\n  #      #\n  # $  $@#\n###  .##.#\n#   # ## #\n##$##    #\n # ####$ #\n## ####  #\n# .   .  #\n##########",
+     "solved": true,
+     "moves": "dddlDulluuurRlldddrrdDuulluuuulDrdddrrddrdLuuulluuullddlDuruuurrrrrDllllldRldldDD"
+    },
+    {
+     "round": 2,
+     "tier": "small",
+     "xsb": " #########\n #.$@$  .#\n ###*# # #\n  #      #\n###$## # #\n# #.#  # #\n# ###    #\n# #### # #\n#        #\n##########",
+     "solved": true,
+     "moves": "LrRRRlddlllD"
+    }
+   ]
+  }
+ ]
+}
