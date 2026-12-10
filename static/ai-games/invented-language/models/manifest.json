@@ -4,7 +4,7 @@
       "name": "receiver",
       "file": "receiver.bin",
       "bytes": 287488,
-      "commit": "c3bb493",
+      "commit": "f94d237",
       "settings": {
         "vocab": 10,
         "embedding": 32,
@@ -16,8 +16,8 @@
     {
       "name": "language",
       "file": "language.json",
-      "bytes": 66960,
-      "commit": "c3bb493"
+      "bytes": 66611,
+      "commit": "f94d237"
     }
   ]
 }
