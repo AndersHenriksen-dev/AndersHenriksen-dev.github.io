@@ -14,7 +14,7 @@
       "name": "policy",
       "file": "policy.bin",
       "bytes": 34188,
-      "commit": "placeholder",
+      "commit": "4fe3b94",
       "settings": {
         "raceBudget": 5000
       }
@@ -23,7 +23,7 @@
       "name": "zero",
       "file": "zero.bin",
       "bytes": 132556,
-      "commit": "placeholder",
+      "commit": "4fe3b94",
       "settings": {
         "exploration": 1.5,
         "gamma": 0.98,

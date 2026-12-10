@@ -1,0 +1,118 @@
+{
+ "budget": 5000,
+ "solvers": {
+  "classical": "Classical A*",
+  "weighted": "Classical, weighted",
+  "learned": "Learned heuristic",
+  "policy": "Policy, no search",
+  "zero": "Self-play tree search"
+ },
+ "groups": [
+  {
+   "name": "all",
+   "count": 400,
+   "cells": {
+    "classical": {
+     "solved": 0.9325,
+     "median_examined": 18
+    },
+    "weighted": {
+     "solved": 0.955,
+     "median_examined": 18
+    },
+    "learned": {
+     "solved": 0.99,
+     "median_examined": 18
+    },
+    "policy": {
+     "solved": 0.77,
+     "median_examined": 16
+    },
+    "zero": {
+     "solved": 0.685,
+     "median_examined": 98
+    }
+   }
+  },
+  {
+   "name": "large",
+   "count": 200,
+   "cells": {
+    "classical": {
+     "solved": 0.95,
+     "median_examined": 16
+    },
+    "weighted": {
+     "solved": 0.955,
+     "median_examined": 16
+    },
+    "learned": {
+     "solved": 0.99,
+     "median_examined": 15
+    },
+    "policy": {
+     "solved": 0.765,
+     "median_examined": 14
+    },
+    "zero": {
+     "solved": 0.785,
+     "median_examined": 82
+    }
+   }
+  },
+  {
+   "name": "crowded",
+   "count": 200,
+   "cells": {
+    "classical": {
+     "solved": 0.915,
+     "median_examined": 23
+    },
+    "weighted": {
+     "solved": 0.955,
+     "median_examined": 24
+    },
+    "learned": {
+     "solved": 0.99,
+     "median_examined": 19
+    },
+    "policy": {
+     "solved": 0.775,
+     "median_examined": 18
+    },
+    "zero": {
+     "solved": 0.585,
+     "median_examined": 166
+    }
+   }
+  },
+  {
+   "name": "classical fails at 5000",
+   "count": 27,
+   "cells": {
+    "classical": {
+     "solved": 0.0,
+     "median_examined": 0
+    },
+    "weighted": {
+     "solved": 0.5185185185185185,
+     "median_examined": 123
+    },
+    "learned": {
+     "solved": 0.8888888888888888,
+     "median_examined": 51
+    },
+    "policy": {
+     "solved": 0.2222222222222222,
+     "median_examined": 32
+    },
+    "zero": {
+     "solved": 0.037037037037037035,
+     "median_examined": 2414
+    }
+   }
+  }
+ ],
+ "optimal_gap": 0.015479331574318382,
+ "both_solved": 372
+}
