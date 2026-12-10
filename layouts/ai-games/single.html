@@ -9,13 +9,29 @@
 {{ end }}
 
 {{ define "main" }}
-<section class="ai-games container pt-5">
+<section class="ai-games ai-games-single container pt-5">
   {{ partial "ai-games/tabs.html" . }}
   <h1 class="text-center pb-2">{{ .Title }}</h1>
   <div class="ai-games-intro">{{ .Content }}</div>
   {{- if partial "ai-games/bundle-exists.html" . }}
-  <div class="ai-game-host" data-ai-game="{{ .Params.game }}"></div>
+  <div class="ai-game-host" data-ai-game="{{ .Params.game }}">
+    <noscript><p class="ai-games-load-error">This game needs JavaScript, which is turned off in this browser.</p></noscript>
+  </div>
   <script type="module" src="{{ printf "ai-games/%s/%s.js" .Params.game .Params.game | relURL }}"></script>
+  {{- /* A phone has no console, so if the game script never fills the host (an old browser, a blocked or failed
+     download), say so on the page instead of leaving an empty space. */}}
+  <script>
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        var host = document.querySelector(".ai-game-host");
+        if (!host || host.classList.contains("ai-game") || host.querySelector(".ag-start-error")) return;
+        var note = document.createElement("p");
+        note.className = "ai-games-load-error";
+        note.textContent = "The game did not load in this browser. Updating the browser, or trying another one, should fix it.";
+        host.appendChild(note);
+      }, 3000);
+    });
+  </script>
   {{- else }}
   <div class="ai-games-placeholder">Coming soon. I am still building this game.</div>
   {{- end }}

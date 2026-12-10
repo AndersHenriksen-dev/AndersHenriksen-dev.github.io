@@ -966,3 +966,57 @@ footer .text-secondary a {
     color: var(--muted-color);
     font-size: 0.75em;
 }
+
+.ai-games-load-error {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-secondary-color);
+    text-align: center;
+}
+
+/* Phones: the tabs go in one row that scrolls sideways, so the game starts near the top of the screen instead of
+   under four rows of tabs. */
+@media (max-width: 576px) {
+    .ai-games.pt-5 {
+        padding-top: 1.5rem !important;
+    }
+
+    .ai-games-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin: 0 -12px 1.25rem;
+        padding: 0 12px 4px;
+        scrollbar-width: none;
+    }
+
+    .ai-games-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ai-games-tabs a {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .ai-games h1 {
+        font-size: 1.75rem;
+    }
+
+    /* The game first, the text about it after, so the board is on the first screen. */
+    .ai-games-single {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ai-games-single .ai-games-intro {
+        order: 1;
+        margin: 1.5rem 0 0;
+    }
+
+    .ai-games-single .ai-games-source {
+        order: 2;
+    }
+}
