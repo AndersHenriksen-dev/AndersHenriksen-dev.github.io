@@ -1,6 +1,6 @@
 ---
 title: "Sliding tiles"
-summary: "The 8-puzzle, the 15-puzzle and sliding blocks, with a solver that proves the shortest solution."
+summary: "The 8-puzzle, the 15-puzzle and sliding blocks, with four kinds of solver racing against the proven shortest solution."
 weight: 20
 game: sliding-tiles
 repo: https://github.com/AndersHenriksen-dev/sokoban-solvers
@@ -11,6 +11,8 @@ draft: false
 Slide the tiles back into order, or walk the red block out to its goal. Every showcase board comes with its shortest
 solution, proven by a search that cannot overestimate, so you can see exactly how close you came.
 
-The solver on the right is classical A*. It counts its work in positions examined rather than seconds, the same unit
-the learned solvers are measured in, and on a randomly shuffled 15-puzzle it runs out of its budget long before it
-finds the answer.
+Four kinds of solver race on the same board with the same budget of positions examined: classical A*, A* guided by a
+small learned net, a policy net that never searches, and a tree search that learned only from its own games. On a
+randomly shuffled 15-puzzle classical A* solves 4 boards in 100 within 20,000 positions; the learned heuristic solves
+all 100 with a median of 219 positions, for about 10 moves more than the shortest. Each board's shortest solution is
+proven, so the table under the race shows exactly what each solver gives away.

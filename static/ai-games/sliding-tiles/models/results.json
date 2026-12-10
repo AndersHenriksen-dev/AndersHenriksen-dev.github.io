@@ -1,0 +1,543 @@
+{
+ "tiles": {
+  "benchmark": {
+   "budget": 20000,
+   "cost_weight": 0.6,
+   "solvers": {
+    "classical": "Classical A*",
+    "weighted": "Classical, weighted",
+    "learned": "Learned heuristic",
+    "policy": "Policy, no search",
+    "zero": "Self-play tree search"
+   },
+   "groups": [
+    {
+     "name": "8-puzzle",
+     "count": 100,
+     "mean_optimal": 21.22,
+     "cells": {
+      "classical": {
+       "solved": 1.0,
+       "median_examined": 222,
+       "extra_moves": 0.0,
+       "optimal": 1.0
+      },
+      "weighted": {
+       "solved": 1.0,
+       "median_examined": 135,
+       "extra_moves": 0.94,
+       "optimal": 0.64
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 30,
+       "extra_moves": 0.94,
+       "optimal": 0.69
+      },
+      "policy": {
+       "solved": 1.0,
+       "median_examined": 25,
+       "extra_moves": 2.44,
+       "optimal": 0.54
+      },
+      "zero": {
+       "solved": 1.0,
+       "median_examined": 129,
+       "extra_moves": 3.5,
+       "optimal": 0.4
+      }
+     }
+    },
+    {
+     "name": "15-puzzle, 60 slides",
+     "count": 100,
+     "mean_optimal": 38.44,
+     "cells": {
+      "classical": {
+       "solved": 0.61,
+       "median_examined": 5480,
+       "extra_moves": 0.0,
+       "optimal": 0.61
+      },
+      "weighted": {
+       "solved": 0.99,
+       "median_examined": 1287,
+       "extra_moves": 3.6363636363636362,
+       "optimal": 0.23
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 129,
+       "extra_moves": 5.24,
+       "optimal": 0.16
+      },
+      "policy": {
+       "solved": 0.99,
+       "median_examined": 59,
+       "extra_moves": 24.060606060606062,
+       "optimal": 0.09
+      },
+      "zero": {
+       "solved": 0.96,
+       "median_examined": 4475,
+       "extra_moves": 8.916666666666666,
+       "optimal": 0.07
+      }
+     }
+    },
+    {
+     "name": "15-puzzle, random",
+     "count": 100,
+     "mean_optimal": 52.73,
+     "cells": {
+      "classical": {
+       "solved": 0.04,
+       "median_examined": 10374,
+       "extra_moves": 0.0,
+       "optimal": 0.04
+      },
+      "weighted": {
+       "solved": 0.87,
+       "median_examined": 3825,
+       "extra_moves": 5.494252873563219,
+       "optimal": 0.04
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 219,
+       "extra_moves": 10.04,
+       "optimal": 0.03
+      },
+      "policy": {
+       "solved": 0.96,
+       "median_examined": 86,
+       "extra_moves": 33.520833333333336,
+       "optimal": 0.01
+      },
+      "zero": {
+       "solved": 0.28,
+       "median_examined": 13806,
+       "extra_moves": 12.642857142857142,
+       "optimal": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "selfPlay": [
+   {
+    "round": 1,
+    "solved": {
+     "8-puzzle, 10 slides": 0.2,
+     "8-puzzle": 0.04,
+     "15-puzzle, 10 slides": 0.06,
+     "15-puzzle, 30 slides": 0.0,
+     "15-puzzle, 60 slides": 0.0
+    }
+   },
+   {
+    "round": 2,
+    "solved": {
+     "8-puzzle, 10 slides": 0.86,
+     "8-puzzle": 0.48,
+     "15-puzzle, 10 slides": 0.32,
+     "15-puzzle, 30 slides": 0.0,
+     "15-puzzle, 60 slides": 0.0
+    }
+   },
+   {
+    "round": 3,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 0.68,
+     "15-puzzle, 30 slides": 0.02,
+     "15-puzzle, 60 slides": 0.0
+    }
+   },
+   {
+    "round": 4,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 0.94,
+     "15-puzzle, 30 slides": 0.1,
+     "15-puzzle, 60 slides": 0.0
+    }
+   },
+   {
+    "round": 5,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 0.86,
+     "15-puzzle, 30 slides": 0.08,
+     "15-puzzle, 60 slides": 0.0
+    }
+   },
+   {
+    "round": 6,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.26,
+     "15-puzzle, 60 slides": 0.04
+    }
+   },
+   {
+    "round": 7,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.42,
+     "15-puzzle, 60 slides": 0.02
+    }
+   },
+   {
+    "round": 8,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.42,
+     "15-puzzle, 60 slides": 0.1
+    }
+   },
+   {
+    "round": 9,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.72,
+     "15-puzzle, 60 slides": 0.16
+    }
+   },
+   {
+    "round": 10,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.72,
+     "15-puzzle, 60 slides": 0.1
+    }
+   },
+   {
+    "round": 11,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.6,
+     "15-puzzle, 60 slides": 0.12
+    }
+   },
+   {
+    "round": 12,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.88,
+     "15-puzzle, 60 slides": 0.26
+    }
+   },
+   {
+    "round": 13,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.94,
+     "15-puzzle, 60 slides": 0.4
+    }
+   },
+   {
+    "round": 14,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.9,
+     "15-puzzle, 60 slides": 0.42
+    }
+   },
+   {
+    "round": 15,
+    "solved": {
+     "8-puzzle, 10 slides": 1.0,
+     "8-puzzle": 1.0,
+     "15-puzzle, 10 slides": 1.0,
+     "15-puzzle, 30 slides": 0.98,
+     "15-puzzle, 60 slides": 0.64
+    }
+   }
+  ]
+ },
+ "blocks": {
+  "benchmark": {
+   "budget": 20000,
+   "cost_weight": 0.6,
+   "solvers": {
+    "classical": "Classical A*",
+    "weighted": "Classical, weighted",
+    "learned": "Learned heuristic",
+    "policy": "Policy, no search",
+    "zero": "Self-play tree search"
+   },
+   "groups": [
+    {
+     "name": "4x4 with a wall",
+     "count": 25,
+     "mean_optimal": 33.2,
+     "cells": {
+      "classical": {
+       "solved": 1.0,
+       "median_examined": 1138,
+       "extra_moves": 0.0,
+       "optimal": 1.0
+      },
+      "weighted": {
+       "solved": 1.0,
+       "median_examined": 1138,
+       "extra_moves": 0.0,
+       "optimal": 1.0
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 239,
+       "extra_moves": 6.0,
+       "optimal": 0.0
+      },
+      "policy": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      },
+      "zero": {
+       "solved": 1.0,
+       "median_examined": 389,
+       "extra_moves": 39.8,
+       "optimal": 0.0
+      }
+     }
+    },
+    {
+     "name": "4x5, other pieces",
+     "count": 25,
+     "mean_optimal": 56.0,
+     "cells": {
+      "classical": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      },
+      "weighted": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 892,
+       "extra_moves": 19.64,
+       "optimal": 0.0
+      },
+      "policy": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      },
+      "zero": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      }
+     }
+    },
+    {
+     "name": "5x4 with a wall",
+     "count": 25,
+     "mean_optimal": 81.0,
+     "cells": {
+      "classical": {
+       "solved": 1.0,
+       "median_examined": 6885,
+       "extra_moves": 0.0,
+       "optimal": 1.0
+      },
+      "weighted": {
+       "solved": 1.0,
+       "median_examined": 6544,
+       "extra_moves": 0.0,
+       "optimal": 1.0
+      },
+      "learned": {
+       "solved": 1.0,
+       "median_examined": 1821,
+       "extra_moves": 46.0,
+       "optimal": 0.0
+      },
+      "policy": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      },
+      "zero": {
+       "solved": 0.0,
+       "median_examined": 0,
+       "extra_moves": 0.0,
+       "optimal": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "selfPlay": [
+   {
+    "round": 1,
+    "solved": {
+     "3x4": 0.45161290322580644,
+     "4x4": 0.868421052631579,
+     "4x5": 0.4117647058823529,
+     "5x4": 0.3611111111111111
+    }
+   },
+   {
+    "round": 2,
+    "solved": {
+     "3x4": 0.2857142857142857,
+     "4x4": 0.7647058823529411,
+     "4x5": 0.23529411764705882,
+     "5x4": 0.38235294117647056
+    }
+   },
+   {
+    "round": 3,
+    "solved": {
+     "3x4": 0.375,
+     "4x4": 0.8055555555555556,
+     "4x5": 0.13513513513513514,
+     "5x4": 0.24324324324324326
+    }
+   },
+   {
+    "round": 4,
+    "solved": {
+     "3x4": 0.5161290322580645,
+     "4x4": 0.7435897435897436,
+     "4x5": 0.17647058823529413,
+     "5x4": 0.40540540540540543
+    }
+   },
+   {
+    "round": 5,
+    "solved": {
+     "3x4": 0.4411764705882353,
+     "4x4": 0.8157894736842105,
+     "4x5": 0.14285714285714285,
+     "5x4": 0.358974358974359
+    }
+   },
+   {
+    "round": 6,
+    "solved": {
+     "3x4": 0.4,
+     "4x4": 0.7941176470588235,
+     "4x5": 0.24242424242424243,
+     "5x4": 0.3888888888888889
+    }
+   },
+   {
+    "round": 7,
+    "solved": {
+     "3x4": 0.625,
+     "4x4": 0.8648648648648649,
+     "4x5": 0.2647058823529412,
+     "5x4": 0.43243243243243246
+    }
+   },
+   {
+    "round": 8,
+    "solved": {
+     "3x4": 0.5151515151515151,
+     "4x4": 0.8378378378378378,
+     "4x5": 0.3611111111111111,
+     "5x4": 0.4594594594594595
+    }
+   },
+   {
+    "round": 9,
+    "solved": {
+     "3x4": 0.42857142857142855,
+     "4x4": 0.6857142857142857,
+     "4x5": 0.3125,
+     "5x4": 0.4722222222222222
+    }
+   },
+   {
+    "round": 10,
+    "solved": {
+     "3x4": 0.36666666666666664,
+     "4x4": 0.7027027027027027,
+     "4x5": 0.29411764705882354,
+     "5x4": 0.43243243243243246
+    }
+   },
+   {
+    "round": 11,
+    "solved": {
+     "3x4": 0.3448275862068966,
+     "4x4": 0.7272727272727273,
+     "4x5": 0.22857142857142856,
+     "5x4": 0.2857142857142857
+    }
+   },
+   {
+    "round": 12,
+    "solved": {
+     "3x4": 0.3548387096774194,
+     "4x4": 0.7428571428571429,
+     "4x5": 0.34375,
+     "5x4": 0.5641025641025641
+    }
+   },
+   {
+    "round": 13,
+    "solved": {
+     "3x4": 0.47058823529411764,
+     "4x4": 0.7878787878787878,
+     "4x5": 0.4411764705882353,
+     "5x4": 0.4864864864864865
+    }
+   },
+   {
+    "round": 14,
+    "solved": {
+     "3x4": 0.36666666666666664,
+     "4x4": 0.7714285714285715,
+     "4x5": 0.4,
+     "5x4": 0.47368421052631576
+    }
+   },
+   {
+    "round": 15,
+    "solved": {
+     "3x4": 0.3870967741935484,
+     "4x4": 0.8055555555555556,
+     "4x5": 0.34210526315789475,
+     "5x4": 0.3055555555555556
+    }
+   }
+  ]
+ }
+}

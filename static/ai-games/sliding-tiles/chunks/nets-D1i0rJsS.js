@@ -1,0 +1,174 @@
+// src/learned/net.ts
+function e(e) {
+	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
+	return n === 0 ? t * r * 2 ** -24 : n === 31 ? r ? NaN : t * 1e400 : t * (1 + r / 1024) * 2 ** (n - 15);
+}
+function t(t, n) {
+	let r = new DataView(t), i = r.getUint32(0, !0), a = JSON.parse(new TextDecoder().decode(new Uint8Array(t, 4, i)));
+	if (a.format !== n || a.dtype !== "float16") throw Error(`Not a ${n} file.`);
+	let o = 4 + i, s = (t) => {
+		let n = new Float32Array(t);
+		for (let i = 0; i < t; i++) n[i] = e(r.getUint16(o + 2 * i, !0));
+		return o += 2 * t, n;
+	};
+	return a.layers.map((e) => ({
+		...e,
+		weight: s(e.out * e.in * e.kernel * e.kernel),
+		bias: s(e.out)
+	}));
+}
+function n(e) {
+	let { kernel: t } = e, n = t * t, r = n * e.in, i = new Float32Array(e.out * r);
+	for (let t = 0; t < e.out; t++) for (let a = 0; a < e.in; a++) for (let o = 0; o < n; o++) i[t * r + o * e.in + a] = e.weight[(t * e.in + a) * n + o];
+	return {
+		in: e.in,
+		out: e.out,
+		kernel: t,
+		rows: i,
+		bias: e.bias
+	};
+}
+var r = class {
+	layers;
+	prepared;
+	simd;
+	constructor(e, t = !0) {
+		this.layers = e, this.prepared = e.map(n), this.simd = t ? l.create(this.prepared) : null;
+	}
+	get parameters() {
+		return this.layers.reduce((e, t) => e + t.weight.length + t.bias.length, 0);
+	}
+	get outputs() {
+		return this.layers[this.layers.length - 1].out;
+	}
+	get engine() {
+		return this.simd ? "simd" : "typescript";
+	}
+	maps(e) {
+		let t = this.simd ? this.simd.maps(e) : this.mapsTypescript(e), n = e.rows * e.cols, r = this.outputs;
+		for (let i = 0; i < n; i++) e.data[i] === 0 && t.fill(0, i * r, (i + 1) * r);
+		return t;
+	}
+	mapsTypescript(e) {
+		let { rows: t, cols: n, channels: r, data: i } = e, a = t * n, o = new Float32Array(a * r);
+		for (let e = 0; e < r; e++) for (let t = 0; t < a; t++) o[t * r + e] = i[e * a + t];
+		let [c, ...l] = this.prepared, u = l.pop();
+		o = s(c, o, t, n, !0, null, i);
+		for (let e of l) o = s(e, o, t, n, !0, o, i);
+		return s(u, o, t, n, !1, null, null);
+	}
+}, i = class extends r {
+	forward(e) {
+		let t = 0;
+		for (let n of this.maps(e)) t += n;
+		return t;
+	}
+}, a = class extends r {
+	forward(e) {
+		return this.maps(e);
+	}
+}, o = class extends r {
+	forward(e) {
+		let t = this.maps(e), n = e.rows * e.cols, r = new Float32Array(n * 4), i = 0;
+		for (let e = 0; e < n; e++) {
+			for (let n = 0; n < 4; n++) r[e * 4 + n] = t[e * 5 + n];
+			i += t[e * 5 + 4];
+		}
+		return {
+			scores: r,
+			logit: i
+		};
+	}
+};
+function s(e, t, n, r, i, a, o) {
+	let { kernel: s, rows: c, bias: l, out: u } = e, d = e.in, f = s >> 1, p = s * s * d, m = new Float32Array(p), h = new Float32Array(n * r * u);
+	for (let e = 0; e < n; e++) for (let g = 0; g < r; g++) {
+		let _ = (e * r + g) * u;
+		if (o !== null && o[e * r + g] === 0) {
+			a !== null && h.set(a.subarray(_, _ + u), _);
+			continue;
+		}
+		let v = 0;
+		for (let i = 0; i < s; i++) {
+			let a = e + i - f;
+			for (let e = 0; e < s; e++) {
+				let i = g + e - f;
+				a < 0 || a >= n || i < 0 || i >= r ? m.fill(0, v, v + d) : m.set(t.subarray((a * r + i) * d, (a * r + i + 1) * d), v), v += d;
+			}
+		}
+		for (let e = 0; e < u; e++) {
+			let t = l[e], n = e * p;
+			for (let e = 0; e < p; e++) t += m[e] * c[n + e];
+			i && t < 0 && (t = 0), h[_ + e] = a === null ? t : t + a[_ + e];
+		}
+	}
+	return h;
+}
+function c(e) {
+	let t = atob(e), n = new Uint8Array(new ArrayBuffer(t.length));
+	for (let e = 0; e < t.length; e++) n[e] = t.charCodeAt(e);
+	return n;
+}
+var l = class e {
+	exports;
+	layers;
+	offsets = [];
+	fixedEnd;
+	width;
+	longestRow;
+	constructor(e, t) {
+		this.exports = e, this.layers = t;
+		let n = 0, r = () => new Float32Array(this.exports.memory.buffer);
+		this.grow(t.reduce((e, t) => e + t.rows.length + t.bias.length, 0) * 4);
+		for (let e of t) {
+			r().set(e.rows, n / 4);
+			let t = n;
+			n += e.rows.length * 4, r().set(e.bias, n / 4), this.offsets.push({
+				weights: t,
+				bias: n
+			}), n += e.bias.length * 4;
+		}
+		this.fixedEnd = n, this.width = Math.max(...t.map((e) => Math.max(e.in, e.out))), this.longestRow = Math.max(...t.map((e) => e.kernel * e.kernel * e.in));
+	}
+	static create(t) {
+		if (typeof WebAssembly > "u" || t.some((e) => e.in % 4 != 0)) return null;
+		try {
+			let n = c("AGFzbQEAAAABEQFgDX9/f39/f39/f39/f38AAwIBAAUDAQABBxECBm1lbW9yeQIABGNvbnYAAAqTBQGQBQMQfwF7AX0gCkEBdiERIAogCmwgCGwhEkEAIQ0CQANAIA0gBk4NAUEAIQ4CQANAIA4gB04NASANIAdsIA5qIQ8gASAPIAlsQQJ0aiEQAkAgBUEARyAFIA9BAnRqKgIAQwAAAABbcQRAQQAhGgJAA0AgGiAJTg0BIBAgGkECdGogBEEARwR9IAQgDyAJbCAaakECdGoqAgAFQwAAAAALOAIAIBpBAWohGgwACwsMAQsgDCEXQQAhEwJAA0AgEyAKTg0BIA0gE2ogEWshFUEAIRQCQANAIBQgCk4NASAOIBRqIBFrIRZBACEZIBVBAEggFSAGTnIgFkEASCAWIAdOcnIEQAJAA0AgGSAITg0BIBcgGUECdGr9DAAAAAAAAAAAAAAAAAAAAAD9CwQAIBlBBGohGQwACwsFIAAgFSAHbCAWaiAIbEECdGohGAJAA0AgGSAITg0BIBcgGUECdGogGCAZQQJ0av0ABAD9CwQAIBlBBGohGQwACwsLIBcgCEECdGohFyAUQQFqIRQMAAsLIBNBAWohEwwACwtBACEaAkADQCAaIAlODQEgAiAaIBJsQQJ0aiEc/QwAAAAAAAAAAAAAAAAAAAAAIR1BACEbAkADQCAbIBJODQEgHSAMIBtBAnRq/QAEACAcIBtBAnRq/QAEAP3mAf3kASEdIBtBBGohGwwACwsgHf0fACAd/R8BkiAd/R8CIB39HwOSkiADIBpBAnRqKgIAkiEeIAtBAEcgHkMAAAAAXXEEQEMAAAAAIR4LIARBAEcEQCAeIAQgDyAJbCAaakECdGoqAgCSIR4LIBAgGkECdGogHjgCACAaQQFqIRoMAAsLCyAOQQFqIQ4MAAsLIA1BAWohDQwACwsL");
+			if (!WebAssembly.validate(n)) return null;
+			let r = new WebAssembly.Instance(new WebAssembly.Module(n));
+			return new e(r.exports, t);
+		} catch {
+			return null;
+		}
+	}
+	grow(e) {
+		let t = this.exports.memory, n = e - t.buffer.byteLength;
+		n > 0 && t.grow(Math.ceil(n / 65536));
+	}
+	maps(e) {
+		let { rows: t, cols: n, channels: r, data: i } = e, a = t * n, o = a * this.width * 4, s = this.fixedEnd, c = s + a * 4, l = c + this.longestRow * 4, u = l + o, d = u + o;
+		this.grow(d + o);
+		let f = new Float32Array(this.exports.memory.buffer);
+		f.set(i.subarray(0, a), s / 4);
+		for (let e = 0; e < r; e++) for (let t = 0; t < a; t++) f[l / 4 + t * r + e] = i[e * a + t];
+		let p = (e, r, i, a, o, s) => {
+			let l = this.layers[e], { weights: u, bias: d } = this.offsets[e];
+			this.exports.conv(r, i, u, d, o, s, t, n, l.in, l.out, l.kernel, +!!a, c);
+		};
+		p(0, l, u, !0, 0, s);
+		let m = u, h = d;
+		for (let e = 1; e < this.layers.length - 1; e++) p(e, m, h, !0, m, s), [m, h] = [h, m];
+		let g = this.layers[this.layers.length - 1];
+		return p(this.layers.length - 1, m, h, !1, 0, 0), new Float32Array(this.exports.memory.buffer, h, a * g.out).slice();
+	}
+}, u = "sliding-heuristic/1", d = "sliding-policy/1", f = "sliding-zero/1";
+function p(e, n = !0) {
+	return new i(t(e, u), n);
+}
+function m(e, n = !0) {
+	return new a(t(e, d), n);
+}
+function h(e, n = !0) {
+	return new o(t(e, f), n);
+}
+export { u as HEURISTIC_FORMAT, d as POLICY_FORMAT, f as ZERO_FORMAT, p as parseHeuristic, m as parsePolicy, h as parseZero };
