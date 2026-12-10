@@ -1,23 +1,34 @@
-// src/learned/net.ts
-function e(e) {
+import { t as e } from "./defineProperty-C0HyUsAO.js";
+// src/learned/conv-wasm.ts
+var t = "AGFzbQEAAAABEQFgDX9/f39/f39/f39/f38AAwIBAAUDAQABBxECBm1lbW9yeQIABGNvbnYAAAqTBQGQBQMQfwF7AX0gCkEBdiERIAogCmwgCGwhEkEAIQ0CQANAIA0gBk4NAUEAIQ4CQANAIA4gB04NASANIAdsIA5qIQ8gASAPIAlsQQJ0aiEQAkAgBUEARyAFIA9BAnRqKgIAQwAAAABbcQRAQQAhGgJAA0AgGiAJTg0BIBAgGkECdGogBEEARwR9IAQgDyAJbCAaakECdGoqAgAFQwAAAAALOAIAIBpBAWohGgwACwsMAQsgDCEXQQAhEwJAA0AgEyAKTg0BIA0gE2ogEWshFUEAIRQCQANAIBQgCk4NASAOIBRqIBFrIRZBACEZIBVBAEggFSAGTnIgFkEASCAWIAdOcnIEQAJAA0AgGSAITg0BIBcgGUECdGr9DAAAAAAAAAAAAAAAAAAAAAD9CwQAIBlBBGohGQwACwsFIAAgFSAHbCAWaiAIbEECdGohGAJAA0AgGSAITg0BIBcgGUECdGogGCAZQQJ0av0ABAD9CwQAIBlBBGohGQwACwsLIBcgCEECdGohFyAUQQFqIRQMAAsLIBNBAWohEwwACwtBACEaAkADQCAaIAlODQEgAiAaIBJsQQJ0aiEc/QwAAAAAAAAAAAAAAAAAAAAAIR1BACEbAkADQCAbIBJODQEgHSAMIBtBAnRq/QAEACAcIBtBAnRq/QAEAP3mAf3kASEdIBtBBGohGwwACwsgHf0fACAd/R8BkiAd/R8CIB39HwOSkiADIBpBAnRqKgIAkiEeIAtBAEcgHkMAAAAAXXEEQEMAAAAAIR4LIARBAEcEQCAeIAQgDyAJbCAaakECdGoqAgCSIR4LIBAgGkECdGogHjgCACAaQQFqIRoMAAsLCyAOQQFqIQ4MAAsLIA1BAWohDQwACwsL", n = "sokoban-heuristic/1", r = "sokoban-policy/1", i = "sokoban-zero/1";
+function a(e) {
 	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
 	return n === 0 ? t * r * 2 ** -24 : n === 31 ? r ? NaN : t * 1e400 : t * (1 + r / 1024) * 2 ** (n - 15);
 }
-function t(t, n) {
-	let r = new DataView(t), i = r.getUint32(0, !0), a = JSON.parse(new TextDecoder().decode(new Uint8Array(t, 4, i)));
-	if (a.format !== n || a.dtype !== "float16") throw Error(`Not a ${n} file.`);
-	let o = 4 + i, s = (t) => {
-		let n = new Float32Array(t);
-		for (let i = 0; i < t; i++) n[i] = e(r.getUint16(o + 2 * i, !0));
-		return o += 2 * t, n;
+function o(e, t = !0) {
+	return new f(l(e, n), t);
+}
+function s(e, t = !0) {
+	return new p(l(e, r), t);
+}
+function c(e, t = !0) {
+	return new m(l(e, i), t);
+}
+function l(e, t) {
+	let n = new DataView(e), r = n.getUint32(0, !0), i = JSON.parse(new TextDecoder().decode(new Uint8Array(e, 4, r)));
+	if (i.format !== t || i.dtype !== "float16") throw Error(`Not a ${t} file.`);
+	let o = 4 + r, s = (e) => {
+		let t = new Float32Array(e);
+		for (let r = 0; r < e; r++) t[r] = a(n.getUint16(o + 2 * r, !0));
+		return o += 2 * e, t;
 	};
-	return a.layers.map((e) => ({
+	return i.layers.map((e) => ({
 		...e,
 		weight: s(e.out * e.in * e.kernel * e.kernel),
 		bias: s(e.out)
 	}));
 }
-function n(e) {
+function u(e) {
 	let { kernel: t } = e, n = t * t, r = n * e.in, i = new Float32Array(e.out * r);
 	for (let t = 0; t < e.out; t++) for (let a = 0; a < e.in; a++) for (let o = 0; o < n; o++) i[t * r + o * e.in + a] = e.weight[(t * e.in + a) * n + o];
 	return {
@@ -28,12 +39,9 @@ function n(e) {
 		bias: e.bias
 	};
 }
-var r = class {
-	layers;
-	prepared;
-	simd;
-	constructor(e, t = !0) {
-		this.layers = e, this.prepared = e.map(n), this.simd = t ? l.create(this.prepared) : null;
+var d = class {
+	constructor(t, n = !0) {
+		e(this, "layers", void 0), e(this, "prepared", void 0), e(this, "simd", void 0), this.layers = t, this.prepared = t.map(u), this.simd = n ? _.create(this.prepared) : null;
 	}
 	get parameters() {
 		return this.layers.reduce((e, t) => e + t.weight.length + t.bias.length, 0);
@@ -52,22 +60,22 @@ var r = class {
 	mapsTypescript(e) {
 		let { rows: t, cols: n, channels: r, data: i } = e, a = t * n, o = new Float32Array(a * r);
 		for (let e = 0; e < r; e++) for (let t = 0; t < a; t++) o[t * r + e] = i[e * a + t];
-		let [c, ...l] = this.prepared, u = l.pop();
-		o = s(c, o, t, n, !0, null, i);
-		for (let e of l) o = s(e, o, t, n, !0, o, i);
-		return s(u, o, t, n, !1, null, null);
+		let [s, ...c] = this.prepared, l = c.pop();
+		o = h(s, o, t, n, !0, null, i);
+		for (let e of c) o = h(e, o, t, n, !0, o, i);
+		return h(l, o, t, n, !1, null, null);
 	}
-}, i = class extends r {
+}, f = class extends d {
 	forward(e) {
 		let t = 0;
 		for (let n of this.maps(e)) t += n;
 		return t;
 	}
-}, a = class extends r {
+}, p = class extends d {
 	forward(e) {
 		return this.maps(e);
 	}
-}, o = class extends r {
+}, m = class extends d {
 	forward(e) {
 		let t = this.maps(e), n = e.rows * e.cols, r = new Float32Array(n * 4), i = 0;
 		for (let e = 0; e < n; e++) {
@@ -80,7 +88,7 @@ var r = class {
 		};
 	}
 };
-function s(e, t, n, r, i, a, o) {
+function h(e, t, n, r, i, a, o) {
 	let { kernel: s, rows: c, bias: l, out: u } = e, d = e.in, f = s >> 1, p = s * s * d, m = new Float32Array(p), h = new Float32Array(n * r * u);
 	for (let e = 0; e < n; e++) for (let g = 0; g < r; g++) {
 		let _ = (e * r + g) * u;
@@ -104,39 +112,33 @@ function s(e, t, n, r, i, a, o) {
 	}
 	return h;
 }
-function c(e) {
+function g(e) {
 	let t = atob(e), n = new Uint8Array(new ArrayBuffer(t.length));
 	for (let e = 0; e < t.length; e++) n[e] = t.charCodeAt(e);
 	return n;
 }
-var l = class e {
-	exports;
-	layers;
-	offsets = [];
-	fixedEnd;
-	width;
-	longestRow;
-	constructor(e, t) {
-		this.exports = e, this.layers = t;
-		let n = 0, r = () => new Float32Array(this.exports.memory.buffer);
-		this.grow(t.reduce((e, t) => e + t.rows.length + t.bias.length, 0) * 4);
-		for (let e of t) {
-			r().set(e.rows, n / 4);
-			let t = n;
-			n += e.rows.length * 4, r().set(e.bias, n / 4), this.offsets.push({
+var _ = class n {
+	constructor(t, n) {
+		e(this, "exports", void 0), e(this, "layers", void 0), e(this, "offsets", []), e(this, "fixedEnd", void 0), e(this, "width", void 0), e(this, "longestRow", void 0), this.exports = t, this.layers = n;
+		let r = 0, i = () => new Float32Array(this.exports.memory.buffer);
+		this.grow(n.reduce((e, t) => e + t.rows.length + t.bias.length, 0) * 4);
+		for (let e of n) {
+			i().set(e.rows, r / 4);
+			let t = r;
+			r += e.rows.length * 4, i().set(e.bias, r / 4), this.offsets.push({
 				weights: t,
-				bias: n
-			}), n += e.bias.length * 4;
+				bias: r
+			}), r += e.bias.length * 4;
 		}
-		this.fixedEnd = n, this.width = Math.max(...t.map((e) => Math.max(e.in, e.out))), this.longestRow = Math.max(...t.map((e) => e.kernel * e.kernel * e.in));
+		this.fixedEnd = r, this.width = Math.max(...n.map((e) => Math.max(e.in, e.out))), this.longestRow = Math.max(...n.map((e) => e.kernel * e.kernel * e.in));
 	}
-	static create(t) {
-		if (typeof WebAssembly > "u" || t.some((e) => e.in % 4 != 0)) return null;
+	static create(e) {
+		if (typeof WebAssembly > "u" || e.some((e) => e.in % 4 != 0)) return null;
 		try {
-			let n = c("AGFzbQEAAAABEQFgDX9/f39/f39/f39/f38AAwIBAAUDAQABBxECBm1lbW9yeQIABGNvbnYAAAqTBQGQBQMQfwF7AX0gCkEBdiERIAogCmwgCGwhEkEAIQ0CQANAIA0gBk4NAUEAIQ4CQANAIA4gB04NASANIAdsIA5qIQ8gASAPIAlsQQJ0aiEQAkAgBUEARyAFIA9BAnRqKgIAQwAAAABbcQRAQQAhGgJAA0AgGiAJTg0BIBAgGkECdGogBEEARwR9IAQgDyAJbCAaakECdGoqAgAFQwAAAAALOAIAIBpBAWohGgwACwsMAQsgDCEXQQAhEwJAA0AgEyAKTg0BIA0gE2ogEWshFUEAIRQCQANAIBQgCk4NASAOIBRqIBFrIRZBACEZIBVBAEggFSAGTnIgFkEASCAWIAdOcnIEQAJAA0AgGSAITg0BIBcgGUECdGr9DAAAAAAAAAAAAAAAAAAAAAD9CwQAIBlBBGohGQwACwsFIAAgFSAHbCAWaiAIbEECdGohGAJAA0AgGSAITg0BIBcgGUECdGogGCAZQQJ0av0ABAD9CwQAIBlBBGohGQwACwsLIBcgCEECdGohFyAUQQFqIRQMAAsLIBNBAWohEwwACwtBACEaAkADQCAaIAlODQEgAiAaIBJsQQJ0aiEc/QwAAAAAAAAAAAAAAAAAAAAAIR1BACEbAkADQCAbIBJODQEgHSAMIBtBAnRq/QAEACAcIBtBAnRq/QAEAP3mAf3kASEdIBtBBGohGwwACwsgHf0fACAd/R8BkiAd/R8CIB39HwOSkiADIBpBAnRqKgIAkiEeIAtBAEcgHkMAAAAAXXEEQEMAAAAAIR4LIARBAEcEQCAeIAQgDyAJbCAaakECdGoqAgCSIR4LIBAgGkECdGogHjgCACAaQQFqIRoMAAsLCyAOQQFqIQ4MAAsLIA1BAWohDQwACwsL");
-			if (!WebAssembly.validate(n)) return null;
-			let r = new WebAssembly.Instance(new WebAssembly.Module(n));
-			return new e(r.exports, t);
+			let r = g(t);
+			if (!WebAssembly.validate(r)) return null;
+			let i = new WebAssembly.Instance(new WebAssembly.Module(r));
+			return new n(i.exports, e);
 		} catch {
 			return null;
 		}
@@ -161,14 +163,5 @@ var l = class e {
 		let g = this.layers[this.layers.length - 1];
 		return p(this.layers.length - 1, m, h, !1, 0, 0), new Float32Array(this.exports.memory.buffer, h, a * g.out).slice();
 	}
-}, u = "sliding-heuristic/1", d = "sliding-policy/1", f = "sliding-zero/1";
-function p(e, n = !0) {
-	return new i(t(e, u), n);
-}
-function m(e, n = !0) {
-	return new a(t(e, d), n);
-}
-function h(e, n = !0) {
-	return new o(t(e, f), n);
-}
-export { u as HEURISTIC_FORMAT, d as POLICY_FORMAT, f as ZERO_FORMAT, p as parseHeuristic, m as parsePolicy, h as parseZero };
+};
+export { s as parsePolicy, o as parseWeights, c as parseZero };
