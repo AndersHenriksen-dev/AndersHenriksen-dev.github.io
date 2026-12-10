@@ -192,8 +192,53 @@ function _(e, t, n, r = "start") {
 	});
 	return i.textContent = n, i;
 }
-var v = 320;
-function y(e, t) {
+var v = 320, y = {
+	left: 44,
+	right: 8,
+	top: 8,
+	bottom: 22
+};
+function b(e, t = 160, n = "", r = "") {
+	let i = g("svg", {
+		class: "ag-chart",
+		viewBox: `0 0 ${v} ${t + 18}`,
+		role: "img"
+	}), a = e.flatMap((e) => e.points.map(([e]) => e)), o = e.flatMap((e) => e.points.map(([, e]) => e)), s = Math.max(1, ...a), c = Math.max(1, ...o), l = v - y.left - y.right, u = t - y.top - y.bottom, d = (e) => y.left + e / s * l, f = (e) => y.top + u - e / c * u;
+	return i.append(g("line", {
+		x1: y.left,
+		y1: y.top + u,
+		x2: v - y.right,
+		y2: y.top + u,
+		stroke: "var(--ag-line)"
+	}), g("line", {
+		x1: y.left,
+		y1: y.top,
+		x2: y.left,
+		y2: y.top + u,
+		stroke: "var(--ag-line)"
+	}), _(y.left - 4, y.top + 8, String(Math.round(c)), "end"), _(y.left - 4, y.top + u, "0", "end"), _(v - y.right, t - 6, `${Math.round(s)}${n ? ` ${n}` : ""}`, "end")), r && i.append(_(y.left + 4, y.top + 8, r)), e.forEach((e, n) => {
+		let r = `var(--ag-series-${n % 4 + 1})`;
+		if (e.points.length) {
+			let t = e.points.map(([e, t], n) => `${n ? "L" : "M"}${d(e).toFixed(1)},${f(t).toFixed(1)}`).join("");
+			i.append(g("path", {
+				d: t,
+				fill: "none",
+				stroke: r,
+				"stroke-width": 2
+			}));
+		}
+		let a = y.left + n * 120;
+		i.append(g("rect", {
+			x: a,
+			y: t + 6,
+			width: 10,
+			height: 10,
+			fill: r,
+			rx: 2
+		}), _(a + 14, t + 15, e.name));
+	}), i.setAttribute("aria-label", e.map((e) => e.name).join(", ")), i;
+}
+function ee(e, t) {
 	let n = g("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${v} ${e.length * 22 + 4}`,
@@ -212,50 +257,50 @@ function y(e, t) {
 	}), n.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), n;
 }
 // src/shell/dom.ts
-function b(e, t = {}, ...n) {
+function x(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function x(e, t, n = {}) {
-	let r = b("button", {
+function S(e, t, n = {}) {
+	let r = x("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-function S(e, ...t) {
-	return b("section", { class: "ag-panel" }, b("h3", { class: "ag-panel-title" }, e), ...t);
+function C(e, ...t) {
+	return x("section", { class: "ag-panel" }, x("h3", { class: "ag-panel-title" }, e), ...t);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
-function C(e) {
+function w(e) {
 	"@babel/helpers - typeof";
-	return C = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+	return w = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
 		return typeof e;
 	} : function(e) {
 		return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
-	}, C(e);
+	}, w(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
-function w(e, t) {
-	if (C(e) != "object" || !e) return e;
+function T(e, t) {
+	if (w(e) != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
 		var r = n.call(e, t || "default");
-		if (C(r) != "object") return r;
+		if (w(r) != "object") return r;
 		throw TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (t === "string" ? String : Number)(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
-function T(e) {
-	var t = w(e, "string");
-	return C(t) == "symbol" ? t : t + "";
+function te(e) {
+	var t = T(e, "string");
+	return w(t) == "symbol" ? t : t + "";
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
 function E(e, t, n) {
-	return (t = T(t)) in e ? Object.defineProperty(e, t, {
+	return (t = te(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -263,7 +308,7 @@ function E(e, t, n) {
 	}) : e[t] = n, e;
 }
 // src/shell/models.ts
-var ee = class {
+var ne = class {
 	constructor(e, t = (...e) => fetch(...e)) {
 		E(this, "base", void 0), E(this, "fetcher", void 0), E(this, "manifestPromise", null), E(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
 	}
@@ -305,29 +350,29 @@ var ee = class {
 		return s.buffer;
 	}
 };
-function te(e) {
+function re(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/page.ts
-function ne(e, t) {
+function ie(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: b("div", { class: "ag-top" }),
-		stage: b("div", { class: "ag-stage" }),
-		side: b("div", { class: "ag-side" }),
-		live: b("div", {
+		top: x("div", { class: "ag-top" }),
+		stage: x("div", { class: "ag-stage" }),
+		side: x("div", { class: "ag-side" }),
+		live: x("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, b("div", { class: "ag-main" }, n.stage, n.side), n.live), n;
+	return e.replaceChildren(n.top, x("div", { class: "ag-main" }, n.stage, n.side), n.live), n;
 }
-function re(e, t) {
+function ae(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/walkers/physics.ts
-var D = 1e-9, ie = {
+var D = 1e-9, oe = {
 	xs: [0, 1],
 	heights: [0, 0]
 };
@@ -342,7 +387,7 @@ function O(e, t) {
 	}
 	return t === n[a] ? r[a] : (r[a + 1] - r[a]) / (n[a + 1] - n[a]) * (t - n[a]) + r[a];
 }
-function ae(e, t, n, r) {
+function se(e, t, n, r) {
 	let i = t.nodes.length, a = new Float64Array(2 * i);
 	t.nodes.forEach(([e, t], n) => {
 		a[2 * n] = e, a[2 * n + 1] = t;
@@ -375,7 +420,7 @@ function ae(e, t, n, r) {
 		steps: 0
 	};
 }
-function oe(e, t) {
+function k(e, t) {
 	let n = e.params, { pos: r, prev: i, activation: a } = e, o = e.body.springs, s = r.length / 2;
 	for (let r = 0; r < e.muscles; r++) {
 		let e = Math.min(1, Math.max(-1, t[r]));
@@ -383,8 +428,8 @@ function oe(e, t) {
 	}
 	let c = new Float64Array(2 * o.length), l = !1;
 	for (let t = 0; t < o.length; t++) {
-		let { a: s, b: u } = o[t], d = r[2 * u] - r[2 * s], f = r[2 * u + 1] - r[2 * s + 1], p = Math.sqrt(d * d + f * f), m = p > D, h = m ? d / p : 0, g = m ? f / p : 0, _ = (r[2 * s] - i[2 * s]) / n.dt, v = (r[2 * s + 1] - i[2 * s + 1]) / n.dt, y = (r[2 * u] - i[2 * u]) / n.dt, b = (r[2 * u + 1] - i[2 * u + 1]) / n.dt, x = (y - _) * h + (b - v) * g, S = e.slot[t], C = e.rest0[t] * (1 + n.muscle_amplitude * (S >= 0 ? a[S] : 0)), w = n.stiffness * (p - C) + n.damping * x;
-		Math.abs(w) > n.max_force && (l = !0, w = Math.min(n.max_force, Math.max(-n.max_force, w))), e.maxStrain = Math.max(e.maxStrain, Math.abs(p / C - 1)), c[2 * t] = w * h, c[2 * t + 1] = w * g;
+		let { a: s, b: u } = o[t], d = r[2 * u] - r[2 * s], f = r[2 * u + 1] - r[2 * s + 1], p = Math.sqrt(d * d + f * f), m = p > D, h = m ? d / p : 0, g = m ? f / p : 0, _ = (r[2 * s] - i[2 * s]) / n.dt, v = (r[2 * s + 1] - i[2 * s + 1]) / n.dt, y = (r[2 * u] - i[2 * u]) / n.dt, b = (r[2 * u + 1] - i[2 * u + 1]) / n.dt, ee = (y - _) * h + (b - v) * g, x = e.slot[t], S = e.rest0[t] * (1 + n.muscle_amplitude * (x >= 0 ? a[x] : 0)), C = n.stiffness * (p - S) + n.damping * ee;
+		Math.abs(C) > n.max_force && (l = !0, C = Math.min(n.max_force, Math.max(-n.max_force, C))), e.maxStrain = Math.max(e.maxStrain, Math.abs(p / S - 1)), c[2 * t] = C * h, c[2 * t + 1] = C * g;
 	}
 	let u = new Float64Array(2 * s);
 	for (let e = 0; e < o.length; e++) {
@@ -404,32 +449,32 @@ function oe(e, t) {
 	}
 	l && (e.capSteps += 1), e.steps += 1;
 }
-function k(e, t = e.pos) {
+function A(e, t = e.pos) {
 	let n = t.length / 2, r = 0, i = 0;
 	for (let e = 0; e < n; e++) r += t[2 * e], i += t[2 * e + 1];
 	return [r / n, i / n];
 }
 // src/walkers/brain.ts
-function A(e) {
+function ce(e) {
 	return [e[2] - e[0], e[3] - e[1]];
 }
 function j(e) {
-	let [t, n] = k(e);
+	let [t, n] = A(e);
 	return n - O(e.terrain, t);
 }
-function se(e) {
+function M(e) {
 	return {
 		height: j(e),
-		segment: A(e.pos)
+		segment: ce(e.pos)
 	};
 }
-function M(e, t, n) {
+function le(e, t, n) {
 	let r = e.steps * e.params.dt, i = [];
 	for (let e of n.clock_hz) {
 		let t = 2 * Math.PI * e * r;
 		i.push(Math.sin(t), Math.cos(t));
 	}
-	let [a, o] = k(e), [s, c] = k(e, e.prev), l = A(e.pos), u = t.segment, d = Math.sqrt(l[0] * l[0] + l[1] * l[1]) * Math.sqrt(u[0] * u[0] + u[1] * u[1]) + 1e-12, f = 0;
+	let [a, o] = A(e), [s, c] = A(e, e.prev), l = ce(e.pos), u = t.segment, d = Math.sqrt(l[0] * l[0] + l[1] * l[1]) * Math.sqrt(u[0] * u[0] + u[1] * u[1]) + 1e-12, f = 0;
 	for (let t of e.contact) f += t;
 	return i.push((a - s) / e.params.dt / n.speed_scale, (o - c) / e.params.dt / n.speed_scale, (u[0] * l[1] - u[1] * l[0]) / d, (u[0] * l[0] + u[1] * l[1]) / d, f / e.contact.length, (j(e) - t.height) / n.height_scale), i;
 }
@@ -443,17 +488,17 @@ function N(e, t) {
 		return t.forEach((e, t) => i += n[t] * e), Math.tanh(i + e.b_out[r]);
 	});
 }
-var ce = class {
+var ue = class {
 	constructor(e, t, n) {
-		E(this, "world", void 0), E(this, "brain", void 0), E(this, "settings", void 0), E(this, "reference", void 0), E(this, "command", []), E(this, "startX", void 0), this.world = e, this.brain = t, this.settings = n, this.reference = se(e), this.startX = k(e)[0];
+		E(this, "world", void 0), E(this, "brain", void 0), E(this, "settings", void 0), E(this, "reference", void 0), E(this, "command", []), E(this, "startX", void 0), this.world = e, this.brain = t, this.settings = n, this.reference = M(e), this.startX = A(e)[0];
 	}
 	advance() {
-		this.world.steps % this.settings.control_every === 0 && (this.command = N(this.brain, M(this.world, this.reference, this.settings))), oe(this.world, this.command);
+		this.world.steps % this.settings.control_every === 0 && (this.command = N(this.brain, le(this.world, this.reference, this.settings))), k(this.world, this.command);
 	}
 	distance() {
-		return k(this.world)[0] - this.startX;
+		return A(this.world)[0] - this.startX;
 	}
-}, le = {
+}, de = {
 	results: {
 		experiment: "headline",
 		budget: 5e7,
@@ -2520,62 +2565,62 @@ var ce = class {
 	ga: "Genetic algorithm",
 	coevolution: "Co-evolution",
 	ppo: "PPO"
-}, ue = [
+}, fe = [
 	"strider",
 	"crawler",
 	"tripod"
-], I = le;
-function de(e) {
+], I = de;
+function pe(e) {
 	return JSON.parse(new TextDecoder().decode(e));
 }
 // src/walkers/curves.ts
-var L = "http://www.w3.org/2000/svg", R = 320, z = 170, B = {
+var me = "http://www.w3.org/2000/svg", L = 320, he = 170, R = {
 	left: 34,
 	right: 8,
 	top: 8,
 	bottom: 24
 };
-function V(e, t) {
-	let n = document.createElementNS(L, e);
+function z(e, t) {
+	let n = document.createElementNS(me, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
-function H(e, t, n, r) {
-	let i = V("text", {
+function B(e, t, n, r) {
+	let i = z("text", {
 		x: e,
 		y: t,
 		"text-anchor": r
 	});
 	return i.textContent = n, i;
 }
-function fe(e) {
-	let t = V("svg", {
+function ge(e) {
+	let t = z("svg", {
 		class: "ag-chart",
-		viewBox: `0 0 ${R} ${z}`,
+		viewBox: `0 0 ${L} ${he}`,
 		role: "img"
-	}), n = Math.max(...e.flatMap(([, e]) => e.steps)), r = Math.ceil(Math.max(1, ...e.flatMap(([, e]) => e.q3))), i = R - B.left - B.right, a = z - B.top - B.bottom, o = (e) => B.left + e / n * i, s = (e) => B.top + a - Math.max(0, e) / r * a;
-	t.append(V("line", {
-		x1: B.left,
-		y1: B.top + a,
-		x2: R - B.right,
-		y2: B.top + a,
+	}), n = Math.max(...e.flatMap(([, e]) => e.steps)), r = Math.ceil(Math.max(1, ...e.flatMap(([, e]) => e.q3))), i = L - R.left - R.right, a = he - R.top - R.bottom, o = (e) => R.left + e / n * i, s = (e) => R.top + a - Math.max(0, e) / r * a;
+	t.append(z("line", {
+		x1: R.left,
+		y1: R.top + a,
+		x2: L - R.right,
+		y2: R.top + a,
 		stroke: "var(--ag-line)"
-	}), V("line", {
-		x1: B.left,
-		y1: B.top,
-		x2: B.left,
-		y2: B.top + a,
+	}), z("line", {
+		x1: R.left,
+		y1: R.top,
+		x2: R.left,
+		y2: R.top + a,
 		stroke: "var(--ag-line)"
-	}), H(B.left - 4, B.top + 8, `${r} m`, "end"), H(B.left - 4, B.top + a, "0", "end"), H(B.left, 164, "0", "start"), H(R - B.right, 164, `${Math.round(n / 1e6)} million steps`, "end")), e.forEach(([, e], n) => {
+	}), B(R.left - 4, R.top + 8, `${r} m`, "end"), B(R.left - 4, R.top + a, "0", "end"), B(R.left, 164, "0", "start"), B(L - R.right, 164, `${Math.round(n / 1e6)} million steps`, "end")), e.forEach(([, e], n) => {
 		let r = `var(--ag-series-${n + 1})`, i = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q3[n]).toFixed(1)}`), a = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q1[n]).toFixed(1)}`).reverse();
-		t.append(V("polygon", {
+		t.append(z("polygon", {
 			points: [...i, ...a].join(" "),
 			fill: r,
 			"fill-opacity": .14
 		}));
 	}), e.forEach(([, e], n) => {
 		let r = e.steps.map((t, n) => `${n ? "L" : "M"}${o(t).toFixed(1)},${s(e.median[n]).toFixed(1)}`).join("");
-		t.append(V("path", {
+		t.append(z("path", {
 			d: r,
 			fill: "none",
 			stroke: `var(--ag-series-${n + 1})`,
@@ -2583,59 +2628,59 @@ function fe(e) {
 		}));
 	});
 	let c = e.map(([e, t]) => `${F[e]} ${t.median[t.median.length - 1].toFixed(1)} m`);
-	return t.setAttribute("aria-label", `Learning curves, median at the end: ${c.join(", ")}`), b("div", {}, t, b("ul", { class: "wc-legend" }, ...e.map(([e], t) => b("li", {}, b("span", {
+	return t.setAttribute("aria-label", `Learning curves, median at the end: ${c.join(", ")}`), x("div", {}, t, x("ul", { class: "wc-legend" }, ...e.map(([e], t) => x("li", {}, x("span", {
 		class: "wc-swatch",
 		style: `background: var(--ag-series-${t + 1})`
 	}), F[e]))));
 }
 // src/walkers/levelchart.ts
-var U = "http://www.w3.org/2000/svg", pe = 320, me = 92, W = 9, G = 8, K = 22;
-function q(e, t) {
-	let n = document.createElementNS(U, e);
+var V = "http://www.w3.org/2000/svg", H = 320, _e = 92, U = 9, W = 8, ve = 22;
+function G(e, t) {
+	let n = document.createElementNS(V, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
-function J(e, t, n, r) {
-	let i = q("text", {
+function ye(e, t, n, r) {
+	let i = G("text", {
 		x: e,
 		y: t,
 		"text-anchor": r
 	});
 	return i.textContent = n, i;
 }
-function Y(e) {
+function be(e) {
 	let t = [...e].sort((e, t) => e - t), n = t.length >> 1;
 	return t.length % 2 ? t[n] : (t[n - 1] + t[n]) / 2;
 }
-function he(e, t, n) {
-	let r = e.runs.filter((e) => e.body === t), i = P.filter((e) => r.some((t) => t.method === e)), a = i.length * W + G, o = e.levels.length * a + K, s = Math.max(5, Math.ceil(Math.max(...r.flatMap((e) => Object.values(e.scores))) / 5) * 5), c = (e) => me + Math.max(-1, e) / s * 202, l = q("svg", {
+function xe(e, t, n) {
+	let r = e.runs.filter((e) => e.body === t), i = P.filter((e) => r.some((t) => t.method === e)), a = i.length * U + W, o = e.levels.length * a + ve, s = Math.max(5, Math.ceil(Math.max(...r.flatMap((e) => Object.values(e.scores))) / 5) * 5), c = (e) => _e + Math.max(-1, e) / s * 202, l = G("svg", {
 		class: "ag-chart",
-		viewBox: `0 0 ${pe} ${o}`,
+		viewBox: `0 0 ${H} ${o}`,
 		role: "img"
 	});
-	for (let e = 0; e <= s; e += 5) l.append(q("line", {
+	for (let e = 0; e <= s; e += 5) l.append(G("line", {
 		x1: c(e),
 		y1: 0,
 		x2: c(e),
-		y2: o - K + 4,
+		y2: o - ve + 4,
 		stroke: "var(--ag-line)"
-	}), J(c(e), o - 6, e === s ? `${e} m` : String(e), "middle"));
+	}), ye(c(e), o - 6, e === s ? `${e} m` : String(e), "middle"));
 	let u = [];
 	return e.levels.forEach((e, t) => {
-		let o = t * a + G / 2;
-		l.append(J(84, o + i.length * W / 2 + 4, n[e] ?? e, "end"));
+		let o = t * a + W / 2;
+		l.append(ye(84, o + i.length * U / 2 + 4, n[e] ?? e, "end"));
 		let s = [];
 		i.forEach((t, n) => {
-			let i = o + n * W + W / 2, a = `var(--ag-series-${P.indexOf(t) + 1})`, u = r.filter((e) => e.method === t).map((t) => t.scores[e]);
-			for (let e of u) l.append(q("circle", {
+			let i = o + n * U + U / 2, a = `var(--ag-series-${P.indexOf(t) + 1})`, u = r.filter((e) => e.method === t).map((t) => t.scores[e]);
+			for (let e of u) l.append(G("circle", {
 				cx: c(e),
 				cy: i,
 				r: 2.6,
 				fill: a,
 				"fill-opacity": .75
 			}));
-			let d = Y(u);
-			l.append(q("line", {
+			let d = be(u);
+			l.append(G("line", {
 				x1: c(d),
 				y1: i - 4,
 				x2: c(d),
@@ -2644,13 +2689,13 @@ function he(e, t, n) {
 				"stroke-width": 2.5
 			})), s.push(`${F[t]} ${d.toFixed(1)} m`);
 		}), u.push(`${n[e] ?? e}: ${s.join(", ")}`);
-	}), l.setAttribute("aria-label", `Median distance per level. ${u.join(". ")}.`), b("div", {}, l, b("ul", { class: "wc-legend" }, ...i.map((e) => b("li", {}, b("span", {
+	}), l.setAttribute("aria-label", `Median distance per level. ${u.join(". ")}.`), x("div", {}, l, x("ul", { class: "wc-legend" }, ...i.map((e) => x("li", {}, x("span", {
 		class: "wc-swatch",
 		style: `background: var(--ag-series-${P.indexOf(e) + 1})`
 	}), F[e]))));
 }
 // src/walkers/levels.ts
-function ge(e) {
+function Se(e) {
 	let t = e >>> 0;
 	return () => {
 		t = t + 0x6d2b79f5 >>> 0;
@@ -2658,7 +2703,7 @@ function ge(e) {
 		return e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
 	};
 }
-function _e(e, t, n) {
+function Ce(e, t, n) {
 	let r = [], i = [], a = 0, o = Math.floor(e.length / t.spacing) + 1;
 	for (let s = 0; s < o; s++) {
 		let o = s * t.spacing, c = (2 * n() - 1) * t.roughness;
@@ -2669,7 +2714,7 @@ function _e(e, t, n) {
 		heights: i
 	};
 }
-function ve(e, t) {
+function we(e, t) {
 	let n = [0], r = [0], i = Math.floor((e.length - e.flat_start) / t.spacing) + 1;
 	for (let a = 0; a < i; a++) {
 		let i = e.flat_start + a * t.spacing;
@@ -2680,7 +2725,7 @@ function ve(e, t) {
 		heights: r
 	};
 }
-function ye(e, t) {
+function K(e, t) {
 	let n = [0], r = [0], i = 0, a = e.flat_start;
 	for (; a + t.ramp <= e.length;) n.push(a, a + t.ramp), r.push(i, i + t.rise), i += t.rise, a += t.tread;
 	return {
@@ -2688,7 +2733,7 @@ function ye(e, t) {
 		heights: r
 	};
 }
-function be(e, t, n) {
+function Te(e, t, n) {
 	let r = [0], i = [0], a = e.flat_start;
 	for (;;) {
 		a += t.min_gap + n() * (t.max_gap - t.min_gap);
@@ -2701,73 +2746,373 @@ function be(e, t, n) {
 		heights: i
 	};
 }
-function xe(e, t, n) {
+function Ee(e, t, n) {
 	let r = e.levels.find((e) => e.name === t);
 	if (!r) throw Error(`No level called ${t}.`);
-	let i = ge(n);
+	let i = Se(n);
 	switch (r.kind) {
 		case "flat": return {
 			xs: [0, 1],
 			heights: [0, 0]
 		};
-		case "walk": return _e(e, r, i);
-		case "hills": return ve(e, r);
-		case "stairs": return ye(e, r);
-		case "boulders": return be(e, r, i);
+		case "walk": return Ce(e, r, i);
+		case "hills": return we(e, r);
+		case "stairs": return K(e, r);
+		case "boulders": return Te(e, r, i);
 	}
 }
-function Se(e) {
+function De(e) {
 	return e.kind === "walk" || e.kind === "boulders";
 }
+// src/walkers/editor.ts
+var Oe = 260, ke = 16, Ae = 14, je = 4;
+function q(e) {
+	return {
+		nodes: e.nodes.map(([e, t]) => [e, t]),
+		springs: e.springs.map((e) => ({ ...e }))
+	};
+}
+function Me(e) {
+	return Math.round(e * 100) / 100;
+}
+function Ne(e, t, n) {
+	let r = n[0] - t[0], i = n[1] - t[1], a = Math.max(0, Math.min(1, ((e[0] - t[0]) * r + (e[1] - t[1]) * i) / (r * r + i * i || 1)));
+	return Math.hypot(e[0] - t[0] - a * r, e[1] - t[1] - a * i);
+}
+function Pe(e, t, n) {
+	let r = document.createElement("canvas");
+	r.className = "wc-editor", r.setAttribute("role", "img");
+	let i = q(e), a = null, s = !1, c = null, [l, u, d, f] = t.box;
+	function p() {
+		return Math.min(Oe, Math.round((r.clientWidth - 32) * (f - u) / (d - l) + 32));
+	}
+	function m() {
+		return Math.min((r.clientWidth - 32) / (d - l), (p() - 32) / (f - u));
+	}
+	function h([e, t]) {
+		let n = m();
+		return [(r.clientWidth - n * (d - l)) / 2 + (e - l) * n, p() - ke - (t - u) * n];
+	}
+	function g(e, t) {
+		let n = m(), i = (r.clientWidth - n * (d - l)) / 2, a = Math.max(l, Math.min(d, l + (e - i) / n)), o = Math.max(u, Math.min(f, u + (p() - ke - t) / n));
+		return [Me(a), Me(o)];
+	}
+	function _(e, t) {
+		let n = null, r = Ae;
+		return i.nodes.forEach((i, a) => {
+			let [o, s] = h(i), c = Math.hypot(o - e, s - t);
+			c < r && (r = c, n = a);
+		}), n;
+	}
+	function v(e, t) {
+		let n = null, r = Ae / 2;
+		return i.springs.forEach((a, o) => {
+			let s = Ne([e, t], h(i.nodes[a.a]), h(i.nodes[a.b]));
+			s < r && (r = s, n = o);
+		}), n;
+	}
+	function y() {
+		S(), n();
+	}
+	function b(e, t) {
+		let n = i.springs.findIndex((n) => n.a === e && n.b === t || n.a === t && n.b === e);
+		n < 0 ? i.springs.push({
+			a: Math.min(e, t),
+			b: Math.max(e, t),
+			muscle: !1
+		}) : i.springs[n].muscle ? i.springs.splice(n, 1) : i.springs[n].muscle = !0;
+	}
+	function ee(e) {
+		i.nodes.splice(e, 1), i.springs = i.springs.filter((t) => t.a !== e && t.b !== e).map((t) => ({
+			a: t.a > e ? t.a - 1 : t.a,
+			b: t.b > e ? t.b - 1 : t.b,
+			muscle: t.muscle
+		}));
+	}
+	function x(e) {
+		let t = r.getBoundingClientRect();
+		return [e.clientX - t.left, e.clientY - t.top];
+	}
+	r.addEventListener("pointerdown", (e) => {
+		let [n, o] = x(e), l = _(n, o);
+		if (s) {
+			if (l !== null) ee(l);
+			else {
+				let e = v(n, o);
+				e !== null && i.springs.splice(e, 1);
+			}
+			a = null, y();
+		} else l === null ? (a === null ? i.nodes.length < t.maxNodes && i.nodes.push(g(n, o)) : a = null, y()) : (c = {
+			node: l,
+			startX: n,
+			startY: o,
+			moved: !1
+		}, r.setPointerCapture(e.pointerId));
+	}), r.addEventListener("pointermove", (e) => {
+		if (!c) return;
+		let [t, n] = x(e);
+		!c.moved && Math.hypot(t - c.startX, n - c.startY) < je || (c.moved = !0, i.nodes[c.node] = g(t, n), y());
+	}), r.addEventListener("pointerup", () => {
+		if (!c) return;
+		let { node: e, moved: t } = c;
+		c = null, t || (a === null ? a = e : (a === e || b(a, e), a = null), y());
+	});
+	function S() {
+		let e = window.devicePixelRatio || 1, t = r.clientWidth;
+		if (!t) return;
+		let n = p();
+		r.style.height = `${n}px`, (r.width !== Math.round(t * e) || r.height !== Math.round(n * e)) && (r.width = Math.round(t * e), r.height = Math.round(n * e));
+		let s = r.getContext("2d");
+		if (!s) return;
+		let c = (e) => o(r, e);
+		s.setTransform(e, 0, 0, e, 0, 0), s.clearRect(0, 0, t, n);
+		let [m, g] = h([l, f]), [_, v] = h([d, u]);
+		s.strokeStyle = c("--ag-line"), s.lineWidth = 1;
+		for (let e = Math.ceil(l * 2) / 2; e <= d; e += .5) {
+			let [t] = h([e, 0]);
+			s.beginPath(), s.moveTo(t, g), s.lineTo(t, v), s.stroke();
+		}
+		for (let e = Math.ceil(u * 2) / 2; e <= f; e += .5) {
+			let [, t] = h([0, e]);
+			s.beginPath(), s.moveTo(m, t), s.lineTo(_, t), s.stroke();
+		}
+		s.fillStyle = c("--ag-muted"), s.fillRect(m, v, _ - m, 2), s.lineCap = "round";
+		for (let e of i.springs) {
+			let t = h(i.nodes[e.a]), n = h(i.nodes[e.b]);
+			s.strokeStyle = e.muscle ? c("--ag-accent-ink") : c("--ag-muted"), s.lineWidth = e.muscle ? 4 : 2, s.beginPath(), s.moveTo(t[0], t[1]), s.lineTo(n[0], n[1]), s.stroke();
+		}
+		i.nodes.forEach((e, t) => {
+			let [n, r] = h(e);
+			s.fillStyle = c(t === a ? "--ag-warn" : "--ag-ink"), s.beginPath(), s.arc(n, r, t === a ? 7 : 5, 0, 2 * Math.PI), s.fill();
+		});
+		let y = i.springs.filter((e) => e.muscle).length;
+		r.setAttribute("aria-label", `A body with ${i.nodes.length} nodes, ${i.springs.length} springs and ${y} muscles.`);
+	}
+	return {
+		canvas: r,
+		body: () => q(i),
+		set(e) {
+			i = q(e), a = null, S();
+		},
+		setRemoving(e) {
+			s = e, a = null, S();
+		},
+		draw: S
+	};
+}
+// src/walkers/rules.ts
+function Fe(e, t, n) {
+	let r = e.nodes.length, i = [];
+	if (e.springs.some((e) => e.a < 0 || e.b < 0 || e.a >= r || e.b >= r)) return [`a spring refers to a node outside 0..${r - 1}`];
+	let a = new Set(e.springs.map((e) => `${Math.min(e.a, e.b)}-${Math.max(e.a, e.b)}`));
+	e.springs.some((e) => e.a === e.b) && i.push("a spring joins a node to itself"), a.size !== e.springs.length && i.push("two springs join the same pair of nodes");
+	let o = e.springs.map((t) => {
+		let n = e.nodes[t.b][0] - e.nodes[t.a][0], r = e.nodes[t.b][1] - e.nodes[t.a][1];
+		return Math.sqrt(n * n + r * r);
+	});
+	o.length && Math.min(...o) < n && i.push(`a spring is shorter than ${n} m`);
+	let s = Array(r).fill(0);
+	for (let t of e.springs) s[t.a] += 1, s[t.b] += 1;
+	r && Math.min(...s) < t && i.push(`a node has fewer than ${t} springs`);
+	let c = /* @__PURE__ */ new Set([0]), l = [0];
+	for (; l.length;) {
+		let t = l.pop();
+		for (let n of e.springs) for (let [e, r] of [[n.a, n.b], [n.b, n.a]]) e === t && !c.has(r) && (c.add(r), l.push(r));
+	}
+	return c.size !== r && i.push("the body is in more than one piece"), i;
+}
+// src/walkers/train.ts
+var Ie = 1e3;
+function J(e) {
+	return () => {
+		let t = 1 - e();
+		return Math.sqrt(-2 * Math.log(t)) * Math.cos(2 * Math.PI * e());
+	};
+}
+function Y(e) {
+	return e.springs.filter((e) => e.muscle).length;
+}
+function Le(e) {
+	return 2 * e.clock_hz.length + 6;
+}
+function Re(e, t, n, r) {
+	let i = (t) => Array.from({ length: t }, () => r * e());
+	return {
+		w_in: Array.from({ length: Le(n) }, () => i(n.hidden_size)),
+		b_in: i(n.hidden_size),
+		w_out: Array.from({ length: t }, () => i(n.hidden_size)),
+		b_out: i(t)
+	};
+}
+function ze(e, t, n) {
+	let r = (e) => e.map((e) => e + n * t());
+	return {
+		w_in: e.w_in.map(r),
+		b_in: r(e.b_in),
+		w_out: e.w_out.map(r),
+		b_out: r(e.b_out)
+	};
+}
+function Be(e, t, n, r, i, a) {
+	let o = se(e, r, oe, a), s = new ue(o, i, t);
+	for (let e = 0; e < n.episode_steps; e++) s.advance();
+	let c = s.distance();
+	return Number.isFinite(c) && o.maxStrain <= n.max_strain && o.capSteps / Math.max(o.steps, 1) <= n.max_cap_fraction ? c : n.invalid_fitness;
+}
+function X(e, t, n, r) {
+	return Array.from({ length: t }, () => Array.from({ length: 2 * n }, () => r * e()));
+}
+function Ve(e, t, n, r, i) {
+	return X(J(Se(Ie)), 5, r.nodes.length, n.rollout.start_jitter).reduce((a, o) => a + Be(e, t, n.rollout, r, i, o), 0) / 5;
+}
+var He = class {
+	constructor(e, t, n, r, i) {
+		E(this, "params", void 0), E(this, "settings", void 0), E(this, "rules", void 0), E(this, "shape", void 0), E(this, "steps", 0), E(this, "curve", []), E(this, "best", null), E(this, "population", []), E(this, "fitness", []), E(this, "candidates", void 0), E(this, "totals", void 0), E(this, "cursor", 0), E(this, "offsets", void 0), E(this, "conditions", void 0), E(this, "uniform", void 0), E(this, "normal", void 0), this.params = e, this.settings = t, this.rules = n, this.shape = r, this.uniform = Se(i), this.normal = J(this.uniform), this.conditions = n.rollout.conditions, this.offsets = X(this.normal, this.conditions, r.nodes.length, n.rollout.start_jitter);
+		let a = Y(r);
+		this.candidates = Array.from({ length: n.ga.population }, () => Re(this.normal, a, t, n.ga.init_sigma)), this.totals = Array(this.candidates.length).fill(0);
+	}
+	generationSteps() {
+		return (this.rules.ga.population - this.rules.ga.elites) * this.conditions * this.rules.rollout.episode_steps;
+	}
+	work(e) {
+		let t = !1;
+		do {
+			let e = Math.floor(this.cursor / this.conditions), n = this.cursor % this.conditions;
+			this.totals[e] += Be(this.params, this.settings, this.rules.rollout, this.shape, this.candidates[e], this.offsets[n]), this.steps += this.rules.rollout.episode_steps, this.cursor += 1, this.cursor === this.candidates.length * this.conditions && (this.nextGeneration(), t = !0);
+		} while (!e());
+		return t;
+	}
+	nextGeneration() {
+		let e = this.totals.map((e) => e / this.conditions);
+		if (!this.population.length) this.population = this.candidates, this.fitness = e;
+		else {
+			let t = this.fitness.map((e, t) => t).sort((e, t) => this.fitness[t] - this.fitness[e] || e - t).slice(0, this.rules.ga.elites);
+			this.population = [...t.map((e) => this.population[e]), ...this.candidates], this.fitness = [...t.map((e) => this.fitness[e]), ...e];
+		}
+		let t = 0;
+		if (this.fitness.forEach((e, n) => {
+			e > this.fitness[t] && (t = n);
+		}), !this.best || this.fitness[t] > this.best.fitness) {
+			let e = this.population[t], n = Ve(this.params, this.settings, this.rules, this.shape, e);
+			this.best = {
+				shape: this.shape,
+				brain: e,
+				fitness: this.fitness[t],
+				steps: this.steps,
+				tested: n
+			};
+		}
+		let n = this.fitness.reduce((e, t) => e + t, 0) / this.fitness.length;
+		this.curve.push({
+			steps: this.steps,
+			best: this.best.fitness,
+			mean: n
+		});
+		let r = this.rules.ga.population - this.rules.ga.elites;
+		this.candidates = Array.from({ length: r }, () => ze(this.population[this.tournament()], this.normal, this.rules.mutation.weight_sigma)), this.totals = Array(r).fill(0), this.cursor = 0;
+	}
+	tournament() {
+		let e = /* @__PURE__ */ new Set();
+		for (; e.size < this.rules.ga.tournament;) e.add(Math.floor(this.uniform() * this.population.length));
+		let t = -1;
+		for (let n of e) (t < 0 || this.fitness[n] > this.fitness[t]) && (t = n);
+		return t;
+	}
+}, Z = "ai-games/walking-creatures/own-walker";
+function Ue(e, t) {
+	let { min_nodes: n, max_nodes: r } = t.mutation, i = [];
+	return e.nodes.length < n && i.push(`a body needs at least ${n} nodes`), e.nodes.length > r && i.push(`a body can have at most ${r} nodes`), Y(e) || i.push("a body needs at least 1 muscle"), [...i, ...Fe(e, t.body.min_springs_per_node, t.body.min_spring_length)];
+}
+function Q(e, t) {
+	return Array.isArray(e) && e.length === t && e.every((e) => typeof e == "number" && Number.isFinite(e));
+}
+function We(e, t, n) {
+	return Array.isArray(e) && e.length === t && e.every((e) => Q(e, n));
+}
+function Ge(e, t, n) {
+	if (!e) return null;
+	try {
+		let { shape: r, brain: i, fitness: a, steps: o, tested: s } = JSON.parse(e), c = [
+			a,
+			o,
+			s
+		].every((e) => typeof e == "number" && Number.isFinite(e));
+		if (!r || !i || !c || !Array.isArray(r.nodes) || !r.nodes.every((e) => Q(e, 2)) || !Array.isArray(r.springs) || !r.springs.every((e) => Number.isInteger(e.a) && Number.isInteger(e.b) && typeof e.muscle == "boolean") || Ue(r, n).length) return null;
+		let l = t.hidden_size, u = Y(r), d = 2 * t.clock_hz.length + 6;
+		return We(i.w_in, d, l) && Q(i.b_in, l) && We(i.w_out, u, l) && Q(i.b_out, u) ? {
+			shape: r,
+			brain: i,
+			fitness: a,
+			steps: o,
+			tested: s
+		} : null;
+	} catch {
+		return null;
+	}
+}
+function Ke(e, t) {
+	try {
+		return Ge(window.localStorage.getItem(Z), e, t);
+	} catch {
+		return null;
+	}
+}
+function qe(e) {
+	try {
+		return e ? window.localStorage.setItem(Z, JSON.stringify(e)) : window.localStorage.removeItem(Z), !0;
+	} catch {
+		return !1;
+	}
+}
 // src/walkers/styles.ts
-var Ce = "\n.ai-game--walking-creatures .wc-race {\n  display: block; width: 100%; border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-panel);\n}\n.ai-game--walking-creatures .wc-status { min-height: 1.4em; }\n.ai-game--walking-creatures .wc-note { font-size: 13px; }\n.ai-game--walking-creatures .wc-verdicts { display: flex; flex-direction: column; gap: 6px; }\n.ai-game--walking-creatures .wc-legend {\n  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ag-muted);\n}\n.ai-game--walking-creatures .wc-legend li { display: flex; align-items: center; gap: 6px; }\n.ai-game--walking-creatures .wc-swatch { width: 10px; height: 10px; border-radius: 2px; }\n", X = 130, we = 24, Te = 12, Ee = 30, De = 70, Oe = 14;
-function Z(e) {
-	return Ee + e * Te;
+var Je = "\n.ai-game--walking-creatures .wc-race {\n  display: block; width: 100%; border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-panel);\n}\n.ai-game--walking-creatures .wc-status { min-height: 1.4em; }\n.ai-game--walking-creatures .wc-train-curve { max-width: 420px; }\n.ai-game--walking-creatures .wc-editor {\n  display: block; width: 100%; margin: 8px 0; border: 1px solid var(--ag-line); border-radius: var(--ag-radius);\n  background: var(--ag-bg); touch-action: none; cursor: crosshair;\n}\n.ai-game--walking-creatures .wc-note { font-size: 13px; }\n.ai-game--walking-creatures .wc-verdicts { display: flex; flex-direction: column; gap: 6px; }\n.ai-game--walking-creatures .wc-legend {\n  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ag-muted);\n}\n.ai-game--walking-creatures .wc-legend li { display: flex; align-items: center; gap: 6px; }\n.ai-game--walking-creatures .wc-swatch { width: 10px; height: 10px; border-radius: 2px; }\n", $ = 130, Ye = 24, Xe = 12, Ze = 30, Qe = 70, $e = 14;
+function et(e) {
+	return Ze + e * Xe;
 }
-function ke(e) {
-	return Z(e) + e * X;
+function tt(e) {
+	return et(e) + e * $;
 }
-function Ae(e) {
+function nt(e) {
 	let t = 0;
 	for (let n = 0; n < e.length; n += 2) t += e[n];
 	return t / (e.length / 2);
 }
-function je(e, t) {
-	let n = e.map((e) => Ae(e.pos)), r = Math.min(...n), i = Math.max(...n), a = Math.max(Oe, Math.min(De, t / 6, (t - 90) / (i - r + 1.6)));
+function rt(e, t) {
+	let n = e.map((e) => nt(e.pos)), r = Math.min(...n), i = Math.max(...n), a = Math.max($e, Math.min(Qe, t / 6, (t - 90) / (i - r + 1.6)));
 	return {
 		x: (r + i) / 2,
 		scale: a
 	};
 }
-function Me(e, t, n, r) {
+function it(e, t, n, r) {
 	let i = Math.max(0, ...t.map((e) => e.distance)), a = Math.max(10, Math.ceil((i + 2) / 5) * 5), o = n - 14, s = (e) => 34 + Math.max(0, e) / a * (o - 34);
 	e.fillStyle = r("--ag-muted"), e.font = `11px ${r("--ag-font")}`, e.textAlign = "center";
-	for (let n = 0; n <= a; n += 5) e.fillRect(s(n) - .5, 8, 1, Z(t.length) - 24), e.fillText(`${n} m`, s(n), Z(t.length) - 4);
+	for (let n = 0; n <= a; n += 5) e.fillRect(s(n) - .5, 8, 1, et(t.length) - 24), e.fillText(`${n} m`, s(n), et(t.length) - 4);
 	t.forEach((t, n) => {
-		let i = 14 + n * Te;
+		let i = 14 + n * Xe;
 		e.fillStyle = r("--ag-line"), e.fillRect(34, i - .5, o - 34, 1), e.fillStyle = r(t.colour), e.fillRect(34, i - 1.5, s(t.distance) - 34, 3), e.beginPath(), e.arc(s(t.distance), i, 4.5, 0, 2 * Math.PI), e.fill();
 	}), e.textAlign = "left", e.fillStyle = r("--ag-muted"), e.fillText("Start", 0, 18);
 }
-function Ne(e, t, n, r, i) {
-	let a = window.devicePixelRatio || 1, s = e.clientWidth, c = ke(t.length);
+function at(e, t, n, r, i) {
+	let a = window.devicePixelRatio || 1, s = e.clientWidth, c = tt(t.length);
 	(e.width !== Math.round(s * a) || e.height !== Math.round(c * a)) && (e.width = Math.round(s * a), e.height = Math.round(c * a));
 	let l = e.getContext("2d");
 	if (!l || (l.setTransform(a, 0, 0, a, 0, 0), l.clearRect(0, 0, s, c), !t.length)) return;
 	let u = (t) => o(e, t);
-	Me(l, t, s, u);
-	let d = je(t, s), f = i ? 1 : .12;
+	it(l, t, s, u);
+	let d = rt(t, s), f = i ? 1 : .12;
 	n.x += (d.x - n.x) * f, n.scale += (d.scale - n.scale) * f;
-	let { scale: p } = n, m = O(r, n.x), h = n.x - s / 2 / p, g = n.x + s / 2 / p, _ = p < 30 ? 5 : 1, v = Z(t.length);
+	let { scale: p } = n, m = O(r, n.x), h = n.x - s / 2 / p, g = n.x + s / 2 / p, _ = p < 30 ? 5 : 1, v = et(t.length);
 	t.forEach((e, t) => {
-		let i = v + t * X, a = i + X - we, o = (e) => s / 2 + (e - n.x) * p, c = (e) => a - (e - m) * p;
-		l.save(), l.beginPath(), l.rect(0, i, s, X), l.clip(), l.fillStyle = u("--ag-line"), l.fillRect(0, i, s, 1);
+		let i = v + t * $, a = i + $ - Ye, o = (e) => s / 2 + (e - n.x) * p, c = (e) => a - (e - m) * p;
+		l.save(), l.beginPath(), l.rect(0, i, s, $), l.clip(), l.fillStyle = u("--ag-line"), l.fillRect(0, i, s, 1);
 		let d = new Path2D();
 		for (let e = 0; e <= s; e += 3) {
 			let t = c(O(r, h + e / p));
 			e === 0 ? d.moveTo(e, t) : d.lineTo(e, t);
 		}
 		let f = new Path2D(d);
-		f.lineTo(s, i + X), f.lineTo(0, i + X), f.closePath(), l.fillStyle = u("--ag-bg"), l.fill(f), l.strokeStyle = u("--ag-muted"), l.lineWidth = 1, l.stroke(d), l.fillStyle = u("--ag-muted"), l.font = `11px ${u("--ag-font")}`, l.textAlign = "center";
+		f.lineTo(s, i + $), f.lineTo(0, i + $), f.closePath(), l.fillStyle = u("--ag-bg"), l.fill(f), l.strokeStyle = u("--ag-muted"), l.lineWidth = 1, l.stroke(d), l.fillStyle = u("--ag-muted"), l.font = `11px ${u("--ag-font")}`, l.textAlign = "center";
 		for (let e = Math.ceil(h / _) * _; e <= g; e += _) {
 			let t = c(O(r, e));
 			l.fillRect(o(e) - .5, t, 1, e % 5 == 0 ? 8 : 4), e % 5 == 0 && e >= 0 && l.fillText(`${e} m`, o(e), t + 19);
@@ -2782,95 +3127,161 @@ function Ne(e, t, n, r, i) {
 	});
 }
 // src/walkers/page.ts
-var Q = "walking-creatures", Pe = [
+var ot = "walking-creatures", st = [
 	1,
 	2,
 	4
-], Fe = [
+], ct = [
 	"1st",
 	"2nd",
 	"3rd",
-	"4th"
-], Ie = I.levels[0]?.levels ?? ["flat"];
-function Le(e, t) {
+	"4th",
+	"5th"
+], lt = 1e7, ut = 12, dt = I.levels[0]?.levels ?? ["flat"];
+function ft(e, t) {
 	let n = e.p < 5e-4 ? "p < 0.001" : `p = ${e.p.toFixed(3)}`;
 	return `${e.challenger_median.toFixed(2)} m against ${e.baseline_median.toFixed(2)} m, one-sided ${n} with ${t} runs each. ${e.significant ? "Significant at 0.05." : "Not significant at 0.05."}`;
 }
-function Re(e) {
+function pt(e) {
 	return `${Math.max(.001, e * 1e3).toFixed(3)} mm`;
 }
-function $(e) {
+function mt(e) {
 	return e[0].toUpperCase() + e.slice(1);
 }
-function ze(e, t) {
-	c(e.ownerDocument, Q, Ce);
-	let n = ne(e, Q), r = new ee(t), i = null, a = "tripod", o = "flat", s = 1, l = 0, u = 1, d = !1, f = null, p = {
+function ht(e, t) {
+	c(e.ownerDocument, ot, Je);
+	let n = ie(e, ot), r = new ne(t), i = null, a = "tripod", o = "flat", s = 1, l = 0, u = 1, d = !1, f = null, p = {
 		x: 0,
 		scale: 70
-	}, h = !0, g = 0, _ = null, v = 0, C = b("div", {
+	}, h = !0, g = 0, _ = null, v = 0, y = null, w = null, T = 0, te = x("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Body"
-	}), w = ue.map((e) => {
-		let t = b("button", {
+	}), E = fe.map((e) => {
+		let t = x("button", {
 			type: "button",
 			class: "ag-tab",
 			role: "tab"
-		}, $(e));
+		}, mt(e));
 		return t.addEventListener("click", () => {
-			a = e, q();
-		}), C.append(t), t;
-	}), T = b("select", {
+			a = e, Ve();
+		}), te.append(t), t;
+	}), D = x("select", {
 		class: "ag-select",
 		"aria-label": "Level"
 	});
-	Ie.forEach((e, t) => T.append(b("option", { value: e }, `Level ${t + 1}: ${$(e)}`))), T.addEventListener("change", () => {
-		o = T.value, U();
+	dt.forEach((e, t) => D.append(x("option", { value: e }, `Level ${t + 1}: ${mt(e)}`))), D.addEventListener("change", () => {
+		o = D.value, J();
 	});
-	let E = x("New ground", () => {
-		s += 1, U();
-	}), D = x("Start the race", () => void pe(), { class: "ag-button ag-primary" }), O = x("Restart", () => U()), oe = x("Speed 1x", () => {
-		u = Pe[(Pe.indexOf(u) + 1) % Pe.length], oe.textContent = `Speed ${u}x`;
+	let O = S("New ground", () => {
+		s += 1, J();
+	}), k = S("Start the race", () => void Le(), { class: "ag-button ag-primary" }), A = S("Restart", () => J()), ce = S("Speed 1x", () => {
+		u = st[(st.indexOf(u) + 1) % st.length], ce.textContent = `Speed ${u}x`;
 	});
-	n.top.append(C, b("div", { class: "ag-row" }, T, E), b("div", { class: "ag-row" }, D, O, oe));
-	let k = b("canvas", {
+	n.top.append(te, x("div", { class: "ag-row" }, D, O), x("div", { class: "ag-row" }, k, A, ce));
+	let j = x("canvas", {
 		class: "wc-race",
 		role: "img",
 		"aria-label": "The race"
-	}), A = b("p", { class: "wc-status ag-muted ag-numbers" }), j = b("p", { class: "wc-note ag-muted" });
-	n.stage.append(k, A, j);
-	let se = b("div", {}), M = b("div", { class: "wc-verdicts" }), N = b("div", {}), le = b("div", {
+	}), M = x("p", { class: "wc-status ag-muted ag-numbers" }), le = x("p", { class: "wc-note ag-muted" });
+	n.stage.append(j, M, le);
+	let N = S("Build your own walker", () => {
+		Y().then((e) => {
+			e && (f || J(), G());
+		});
+	}), de = x("p", { class: "wc-note ag-muted" }, "Draw a body, then train its brain here in your browser with the same genetic algorithm the project uses. Your walker then joins every race as a fifth lane."), me = x("div", { class: "ag-row" }), L = S("Remove mode", () => {
+		W = !W, L.setAttribute("aria-pressed", String(W)), U?.setRemoving(W);
+	}, { "aria-pressed": "false" }), he = x("div", {}), R = x("p", {
+		class: "wc-note ag-numbers",
+		"aria-live": "polite"
+	}), z = S("Train", () => Se(), { class: "ag-button ag-primary" }), B = S("Forget my walker", () => {
+		y = null, qe(null), J(), K();
+	}), V = x("p", {
+		class: "wc-note ag-numbers",
+		"aria-live": "polite"
+	}), H = x("div", { class: "wc-train-curve" }), _e = x("div", { hidden: "" }, me, x("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring; tap the same two again to make it a muscle (thick), and a third time to remove it."), he, R, x("div", { class: "ag-row" }, z, L, B), V, H);
+	n.stage.append(C("Build your own walker", de, N, _e));
+	let U = null, W = !1, ve = 0;
+	function G() {
+		if (!i || U) return;
+		let e = i.rules;
+		U = Pe(y?.shape ?? e.body.bodies.tripod, {
+			box: e.mutation.box,
+			maxNodes: e.mutation.max_nodes
+		}, () => {
+			be() || Ce(), K();
+		});
+		for (let [t, n] of Object.entries(e.body.bodies)) me.append(S(`Start from the ${t}`, () => {
+			Ce(), U?.set(n), K();
+		}));
+		he.append(U.canvas), N.hidden = !0, _e.hidden = !1, U.draw(), K();
+	}
+	function ye() {
+		return U ? U.body() : null;
+	}
+	function be() {
+		return w !== null && U !== null && JSON.stringify(w.shape) === JSON.stringify(U.body());
+	}
+	function Se() {
+		if (!i || !U) return;
+		if (w && T > w.steps) {
+			Ce(), J(), K();
+			return;
+		}
+		let e = U.body();
+		Ue(e, i.rules).length || (be() || (w = new He(i.params, i.brain_settings, i.rules, e, Date.now() >>> 0)), T = w.steps + lt, d = !1, X(), K());
+	}
+	function Ce() {
+		w && (T = w.steps);
+	}
+	function we(e) {
+		!w || w.steps >= T || (w.work(() => performance.now() - e > ut || w.steps >= T) && w.best && (!y || y !== w.best) && (y = w.best, qe(y)), w.steps >= T && (J(), n.live.textContent = `Training finished. Your walker walked ${(y?.tested ?? 0).toFixed(2)} m from new starts and joins the race.`), K());
+	}
+	function K() {
+		if (!i || !U) return;
+		let e = ye(), t = Ue(e, i.rules), n = e.springs.filter((e) => e.muscle).length, r = `${e.nodes.length} nodes, ${e.springs.length} springs, ${n} muscles`;
+		R.textContent = t.length ? `${r}. Cannot train yet: ${t.join("; ")}.` : `${r}. Ready to train.`, R.classList.toggle("ag-error", t.length > 0);
+		let a = w !== null && w.steps < T;
+		if (z.textContent = a ? "Stop training" : be() ? "Train more" : "Train", z.disabled = !a && t.length > 0, B.hidden = y === null || a, w && w.curve.length) {
+			let e = w.curve[w.curve.length - 1], t = w.best ? ` From 5 starts it never trained on, it walks ${w.best.tested.toFixed(2)} m.` : "";
+			V.textContent = `Generation ${w.curve.length}, ${(w.steps / 1e6).toFixed(1)} million physics steps. Best in training ${e.best.toFixed(2)} m, population mean ${e.mean.toFixed(2)} m.${t}${a ? "" : " It is in the race above."}`, H.replaceChildren(b([{
+				name: "Best so far, m",
+				points: w.curve.map((e) => [e.steps / 1e6, Math.max(0, e.best)])
+			}], 140, "million steps"));
+		} else a ? (V.textContent = "Scoring the first 64 random brains.", H.replaceChildren()) : (V.textContent = y ? `Your saved walker walks ${y.tested.toFixed(2)} m from 5 starts it never trained on (${y.fitness.toFixed(2)} m in training, after ${(y.steps / 1e6).toFixed(1)} million steps). It races in the fifth lane above.` : `Each press of Train runs ${lt / 1e6} million physics steps, about 35 seconds on a fast computer and longer on a phone. The headline runs had 50 million each.`, H.replaceChildren());
+	}
+	let Te = x("div", {}), Oe = x("div", { class: "wc-verdicts" }), ke = x("div", {}), Ae = x("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Runs"
-	}), L = I.levels.map((e, t) => {
-		let n = b("button", {
+	}), je = I.levels.map((e, t) => {
+		let n = x("button", {
 			type: "button",
 			class: "ag-tab",
 			role: "tab"
 		}, t === 0 ? "Headline runs" : "Confirmation runs");
 		return n.addEventListener("click", () => {
-			l = t, J();
-		}), le.append(n), {
+			l = t, Z();
+		}), Ae.append(n), {
 			tab: n,
 			scored: e
 		};
-	}), R = b("div", {}), z = b("p", { class: "wc-note ag-muted" });
-	n.side.append(S("Held-out distance in 10 seconds", se, M), S("Learning curves", N, b("p", { class: "wc-note ag-muted" }, "Median of 5 runs per method, with the middle half of runs shaded. Each run had the same budget of physics steps.")), ...I.levels.length ? [S("Every run on every level", le, R, z)] : []);
-	function B() {
-		return !i || o === "flat" ? ie : xe(i.levels, o, s);
+	}), q = x("div", {}), Me = x("p", { class: "wc-note ag-muted" });
+	n.side.append(C("Held-out distance in 10 seconds", Te, Oe), C("Learning curves", ke, x("p", { class: "wc-note ag-muted" }, "Median of 5 runs per method, with the middle half of runs shaded. Each run had the same budget of physics steps.")), ...I.levels.length ? [C("Every run on every level", Ae, q, Me)] : []);
+	function Ne() {
+		return !i || o === "flat" ? oe : Ee(i.levels, o, s);
 	}
-	function V() {
+	function Fe() {
 		let e = i?.levels.levels.find((e) => e.name === o);
-		return e ? Se(e) : !1;
+		return e ? De(e) : !1;
 	}
-	function H() {
+	function Ie() {
 		if (!i) return null;
-		let e = B(), t = [], n = [], r = [];
-		return P.forEach((s, c) => {
+		let e = Ne(), t = [], n = [], r = [];
+		if (P.forEach((s, c) => {
 			let l = i.walkers.find((e) => e.body === a && e.method === s);
 			if (!l) return;
-			let u = ae(i.params, l.shape, e, o === "flat" ? l.offsets.flat() : void 0), d = new ce(u, l.brain, i.brain_settings);
+			let u = se(i.params, l.shape, e, o === "flat" ? l.offsets.flat() : void 0), d = new ue(u, l.brain, i.brain_settings);
 			t.push(d), n.push(l.distance), r.push({
 				label: F[s],
 				colour: `--ag-series-${c + 1}`,
@@ -2879,7 +3290,18 @@ function ze(e, t) {
 				distance: 0,
 				place: ""
 			});
-		}), {
+		}), y) {
+			let a = se(i.params, y.shape, e);
+			t.push(new ue(a, y.brain, i.brain_settings)), n.push(null), r.push({
+				label: "Yours",
+				colour: "--ag-ink",
+				pos: a.pos,
+				springs: y.shape.springs,
+				distance: 0,
+				place: ""
+			});
+		}
+		return {
 			walkers: t,
 			expected: o === "flat" ? n : null,
 			lanes: r,
@@ -2888,92 +3310,93 @@ function ze(e, t) {
 			done: !1
 		};
 	}
-	function U() {
-		f = H(), h = !0, d = f !== null, v = 0, K();
+	function J() {
+		f = Ie(), h = !0, d = f !== null, v = 0, X();
 	}
-	async function pe() {
-		if (i) d = !d || (f?.done ?? !1), f?.done && U(), K();
-		else {
-			D.disabled = !0;
-			try {
-				let e = await r.entry("walkers");
-				A.textContent = `Loading the walkers (${te(e.bytes)}).`, i = await r.load("walkers", de, (e, t) => {
-					A.textContent = `Loading the walkers: ${te(e)} of ${te(t)}.`;
-				}), U();
-			} catch (e) {
-				A.textContent = e instanceof Error ? e.message : "The walkers could not be loaded.", A.classList.add("ag-error");
-			} finally {
-				D.disabled = !1;
-			}
+	async function Y() {
+		if (i) return !0;
+		k.disabled = !0, N.disabled = !0;
+		try {
+			let e = await r.entry("walkers");
+			return M.textContent = `Loading the walkers (${re(e.bytes)}).`, i = await r.load("walkers", pe, (e, t) => {
+				M.textContent = `Loading the walkers: ${re(e)} of ${re(t)}.`;
+			}), y = Ke(i.brain_settings, i.rules), !0;
+		} catch (e) {
+			return M.textContent = e instanceof Error ? e.message : "The walkers could not be loaded.", M.classList.add("ag-error"), !1;
+		} finally {
+			k.disabled = !1, N.disabled = !1;
 		}
 	}
-	function me(e) {
+	async function Le() {
+		i ? (d = !d || (f?.done ?? !1), f?.done && J(), X()) : await Y() && (J(), G());
+	}
+	function Re(e) {
 		e.done = !0, d = !1;
 		let t = [...e.lanes].sort((e, t) => t.distance - e.distance);
-		t.forEach((e, t) => e.place = Fe[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
+		t.forEach((e, t) => e.place = ct[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
 	}
-	function W(e) {
-		g = requestAnimationFrame(W);
+	function ze(e) {
+		g = requestAnimationFrame(ze);
 		let t = _ === null ? 0 : Math.min(.1, (e - _) / 1e3);
-		if (_ = e, f && d && i) {
+		if (_ = e, w && we(performance.now()), f && d && i) {
 			let e = 1e3;
 			for (v += t * u / i.params.dt; v >= 1 && f.steps < e;) {
 				for (let e of f.walkers) e.advance();
 				f.steps += 1, --v;
 			}
-			f.lanes.forEach((e, t) => e.distance = f.walkers[t].distance()), f.steps >= e && me(f), K();
+			f.lanes.forEach((e, t) => e.distance = f.walkers[t].distance()), f.steps >= e && Re(f), X();
 		}
-		G();
+		Be();
 	}
-	function G() {
-		k.style.height = `${ke(P.length)}px`, Ne(k, f?.lanes ?? [], p, f?.terrain ?? ie, h), f && (h = !1);
+	function Be() {
+		j.style.height = `${tt(f?.lanes.length ?? P.length)}px`, at(j, f?.lanes ?? [], p, f?.terrain ?? oe, h), U && U.canvas.clientWidth !== ve && (ve = U.canvas.clientWidth, U.draw()), f && (h = !1);
 	}
-	function K() {
+	function X() {
 		let e = i !== null;
-		if (E.hidden = !V(), O.disabled = !e, D.textContent = e ? d ? "Pause" : f?.done ? "Race again" : "Play" : "Start the race", f && i) {
+		if (O.hidden = !Fe(), A.disabled = !e, k.textContent = e ? d ? "Pause" : f?.done ? "Race again" : "Play" : "Start the race", f && i) {
 			let e = (f.steps * i.params.dt).toFixed(1);
-			if (A.classList.remove("ag-error"), A.textContent = `${e} s of 10 s.`, f.done && f.expected) {
-				let e = Math.max(...f.walkers.map((e, t) => Math.abs(e.distance() - f.expected[t])));
-				A.textContent += ` Every walker ended within ${Re(e)} of where the Python code that trained it put it.`;
+			if (M.classList.remove("ag-error"), M.textContent = `${e} s of 10 s.`, f.done && f.expected) {
+				let e = f.expected, t = f.walkers.flatMap((t, n) => e[n] === null ? [] : [Math.abs(t.distance() - e[n])]), n = Math.max(...t);
+				M.textContent += ` Every evolved walker ended within ${pt(n)} of where the Python code that trained it put it.`;
 			}
-		} else !e && !A.textContent && (A.textContent = "The four walkers for each body load when you start the race.");
-		j.textContent = o === "flat" ? "Flat ground with the first held-out start, the same episode the Python code ran. Each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${$(o)} ground${V() ? `, number ${s}` : ""}. Every walker trained on flat ground only. Every lane shares one x axis, so the walker furthest right is ahead.`;
+		} else !e && !M.textContent && (M.textContent = "The four walkers for each body load when you start the race.");
+		le.textContent = o === "flat" ? "Flat ground with the first held-out start, the same episode the Python code ran. Each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${mt(o)} ground${Fe() ? `, number ${s}` : ""}. Every walker trained on flat ground only. Every lane shares one x axis, so the walker furthest right is ahead.`, y && (le.textContent += " Yours is the walker you trained here; it starts without the test nudge.");
 	}
-	function q() {
-		w.forEach((e, t) => e.setAttribute("aria-selected", String(ue[t] === a)));
+	function Ve() {
+		E.forEach((e, t) => e.setAttribute("aria-selected", String(fe[t] === a)));
 		let e = I.results.scores[a] ?? {};
-		se.replaceChildren(y(P.map((t) => {
+		Te.replaceChildren(ee(P.map((t) => {
 			let n = e[t]?.holdout.median ?? 0;
 			return {
 				label: F[t],
 				value: n,
 				note: `${n.toFixed(2)} m`
 			};
-		})), b("p", { class: "wc-note ag-muted" }, "Median over 5 runs per method, each walker scored on 20 starts it never trained on."));
+		})), x("p", { class: "wc-note ag-muted" }, "Median over 5 runs per method, each walker scored on 20 starts it never trained on."));
 		let t = I.results.verdicts[a], n = I.confirm?.verdicts[a], r = (e) => e?.scores[a]?.coevolution?.seeds ?? 0;
-		M.replaceChildren(...t ? [b("p", { class: "wc-note" }, `Co-evolution, which also changes the body, against the best brain-only method (${F[t.baseline] ?? t.baseline}): ${Le(t, r(I.results))}`)] : [], ...n ? [b("p", { class: "wc-note" }, `Repeated with ${r(I.confirm)} fresh runs per method, tested the same way: ${Le(n, r(I.confirm))}`)] : []);
+		Oe.replaceChildren(...t ? [x("p", { class: "wc-note" }, `Co-evolution, which also changes the body, against the best brain-only method (${F[t.baseline] ?? t.baseline}): ${ft(t, r(I.results))}`)] : [], ...n ? [x("p", { class: "wc-note" }, `Repeated with ${r(I.confirm)} fresh runs per method, tested the same way: ${ft(n, r(I.confirm))}`)] : []);
 		let o = I.curves[a] ?? {};
-		N.replaceChildren(fe(P.filter((e) => o[e]).map((e) => [e, o[e]]))), J(), i ? U() : K();
+		ke.replaceChildren(ge(P.filter((e) => o[e]).map((e) => [e, o[e]]))), Z(), i ? J() : X();
 	}
-	function J() {
-		let e = L[l];
-		if (L.forEach(({ tab: e }, t) => e.setAttribute("aria-selected", String(t === l))), !e) return;
-		let t = Object.fromEntries(Ie.map((e, t) => [e, `${t + 1} ${$(e)}`]));
-		R.replaceChildren(he(e.scored, a, t));
+	function Z() {
+		let e = je[l];
+		if (je.forEach(({ tab: e }, t) => e.setAttribute("aria-selected", String(t === l))), !e) return;
+		let t = Object.fromEntries(dt.map((e, t) => [e, `${t + 1} ${mt(e)}`]));
+		q.replaceChildren(xe(e.scored, a, t));
 		let n = new Set(e.scored.runs.filter((e) => e.body === a).map((e) => e.seed)).size;
-		z.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start. Ticks mark the median. A broken episode counts -1 m.`;
+		Me.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start. Ticks mark the median. A broken episode counts -1 m.`;
 	}
-	function Y(t) {
-		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), pe()) : (t.key === "r" || t.key === "R") && i && U());
+	function Q(t) {
+		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), Le()) : (t.key === "r" || t.key === "R") && i && J());
 	}
-	return e.ownerDocument.addEventListener("keydown", Y), q(), g = requestAnimationFrame(W), { destroy() {
-		cancelAnimationFrame(g), e.ownerDocument.removeEventListener("keydown", Y), re(e, Q);
+	return e.ownerDocument.addEventListener("keydown", Q), Ve(), g = requestAnimationFrame(ze), { destroy() {
+		cancelAnimationFrame(g), e.ownerDocument.removeEventListener("keydown", Q), ae(e, ot);
 	} };
 }
 // src/games/walking-creatures.ts
-var Be = new URL(
+var gt = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), Ve = d(Q, (e, t) => ze(e, t.modelBase ?? Be));
-export { Ve as mount };
+), _t = d(ot, (e, t) => ht(e, t.modelBase ?? gt));
+export { _t as mount };
