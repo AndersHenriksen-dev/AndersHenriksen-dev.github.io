@@ -961,3 +961,8 @@ footer .text-secondary a {
     --ag-muted: var(--muted-color);
     --ag-accent-ink: var(--primary-color);
 }
+
+.ai-games-tabs small {
+    color: var(--muted-color);
+    font-size: 0.75em;
+}

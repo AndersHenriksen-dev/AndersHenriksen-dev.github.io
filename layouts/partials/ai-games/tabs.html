@@ -3,6 +3,6 @@
 <nav class="ai-games-tabs" aria-label="AI Games">
   <a href="{{ $section.RelPermalink }}"{{ if eq $.RelPermalink $section.RelPermalink }} aria-current="page"{{ end }}>Overview</a>
   {{- range $section.Pages.ByWeight }}
-  <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+  <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}{{ if not (partial "ai-games/bundle-exists.html" .) }} <small>Coming soon</small>{{ end }}</a>
   {{- end }}
 </nav>

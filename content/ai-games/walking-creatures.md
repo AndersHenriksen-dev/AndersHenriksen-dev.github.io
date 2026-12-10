@@ -1,6 +1,6 @@
 ---
 title: "Walking creatures"
-summary: "A game from my game lab. It gets its tab text and its built files when it is finished."
+summary: "Coming soon."
 weight: 50
 game: walking-creatures
 ---

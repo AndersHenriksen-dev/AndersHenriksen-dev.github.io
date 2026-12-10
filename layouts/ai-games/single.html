@@ -17,7 +17,7 @@
   <div class="ai-game-host" data-ai-game="{{ .Params.game }}"></div>
   <script type="module" src="{{ printf "ai-games/%s/%s.js" .Params.game .Params.game | relURL }}"></script>
   {{- else }}
-  <div class="ai-games-placeholder">This game is still being built.</div>
+  <div class="ai-games-placeholder">Coming soon. I am still building this game.</div>
   {{- end }}
   {{- with .Params.repo }}
   <p class="ai-games-source">Source code: <a href="{{ . }}">{{ . }}</a></p>

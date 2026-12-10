@@ -18,8 +18,7 @@
       {{- partial "ai-games/card-image.html" . }}
       <strong>{{ .Title }}</strong>
       <span>{{ .Summary | plainify }}</span>
-      {{- if not (partial "ai-games/bundle-exists.html" .) }}<em>Coming soon</em>{{ end }}
-    </a>
+          </a>
     {{- end }}
   </div>
 </section>
