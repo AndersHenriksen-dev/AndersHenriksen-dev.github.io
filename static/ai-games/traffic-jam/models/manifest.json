@@ -1,0 +1,30 @@
+{
+ "models": [
+  {
+   "name": "heuristic",
+   "file": "heuristic.bin",
+   "bytes": 34949,
+   "commit": "4dcb502",
+   "settings": {
+    "costWeight": 0.6
+   }
+  },
+  {
+   "name": "policy",
+   "file": "policy.bin",
+   "bytes": 35048,
+   "commit": "4dcb502",
+   "settings": {}
+  },
+  {
+   "name": "zero",
+   "file": "zero.bin",
+   "bytes": 35080,
+   "commit": "4dcb502",
+   "settings": {
+    "exploration": 1.5,
+    "gamma": 0.98
+   }
+  }
+ ]
+}

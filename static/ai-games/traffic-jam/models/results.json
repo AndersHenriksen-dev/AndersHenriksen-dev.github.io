@@ -1,0 +1,785 @@
+{
+ "benchmark": {
+  "budget": 2000,
+  "solvers": {
+   "bfs": "Breadth-first search",
+   "classical": "Classical A*",
+   "learned": "Learned heuristic",
+   "policy": "Policy, no search",
+   "zero": "Self-play tree search"
+  },
+  "groups": [
+   {
+    "name": "Easy",
+    "count": 50,
+    "mean_shortest": 8.3,
+    "cells": {
+     "bfs": {
+      "solved": 0.54,
+      "median_examined": 1021,
+      "extra_moves": 0.0,
+      "optimal": 0.54
+     },
+     "classical": {
+      "solved": 0.94,
+      "median_examined": 256,
+      "extra_moves": 0.0,
+      "optimal": 0.94
+     },
+     "learned": {
+      "solved": 1.0,
+      "median_examined": 13.5,
+      "extra_moves": 0.28,
+      "optimal": 0.76
+     },
+     "policy": {
+      "solved": 0.96,
+      "median_examined": 9.0,
+      "extra_moves": 1.4583333333333333,
+      "optimal": 0.56
+     },
+     "zero": {
+      "solved": 0.98,
+      "median_examined": 148,
+      "extra_moves": 9.387755102040817,
+      "optimal": 0.08
+     }
+    }
+   },
+   {
+    "name": "Medium",
+    "count": 50,
+    "mean_shortest": 12.62,
+    "cells": {
+     "bfs": {
+      "solved": 0.3,
+      "median_examined": 1012,
+      "extra_moves": 0.0,
+      "optimal": 0.3
+     },
+     "classical": {
+      "solved": 0.68,
+      "median_examined": 769.0,
+      "extra_moves": 0.0,
+      "optimal": 0.68
+     },
+     "learned": {
+      "solved": 0.96,
+      "median_examined": 93.5,
+      "extra_moves": 0.8125,
+      "optimal": 0.5
+     },
+     "policy": {
+      "solved": 0.94,
+      "median_examined": 14,
+      "extra_moves": 36.170212765957444,
+      "optimal": 0.2
+     },
+     "zero": {
+      "solved": 0.88,
+      "median_examined": 531.0,
+      "extra_moves": 26.386363636363637,
+      "optimal": 0.04
+     }
+    }
+   },
+   {
+    "name": "Hard",
+    "count": 50,
+    "mean_shortest": 14.3,
+    "cells": {
+     "bfs": {
+      "solved": 0.38,
+      "median_examined": 859,
+      "extra_moves": 0.0,
+      "optimal": 0.38
+     },
+     "classical": {
+      "solved": 0.74,
+      "median_examined": 797,
+      "extra_moves": 0.0,
+      "optimal": 0.74
+     },
+     "learned": {
+      "solved": 0.92,
+      "median_examined": 91.5,
+      "extra_moves": 0.9782608695652174,
+      "optimal": 0.3
+     },
+     "policy": {
+      "solved": 0.92,
+      "median_examined": 25.5,
+      "extra_moves": 25.695652173913043,
+      "optimal": 0.08
+     },
+     "zero": {
+      "solved": 0.86,
+      "median_examined": 439,
+      "extra_moves": 24.627906976744185,
+      "optimal": 0.0
+     }
+    }
+   },
+   {
+    "name": "Hard with a wall",
+    "count": 50,
+    "mean_shortest": 14.56,
+    "cells": {
+     "bfs": {
+      "solved": 0.5,
+      "median_examined": 1113,
+      "extra_moves": 0.0,
+      "optimal": 0.5
+     },
+     "classical": {
+      "solved": 0.76,
+      "median_examined": 565.5,
+      "extra_moves": 0.0,
+      "optimal": 0.76
+     },
+     "learned": {
+      "solved": 0.92,
+      "median_examined": 85.5,
+      "extra_moves": 0.8043478260869565,
+      "optimal": 0.44
+     },
+     "policy": {
+      "solved": 0.82,
+      "median_examined": 24,
+      "extra_moves": 61.048780487804876,
+      "optimal": 0.16
+     },
+     "zero": {
+      "solved": 0.82,
+      "median_examined": 500,
+      "extra_moves": 30.682926829268293,
+      "optimal": 0.0
+     }
+    }
+   }
+  ],
+  "bands": [
+   {
+    "name": "1-5",
+    "count": 3,
+    "mean_shortest": 4.0,
+    "cells": {
+     "bfs": {
+      "solved": 1.0,
+      "median_examined": 495,
+      "extra_moves": 0.0,
+      "optimal": 1.0
+     },
+     "classical": {
+      "solved": 1.0,
+      "median_examined": 28,
+      "extra_moves": 0.0,
+      "optimal": 1.0
+     },
+     "learned": {
+      "solved": 1.0,
+      "median_examined": 5,
+      "extra_moves": 0.0,
+      "optimal": 1.0
+     },
+     "policy": {
+      "solved": 1.0,
+      "median_examined": 5,
+      "extra_moves": 0.0,
+      "optimal": 1.0
+     },
+     "zero": {
+      "solved": 1.0,
+      "median_examined": 24,
+      "extra_moves": 0.6666666666666666,
+      "optimal": 0.6666666666666666
+     }
+    }
+   },
+   {
+    "name": "6-10",
+    "count": 74,
+    "mean_shortest": 8.472972972972974,
+    "cells": {
+     "bfs": {
+      "solved": 0.4594594594594595,
+      "median_examined": 996.0,
+      "extra_moves": 0.0,
+      "optimal": 0.4594594594594595
+     },
+     "classical": {
+      "solved": 0.8918918918918919,
+      "median_examined": 354.5,
+      "extra_moves": 0.0,
+      "optimal": 0.8918918918918919
+     },
+     "learned": {
+      "solved": 1.0,
+      "median_examined": 17.5,
+      "extra_moves": 0.28378378378378377,
+      "optimal": 0.7702702702702703
+     },
+     "policy": {
+      "solved": 1.0,
+      "median_examined": 10.0,
+      "extra_moves": 1.364864864864865,
+      "optimal": 0.527027027027027
+     },
+     "zero": {
+      "solved": 0.9864864864864865,
+      "median_examined": 211,
+      "extra_moves": 9.849315068493151,
+      "optimal": 0.04054054054054054
+     }
+    }
+   },
+   {
+    "name": "11-15",
+    "count": 82,
+    "mean_shortest": 12.878048780487806,
+    "cells": {
+     "bfs": {
+      "solved": 0.43902439024390244,
+      "median_examined": 1169.0,
+      "extra_moves": 0.0,
+      "optimal": 0.43902439024390244
+     },
+     "classical": {
+      "solved": 0.7682926829268293,
+      "median_examined": 792,
+      "extra_moves": 0.0,
+      "optimal": 0.7682926829268293
+     },
+     "learned": {
+      "solved": 0.9878048780487805,
+      "median_examined": 88,
+      "extra_moves": 0.9629629629629629,
+      "optimal": 0.3902439024390244
+     },
+     "policy": {
+      "solved": 0.9512195121951219,
+      "median_examined": 23.5,
+      "extra_moves": 14.846153846153847,
+      "optimal": 0.0975609756097561
+     },
+     "zero": {
+      "solved": 0.8902439024390244,
+      "median_examined": 518,
+      "extra_moves": 22.904109589041095,
+      "optimal": 0.012195121951219513
+     }
+    }
+   },
+   {
+    "name": "16-20",
+    "count": 30,
+    "mean_shortest": 17.733333333333334,
+    "cells": {
+     "bfs": {
+      "solved": 0.3333333333333333,
+      "median_examined": 786.0,
+      "extra_moves": 0.0,
+      "optimal": 0.3333333333333333
+     },
+     "classical": {
+      "solved": 0.6666666666666666,
+      "median_examined": 802.0,
+      "extra_moves": 0.0,
+      "optimal": 0.6666666666666666
+     },
+     "learned": {
+      "solved": 0.8333333333333334,
+      "median_examined": 354,
+      "extra_moves": 1.0,
+      "optimal": 0.26666666666666666
+     },
+     "policy": {
+      "solved": 0.7666666666666667,
+      "median_examined": 41,
+      "extra_moves": 145.17391304347825,
+      "optimal": 0.0
+     },
+     "zero": {
+      "solved": 0.7666666666666667,
+      "median_examined": 709,
+      "extra_moves": 57.26086956521739,
+      "optimal": 0.0
+     }
+    }
+   },
+   {
+    "name": "21-25",
+    "count": 9,
+    "mean_shortest": 22.666666666666668,
+    "cells": {
+     "bfs": {
+      "solved": 0.3333333333333333,
+      "median_examined": 1513,
+      "extra_moves": 0.0,
+      "optimal": 0.3333333333333333
+     },
+     "classical": {
+      "solved": 0.4444444444444444,
+      "median_examined": 631.5,
+      "extra_moves": 0.0,
+      "optimal": 0.4444444444444444
+     },
+     "learned": {
+      "solved": 0.7777777777777778,
+      "median_examined": 386,
+      "extra_moves": 1.5714285714285714,
+      "optimal": 0.0
+     },
+     "policy": {
+      "solved": 0.4444444444444444,
+      "median_examined": 99.0,
+      "extra_moves": 214.25,
+      "optimal": 0.0
+     },
+     "zero": {
+      "solved": 0.5555555555555556,
+      "median_examined": 656,
+      "extra_moves": 45.6,
+      "optimal": 0.0
+     }
+    }
+   },
+   {
+    "name": "26-30",
+    "count": 1,
+    "mean_shortest": 27.0,
+    "cells": {
+     "bfs": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "classical": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "learned": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "policy": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "zero": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     }
+    }
+   },
+   {
+    "name": "31-35",
+    "count": 1,
+    "mean_shortest": 31.0,
+    "cells": {
+     "bfs": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "classical": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "learned": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "policy": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     },
+     "zero": {
+      "solved": 0.0,
+      "median_examined": 0,
+      "extra_moves": 0.0,
+      "optimal": 0.0
+     }
+    }
+   }
+  ]
+ },
+ "selfPlay": [
+  {
+   "round": 1,
+   "solved": {
+    "6 moves out": 0.65,
+    "12 moves out": 0.6,
+    "Hardest start": 0.5294117647058824,
+    "Hardest, with a wall": 0.7333333333333333
+   }
+  },
+  {
+   "round": 2,
+   "solved": {
+    "6 moves out": 0.6666666666666666,
+    "12 moves out": 0.6875,
+    "Hardest start": 0.5,
+    "Hardest, with a wall": 0.6111111111111112
+   }
+  },
+  {
+   "round": 3,
+   "solved": {
+    "6 moves out": 0.5909090909090909,
+    "12 moves out": 0.875,
+    "Hardest start": 0.875,
+    "Hardest, with a wall": 0.625
+   }
+  },
+  {
+   "round": 4,
+   "solved": {
+    "6 moves out": 0.8125,
+    "12 moves out": 0.9130434782608695,
+    "Hardest start": 0.65,
+    "Hardest, with a wall": 0.8888888888888888
+   }
+  },
+  {
+   "round": 5,
+   "solved": {
+    "6 moves out": 0.8823529411764706,
+    "12 moves out": 0.7368421052631579,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 0.875
+   }
+  },
+  {
+   "round": 6,
+   "solved": {
+    "6 moves out": 0.85,
+    "12 moves out": 0.8636363636363636,
+    "Hardest start": 0.7857142857142857,
+    "Hardest, with a wall": 0.9333333333333333
+   }
+  },
+  {
+   "round": 7,
+   "solved": {
+    "6 moves out": 0.875,
+    "12 moves out": 0.8,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 0.6666666666666666
+   }
+  },
+  {
+   "round": 8,
+   "solved": {
+    "6 moves out": 0.9473684210526315,
+    "12 moves out": 0.8181818181818182,
+    "Hardest start": 0.7333333333333333,
+    "Hardest, with a wall": 0.8333333333333334
+   }
+  },
+  {
+   "round": 9,
+   "solved": {
+    "6 moves out": 0.9444444444444444,
+    "12 moves out": 0.85,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 0.8
+   }
+  },
+  {
+   "round": 10,
+   "solved": {
+    "6 moves out": 0.8888888888888888,
+    "12 moves out": 0.7647058823529411,
+    "Hardest start": 0.8181818181818182,
+    "Hardest, with a wall": 0.9090909090909091
+   }
+  },
+  {
+   "round": 11,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.95,
+    "Hardest start": 0.95,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 12,
+   "solved": {
+    "6 moves out": 0.875,
+    "12 moves out": 1.0,
+    "Hardest start": 1.0,
+    "Hardest, with a wall": 0.8666666666666667
+   }
+  },
+  {
+   "round": 13,
+   "solved": {
+    "6 moves out": 0.9545454545454546,
+    "12 moves out": 0.9545454545454546,
+    "Hardest start": 0.9,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 14,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.9285714285714286,
+    "Hardest start": 0.9,
+    "Hardest, with a wall": 0.9473684210526315
+   }
+  },
+  {
+   "round": 15,
+   "solved": {
+    "6 moves out": 0.8421052631578947,
+    "12 moves out": 0.5333333333333333,
+    "Hardest start": 0.8333333333333334,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 16,
+   "solved": {
+    "6 moves out": 0.9444444444444444,
+    "12 moves out": 0.9411764705882353,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 0.9166666666666666
+   }
+  },
+  {
+   "round": 17,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.8571428571428571,
+    "Hardest start": 0.7777777777777778,
+    "Hardest, with a wall": 0.8571428571428571
+   }
+  },
+  {
+   "round": 18,
+   "solved": {
+    "6 moves out": 0.9130434782608695,
+    "12 moves out": 0.75,
+    "Hardest start": 0.75,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 19,
+   "solved": {
+    "6 moves out": 0.9545454545454546,
+    "12 moves out": 0.875,
+    "Hardest start": 0.9,
+    "Hardest, with a wall": 0.9375
+   }
+  },
+  {
+   "round": 20,
+   "solved": {
+    "6 moves out": 0.9411764705882353,
+    "12 moves out": 1.0,
+    "Hardest start": 0.8095238095238095,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 21,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.95,
+    "Hardest start": 0.8823529411764706,
+    "Hardest, with a wall": 0.9565217391304348
+   }
+  },
+  {
+   "round": 22,
+   "solved": {
+    "6 moves out": 0.9411764705882353,
+    "12 moves out": 0.8,
+    "Hardest start": 0.6666666666666666,
+    "Hardest, with a wall": 0.9333333333333333
+   }
+  },
+  {
+   "round": 23,
+   "solved": {
+    "6 moves out": 0.9166666666666666,
+    "12 moves out": 0.9411764705882353,
+    "Hardest start": 1.0,
+    "Hardest, with a wall": 0.9285714285714286
+   }
+  },
+  {
+   "round": 24,
+   "solved": {
+    "6 moves out": 0.9565217391304348,
+    "12 moves out": 0.8421052631578947,
+    "Hardest start": 0.95,
+    "Hardest, with a wall": 0.9444444444444444
+   }
+  },
+  {
+   "round": 25,
+   "solved": {
+    "6 moves out": 0.9375,
+    "12 moves out": 0.9411764705882353,
+    "Hardest start": 0.7894736842105263,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 26,
+   "solved": {
+    "6 moves out": 0.9,
+    "12 moves out": 0.8888888888888888,
+    "Hardest start": 0.85,
+    "Hardest, with a wall": 0.9473684210526315
+   }
+  },
+  {
+   "round": 27,
+   "solved": {
+    "6 moves out": 0.9565217391304348,
+    "12 moves out": 0.8888888888888888,
+    "Hardest start": 0.7272727272727273,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 28,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.9565217391304348,
+    "Hardest start": 0.8421052631578947,
+    "Hardest, with a wall": 0.8823529411764706
+   }
+  },
+  {
+   "round": 29,
+   "solved": {
+    "6 moves out": 0.9523809523809523,
+    "12 moves out": 0.7777777777777778,
+    "Hardest start": 0.8125,
+    "Hardest, with a wall": 0.9333333333333333
+   }
+  },
+  {
+   "round": 30,
+   "solved": {
+    "6 moves out": 0.9411764705882353,
+    "12 moves out": 0.8947368421052632,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 31,
+   "solved": {
+    "6 moves out": 0.9565217391304348,
+    "12 moves out": 0.8947368421052632,
+    "Hardest start": 0.8571428571428571,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 32,
+   "solved": {
+    "6 moves out": 0.9545454545454546,
+    "12 moves out": 0.8823529411764706,
+    "Hardest start": 1.0,
+    "Hardest, with a wall": 0.9166666666666666
+   }
+  },
+  {
+   "round": 33,
+   "solved": {
+    "6 moves out": 0.9565217391304348,
+    "12 moves out": 0.9545454545454546,
+    "Hardest start": 0.9375,
+    "Hardest, with a wall": 1.0
+   }
+  },
+  {
+   "round": 34,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.95,
+    "Hardest start": 0.8,
+    "Hardest, with a wall": 0.9444444444444444
+   }
+  },
+  {
+   "round": 35,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.8636363636363636,
+    "Hardest start": 0.8571428571428571,
+    "Hardest, with a wall": 0.875
+   }
+  },
+  {
+   "round": 36,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.8181818181818182,
+    "Hardest start": 0.9545454545454546,
+    "Hardest, with a wall": 0.95
+   }
+  },
+  {
+   "round": 37,
+   "solved": {
+    "6 moves out": 0.9285714285714286,
+    "12 moves out": 0.875,
+    "Hardest start": 0.8181818181818182,
+    "Hardest, with a wall": 0.9285714285714286
+   }
+  },
+  {
+   "round": 38,
+   "solved": {
+    "6 moves out": 0.9,
+    "12 moves out": 0.9444444444444444,
+    "Hardest start": 0.9411764705882353,
+    "Hardest, with a wall": 0.9375
+   }
+  },
+  {
+   "round": 39,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.7368421052631579,
+    "Hardest start": 0.9,
+    "Hardest, with a wall": 0.7647058823529411
+   }
+  },
+  {
+   "round": 40,
+   "solved": {
+    "6 moves out": 1.0,
+    "12 moves out": 0.8823529411764706,
+    "Hardest start": 1.0,
+    "Hardest, with a wall": 0.9333333333333333
+   }
+  }
+ ]
+}
