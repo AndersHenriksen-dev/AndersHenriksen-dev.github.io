@@ -2861,7 +2861,10 @@ function hn(e) {
 function gn(e) {
 	return [...new Set(e.rounds.flatMap((e) => Object.keys(e.solved)))].map((t) => ({
 		name: t,
-		points: e.rounds.map((e) => [e.round, Math.round((e.solved[t] ?? 0) * 100)])
+		points: e.rounds.flatMap((e) => {
+			let n = e.solved[t];
+			return n === void 0 ? [] : [[e.round, Math.round(n * 100)]];
+		})
 	}));
 }
 async function _n(e) {
