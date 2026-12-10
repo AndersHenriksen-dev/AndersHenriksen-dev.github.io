@@ -305,11 +305,11 @@ var ee = class {
 		return s.buffer;
 	}
 };
-function D(e) {
+function te(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/page.ts
-function te(e, t) {
+function ne(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
 		top: b("div", { class: "ag-top" }),
@@ -323,15 +323,15 @@ function te(e, t) {
 	};
 	return e.replaceChildren(n.top, b("div", { class: "ag-main" }, n.stage, n.side), n.live), n;
 }
-function ne(e, t) {
+function re(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/walkers/physics.ts
-var O = 1e-9, k = {
+var D = 1e-9, ie = {
 	xs: [0, 1],
 	heights: [0, 0]
 };
-function A(e, t) {
+function O(e, t) {
 	let { xs: n, heights: r } = e, i = n.length - 1;
 	if (t < n[0]) return r[0];
 	if (t >= n[i]) return r[i];
@@ -342,7 +342,7 @@ function A(e, t) {
 	}
 	return t === n[a] ? r[a] : (r[a + 1] - r[a]) / (n[a + 1] - n[a]) * (t - n[a]) + r[a];
 }
-function re(e, t, n, r) {
+function ae(e, t, n, r) {
 	let i = t.nodes.length, a = new Float64Array(2 * i);
 	t.nodes.forEach(([e, t], n) => {
 		a[2 * n] = e, a[2 * n + 1] = t;
@@ -351,7 +351,7 @@ function re(e, t, n, r) {
 	for (let e = 0; e < i; e++) o = Math.min(o, a[2 * e]);
 	for (let e = 0; e < i; e++) a[2 * e] = a[2 * e] - o;
 	let s = 1e400;
-	for (let e = 0; e < i; e++) s = Math.min(s, a[2 * e + 1] - A(n, a[2 * e]));
+	for (let e = 0; e < i; e++) s = Math.min(s, a[2 * e + 1] - O(n, a[2 * e]));
 	let c = s - e.spawn_height;
 	for (let e = 0; e < i; e++) a[2 * e + 1] = a[2 * e + 1] - c;
 	if (r) for (let e = 0; e < 2 * i; e++) a[e] = a[e] + r[e];
@@ -375,7 +375,7 @@ function re(e, t, n, r) {
 		steps: 0
 	};
 }
-function j(e, t) {
+function oe(e, t) {
 	let n = e.params, { pos: r, prev: i, activation: a } = e, o = e.body.springs, s = r.length / 2;
 	for (let r = 0; r < e.muscles; r++) {
 		let e = Math.min(1, Math.max(-1, t[r]));
@@ -383,7 +383,7 @@ function j(e, t) {
 	}
 	let c = new Float64Array(2 * o.length), l = !1;
 	for (let t = 0; t < o.length; t++) {
-		let { a: s, b: u } = o[t], d = r[2 * u] - r[2 * s], f = r[2 * u + 1] - r[2 * s + 1], p = Math.sqrt(d * d + f * f), m = p > O, h = m ? d / p : 0, g = m ? f / p : 0, _ = (r[2 * s] - i[2 * s]) / n.dt, v = (r[2 * s + 1] - i[2 * s + 1]) / n.dt, y = (r[2 * u] - i[2 * u]) / n.dt, b = (r[2 * u + 1] - i[2 * u + 1]) / n.dt, x = (y - _) * h + (b - v) * g, S = e.slot[t], C = e.rest0[t] * (1 + n.muscle_amplitude * (S >= 0 ? a[S] : 0)), w = n.stiffness * (p - C) + n.damping * x;
+		let { a: s, b: u } = o[t], d = r[2 * u] - r[2 * s], f = r[2 * u + 1] - r[2 * s + 1], p = Math.sqrt(d * d + f * f), m = p > D, h = m ? d / p : 0, g = m ? f / p : 0, _ = (r[2 * s] - i[2 * s]) / n.dt, v = (r[2 * s + 1] - i[2 * s + 1]) / n.dt, y = (r[2 * u] - i[2 * u]) / n.dt, b = (r[2 * u + 1] - i[2 * u + 1]) / n.dt, x = (y - _) * h + (b - v) * g, S = e.slot[t], C = e.rest0[t] * (1 + n.muscle_amplitude * (S >= 0 ? a[S] : 0)), w = n.stiffness * (p - C) + n.damping * x;
 		Math.abs(w) > n.max_force && (l = !0, w = Math.min(n.max_force, Math.max(-n.max_force, w))), e.maxStrain = Math.max(e.maxStrain, Math.abs(p / C - 1)), c[2 * t] = w * h, c[2 * t + 1] = w * g;
 	}
 	let u = new Float64Array(2 * s);
@@ -399,41 +399,41 @@ function j(e, t) {
 	for (let t = 0; t < s; t++) {
 		let a = u[2 * t] / n.node_mass, o = u[2 * t + 1] / n.node_mass - n.gravity, s = (r[2 * t] - i[2 * t]) * (1 - n.drag) + a * (n.dt * n.dt), c = (r[2 * t + 1] - i[2 * t + 1]) * (1 - n.drag) + o * (n.dt * n.dt), f = Math.sqrt(s * s + c * c);
 		f > d && (l = !0, s *= d / f, c *= d / f);
-		let p = r[2 * t], m = r[2 * t + 1], h = p + s, g = m + c, _ = A(e.terrain, h);
+		let p = r[2 * t], m = r[2 * t + 1], h = p + s, g = m + c, _ = O(e.terrain, h);
 		g < _ ? (r[2 * t] = p + (h - p) * (1 - n.friction), r[2 * t + 1] = _, i[2 * t] = p, i[2 * t + 1] = _, e.contact[t] = 1) : (r[2 * t] = h, r[2 * t + 1] = g, i[2 * t] = p, i[2 * t + 1] = m, e.contact[t] = 0);
 	}
 	l && (e.capSteps += 1), e.steps += 1;
 }
-function M(e, t = e.pos) {
+function k(e, t = e.pos) {
 	let n = t.length / 2, r = 0, i = 0;
 	for (let e = 0; e < n; e++) r += t[2 * e], i += t[2 * e + 1];
 	return [r / n, i / n];
 }
 // src/walkers/brain.ts
-function N(e) {
+function A(e) {
 	return [e[2] - e[0], e[3] - e[1]];
 }
-function P(e) {
-	let [t, n] = M(e);
-	return n - A(e.terrain, t);
+function j(e) {
+	let [t, n] = k(e);
+	return n - O(e.terrain, t);
 }
-function F(e) {
+function se(e) {
 	return {
-		height: P(e),
-		segment: N(e.pos)
+		height: j(e),
+		segment: A(e.pos)
 	};
 }
-function I(e, t, n) {
+function M(e, t, n) {
 	let r = e.steps * e.params.dt, i = [];
 	for (let e of n.clock_hz) {
 		let t = 2 * Math.PI * e * r;
 		i.push(Math.sin(t), Math.cos(t));
 	}
-	let [a, o] = M(e), [s, c] = M(e, e.prev), l = N(e.pos), u = t.segment, d = Math.sqrt(l[0] * l[0] + l[1] * l[1]) * Math.sqrt(u[0] * u[0] + u[1] * u[1]) + 1e-12, f = 0;
+	let [a, o] = k(e), [s, c] = k(e, e.prev), l = A(e.pos), u = t.segment, d = Math.sqrt(l[0] * l[0] + l[1] * l[1]) * Math.sqrt(u[0] * u[0] + u[1] * u[1]) + 1e-12, f = 0;
 	for (let t of e.contact) f += t;
-	return i.push((a - s) / e.params.dt / n.speed_scale, (o - c) / e.params.dt / n.speed_scale, (u[0] * l[1] - u[1] * l[0]) / d, (u[0] * l[0] + u[1] * l[1]) / d, f / e.contact.length, (P(e) - t.height) / n.height_scale), i;
+	return i.push((a - s) / e.params.dt / n.speed_scale, (o - c) / e.params.dt / n.speed_scale, (u[0] * l[1] - u[1] * l[0]) / d, (u[0] * l[0] + u[1] * l[1]) / d, f / e.contact.length, (j(e) - t.height) / n.height_scale), i;
 }
-function L(e, t) {
+function N(e, t) {
 	let n = e.b_in.map((n, r) => {
 		let i = 0;
 		return t.forEach((t, n) => i += t * e.w_in[n][r]), Math.tanh(i + n);
@@ -443,17 +443,17 @@ function L(e, t) {
 		return t.forEach((e, t) => i += n[t] * e), Math.tanh(i + e.b_out[r]);
 	});
 }
-var ie = class {
+var ce = class {
 	constructor(e, t, n) {
-		E(this, "world", void 0), E(this, "brain", void 0), E(this, "settings", void 0), E(this, "reference", void 0), E(this, "command", []), E(this, "startX", void 0), this.world = e, this.brain = t, this.settings = n, this.reference = F(e), this.startX = M(e)[0];
+		E(this, "world", void 0), E(this, "brain", void 0), E(this, "settings", void 0), E(this, "reference", void 0), E(this, "command", []), E(this, "startX", void 0), this.world = e, this.brain = t, this.settings = n, this.reference = se(e), this.startX = k(e)[0];
 	}
 	advance() {
-		this.world.steps % this.settings.control_every === 0 && (this.command = L(this.brain, I(this.world, this.reference, this.settings))), j(this.world, this.command);
+		this.world.steps % this.settings.control_every === 0 && (this.command = N(this.brain, M(this.world, this.reference, this.settings))), oe(this.world, this.command);
 	}
 	distance() {
-		return M(this.world)[0] - this.startX;
+		return k(this.world)[0] - this.startX;
 	}
-}, R = {
+}, le = {
 	results: {
 		experiment: "headline",
 		budget: 5e7,
@@ -910,32 +910,1686 @@ var ie = class {
 			}
 		},
 		claim_holds: !0
-	}
-}, z = [
+	},
+	levels: [{
+		experiment: "headline",
+		levels: [
+			"flat",
+			"bumpy",
+			"rough",
+			"hills",
+			"stairs",
+			"boulders"
+		],
+		ground_seeds: [
+			1,
+			2,
+			3,
+			4,
+			5
+		],
+		runs: [
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 0,
+				scores: {
+					flat: 5.131,
+					bumpy: 2.62,
+					rough: 2.807,
+					hills: 2.234,
+					stairs: 2.291,
+					boulders: 4.218
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 1,
+				scores: {
+					flat: 2.831,
+					bumpy: 2.141,
+					rough: 1.906,
+					hills: 2.205,
+					stairs: 1.64,
+					boulders: 2.831
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 2,
+				scores: {
+					flat: 5.144,
+					bumpy: 3.675,
+					rough: 2.953,
+					hills: 2.576,
+					stairs: 3.285,
+					boulders: 4.229
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 3,
+				scores: {
+					flat: 4.466,
+					bumpy: 3.99,
+					rough: 3.773,
+					hills: 3.418,
+					stairs: 3.97,
+					boulders: 4.249
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 4,
+				scores: {
+					flat: 4.799,
+					bumpy: 4.479,
+					rough: 3.06,
+					hills: 2.288,
+					stairs: 3.118,
+					boulders: 4.046
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 0,
+				scores: {
+					flat: 7.25,
+					bumpy: 5.283,
+					rough: 4.972,
+					hills: 4.521,
+					stairs: 5.552,
+					boulders: 5.259
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 1,
+				scores: {
+					flat: 4.611,
+					bumpy: 4.34,
+					rough: 3.752,
+					hills: 2.927,
+					stairs: 3.479,
+					boulders: 4.297
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 2,
+				scores: {
+					flat: 4.798,
+					bumpy: 3.443,
+					rough: 2.532,
+					hills: 2.485,
+					stairs: 2.241,
+					boulders: 3.674
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 3,
+				scores: {
+					flat: 6.288,
+					bumpy: 4.991,
+					rough: 3.702,
+					hills: 2.568,
+					stairs: 2.737,
+					boulders: 4.596
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 4,
+				scores: {
+					flat: 15.6,
+					bumpy: 12.544,
+					rough: 10.202,
+					hills: 6.467,
+					stairs: 7.179,
+					boulders: 7.836
+				}
+			},
+			{
+				body: "crawler",
+				method: "ga",
+				seed: 0,
+				scores: {
+					flat: 4.044,
+					bumpy: 3.613,
+					rough: 2.448,
+					hills: 2.267,
+					stairs: 1.41,
+					boulders: 3.539
+				}
+			},
+			{
+				body: "crawler",
+				method: "ga",
+				seed: 1,
+				scores: {
+					flat: 3.432,
+					bumpy: 1.956,
+					rough: 1.697,
+					hills: 1.649,
+					stairs: 1.314,
+					boulders: 3.248
+				}
+			},
+			{
+				body: "crawler",
+				method: "ga",
+				seed: 2,
+				scores: {
+					flat: 4.227,
+					bumpy: 3.314,
+					rough: 2.552,
+					hills: 2.219,
+					stairs: 1.975,
+					boulders: 3.256
+				}
+			},
+			{
+				body: "crawler",
+				method: "ga",
+				seed: 3,
+				scores: {
+					flat: 4.34,
+					bumpy: 2.981,
+					rough: 2.322,
+					hills: 2.482,
+					stairs: 1.899,
+					boulders: 3.641
+				}
+			},
+			{
+				body: "crawler",
+				method: "ga",
+				seed: 4,
+				scores: {
+					flat: 4.037,
+					bumpy: 3.067,
+					rough: 2.364,
+					hills: 2.151,
+					stairs: 2.407,
+					boulders: 3.666
+				}
+			},
+			{
+				body: "crawler",
+				method: "ppo",
+				seed: 0,
+				scores: {
+					flat: 2.554,
+					bumpy: 2.183,
+					rough: 2.071,
+					hills: 2.051,
+					stairs: 1.612,
+					boulders: 2.554
+				}
+			},
+			{
+				body: "crawler",
+				method: "ppo",
+				seed: 1,
+				scores: {
+					flat: 2.628,
+					bumpy: 2.488,
+					rough: 2.199,
+					hills: 1.99,
+					stairs: 1.812,
+					boulders: 2.628
+				}
+			},
+			{
+				body: "crawler",
+				method: "ppo",
+				seed: 2,
+				scores: {
+					flat: 4.759,
+					bumpy: 3.359,
+					rough: 3,
+					hills: 2.477,
+					stairs: 3.437,
+					boulders: 4.044
+				}
+			},
+			{
+				body: "crawler",
+				method: "ppo",
+				seed: 3,
+				scores: {
+					flat: 2.031,
+					bumpy: 2.045,
+					rough: 1.907,
+					hills: 1.994,
+					stairs: 1.543,
+					boulders: 2.031
+				}
+			},
+			{
+				body: "crawler",
+				method: "ppo",
+				seed: 4,
+				scores: {
+					flat: 5.431,
+					bumpy: 3.078,
+					rough: 2.553,
+					hills: 2.702,
+					stairs: 3.22,
+					boulders: 4.221
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 0,
+				scores: {
+					flat: 8.686,
+					bumpy: 5.577,
+					rough: 5.705,
+					hills: 2.879,
+					stairs: 4.127,
+					boulders: 5.605
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 1,
+				scores: {
+					flat: 7.38,
+					bumpy: 7.875,
+					rough: 6.069,
+					hills: 4.744,
+					stairs: 6.388,
+					boulders: 7.975
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 2,
+				scores: {
+					flat: 8.115,
+					bumpy: 9.108,
+					rough: 6.491,
+					hills: 2.5,
+					stairs: 6.423,
+					boulders: 7.205
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 3,
+				scores: {
+					flat: 8.375,
+					bumpy: 8.057,
+					rough: 6.874,
+					hills: 2.948,
+					stairs: 5.667,
+					boulders: 6.176
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 4,
+				scores: {
+					flat: 9.107,
+					bumpy: 6.979,
+					rough: 5.442,
+					hills: 2.492,
+					stairs: 7.213,
+					boulders: 6.683
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 0,
+				scores: {
+					flat: 12.201,
+					bumpy: 10.373,
+					rough: 6.254,
+					hills: 4.858,
+					stairs: 8.084,
+					boulders: 7.511
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 1,
+				scores: {
+					flat: 15.746,
+					bumpy: 15.886,
+					rough: 11.56,
+					hills: 7.784,
+					stairs: 10.665,
+					boulders: 9.182
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 2,
+				scores: {
+					flat: 5.951,
+					bumpy: 4.832,
+					rough: 4.151,
+					hills: 2.413,
+					stairs: 4.043,
+					boulders: 5.003
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 3,
+				scores: {
+					flat: 16.114,
+					bumpy: 11.456,
+					rough: 10.062,
+					hills: 7.167,
+					stairs: 8.395,
+					boulders: 8.597
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 4,
+				scores: {
+					flat: 7.692,
+					bumpy: 6.856,
+					rough: 7.092,
+					hills: 2.595,
+					stairs: 2.998,
+					boulders: 7.708
+				}
+			},
+			{
+				body: "strider",
+				method: "ga",
+				seed: 0,
+				scores: {
+					flat: 10.102,
+					bumpy: 8.558,
+					rough: 5.756,
+					hills: 3.881,
+					stairs: 4.24,
+					boulders: 6.505
+				}
+			},
+			{
+				body: "strider",
+				method: "ga",
+				seed: 1,
+				scores: {
+					flat: 6.273,
+					bumpy: 5.903,
+					rough: 5.105,
+					hills: 3.897,
+					stairs: 6.353,
+					boulders: 6.572
+				}
+			},
+			{
+				body: "strider",
+				method: "ga",
+				seed: 2,
+				scores: {
+					flat: 7.908,
+					bumpy: 5.502,
+					rough: 5.646,
+					hills: 3.924,
+					stairs: 4.946,
+					boulders: 6.254
+				}
+			},
+			{
+				body: "strider",
+				method: "ga",
+				seed: 3,
+				scores: {
+					flat: 8.123,
+					bumpy: 6.167,
+					rough: 4.056,
+					hills: 2.724,
+					stairs: 3.855,
+					boulders: 6.424
+				}
+			},
+			{
+				body: "strider",
+				method: "ga",
+				seed: 4,
+				scores: {
+					flat: 3.806,
+					bumpy: 5.04,
+					rough: 2.689,
+					hills: 1.906,
+					stairs: 1.381,
+					boulders: 3.011
+				}
+			},
+			{
+				body: "strider",
+				method: "ppo",
+				seed: 0,
+				scores: {
+					flat: 9.71,
+					bumpy: 6.357,
+					rough: 7.879,
+					hills: 4.5,
+					stairs: 5.524,
+					boulders: 6.363
+				}
+			},
+			{
+				body: "strider",
+				method: "ppo",
+				seed: 1,
+				scores: {
+					flat: 10.555,
+					bumpy: 8.745,
+					rough: 7.383,
+					hills: 6.635,
+					stairs: 7.69,
+					boulders: 9.71
+				}
+			},
+			{
+				body: "strider",
+				method: "ppo",
+				seed: 2,
+				scores: {
+					flat: 10.05,
+					bumpy: 8.815,
+					rough: 6.977,
+					hills: 3.219,
+					stairs: 5.58,
+					boulders: 5.342
+				}
+			},
+			{
+				body: "strider",
+				method: "ppo",
+				seed: 3,
+				scores: {
+					flat: 3.247,
+					bumpy: 3.016,
+					rough: 2.738,
+					hills: 2.972,
+					stairs: 2.772,
+					boulders: 3.247
+				}
+			},
+			{
+				body: "strider",
+				method: "ppo",
+				seed: 4,
+				scores: {
+					flat: 4.705,
+					bumpy: 5.476,
+					rough: 3.259,
+					hills: 4.011,
+					stairs: 3.31,
+					boulders: 4.909
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 0,
+				scores: {
+					flat: 11.352,
+					bumpy: 10.952,
+					rough: 8.391,
+					hills: 3.64,
+					stairs: 7.087,
+					boulders: 7.924
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 1,
+				scores: {
+					flat: 10.926,
+					bumpy: 8.16,
+					rough: 7.743,
+					hills: 4.331,
+					stairs: 8.072,
+					boulders: 6.313
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 2,
+				scores: {
+					flat: 13.284,
+					bumpy: 10.581,
+					rough: 6.637,
+					hills: 2.27,
+					stairs: 3.269,
+					boulders: 8.286
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 3,
+				scores: {
+					flat: 11.239,
+					bumpy: 9.798,
+					rough: 8.513,
+					hills: 2.503,
+					stairs: 6.907,
+					boulders: 8.182
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 4,
+				scores: {
+					flat: 9.239,
+					bumpy: 8.439,
+					rough: 6.225,
+					hills: 4.778,
+					stairs: 6.67,
+					boulders: 7.694
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 0,
+				scores: {
+					flat: 11.791,
+					bumpy: 9.596,
+					rough: 5.913,
+					hills: 4.551,
+					stairs: 5.888,
+					boulders: 7.149
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 1,
+				scores: {
+					flat: 14.563,
+					bumpy: 12.162,
+					rough: 7.899,
+					hills: 6.653,
+					stairs: 7.469,
+					boulders: 8.866
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 2,
+				scores: {
+					flat: 11.221,
+					bumpy: 9.898,
+					rough: 6.977,
+					hills: 5.331,
+					stairs: 6.211,
+					boulders: 7.191
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 3,
+				scores: {
+					flat: 14.133,
+					bumpy: 11.264,
+					rough: 7.61,
+					hills: 4.903,
+					stairs: 5.146,
+					boulders: 9.743
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 4,
+				scores: {
+					flat: 15.316,
+					bumpy: 14.028,
+					rough: 9.825,
+					hills: 11.155,
+					stairs: 13.166,
+					boulders: 10.921
+				}
+			},
+			{
+				body: "tripod",
+				method: "ga",
+				seed: 0,
+				scores: {
+					flat: 10.516,
+					bumpy: 9.749,
+					rough: 6.879,
+					hills: 6.683,
+					stairs: 8.479,
+					boulders: 7.573
+				}
+			},
+			{
+				body: "tripod",
+				method: "ga",
+				seed: 1,
+				scores: {
+					flat: 6.871,
+					bumpy: 5.364,
+					rough: 4.621,
+					hills: 3.505,
+					stairs: 4.479,
+					boulders: 5.064
+				}
+			},
+			{
+				body: "tripod",
+				method: "ga",
+				seed: 2,
+				scores: {
+					flat: 10.679,
+					bumpy: 8.397,
+					rough: 6.829,
+					hills: 3.562,
+					stairs: 8.014,
+					boulders: 7.767
+				}
+			},
+			{
+				body: "tripod",
+				method: "ga",
+				seed: 3,
+				scores: {
+					flat: 14.036,
+					bumpy: 8.502,
+					rough: 5.779,
+					hills: 5.128,
+					stairs: 2.775,
+					boulders: 6.437
+				}
+			},
+			{
+				body: "tripod",
+				method: "ga",
+				seed: 4,
+				scores: {
+					flat: 10.187,
+					bumpy: 7.986,
+					rough: 6.59,
+					hills: 6.254,
+					stairs: 5.413,
+					boulders: 8.108
+				}
+			},
+			{
+				body: "tripod",
+				method: "ppo",
+				seed: 0,
+				scores: {
+					flat: 9.451,
+					bumpy: 8.915,
+					rough: 5.543,
+					hills: 3.996,
+					stairs: 7.334,
+					boulders: 10.001
+				}
+			},
+			{
+				body: "tripod",
+				method: "ppo",
+				seed: 1,
+				scores: {
+					flat: 10.267,
+					bumpy: 7.774,
+					rough: 5.495,
+					hills: 4.696,
+					stairs: 5.033,
+					boulders: 7.845
+				}
+			},
+			{
+				body: "tripod",
+				method: "ppo",
+				seed: 2,
+				scores: {
+					flat: 2.282,
+					bumpy: 7.244,
+					rough: 9.652,
+					hills: 2.795,
+					stairs: 9.103,
+					boulders: 6.954
+				}
+			},
+			{
+				body: "tripod",
+				method: "ppo",
+				seed: 3,
+				scores: {
+					flat: 12.531,
+					bumpy: 11.15,
+					rough: 8.644,
+					hills: 8.091,
+					stairs: 8.212,
+					boulders: 9.041
+				}
+			},
+			{
+				body: "tripod",
+				method: "ppo",
+				seed: 4,
+				scores: {
+					flat: 6.183,
+					bumpy: 6.265,
+					rough: 6.539,
+					hills: 3.836,
+					stairs: 5.06,
+					boulders: 6.417
+				}
+			}
+		]
+	}, {
+		experiment: "confirm",
+		levels: [
+			"flat",
+			"bumpy",
+			"rough",
+			"hills",
+			"stairs",
+			"boulders"
+		],
+		ground_seeds: [
+			1,
+			2,
+			3,
+			4,
+			5
+		],
+		runs: [
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 10,
+				scores: {
+					flat: 4.337,
+					bumpy: 3.751,
+					rough: 3.179,
+					hills: 2.289,
+					stairs: 2.897,
+					boulders: 3.908
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 11,
+				scores: {
+					flat: 3.986,
+					bumpy: 3.392,
+					rough: 3.027,
+					hills: 2.921,
+					stairs: 2.466,
+					boulders: 3.692
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 12,
+				scores: {
+					flat: 4.261,
+					bumpy: 3.484,
+					rough: 2.524,
+					hills: 2.259,
+					stairs: 2.139,
+					boulders: 3.883
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 13,
+				scores: {
+					flat: 5.709,
+					bumpy: 4.834,
+					rough: 3.799,
+					hills: 3.106,
+					stairs: 3.713,
+					boulders: 4.951
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 14,
+				scores: {
+					flat: 5.425,
+					bumpy: 4.269,
+					rough: 2.953,
+					hills: 3.111,
+					stairs: 2.592,
+					boulders: 4.238
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 15,
+				scores: {
+					flat: 5.158,
+					bumpy: 4.438,
+					rough: 3.772,
+					hills: 3.271,
+					stairs: 3.095,
+					boulders: 4.408
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 16,
+				scores: {
+					flat: 4.521,
+					bumpy: 3.484,
+					rough: 3.076,
+					hills: 2.798,
+					stairs: 2.829,
+					boulders: 4.121
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 17,
+				scores: {
+					flat: 4.065,
+					bumpy: 3.135,
+					rough: 2.827,
+					hills: 2.962,
+					stairs: 2.756,
+					boulders: 3.811
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 18,
+				scores: {
+					flat: 3.696,
+					bumpy: 3.128,
+					rough: 2.651,
+					hills: 2.512,
+					stairs: 2.556,
+					boulders: 3.607
+				}
+			},
+			{
+				body: "crawler",
+				method: "cmaes",
+				seed: 19,
+				scores: {
+					flat: 6.194,
+					bumpy: 4.608,
+					rough: 3.991,
+					hills: 3.389,
+					stairs: 3.799,
+					boulders: 4.638
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 10,
+				scores: {
+					flat: 6.818,
+					bumpy: 6.691,
+					rough: 4.491,
+					hills: 3.426,
+					stairs: 3.262,
+					boulders: 5.062
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 11,
+				scores: {
+					flat: 5.123,
+					bumpy: 1.954,
+					rough: 1.785,
+					hills: 1.645,
+					stairs: 1.762,
+					boulders: 3.648
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 12,
+				scores: {
+					flat: 5.246,
+					bumpy: 3.45,
+					rough: 3.108,
+					hills: 2.949,
+					stairs: 3.225,
+					boulders: 4.176
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 13,
+				scores: {
+					flat: 7.393,
+					bumpy: 5.704,
+					rough: 3.569,
+					hills: 3.998,
+					stairs: 4.295,
+					boulders: 4.89
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 14,
+				scores: {
+					flat: 5.368,
+					bumpy: 3.416,
+					rough: 2.656,
+					hills: 2.329,
+					stairs: 2.562,
+					boulders: 4.092
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 15,
+				scores: {
+					flat: 4.948,
+					bumpy: 2.729,
+					rough: 2.407,
+					hills: 2.217,
+					stairs: 2.054,
+					boulders: 4.039
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 16,
+				scores: {
+					flat: 4.735,
+					bumpy: 2.63,
+					rough: 1.963,
+					hills: 2.267,
+					stairs: 2.219,
+					boulders: 3.679
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 17,
+				scores: {
+					flat: 3.669,
+					bumpy: 2.638,
+					rough: 2.306,
+					hills: 2.441,
+					stairs: 2.388,
+					boulders: 3.616
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 18,
+				scores: {
+					flat: 5.323,
+					bumpy: 1.834,
+					rough: .639,
+					hills: 2.687,
+					stairs: .98,
+					boulders: 4.269
+				}
+			},
+			{
+				body: "crawler",
+				method: "coevolution",
+				seed: 19,
+				scores: {
+					flat: 4.515,
+					bumpy: 3.002,
+					rough: 2.434,
+					hills: 1.603,
+					stairs: 2.149,
+					boulders: 3.538
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 10,
+				scores: {
+					flat: 6.106,
+					bumpy: 5.227,
+					rough: 3.563,
+					hills: 2.811,
+					stairs: 2.924,
+					boulders: 4.696
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 11,
+				scores: {
+					flat: 8.373,
+					bumpy: 10.397,
+					rough: 5.105,
+					hills: 2.503,
+					stairs: 4.449,
+					boulders: 5.181
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 12,
+				scores: {
+					flat: 17.518,
+					bumpy: 9.418,
+					rough: 4.205,
+					hills: 2.231,
+					stairs: .338,
+					boulders: 9.135
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 13,
+				scores: {
+					flat: 8.428,
+					bumpy: 7.132,
+					rough: 5.202,
+					hills: 4.686,
+					stairs: 5.188,
+					boulders: 6.869
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 14,
+				scores: {
+					flat: 8.354,
+					bumpy: 8.005,
+					rough: 7.121,
+					hills: 3.877,
+					stairs: 6.809,
+					boulders: 7.108
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 15,
+				scores: {
+					flat: 7.821,
+					bumpy: 7.081,
+					rough: 3.639,
+					hills: 2.304,
+					stairs: 2.863,
+					boulders: 6.118
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 16,
+				scores: {
+					flat: 8.288,
+					bumpy: 7.974,
+					rough: 6.246,
+					hills: 3.708,
+					stairs: 7.32,
+					boulders: 6.29
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 17,
+				scores: {
+					flat: 8.516,
+					bumpy: 7.429,
+					rough: 6.373,
+					hills: 3.122,
+					stairs: 5.495,
+					boulders: 8.525
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 18,
+				scores: {
+					flat: 5.568,
+					bumpy: 5.69,
+					rough: 6.281,
+					hills: 4.777,
+					stairs: 4.585,
+					boulders: 4.503
+				}
+			},
+			{
+				body: "strider",
+				method: "cmaes",
+				seed: 19,
+				scores: {
+					flat: 11.251,
+					bumpy: 7.854,
+					rough: 3.504,
+					hills: 5.761,
+					stairs: 2.718,
+					boulders: 5.87
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 10,
+				scores: {
+					flat: 20.394,
+					bumpy: 16.015,
+					rough: 3.259,
+					hills: 2.028,
+					stairs: 8.646,
+					boulders: 14.116
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 11,
+				scores: {
+					flat: 8.375,
+					bumpy: 7.79,
+					rough: 2.466,
+					hills: 4.983,
+					stairs: 7.704,
+					boulders: 4.132
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 12,
+				scores: {
+					flat: 15.351,
+					bumpy: 14.033,
+					rough: 11.199,
+					hills: 9.947,
+					stairs: 9.25,
+					boulders: 12.134
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 13,
+				scores: {
+					flat: 19.083,
+					bumpy: 17.395,
+					rough: 13.185,
+					hills: 11.237,
+					stairs: 5.35,
+					boulders: 8.324
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 14,
+				scores: {
+					flat: 5.909,
+					bumpy: 12.681,
+					rough: 4.362,
+					hills: 5.336,
+					stairs: 12.172,
+					boulders: 5.072
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 15,
+				scores: {
+					flat: 11.045,
+					bumpy: 9.739,
+					rough: 11.37,
+					hills: 7.97,
+					stairs: 8.394,
+					boulders: 7.802
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 16,
+				scores: {
+					flat: 16.387,
+					bumpy: 11.619,
+					rough: 6.084,
+					hills: 7.372,
+					stairs: 4.963,
+					boulders: 11.13
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 17,
+				scores: {
+					flat: 7.781,
+					bumpy: 12.716,
+					rough: 11.117,
+					hills: 7.968,
+					stairs: 11.241,
+					boulders: 6.201
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 18,
+				scores: {
+					flat: 9.023,
+					bumpy: 6.564,
+					rough: 4.018,
+					hills: 3.773,
+					stairs: 3.337,
+					boulders: 8.643
+				}
+			},
+			{
+				body: "strider",
+				method: "coevolution",
+				seed: 19,
+				scores: {
+					flat: 14.675,
+					bumpy: 9.903,
+					rough: 7.693,
+					hills: 7.954,
+					stairs: 8.582,
+					boulders: 9.62
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 10,
+				scores: {
+					flat: 12.074,
+					bumpy: 9.279,
+					rough: 3.568,
+					hills: 2.366,
+					stairs: 4.526,
+					boulders: 7.53
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 11,
+				scores: {
+					flat: 9.029,
+					bumpy: 6.457,
+					rough: 6.934,
+					hills: 4.906,
+					stairs: 4.897,
+					boulders: 8.202
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 12,
+				scores: {
+					flat: 7.949,
+					bumpy: 7.022,
+					rough: 7.056,
+					hills: 6.232,
+					stairs: 6.811,
+					boulders: 6.01
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 13,
+				scores: {
+					flat: 7.41,
+					bumpy: 6.739,
+					rough: 6.13,
+					hills: 6.322,
+					stairs: 5.886,
+					boulders: 5.833
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 14,
+				scores: {
+					flat: 12.225,
+					bumpy: 10.797,
+					rough: 8.871,
+					hills: 5.281,
+					stairs: 6.865,
+					boulders: 7.92
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 15,
+				scores: {
+					flat: 16.196,
+					bumpy: 12.757,
+					rough: 9.285,
+					hills: 8.729,
+					stairs: 8.834,
+					boulders: 11.332
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 16,
+				scores: {
+					flat: 7.848,
+					bumpy: 8.558,
+					rough: 8.698,
+					hills: 6.56,
+					stairs: 8.422,
+					boulders: 7.818
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 17,
+				scores: {
+					flat: 10.081,
+					bumpy: 8.324,
+					rough: 8.662,
+					hills: 3.685,
+					stairs: 5.69,
+					boulders: 6.568
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 18,
+				scores: {
+					flat: 11.002,
+					bumpy: 8.608,
+					rough: 7.211,
+					hills: 4.614,
+					stairs: 5.067,
+					boulders: 7.813
+				}
+			},
+			{
+				body: "tripod",
+				method: "cmaes",
+				seed: 19,
+				scores: {
+					flat: 10.457,
+					bumpy: 9.885,
+					rough: 8.39,
+					hills: 7.547,
+					stairs: 8.064,
+					boulders: 8.356
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 10,
+				scores: {
+					flat: 18.786,
+					bumpy: 15.395,
+					rough: 10.845,
+					hills: 9.114,
+					stairs: 14.204,
+					boulders: 8.153
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 11,
+				scores: {
+					flat: 4.312,
+					bumpy: 8.061,
+					rough: 4.39,
+					hills: 3.214,
+					stairs: 3.686,
+					boulders: 4.832
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 12,
+				scores: {
+					flat: 12.626,
+					bumpy: 10.596,
+					rough: 6.328,
+					hills: 4.865,
+					stairs: 7.261,
+					boulders: 6.792
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 13,
+				scores: {
+					flat: 15.218,
+					bumpy: 10.861,
+					rough: 6.941,
+					hills: 4.674,
+					stairs: 5.339,
+					boulders: 7.466
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 14,
+				scores: {
+					flat: 13.594,
+					bumpy: 14.128,
+					rough: 11.068,
+					hills: 10.766,
+					stairs: 6.938,
+					boulders: 11.312
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 15,
+				scores: {
+					flat: 16.972,
+					bumpy: 14.427,
+					rough: 11.411,
+					hills: 8.21,
+					stairs: 11.626,
+					boulders: 11.372
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 16,
+				scores: {
+					flat: 12.494,
+					bumpy: 11.205,
+					rough: 8.066,
+					hills: 8.514,
+					stairs: 6.288,
+					boulders: 8.085
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 17,
+				scores: {
+					flat: 11.818,
+					bumpy: 11.101,
+					rough: 10.892,
+					hills: 6.185,
+					stairs: 7.186,
+					boulders: 10.091
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 18,
+				scores: {
+					flat: 19.436,
+					bumpy: 13.21,
+					rough: 9.868,
+					hills: 8.012,
+					stairs: 7.527,
+					boulders: 5.756
+				}
+			},
+			{
+				body: "tripod",
+				method: "coevolution",
+				seed: 19,
+				scores: {
+					flat: 13.913,
+					bumpy: 13.051,
+					rough: 11.748,
+					hills: 10.289,
+					stairs: 11.077,
+					boulders: 11.934
+				}
+			}
+		]
+	}]
+}, P = [
 	"cmaes",
 	"ga",
 	"coevolution",
 	"ppo"
-], B = {
+], F = {
 	cmaes: "CMA-ES",
 	ga: "Genetic algorithm",
 	coevolution: "Co-evolution",
 	ppo: "PPO"
-}, V = [
+}, ue = [
 	"strider",
 	"crawler",
 	"tripod"
-], H = R;
-function ae(e) {
+], I = le;
+function de(e) {
 	return JSON.parse(new TextDecoder().decode(e));
 }
 // src/walkers/curves.ts
-var U = "http://www.w3.org/2000/svg", W = 320, G = 170, K = {
+var L = "http://www.w3.org/2000/svg", R = 320, z = 170, B = {
 	left: 34,
 	right: 8,
 	top: 8,
 	bottom: 24
 };
+function V(e, t) {
+	let n = document.createElementNS(L, e);
+	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
+	return n;
+}
+function H(e, t, n, r) {
+	let i = V("text", {
+		x: e,
+		y: t,
+		"text-anchor": r
+	});
+	return i.textContent = n, i;
+}
+function fe(e) {
+	let t = V("svg", {
+		class: "ag-chart",
+		viewBox: `0 0 ${R} ${z}`,
+		role: "img"
+	}), n = Math.max(...e.flatMap(([, e]) => e.steps)), r = Math.ceil(Math.max(1, ...e.flatMap(([, e]) => e.q3))), i = R - B.left - B.right, a = z - B.top - B.bottom, o = (e) => B.left + e / n * i, s = (e) => B.top + a - Math.max(0, e) / r * a;
+	t.append(V("line", {
+		x1: B.left,
+		y1: B.top + a,
+		x2: R - B.right,
+		y2: B.top + a,
+		stroke: "var(--ag-line)"
+	}), V("line", {
+		x1: B.left,
+		y1: B.top,
+		x2: B.left,
+		y2: B.top + a,
+		stroke: "var(--ag-line)"
+	}), H(B.left - 4, B.top + 8, `${r} m`, "end"), H(B.left - 4, B.top + a, "0", "end"), H(B.left, 164, "0", "start"), H(R - B.right, 164, `${Math.round(n / 1e6)} million steps`, "end")), e.forEach(([, e], n) => {
+		let r = `var(--ag-series-${n + 1})`, i = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q3[n]).toFixed(1)}`), a = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q1[n]).toFixed(1)}`).reverse();
+		t.append(V("polygon", {
+			points: [...i, ...a].join(" "),
+			fill: r,
+			"fill-opacity": .14
+		}));
+	}), e.forEach(([, e], n) => {
+		let r = e.steps.map((t, n) => `${n ? "L" : "M"}${o(t).toFixed(1)},${s(e.median[n]).toFixed(1)}`).join("");
+		t.append(V("path", {
+			d: r,
+			fill: "none",
+			stroke: `var(--ag-series-${n + 1})`,
+			"stroke-width": 2
+		}));
+	});
+	let c = e.map(([e, t]) => `${F[e]} ${t.median[t.median.length - 1].toFixed(1)} m`);
+	return t.setAttribute("aria-label", `Learning curves, median at the end: ${c.join(", ")}`), b("div", {}, t, b("ul", { class: "wc-legend" }, ...e.map(([e], t) => b("li", {}, b("span", {
+		class: "wc-swatch",
+		style: `background: var(--ag-series-${t + 1})`
+	}), F[e]))));
+}
+// src/walkers/levelchart.ts
+var U = "http://www.w3.org/2000/svg", pe = 320, me = 92, W = 9, G = 8, K = 22;
 function q(e, t) {
 	let n = document.createElementNS(U, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
@@ -949,180 +2603,279 @@ function J(e, t, n, r) {
 	});
 	return i.textContent = n, i;
 }
-function oe(e) {
-	let t = q("svg", {
-		class: "ag-chart",
-		viewBox: `0 0 ${W} ${G}`,
-		role: "img"
-	}), n = Math.max(...e.flatMap(([, e]) => e.steps)), r = Math.ceil(Math.max(1, ...e.flatMap(([, e]) => e.q3))), i = W - K.left - K.right, a = G - K.top - K.bottom, o = (e) => K.left + e / n * i, s = (e) => K.top + a - Math.max(0, e) / r * a;
-	t.append(q("line", {
-		x1: K.left,
-		y1: K.top + a,
-		x2: W - K.right,
-		y2: K.top + a,
-		stroke: "var(--ag-line)"
-	}), q("line", {
-		x1: K.left,
-		y1: K.top,
-		x2: K.left,
-		y2: K.top + a,
-		stroke: "var(--ag-line)"
-	}), J(K.left - 4, K.top + 8, `${r} m`, "end"), J(K.left - 4, K.top + a, "0", "end"), J(K.left, 164, "0", "start"), J(W - K.right, 164, `${Math.round(n / 1e6)} million steps`, "end")), e.forEach(([, e], n) => {
-		let r = `var(--ag-series-${n + 1})`, i = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q3[n]).toFixed(1)}`), a = e.steps.map((t, n) => `${o(t).toFixed(1)},${s(e.q1[n]).toFixed(1)}`).reverse();
-		t.append(q("polygon", {
-			points: [...i, ...a].join(" "),
-			fill: r,
-			"fill-opacity": .14
-		}));
-	}), e.forEach(([, e], n) => {
-		let r = e.steps.map((t, n) => `${n ? "L" : "M"}${o(t).toFixed(1)},${s(e.median[n]).toFixed(1)}`).join("");
-		t.append(q("path", {
-			d: r,
-			fill: "none",
-			stroke: `var(--ag-series-${n + 1})`,
-			"stroke-width": 2
-		}));
-	});
-	let c = e.map(([e, t]) => `${B[e]} ${t.median[t.median.length - 1].toFixed(1)} m`);
-	return t.setAttribute("aria-label", `Learning curves, median at the end: ${c.join(", ")}`), b("div", {}, t, b("ul", { class: "wc-legend" }, ...e.map(([e], t) => b("li", {}, b("span", {
-		class: "wc-swatch",
-		style: `background: var(--ag-series-${t + 1})`
-	}), B[e]))));
+function Y(e) {
+	let t = [...e].sort((e, t) => e - t), n = t.length >> 1;
+	return t.length % 2 ? t[n] : (t[n - 1] + t[n]) / 2;
 }
-// src/walkers/styles.ts
-var se = "\n.ai-game--walking-creatures .wc-race {\n  display: block; width: 100%; border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-panel);\n}\n.ai-game--walking-creatures .wc-status { min-height: 1.4em; }\n.ai-game--walking-creatures .wc-note { font-size: 13px; }\n.ai-game--walking-creatures .wc-verdicts { display: flex; flex-direction: column; gap: 6px; }\n.ai-game--walking-creatures .wc-legend {\n  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ag-muted);\n}\n.ai-game--walking-creatures .wc-legend li { display: flex; align-items: center; gap: 6px; }\n.ai-game--walking-creatures .wc-swatch { width: 10px; height: 10px; border-radius: 2px; }\n";
-// src/walkers/terrain.ts
-function ce(e) {
+function he(e, t, n) {
+	let r = e.runs.filter((e) => e.body === t), i = P.filter((e) => r.some((t) => t.method === e)), a = i.length * W + G, o = e.levels.length * a + K, s = Math.max(5, Math.ceil(Math.max(...r.flatMap((e) => Object.values(e.scores))) / 5) * 5), c = (e) => me + Math.max(-1, e) / s * 202, l = q("svg", {
+		class: "ag-chart",
+		viewBox: `0 0 ${pe} ${o}`,
+		role: "img"
+	});
+	for (let e = 0; e <= s; e += 5) l.append(q("line", {
+		x1: c(e),
+		y1: 0,
+		x2: c(e),
+		y2: o - K + 4,
+		stroke: "var(--ag-line)"
+	}), J(c(e), o - 6, e === s ? `${e} m` : String(e), "middle"));
+	let u = [];
+	return e.levels.forEach((e, t) => {
+		let o = t * a + G / 2;
+		l.append(J(84, o + i.length * W / 2 + 4, n[e] ?? e, "end"));
+		let s = [];
+		i.forEach((t, n) => {
+			let i = o + n * W + W / 2, a = `var(--ag-series-${P.indexOf(t) + 1})`, u = r.filter((e) => e.method === t).map((t) => t.scores[e]);
+			for (let e of u) l.append(q("circle", {
+				cx: c(e),
+				cy: i,
+				r: 2.6,
+				fill: a,
+				"fill-opacity": .75
+			}));
+			let d = Y(u);
+			l.append(q("line", {
+				x1: c(d),
+				y1: i - 4,
+				x2: c(d),
+				y2: i + 4,
+				stroke: a,
+				"stroke-width": 2.5
+			})), s.push(`${F[t]} ${d.toFixed(1)} m`);
+		}), u.push(`${n[e] ?? e}: ${s.join(", ")}`);
+	}), l.setAttribute("aria-label", `Median distance per level. ${u.join(". ")}.`), b("div", {}, l, b("ul", { class: "wc-legend" }, ...i.map((e) => b("li", {}, b("span", {
+		class: "wc-swatch",
+		style: `background: var(--ag-series-${P.indexOf(e) + 1})`
+	}), F[e]))));
+}
+// src/walkers/levels.ts
+function ge(e) {
 	let t = e >>> 0;
 	return () => {
 		t = t + 0x6d2b79f5 >>> 0;
-		let e = t;
-		return e = Math.imul(e ^ e >>> 15, e | 1), e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
+		let e = Math.imul(t ^ t >>> 15, t | 1);
+		return e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
 	};
 }
-function le(e, t) {
-	let n = ce(t), r = [], i = [], a = 0;
-	for (let t = 0; t <= e.length + e.spacing / 2; t += e.spacing) {
-		let o = (2 * n() - 1) * e.roughness;
-		t > e.flat_start && (a += o), r.push(t), i.push(a);
+function _e(e, t, n) {
+	let r = [], i = [], a = 0, o = Math.floor(e.length / t.spacing) + 1;
+	for (let s = 0; s < o; s++) {
+		let o = s * t.spacing, c = (2 * n() - 1) * t.roughness;
+		o > e.flat_start && (a += c), r.push(o), i.push(a);
 	}
 	return {
 		xs: r,
 		heights: i
 	};
 }
-// src/walkers/view.ts
-var Y = 150, X = 26;
-function ue(e) {
-	return e * Y;
+function ve(e, t) {
+	let n = [0], r = [0], i = Math.floor((e.length - e.flat_start) / t.spacing) + 1;
+	for (let a = 0; a < i; a++) {
+		let i = e.flat_start + a * t.spacing;
+		n.push(i), r.push(.5 * t.amplitude * (1 - Math.cos(2 * Math.PI * (i - e.flat_start) / t.wavelength)));
+	}
+	return {
+		xs: n,
+		heights: r
+	};
 }
+function ye(e, t) {
+	let n = [0], r = [0], i = 0, a = e.flat_start;
+	for (; a + t.ramp <= e.length;) n.push(a, a + t.ramp), r.push(i, i + t.rise), i += t.rise, a += t.tread;
+	return {
+		xs: n,
+		heights: r
+	};
+}
+function be(e, t, n) {
+	let r = [0], i = [0], a = e.flat_start;
+	for (;;) {
+		a += t.min_gap + n() * (t.max_gap - t.min_gap);
+		let o = t.min_width + n() * (t.max_width - t.min_width), s = t.min_height + n() * (t.max_height - t.min_height);
+		if (a + o > e.length) break;
+		r.push(a, a + o / 2, a + o), i.push(0, s, 0), a += o;
+	}
+	return {
+		xs: r,
+		heights: i
+	};
+}
+function xe(e, t, n) {
+	let r = e.levels.find((e) => e.name === t);
+	if (!r) throw Error(`No level called ${t}.`);
+	let i = ge(n);
+	switch (r.kind) {
+		case "flat": return {
+			xs: [0, 1],
+			heights: [0, 0]
+		};
+		case "walk": return _e(e, r, i);
+		case "hills": return ve(e, r);
+		case "stairs": return ye(e, r);
+		case "boulders": return be(e, r, i);
+	}
+}
+function Se(e) {
+	return e.kind === "walk" || e.kind === "boulders";
+}
+// src/walkers/styles.ts
+var Ce = "\n.ai-game--walking-creatures .wc-race {\n  display: block; width: 100%; border: 1px solid var(--ag-line); border-radius: var(--ag-radius); background: var(--ag-panel);\n}\n.ai-game--walking-creatures .wc-status { min-height: 1.4em; }\n.ai-game--walking-creatures .wc-note { font-size: 13px; }\n.ai-game--walking-creatures .wc-verdicts { display: flex; flex-direction: column; gap: 6px; }\n.ai-game--walking-creatures .wc-legend {\n  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ag-muted);\n}\n.ai-game--walking-creatures .wc-legend li { display: flex; align-items: center; gap: 6px; }\n.ai-game--walking-creatures .wc-swatch { width: 10px; height: 10px; border-radius: 2px; }\n", X = 130, we = 24, Te = 12, Ee = 30, De = 70, Oe = 14;
 function Z(e) {
+	return Ee + e * Te;
+}
+function ke(e) {
+	return Z(e) + e * X;
+}
+function Ae(e) {
 	let t = 0;
 	for (let n = 0; n < e.length; n += 2) t += e[n];
 	return t / (e.length / 2);
 }
-function de(e, t, n, r, i) {
-	let a = window.devicePixelRatio || 1, s = e.clientWidth, c = ue(t.length);
+function je(e, t) {
+	let n = e.map((e) => Ae(e.pos)), r = Math.min(...n), i = Math.max(...n), a = Math.max(Oe, Math.min(De, t / 6, (t - 90) / (i - r + 1.6)));
+	return {
+		x: (r + i) / 2,
+		scale: a
+	};
+}
+function Me(e, t, n, r) {
+	let i = Math.max(0, ...t.map((e) => e.distance)), a = Math.max(10, Math.ceil((i + 2) / 5) * 5), o = n - 14, s = (e) => 34 + Math.max(0, e) / a * (o - 34);
+	e.fillStyle = r("--ag-muted"), e.font = `11px ${r("--ag-font")}`, e.textAlign = "center";
+	for (let n = 0; n <= a; n += 5) e.fillRect(s(n) - .5, 8, 1, Z(t.length) - 24), e.fillText(`${n} m`, s(n), Z(t.length) - 4);
+	t.forEach((t, n) => {
+		let i = 14 + n * Te;
+		e.fillStyle = r("--ag-line"), e.fillRect(34, i - .5, o - 34, 1), e.fillStyle = r(t.colour), e.fillRect(34, i - 1.5, s(t.distance) - 34, 3), e.beginPath(), e.arc(s(t.distance), i, 4.5, 0, 2 * Math.PI), e.fill();
+	}), e.textAlign = "left", e.fillStyle = r("--ag-muted"), e.fillText("Start", 0, 18);
+}
+function Ne(e, t, n, r, i) {
+	let a = window.devicePixelRatio || 1, s = e.clientWidth, c = ke(t.length);
 	(e.width !== Math.round(s * a) || e.height !== Math.round(c * a)) && (e.width = Math.round(s * a), e.height = Math.round(c * a));
 	let l = e.getContext("2d");
-	if (!l) return;
-	l.setTransform(a, 0, 0, a, 0, 0), l.clearRect(0, 0, s, c);
-	let u = (t) => o(e, t), d = Math.min(70, s / 6);
+	if (!l || (l.setTransform(a, 0, 0, a, 0, 0), l.clearRect(0, 0, s, c), !t.length)) return;
+	let u = (t) => o(e, t);
+	Me(l, t, s, u);
+	let d = je(t, s), f = i ? 1 : .12;
+	n.x += (d.x - n.x) * f, n.scale += (d.scale - n.scale) * f;
+	let { scale: p } = n, m = O(r, n.x), h = n.x - s / 2 / p, g = n.x + s / 2 / p, _ = p < 30 ? 5 : 1, v = Z(t.length);
 	t.forEach((e, t) => {
-		let a = t * Y, o = n[t] ?? { x: 0 };
-		n[t] = o;
-		let c = Z(e.pos);
-		o.x = i ? c : o.x + (c - o.x) * .12;
-		let f = A(r, o.x), p = a + Y - X, m = (e) => s / 2 + (e - o.x) * d, h = (e) => p - (e - f) * d;
-		l.save(), l.beginPath(), l.rect(0, a, s, Y), l.clip(), t > 0 && (l.fillStyle = u("--ag-line"), l.fillRect(0, a, s, 1));
-		let g = o.x - s / 2 / d, _ = o.x + s / 2 / d, v = new Path2D();
-		for (let e = 0; e <= s; e += 4) {
-			let t = h(A(r, g + e / d));
-			e === 0 ? v.moveTo(e, t) : v.lineTo(e, t);
+		let i = v + t * X, a = i + X - we, o = (e) => s / 2 + (e - n.x) * p, c = (e) => a - (e - m) * p;
+		l.save(), l.beginPath(), l.rect(0, i, s, X), l.clip(), l.fillStyle = u("--ag-line"), l.fillRect(0, i, s, 1);
+		let d = new Path2D();
+		for (let e = 0; e <= s; e += 3) {
+			let t = c(O(r, h + e / p));
+			e === 0 ? d.moveTo(e, t) : d.lineTo(e, t);
 		}
-		let y = new Path2D(v);
-		y.lineTo(s, a + Y), y.lineTo(0, a + Y), y.closePath(), l.fillStyle = u("--ag-bg"), l.fill(y), l.strokeStyle = u("--ag-muted"), l.lineWidth = 1, l.stroke(v), l.fillStyle = u("--ag-muted"), l.font = `11px ${u("--ag-font")}`, l.textAlign = "center";
-		for (let t = Math.ceil(g - e.startX); t <= _ - e.startX; t++) {
-			let n = e.startX + t, i = h(A(r, n));
-			l.fillRect(m(n) - .5, i, 1, t % 5 == 0 ? 8 : 4), t % 5 == 0 && t >= 0 && l.fillText(`${t} m`, m(n), i + 19);
+		let f = new Path2D(d);
+		f.lineTo(s, i + X), f.lineTo(0, i + X), f.closePath(), l.fillStyle = u("--ag-bg"), l.fill(f), l.strokeStyle = u("--ag-muted"), l.lineWidth = 1, l.stroke(d), l.fillStyle = u("--ag-muted"), l.font = `11px ${u("--ag-font")}`, l.textAlign = "center";
+		for (let e = Math.ceil(h / _) * _; e <= g; e += _) {
+			let t = c(O(r, e));
+			l.fillRect(o(e) - .5, t, 1, e % 5 == 0 ? 8 : 4), e % 5 == 0 && e >= 0 && l.fillText(`${e} m`, o(e), t + 19);
 		}
-		let b = u(e.colour);
+		let y = u(e.colour);
 		l.lineCap = "round";
-		for (let t of e.springs) l.strokeStyle = t.muscle ? b : u("--ag-muted"), l.lineWidth = t.muscle ? 3 : 1.5, l.beginPath(), l.moveTo(m(e.pos[2 * t.a]), h(e.pos[2 * t.a + 1])), l.lineTo(m(e.pos[2 * t.b]), h(e.pos[2 * t.b + 1])), l.stroke();
+		for (let t of e.springs) l.strokeStyle = t.muscle ? y : u("--ag-muted"), l.lineWidth = t.muscle ? 3 : 1.5, l.beginPath(), l.moveTo(o(e.pos[2 * t.a]), c(e.pos[2 * t.a + 1])), l.lineTo(o(e.pos[2 * t.b]), c(e.pos[2 * t.b + 1])), l.stroke();
 		l.fillStyle = u("--ag-ink");
-		for (let t = 0; t < e.pos.length; t += 2) l.beginPath(), l.arc(m(e.pos[t]), h(e.pos[t + 1]), 3.5, 0, 2 * Math.PI), l.fill();
-		l.textAlign = "left", l.font = `600 13px ${u("--ag-font")}`, l.fillStyle = b, l.fillRect(10, a + 12, 10, 10), l.fillStyle = u("--ag-ink"), l.fillText(e.label, 26, a + 21), l.textAlign = "right", l.fillText(`${e.place ? `${e.place}  ` : ""}${e.distance.toFixed(2)} m`, s - 10, a + 21), l.restore();
+		let b = Math.max(2, Math.min(3.5, p / 20));
+		for (let t = 0; t < e.pos.length; t += 2) l.beginPath(), l.arc(o(e.pos[t]), c(e.pos[t + 1]), b, 0, 2 * Math.PI), l.fill();
+		l.textAlign = "left", l.font = `600 13px ${u("--ag-font")}`, l.fillStyle = y, l.fillRect(10, i + 12, 10, 10), l.fillStyle = u("--ag-ink"), l.fillText(e.label, 26, i + 21), l.textAlign = "right", l.fillText(`${e.place ? `${e.place}  ` : ""}${e.distance.toFixed(2)} m`, s - 10, i + 21), l.restore();
 	});
 }
 // src/walkers/page.ts
-var Q = "walking-creatures", $ = [
+var Q = "walking-creatures", Pe = [
 	1,
 	2,
 	4
-], fe = [
+], Fe = [
 	"1st",
 	"2nd",
 	"3rd",
 	"4th"
-];
-function pe(e, t) {
+], Ie = I.levels[0]?.levels ?? ["flat"];
+function Le(e, t) {
 	let n = e.p < 5e-4 ? "p < 0.001" : `p = ${e.p.toFixed(3)}`;
 	return `${e.challenger_median.toFixed(2)} m against ${e.baseline_median.toFixed(2)} m, one-sided ${n} with ${t} runs each. ${e.significant ? "Significant at 0.05." : "Not significant at 0.05."}`;
 }
-function me(e) {
+function Re(e) {
 	return `${Math.max(.001, e * 1e3).toFixed(3)} mm`;
 }
-function he(e) {
+function $(e) {
 	return e[0].toUpperCase() + e.slice(1);
 }
-function ge(e, t) {
-	c(e.ownerDocument, Q, se);
-	let n = te(e, Q), r = new ee(t), i = null, a = "tripod", o = "flat", s = 1, l = 1, u = !1, d = null, f = [], p = !0, h = 0, g = null, _ = 0, v = b("div", {
+function ze(e, t) {
+	c(e.ownerDocument, Q, Ce);
+	let n = ne(e, Q), r = new ee(t), i = null, a = "tripod", o = "flat", s = 1, l = 0, u = 1, d = !1, f = null, p = {
+		x: 0,
+		scale: 70
+	}, h = !0, g = 0, _ = null, v = 0, C = b("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Body"
-	}), C = V.map((e) => {
+	}), w = ue.map((e) => {
 		let t = b("button", {
 			type: "button",
 			class: "ag-tab",
 			role: "tab"
-		}, he(e));
+		}, $(e));
 		return t.addEventListener("click", () => {
-			a = e, X();
-		}), v.append(t), t;
-	}), w = x("Test ground", () => R("flat")), T = x("Bumpy ground", () => R("bumpy")), E = x("New ground", () => {
-		s += 1, G();
-	}), O = x("Start the race", () => void K(), { class: "ag-button ag-primary" }), A = x("Restart", () => G()), j = x("Speed 1x", () => {
-		l = $[($.indexOf(l) + 1) % $.length], j.textContent = `Speed ${l}x`;
+			a = e, q();
+		}), C.append(t), t;
+	}), T = b("select", {
+		class: "ag-select",
+		"aria-label": "Level"
 	});
-	n.top.append(v, b("div", { class: "ag-row" }, w, T, E), b("div", { class: "ag-row" }, O, A, j));
-	let M = b("canvas", {
+	Ie.forEach((e, t) => T.append(b("option", { value: e }, `Level ${t + 1}: ${$(e)}`))), T.addEventListener("change", () => {
+		o = T.value, U();
+	});
+	let E = x("New ground", () => {
+		s += 1, U();
+	}), D = x("Start the race", () => void pe(), { class: "ag-button ag-primary" }), O = x("Restart", () => U()), oe = x("Speed 1x", () => {
+		u = Pe[(Pe.indexOf(u) + 1) % Pe.length], oe.textContent = `Speed ${u}x`;
+	});
+	n.top.append(C, b("div", { class: "ag-row" }, T, E), b("div", { class: "ag-row" }, D, O, oe));
+	let k = b("canvas", {
 		class: "wc-race",
 		role: "img",
 		"aria-label": "The race"
-	}), N = b("p", { class: "wc-status ag-muted ag-numbers" }), P = b("p", { class: "wc-note ag-muted" });
-	n.stage.append(M, N, P);
-	let F = b("div", {}), I = b("div", { class: "wc-verdicts" }), L = b("div", {});
-	n.side.append(S("Held-out distance in 10 seconds", F, I), S("Learning curves", L, b("p", { class: "wc-note ag-muted" }, "Median of 5 runs per method, with the middle half of runs shaded. Each run had the same budget of physics steps.")));
-	function R(e) {
-		o = e, G();
+	}), A = b("p", { class: "wc-status ag-muted ag-numbers" }), j = b("p", { class: "wc-note ag-muted" });
+	n.stage.append(k, A, j);
+	let se = b("div", {}), M = b("div", { class: "wc-verdicts" }), N = b("div", {}), le = b("div", {
+		class: "ag-tabs",
+		role: "tablist",
+		"aria-label": "Runs"
+	}), L = I.levels.map((e, t) => {
+		let n = b("button", {
+			type: "button",
+			class: "ag-tab",
+			role: "tab"
+		}, t === 0 ? "Headline runs" : "Confirmation runs");
+		return n.addEventListener("click", () => {
+			l = t, J();
+		}), le.append(n), {
+			tab: n,
+			scored: e
+		};
+	}), R = b("div", {}), z = b("p", { class: "wc-note ag-muted" });
+	n.side.append(S("Held-out distance in 10 seconds", se, M), S("Learning curves", N, b("p", { class: "wc-note ag-muted" }, "Median of 5 runs per method, with the middle half of runs shaded. Each run had the same budget of physics steps.")), ...I.levels.length ? [S("Every run on every level", le, R, z)] : []);
+	function B() {
+		return !i || o === "flat" ? ie : xe(i.levels, o, s);
 	}
-	function U() {
-		return o === "flat" || !i ? k : le(i.terrain, s);
+	function V() {
+		let e = i?.levels.levels.find((e) => e.name === o);
+		return e ? Se(e) : !1;
 	}
-	function W() {
+	function H() {
 		if (!i) return null;
-		let e = U(), t = [], n = [], r = [];
-		return z.forEach((s, c) => {
+		let e = B(), t = [], n = [], r = [];
+		return P.forEach((s, c) => {
 			let l = i.walkers.find((e) => e.body === a && e.method === s);
 			if (!l) return;
-			let u = re(i.params, l.shape, e, o === "flat" ? l.offsets.flat() : void 0), d = new ie(u, l.brain, i.brain_settings);
+			let u = ae(i.params, l.shape, e, o === "flat" ? l.offsets.flat() : void 0), d = new ce(u, l.brain, i.brain_settings);
 			t.push(d), n.push(l.distance), r.push({
-				label: B[s],
+				label: F[s],
 				colour: `--ag-series-${c + 1}`,
 				pos: u.pos,
 				springs: l.shape.springs,
-				startX: d.startX,
 				distance: 0,
 				place: ""
 			});
@@ -1135,84 +2888,92 @@ function ge(e, t) {
 			done: !1
 		};
 	}
-	function G() {
-		d = W(), f = [], p = !0, u = d !== null, _ = 0, Y();
+	function U() {
+		f = H(), h = !0, d = f !== null, v = 0, K();
 	}
-	async function K() {
-		if (i) u = !u || (d?.done ?? !1), d?.done && G(), Y();
+	async function pe() {
+		if (i) d = !d || (f?.done ?? !1), f?.done && U(), K();
 		else {
-			O.disabled = !0;
+			D.disabled = !0;
 			try {
 				let e = await r.entry("walkers");
-				N.textContent = `Loading the walkers (${D(e.bytes)}).`, i = await r.load("walkers", ae, (e, t) => {
-					N.textContent = `Loading the walkers: ${D(e)} of ${D(t)}.`;
-				}), G();
+				A.textContent = `Loading the walkers (${te(e.bytes)}).`, i = await r.load("walkers", de, (e, t) => {
+					A.textContent = `Loading the walkers: ${te(e)} of ${te(t)}.`;
+				}), U();
 			} catch (e) {
-				N.textContent = e instanceof Error ? e.message : "The walkers could not be loaded.", N.classList.add("ag-error");
+				A.textContent = e instanceof Error ? e.message : "The walkers could not be loaded.", A.classList.add("ag-error");
 			} finally {
-				O.disabled = !1;
+				D.disabled = !1;
 			}
 		}
 	}
-	function q(e) {
-		e.done = !0, u = !1;
+	function me(e) {
+		e.done = !0, d = !1;
 		let t = [...e.lanes].sort((e, t) => t.distance - e.distance);
-		t.forEach((e, t) => e.place = fe[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
+		t.forEach((e, t) => e.place = Fe[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
 	}
-	function J(e) {
-		h = requestAnimationFrame(J);
-		let t = g === null ? 0 : Math.min(.1, (e - g) / 1e3);
-		if (g = e, d && u && i) {
+	function W(e) {
+		g = requestAnimationFrame(W);
+		let t = _ === null ? 0 : Math.min(.1, (e - _) / 1e3);
+		if (_ = e, f && d && i) {
 			let e = 1e3;
-			for (_ += t * l / i.params.dt; _ >= 1 && d.steps < e;) {
-				for (let e of d.walkers) e.advance();
-				d.steps += 1, --_;
+			for (v += t * u / i.params.dt; v >= 1 && f.steps < e;) {
+				for (let e of f.walkers) e.advance();
+				f.steps += 1, --v;
 			}
-			d.lanes.forEach((e, t) => e.distance = d.walkers[t].distance()), d.steps >= e && q(d), Y();
+			f.lanes.forEach((e, t) => e.distance = f.walkers[t].distance()), f.steps >= e && me(f), K();
 		}
-		ce();
+		G();
 	}
-	function ce() {
-		M.style.height = `${ue(z.length)}px`, d ? (de(M, d.lanes, f, d.terrain, p), p = !1) : de(M, [], f, k, !0);
+	function G() {
+		k.style.height = `${ke(P.length)}px`, Ne(k, f?.lanes ?? [], p, f?.terrain ?? ie, h), f && (h = !1);
 	}
-	function Y() {
+	function K() {
 		let e = i !== null;
-		if (w.setAttribute("aria-pressed", String(o === "flat")), T.setAttribute("aria-pressed", String(o === "bumpy")), E.hidden = o !== "bumpy", A.disabled = !e, O.textContent = e ? u ? "Pause" : d?.done ? "Race again" : "Play" : "Start the race", d && i) {
-			let e = (d.steps * i.params.dt).toFixed(1);
-			if (N.classList.remove("ag-error"), N.textContent = `${e} s of 10 s.`, d.done && d.expected) {
-				let e = Math.max(...d.walkers.map((e, t) => Math.abs(e.distance() - d.expected[t])));
-				N.textContent += ` Every walker ended within ${me(e)} of where the Python code that trained it put it.`;
+		if (E.hidden = !V(), O.disabled = !e, D.textContent = e ? d ? "Pause" : f?.done ? "Race again" : "Play" : "Start the race", f && i) {
+			let e = (f.steps * i.params.dt).toFixed(1);
+			if (A.classList.remove("ag-error"), A.textContent = `${e} s of 10 s.`, f.done && f.expected) {
+				let e = Math.max(...f.walkers.map((e, t) => Math.abs(e.distance() - f.expected[t])));
+				A.textContent += ` Every walker ended within ${Re(e)} of where the Python code that trained it put it.`;
 			}
-		} else !e && !N.textContent && (N.textContent = "The four walkers for each body load when you start the race.");
-		P.textContent = o === "flat" ? "Flat ground with the first held-out start, the same episode the Python code ran. Each walker is the best of its method's 5 runs." : "New bumpy ground each time, made by the same rules as the uneven test ground but not one of its 20 grounds. Nobody trained on bumps.";
+		} else !e && !A.textContent && (A.textContent = "The four walkers for each body load when you start the race.");
+		j.textContent = o === "flat" ? "Flat ground with the first held-out start, the same episode the Python code ran. Each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${$(o)} ground${V() ? `, number ${s}` : ""}. Every walker trained on flat ground only. Every lane shares one x axis, so the walker furthest right is ahead.`;
 	}
-	function X() {
-		C.forEach((e, t) => e.setAttribute("aria-selected", String(V[t] === a)));
-		let e = H.results.scores[a] ?? {};
-		F.replaceChildren(y(z.map((t) => {
+	function q() {
+		w.forEach((e, t) => e.setAttribute("aria-selected", String(ue[t] === a)));
+		let e = I.results.scores[a] ?? {};
+		se.replaceChildren(y(P.map((t) => {
 			let n = e[t]?.holdout.median ?? 0;
 			return {
-				label: B[t],
+				label: F[t],
 				value: n,
 				note: `${n.toFixed(2)} m`
 			};
 		})), b("p", { class: "wc-note ag-muted" }, "Median over 5 runs per method, each walker scored on 20 starts it never trained on."));
-		let t = H.results.verdicts[a], n = H.confirm?.verdicts[a], r = (e) => e?.scores[a]?.coevolution?.seeds ?? 0;
-		I.replaceChildren(...t ? [b("p", { class: "wc-note" }, `Co-evolution, which also changes the body, against the best brain-only method (${B[t.baseline] ?? t.baseline}): ${pe(t, r(H.results))}`)] : [], ...n ? [b("p", { class: "wc-note" }, `Repeated with ${r(H.confirm)} fresh runs per method, tested the same way: ${pe(n, r(H.confirm))}`)] : []);
-		let o = H.curves[a] ?? {};
-		L.replaceChildren(oe(z.filter((e) => o[e]).map((e) => [e, o[e]]))), i ? G() : Y();
+		let t = I.results.verdicts[a], n = I.confirm?.verdicts[a], r = (e) => e?.scores[a]?.coevolution?.seeds ?? 0;
+		M.replaceChildren(...t ? [b("p", { class: "wc-note" }, `Co-evolution, which also changes the body, against the best brain-only method (${F[t.baseline] ?? t.baseline}): ${Le(t, r(I.results))}`)] : [], ...n ? [b("p", { class: "wc-note" }, `Repeated with ${r(I.confirm)} fresh runs per method, tested the same way: ${Le(n, r(I.confirm))}`)] : []);
+		let o = I.curves[a] ?? {};
+		N.replaceChildren(fe(P.filter((e) => o[e]).map((e) => [e, o[e]]))), J(), i ? U() : K();
 	}
-	function Z(t) {
-		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), K()) : (t.key === "r" || t.key === "R") && i && G());
+	function J() {
+		let e = L[l];
+		if (L.forEach(({ tab: e }, t) => e.setAttribute("aria-selected", String(t === l))), !e) return;
+		let t = Object.fromEntries(Ie.map((e, t) => [e, `${t + 1} ${$(e)}`]));
+		R.replaceChildren(he(e.scored, a, t));
+		let n = new Set(e.scored.runs.filter((e) => e.body === a).map((e) => e.seed)).size;
+		z.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start. Ticks mark the median. A broken episode counts -1 m.`;
 	}
-	return e.ownerDocument.addEventListener("keydown", Z), X(), h = requestAnimationFrame(J), { destroy() {
-		cancelAnimationFrame(h), e.ownerDocument.removeEventListener("keydown", Z), ne(e, Q);
+	function Y(t) {
+		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), pe()) : (t.key === "r" || t.key === "R") && i && U());
+	}
+	return e.ownerDocument.addEventListener("keydown", Y), q(), g = requestAnimationFrame(W), { destroy() {
+		cancelAnimationFrame(g), e.ownerDocument.removeEventListener("keydown", Y), re(e, Q);
 	} };
 }
 // src/games/walking-creatures.ts
-var _e = new URL(
+var Be = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), ve = d(Q, (e, t) => ge(e, t.modelBase ?? _e));
-export { ve as mount };
+), Ve = d(Q, (e, t) => ze(e, t.modelBase ?? Be));
+export { Ve as mount };
