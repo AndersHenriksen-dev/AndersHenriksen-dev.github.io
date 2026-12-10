@@ -24,7 +24,7 @@
     window.addEventListener("load", function () {
       setTimeout(function () {
         var host = document.querySelector(".ai-game-host");
-        if (!host || host.querySelector(".ai-game, .ag-start-error")) return;
+        if (!host || host.classList.contains("ai-game") || host.querySelector(".ag-start-error")) return;
         var note = document.createElement("p");
         note.className = "ai-games-load-error";
         note.textContent = "The game did not load in this browser. Updating the browser, or trying another one, should fix it.";
