@@ -1,0 +1,2 @@
+{{- /* True when the game's built script is in static/ai-games/<slug>/<slug>.js. */ -}}
+{{- return fileExists (printf "static/ai-games/%s/%s.js" .Params.game .Params.game) -}}

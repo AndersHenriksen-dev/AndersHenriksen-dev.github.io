@@ -1,0 +1,26 @@
+{{- /* /ai-games/: the tabs, the intro, and one card per game, by weight. */ -}}
+{{ define "head" }}
+<meta name="description" content="{{ .Description | default (.Summary | plainify) }}">
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<section class="ai-games container pt-5">
+  {{ partial "ai-games/tabs.html" . }}
+  <h1 class="text-center pb-2">{{ .Title }}</h1>
+  <div class="list-intro">{{ .Content }}</div>
+  <div class="ai-games-cards">
+    {{- range .Pages.ByWeight }}
+    <a class="ai-games-card" href="{{ .RelPermalink }}">
+      {{- partial "ai-games/card-image.html" . }}
+      <strong>{{ .Title }}</strong>
+      <span>{{ .Summary | plainify }}</span>
+      {{- if not (partial "ai-games/bundle-exists.html" .) }}<em>Coming soon</em>{{ end }}
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}
