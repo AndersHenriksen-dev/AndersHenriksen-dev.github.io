@@ -614,7 +614,13 @@ function $(e, t, n) {
 	}
 	return r;
 }
-function ie(e, t, n) {
+function ie(e) {
+	let { reset_every: t, settle_share: n, games: r } = e.run;
+	if (t <= 0) return [];
+	let a = (1 - n) * r / 1e6;
+	return [i("p", { class: "ag-muted" }, `A newcomer replaced one agent every ${t.toLocaleString("en-US")} games until ${a.toFixed(2)} million games. After that the population settled, and that is when it got good at new objects.`)];
+}
+function ae(e, t, n) {
 	S(e.ownerDocument, Z, re);
 	let o = k(e, Z), s = new p(t.modelBase ?? n), l = null, u = "read", d = {
 		targets: "held",
@@ -741,10 +747,10 @@ function ie(e, t, n) {
 			name: "Topographic similarity",
 			points: s.map((e) => [e.games / 1e6, e.topsim])
 		}], 160, "M games");
-		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "16 large plain objects, 4 shapes by 4 colours. Watch their messages change, then settle."), c);
+		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "16 large plain objects, 4 shapes by 4 colours. Watch their messages change, then settle."), c, ...ie(l.language));
 	}
 	function M() {
-		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity ${t.topsim.toFixed(2)}; ${t.unique_messages} of 256 objects get a message of their own.`));
+		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers${e.run.reset_every > 0 ? `, one replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity ${t.topsim.toFixed(2)}; ${t.unique_messages} of 256 objects get a message of their own.`));
 		if (u !== "read") return [n];
 		let r = c("Round settings", i("p", { class: "ag-muted" }, "Targets"), $([["held", "Never seen in training"], ["seen", "Seen in training"]], d.targets, (e) => {
 			d.targets = e, w();
@@ -832,9 +838,9 @@ function ie(e, t, n) {
 	} };
 }
 // src/games/invented-language.ts
-var ae = new URL(
+var oe = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), oe = T(Z, (e, t) => ie(e, t, ae));
-export { oe as mount };
+), se = T(Z, (e, t) => ae(e, t, oe));
+export { se as mount };
