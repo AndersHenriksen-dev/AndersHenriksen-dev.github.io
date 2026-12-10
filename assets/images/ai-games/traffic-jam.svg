@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A six by six car park jammed with cars and trucks, the target car in the middle row pointing at the exit on the right">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <rect x="113" y="25" width="220" height="220" rx="10" fill="{{ .card }}"/>
+  <rect x="124" y="70" width="28" height="62" rx="7" fill="{{ .border }}"/>
+  <rect x="192" y="36" width="62" height="28" rx="7" fill="{{ .border }}"/>
+  <rect x="260" y="104" width="28" height="62" rx="7" fill="{{ .border }}"/>
+  <rect x="294" y="104" width="28" height="62" rx="7" fill="{{ .border }}"/>
+  <rect x="192" y="172" width="62" height="28" rx="7" fill="{{ .border }}"/>
+  <rect x="226" y="70" width="28" height="62" rx="7" fill="{{ .border }}"/>
+  <rect x="124" y="206" width="96" height="28" rx="7" fill="{{ .border }}"/>
+  <rect x="226" y="206" width="96" height="28" rx="7" fill="{{ .border }}"/>
+  <rect x="158" y="104" width="62" height="28" rx="7" fill="{{ .accent }}"/>
+  <path d="M335 108 L349 118 L335 128 Z" fill="{{ .accent }}"/>
+  <path d="M359 118 H405 M395 110 L405 118 L395 126" fill="none" stroke="{{ .muted }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
