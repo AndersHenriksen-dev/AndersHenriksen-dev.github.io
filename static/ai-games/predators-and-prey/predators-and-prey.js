@@ -353,107 +353,167 @@ function re(e, t) {
 }
 // src/arena/data.ts
 var E = {
-	experiment: "trial",
-	commit: "9c92d29",
-	stepsPerRun: 1152e4,
+	experiment: "headline",
+	commit: "f4c4b55",
+	stepsPerRun: 2304e4,
 	botsCatch: .2452,
 	verdict: {
-		armsRaceBoth: 2,
-		armsRaceFoxes: 2,
-		armsRaceHares: 2,
-		seeds: 2,
+		armsRaceBoth: 10,
+		armsRaceFoxes: 10,
+		armsRaceHares: 10,
+		seeds: 10,
 		armsRaceHolds: !0,
-		foxP: .8333,
-		hareP: 1,
+		foxP: .9048,
+		hareP: .9823,
 		hallOfFameHelps: !1
 	},
 	last: {
 		plain: {
-			foxPanel: .6857,
-			harePanel: .5912,
-			foxVsBot: .5875,
-			hareVsBot: .6392
+			foxPanel: .7206,
+			harePanel: .5459,
+			foxVsBot: .6738,
+			hareVsBot: .6859
 		},
 		hall_of_fame: {
-			foxPanel: .6561,
-			harePanel: .5037,
-			foxVsBot: .524,
-			hareVsBot: .4999
+			foxPanel: .7047,
+			harePanel: .5015,
+			foxVsBot: .6631,
+			hareVsBot: .6509
 		}
 	},
 	curves: {
 		plain: [
 			[
 				0,
-				.3323,
-				.4028
+				.2295,
+				.3115
 			],
 			[
 				25,
-				.5209,
-				.5671
+				.4166,
+				.4109
 			],
 			[
 				50,
-				.6772,
-				.6114
+				.4981,
+				.433
 			],
 			[
 				75,
-				.6694,
-				.6076
+				.6035,
+				.4851
 			],
 			[
 				100,
-				.6842,
-				.6054
+				.6152,
+				.5
 			],
 			[
 				125,
-				.6841,
-				.5808
+				.6207,
+				.5073
 			],
 			[
-				149,
-				.6857,
-				.5912
+				150,
+				.6635,
+				.5394
+			],
+			[
+				175,
+				.6847,
+				.5072
+			],
+			[
+				200,
+				.6958,
+				.544
+			],
+			[
+				225,
+				.6956,
+				.5426
+			],
+			[
+				250,
+				.7045,
+				.5632
+			],
+			[
+				275,
+				.7134,
+				.5541
+			],
+			[
+				299,
+				.7206,
+				.5459
 			]
 		],
 		hall_of_fame: [
 			[
 				0,
-				.1075,
-				.3348
+				.1543,
+				.2843
 			],
 			[
 				25,
-				.4204,
-				.377
+				.3673,
+				.3532
 			],
 			[
 				50,
-				.5534,
-				.4073
+				.4783,
+				.4242
 			],
 			[
 				75,
-				.5979,
-				.4224
+				.5272,
+				.4383
 			],
 			[
 				100,
-				.621,
-				.4751
+				.6122,
+				.4515
 			],
 			[
 				125,
-				.6819,
-				.469
+				.6553,
+				.4574
 			],
 			[
-				149,
-				.6561,
-				.5037
+				150,
+				.6461,
+				.4834
+			],
+			[
+				175,
+				.6678,
+				.4786
+			],
+			[
+				200,
+				.6447,
+				.4809
+			],
+			[
+				225,
+				.6769,
+				.5001
+			],
+			[
+				250,
+				.6676,
+				.511
+			],
+			[
+				275,
+				.6902,
+				.4943
+			],
+			[
+				299,
+				.7047,
+				.5015
 			]
 		]
 	},
@@ -474,7 +534,22 @@ var E = {
 			120,
 			130,
 			140,
-			149
+			150,
+			160,
+			170,
+			180,
+			190,
+			200,
+			210,
+			220,
+			230,
+			240,
+			250,
+			260,
+			270,
+			280,
+			290,
+			299
 		],
 		catch: [
 			[
@@ -493,7 +568,22 @@ var E = {
 				.1477,
 				.0585,
 				.0615,
-				.0263
+				.0567,
+				.0873,
+				.0901,
+				.1731,
+				.0731,
+				.252,
+				.0743,
+				.1782,
+				.3005,
+				.3245,
+				.3437,
+				.1938,
+				.1076,
+				.0823,
+				.0281,
+				.146
 			],
 			[
 				.6493,
@@ -511,7 +601,22 @@ var E = {
 				.5378,
 				.4454,
 				.5612,
-				.4304
+				.4681,
+				.5228,
+				.5291,
+				.5365,
+				.5622,
+				.4774,
+				.627,
+				.4961,
+				.4102,
+				.4653,
+				.4615,
+				.4511,
+				.4192,
+				.3298,
+				.3323,
+				.4182
 			],
 			[
 				.6479,
@@ -529,7 +634,22 @@ var E = {
 				.4847,
 				.4749,
 				.5061,
-				.4915
+				.5049,
+				.5601,
+				.5428,
+				.5176,
+				.5817,
+				.5491,
+				.6431,
+				.5672,
+				.4433,
+				.5133,
+				.4477,
+				.496,
+				.3772,
+				.3924,
+				.3747,
+				.3715
 			],
 			[
 				.6871,
@@ -547,7 +667,22 @@ var E = {
 				.5209,
 				.4905,
 				.5324,
-				.5146
+				.4542,
+				.523,
+				.5335,
+				.4706,
+				.4485,
+				.3018,
+				.3412,
+				.3239,
+				.3434,
+				.4021,
+				.4122,
+				.3188,
+				.2903,
+				.2962,
+				.2958,
+				.3845
 			],
 			[
 				.6792,
@@ -565,7 +700,22 @@ var E = {
 				.4122,
 				.3956,
 				.506,
-				.4252
+				.4224,
+				.446,
+				.4963,
+				.4785,
+				.3529,
+				.3773,
+				.4092,
+				.3442,
+				.2747,
+				.2875,
+				.3484,
+				.2824,
+				.2693,
+				.2919,
+				.2829,
+				.3483
 			],
 			[
 				.7422,
@@ -583,7 +733,22 @@ var E = {
 				.5195,
 				.3543,
 				.5876,
-				.497
+				.5035,
+				.6085,
+				.5408,
+				.4795,
+				.5565,
+				.5864,
+				.4499,
+				.5821,
+				.557,
+				.4788,
+				.5668,
+				.4529,
+				.3981,
+				.3157,
+				.3876,
+				.4121
 			],
 			[
 				.744,
@@ -601,6 +766,21 @@ var E = {
 				.4338,
 				.4185,
 				.3335,
+				.4338,
+				.3563,
+				.362,
+				.4478,
+				.5232,
+				.484,
+				.5524,
+				.5377,
+				.5194,
+				.4992,
+				.5253,
+				.4512,
+				.3598,
+				.4308,
+				.3158,
 				.4544
 			],
 			[
@@ -619,7 +799,22 @@ var E = {
 				.4458,
 				.4548,
 				.427,
-				.3623
+				.3883,
+				.3728,
+				.4841,
+				.3826,
+				.4008,
+				.3515,
+				.5018,
+				.4326,
+				.371,
+				.4885,
+				.3765,
+				.3812,
+				.4513,
+				.4011,
+				.419,
+				.5148
 			],
 			[
 				.7694,
@@ -637,7 +832,22 @@ var E = {
 				.3555,
 				.5025,
 				.3996,
-				.4285
+				.4065,
+				.2837,
+				.4137,
+				.4974,
+				.3985,
+				.4511,
+				.596,
+				.4754,
+				.5591,
+				.4258,
+				.4087,
+				.3673,
+				.419,
+				.4219,
+				.4739,
+				.5052
 			],
 			[
 				.7495,
@@ -655,7 +865,22 @@ var E = {
 				.4135,
 				.52,
 				.3082,
-				.356
+				.3486,
+				.2981,
+				.3934,
+				.4747,
+				.4212,
+				.4268,
+				.5637,
+				.4595,
+				.5418,
+				.3565,
+				.4252,
+				.3508,
+				.4273,
+				.4631,
+				.4261,
+				.5658
 			],
 			[
 				.7661,
@@ -673,7 +898,22 @@ var E = {
 				.6425,
 				.5674,
 				.5424,
-				.4975
+				.565,
+				.5391,
+				.6391,
+				.672,
+				.6291,
+				.4676,
+				.671,
+				.6126,
+				.6098,
+				.6662,
+				.6817,
+				.5742,
+				.593,
+				.6337,
+				.5769,
+				.6194
 			],
 			[
 				.5822,
@@ -691,7 +931,22 @@ var E = {
 				.6855,
 				.7151,
 				.7015,
-				.5769
+				.674,
+				.6021,
+				.6731,
+				.6864,
+				.7322,
+				.6792,
+				.6895,
+				.7211,
+				.7157,
+				.7116,
+				.7053,
+				.7197,
+				.6592,
+				.6861,
+				.6678,
+				.6635
 			],
 			[
 				.7981,
@@ -709,7 +964,22 @@ var E = {
 				.701,
 				.6975,
 				.7074,
-				.6576
+				.6395,
+				.6622,
+				.7156,
+				.6231,
+				.6917,
+				.6346,
+				.7353,
+				.6879,
+				.7222,
+				.7031,
+				.7173,
+				.677,
+				.6687,
+				.6842,
+				.6113,
+				.6585
 			],
 			[
 				.7821,
@@ -727,7 +997,22 @@ var E = {
 				.7147,
 				.7315,
 				.756,
-				.7108
+				.6833,
+				.71,
+				.7083,
+				.712,
+				.7146,
+				.7176,
+				.6935,
+				.6989,
+				.6977,
+				.7099,
+				.7056,
+				.6654,
+				.6383,
+				.6662,
+				.6625,
+				.6843
 			],
 			[
 				.7844,
@@ -745,25 +1030,550 @@ var E = {
 				.6369,
 				.6469,
 				.64,
-				.5801
+				.6353,
+				.4981,
+				.5347,
+				.6842,
+				.7102,
+				.6415,
+				.74,
+				.6709,
+				.7289,
+				.6791,
+				.6483,
+				.7154,
+				.6401,
+				.5955,
+				.6385,
+				.6288
 			],
 			[
-				.7708,
-				.7272,
-				.7447,
-				.6834,
-				.7049,
-				.7685,
-				.6507,
-				.6869,
+				.7786,
+				.7146,
+				.7637,
+				.7189,
+				.7524,
+				.7597,
+				.6922,
+				.6853,
+				.7544,
+				.7061,
+				.7306,
+				.7257,
+				.7433,
+				.6707,
+				.6862,
+				.7079,
+				.6819,
+				.6934,
+				.7255,
+				.7242,
+				.7107,
+				.729,
+				.7451,
+				.7186,
+				.6915,
+				.7415,
+				.7086,
+				.7266,
+				.6577,
+				.6748,
+				.6808
+			],
+			[
+				.7899,
+				.7287,
+				.7438,
+				.7621,
+				.7322,
+				.7706,
+				.7403,
+				.6926,
+				.7441,
+				.7268,
+				.7267,
+				.7274,
+				.7151,
+				.7172,
+				.7144,
+				.6399,
+				.6928,
+				.6605,
+				.7105,
+				.7187,
+				.7138,
+				.7361,
+				.7369,
+				.7385,
+				.6726,
+				.7054,
+				.701,
+				.6955,
+				.6634,
+				.6739,
+				.7191
+			],
+			[
+				.7748,
+				.7617,
+				.7233,
+				.7276,
+				.7284,
+				.7616,
+				.7778,
 				.7299,
-				.7076,
-				.7467,
-				.7366,
+				.7192,
+				.7162,
+				.7486,
+				.7436,
+				.691,
+				.7325,
+				.7423,
+				.6991,
+				.672,
+				.6792,
+				.7171,
+				.7196,
+				.7252,
+				.7659,
+				.7162,
+				.7195,
+				.6883,
+				.7649,
+				.7183,
+				.6247,
+				.6776,
+				.6934,
+				.7261
+			],
+			[
+				.8053,
+				.7807,
+				.7033,
+				.7114,
+				.7406,
+				.7826,
+				.7471,
+				.7411,
+				.764,
+				.7553,
+				.7664,
+				.7472,
+				.7677,
+				.7665,
+				.7711,
+				.7469,
+				.7726,
+				.7489,
+				.7723,
+				.7652,
+				.7287,
+				.7815,
+				.7576,
+				.7517,
+				.7512,
+				.7666,
+				.7549,
+				.7074,
+				.7151,
+				.7007,
+				.7472
+			],
+			[
+				.7969,
+				.7551,
+				.7739,
+				.7621,
+				.7583,
+				.7826,
+				.7424,
+				.7132,
+				.7754,
+				.7529,
+				.7266,
+				.7339,
+				.7201,
+				.7524,
+				.7656,
+				.7528,
+				.729,
+				.7182,
+				.756,
+				.7824,
+				.7156,
+				.7706,
+				.7579,
+				.7718,
+				.7522,
+				.7497,
+				.7262,
+				.721,
+				.6956,
+				.6838,
+				.7307
+			],
+			[
+				.7931,
+				.7343,
+				.7431,
+				.7753,
+				.7376,
+				.8001,
+				.7656,
+				.7907,
+				.7867,
+				.755,
+				.7132,
+				.7226,
+				.73,
+				.7444,
+				.7692,
+				.7274,
+				.7599,
+				.7235,
+				.7331,
+				.7598,
+				.7226,
+				.7528,
+				.7693,
+				.7444,
+				.7562,
+				.7628,
+				.7127,
+				.7072,
+				.7167,
+				.6703,
+				.7158
+			],
+			[
+				.791,
+				.756,
+				.7123,
+				.6826,
+				.715,
+				.7934,
+				.7527,
+				.6608,
+				.7706,
+				.7041,
+				.7522,
+				.7342,
+				.756,
+				.7234,
+				.7492,
+				.7572,
+				.7376,
+				.7306,
+				.717,
+				.7515,
+				.7052,
+				.7508,
+				.757,
+				.7335,
+				.756,
+				.7398,
+				.6785,
+				.6507,
+				.7051,
+				.6823,
+				.696
+			],
+			[
+				.763,
+				.7651,
+				.7049,
+				.7373,
+				.7029,
+				.7916,
+				.7178,
+				.7238,
+				.7633,
+				.7317,
+				.7422,
+				.7553,
+				.7454,
+				.7579,
+				.7749,
+				.7511,
+				.7782,
+				.7544,
+				.7502,
+				.7512,
+				.7644,
+				.7635,
+				.759,
+				.767,
+				.7365,
+				.758,
+				.739,
+				.698,
+				.7255,
+				.7393,
+				.6794
+			],
+			[
+				.8076,
+				.7919,
+				.6928,
+				.637,
+				.6578,
+				.7833,
+				.7135,
+				.6832,
+				.6638,
+				.7265,
+				.7443,
+				.7694,
+				.7378,
+				.7635,
+				.7815,
+				.7735,
+				.7794,
+				.7542,
+				.7608,
+				.7603,
+				.7733,
+				.7645,
+				.7626,
+				.7775,
+				.7422,
+				.7398,
+				.7555,
+				.7487,
+				.7078,
+				.7172,
+				.7408
+			],
+			[
+				.7985,
+				.7748,
+				.6558,
+				.649,
+				.6644,
+				.7866,
+				.6583,
+				.6722,
+				.6201,
+				.6665,
+				.7626,
+				.7418,
+				.7562,
+				.7421,
+				.7581,
+				.7548,
+				.7558,
+				.7254,
+				.7505,
+				.7815,
+				.7531,
+				.7556,
+				.7594,
+				.7633,
+				.7776,
+				.7637,
+				.7295,
+				.6992,
+				.6698,
+				.6549,
+				.6882
+			],
+			[
+				.8062,
+				.7933,
+				.7068,
+				.6822,
+				.6784,
+				.778,
+				.7385,
+				.7402,
+				.6779,
+				.7149,
+				.7918,
+				.7574,
+				.7744,
+				.7428,
+				.7481,
+				.7733,
+				.7791,
+				.7483,
+				.7624,
+				.8037,
+				.753,
+				.7391,
+				.7633,
+				.7753,
+				.7838,
+				.7853,
+				.7664,
+				.7178,
+				.717,
+				.6933,
+				.6825
+			],
+			[
+				.7908,
+				.7874,
+				.7325,
+				.7444,
+				.7101,
+				.8103,
+				.7549,
+				.678,
+				.6947,
+				.7365,
+				.751,
+				.7528,
+				.796,
+				.7513,
+				.7776,
+				.7395,
+				.7465,
+				.7369,
+				.7676,
+				.7778,
+				.7328,
+				.7642,
+				.7596,
+				.7828,
+				.7676,
+				.7776,
+				.7565,
+				.7431,
+				.7187,
+				.6795,
+				.6998
+			],
+			[
+				.7714,
+				.7817,
+				.7405,
+				.7562,
+				.696,
+				.7547,
+				.7557,
+				.7462,
+				.6878,
+				.737,
+				.7689,
+				.7328,
+				.7449,
+				.7218,
+				.7711,
+				.7456,
+				.7376,
+				.7222,
+				.791,
+				.7615,
+				.7263,
+				.7538,
+				.766,
+				.7773,
+				.7511,
+				.7643,
+				.7463,
+				.7312,
+				.7057,
+				.6632,
+				.7259
+			],
+			[
+				.8093,
+				.7679,
+				.7258,
+				.741,
+				.7322,
+				.7952,
+				.7831,
+				.7022,
+				.723,
+				.751,
+				.7712,
+				.7726,
+				.7871,
+				.7873,
+				.7905,
+				.7478,
+				.7752,
+				.7688,
+				.7612,
+				.7985,
+				.7628,
+				.761,
+				.7566,
+				.7455,
+				.7644,
+				.7488,
+				.7715,
 				.7214,
-				.6874,
-				.6997,
-				.6605
+				.7056,
+				.6781,
+				.7334
+			],
+			[
+				.7865,
+				.7335,
+				.7222,
+				.6796,
+				.7121,
+				.7937,
+				.7333,
+				.6909,
+				.7657,
+				.7363,
+				.7578,
+				.7499,
+				.7244,
+				.744,
+				.7849,
+				.7515,
+				.7459,
+				.7597,
+				.7301,
+				.7298,
+				.728,
+				.7308,
+				.7123,
+				.7303,
+				.7457,
+				.7442,
+				.7529,
+				.6737,
+				.6888,
+				.6619,
+				.732
+			],
+			[
+				.7817,
+				.7338,
+				.7433,
+				.7569,
+				.7593,
+				.8017,
+				.7548,
+				.7504,
+				.7794,
+				.7058,
+				.7119,
+				.7306,
+				.7238,
+				.7476,
+				.7596,
+				.6933,
+				.7443,
+				.7418,
+				.7753,
+				.7581,
+				.719,
+				.737,
+				.7479,
+				.7335,
+				.7627,
+				.7812,
+				.7129,
+				.7008,
+				.7091,
+				.695,
+				.7508
 			]
 		]
 	}
@@ -942,7 +1752,7 @@ function z(e, t, n) {
 function B(e) {
 	return 17 * e + e + e * 2 + 2;
 }
-function V(e, t, n) {
+function se(e, t, n) {
 	if (e.length !== B(t)) throw Error(`A brain needs ${B(t)} weights, not ${e.length}.`);
 	let r = 17 * t, i = r + t, a = i + t * 2, o = Array(t);
 	for (let i = 0; i < t; i += 1) {
@@ -959,19 +1769,19 @@ function V(e, t, n) {
 	return s;
 }
 // src/arena/bots.ts
-var H = 1.5;
-function U(e) {
+var V = 1.5;
+function ce(e) {
 	return [e[4], e[5]];
 }
-function W(e, t = A) {
+function H(e, t = A) {
 	let n = (e) => {
 		let n = (e + 1) * (t.size / 2), r = t.size - n;
-		return 1 * (Math.max(0, 1 - n / H) - Math.max(0, 1 - r / H));
+		return 1 * (Math.max(0, 1 - n / V) - Math.max(0, 1 - r / V));
 	};
 	return [-e[4] + n(e[2]), -e[5] + n(e[3])];
 }
 // src/arena/match.ts
-function se(e, t, n, r, i = null) {
+function le(e, t, n, r, i = null) {
 	return {
 		world: e,
 		foxes: n,
@@ -981,41 +1791,41 @@ function se(e, t, n, r, i = null) {
 		steps: 0
 	};
 }
-function G(e, t, n, r) {
-	return t.kind === "brain" ? V(t.weights, t.hidden, n) : r ? U(n) : W(n, e);
+function U(e, t, n, r) {
+	return t.kind === "brain" ? se(t.weights, t.hidden, n) : r ? ce(n) : H(n, e);
 }
-function ce(e, t = [0, 0]) {
+function W(e, t = [0, 0]) {
 	let { world: n, state: r } = e;
 	return Array.from({ length: j(n) }, (i, a) => {
 		if (a === e.player) return t;
 		let o = M(n, a);
-		return G(n, o ? e.foxes : e.hares, L(n, r, a), o);
+		return U(n, o ? e.foxes : e.hares, L(n, r, a), o);
 	});
 }
-function le(e, t = [0, 0]) {
-	e.state = z(e.world, e.state, ce(e, t)), e.steps += 1;
+function ue(e, t = [0, 0]) {
+	e.state = z(e.world, e.state, W(e, t)), e.steps += 1;
 }
-function K(e) {
+function G(e) {
 	return e.state.alive.slice(e.world.foxes).filter(Boolean).length;
 }
-function q(e) {
-	return e.steps >= e.world.steps || K(e) === 0 || e.player !== null && !e.state.alive[e.player];
+function K(e) {
+	return e.steps >= e.world.steps || G(e) === 0 || e.player !== null && !e.state.alive[e.player];
 }
 // src/arena/styles.ts
-var ue = "\n.ai-game--predators-and-prey .pp-arena {\n  display: block; width: 100%; max-width: 640px; aspect-ratio: 1 / 1; margin: 0 auto;\n  border: 1px solid var(--ag-line); border-radius: var(--ag-radius); touch-action: none; cursor: crosshair;\n}\n.ai-game--predators-and-prey .pp-status { min-height: 1.4em; text-align: center; }\n.ai-game--predators-and-prey .pp-note { font-size: 13px; }\n.ai-game--predators-and-prey .pp-warn { color: var(--ag-warn); }\n.ai-game--predators-and-prey .pp-grid rect { cursor: pointer; }\n", de = "#e8833a", fe = "#dfe6ee", pe = "#5d6b7a";
-function J(e, t) {
+var de = "\n.ai-game--predators-and-prey .pp-arena {\n  display: block; width: 100%; max-width: 640px; aspect-ratio: 1 / 1; margin: 0 auto;\n  border: 1px solid var(--ag-line); border-radius: var(--ag-radius); touch-action: none; cursor: crosshair;\n}\n.ai-game--predators-and-prey .pp-status { min-height: 1.4em; text-align: center; }\n.ai-game--predators-and-prey .pp-note { font-size: 13px; }\n.ai-game--predators-and-prey .pp-warn { color: var(--ag-warn); }\n.ai-game--predators-and-prey .pp-grid rect { cursor: pointer; }\n", fe = "#e8833a", pe = "#dfe6ee", me = "#5d6b7a";
+function q(e, t) {
 	let n = e.previous.position[t], r = e.current.position[t];
 	return [n[0] + (r[0] - n[0]) * e.blend, n[1] + (r[1] - n[1]) * e.blend];
 }
-function Y(e, t, n, r, i) {
-	e.save(), e.translate(t, n), e.rotate(r), e.fillStyle = de, e.beginPath(), e.moveTo(i * 1.7, 0), e.lineTo(i * .2, i * .9), e.lineTo(-i * .9, i * .6), e.lineTo(-i * 1.6, 0), e.lineTo(-i * .9, -i * .6), e.lineTo(i * .2, -i * .9), e.closePath(), e.fill(), e.fillStyle = "#f6e3cf", e.beginPath(), e.arc(-i * 1.55, 0, i * .28, 0, Math.PI * 2), e.fill(), e.restore();
+function he(e, t, n, r, i) {
+	e.save(), e.translate(t, n), e.rotate(r), e.fillStyle = fe, e.beginPath(), e.moveTo(i * 1.7, 0), e.lineTo(i * .2, i * .9), e.lineTo(-i * .9, i * .6), e.lineTo(-i * 1.6, 0), e.lineTo(-i * .9, -i * .6), e.lineTo(i * .2, -i * .9), e.closePath(), e.fill(), e.fillStyle = "#f6e3cf", e.beginPath(), e.arc(-i * 1.55, 0, i * .28, 0, Math.PI * 2), e.fill(), e.restore();
 }
-function me(e, t, n, r, i, a) {
+function J(e, t, n, r, i, a) {
 	e.save(), e.translate(t, n), e.rotate(r), e.fillStyle = a;
 	for (let t of [-1, 1]) e.beginPath(), e.ellipse(-i * .6, t * i * .45, i * .9, i * .22, t * .35, 0, Math.PI * 2), e.fill();
 	e.beginPath(), e.ellipse(i * .1, 0, i * .95, i * .75, 0, 0, Math.PI * 2), e.fill(), e.restore();
 }
-function he(e, t, n) {
+function ge(e, t, n) {
 	let r = window.devicePixelRatio || 1, i = e.clientWidth;
 	e.width !== Math.round(i * r) && (e.width = Math.round(i * r), e.height = Math.round(i * r));
 	let a = e.getContext("2d");
@@ -1027,23 +1837,23 @@ function he(e, t, n) {
 	a.setTransform(o, 0, 0, -o, 0, e.height);
 	let s = n.radius;
 	t.trails.forEach((e, r) => {
-		e.length < 2 || (a.strokeStyle = M(n, r) ? "rgba(232, 131, 58, 0.35)" : "rgba(223, 230, 238, 0.25)", a.lineWidth = s * .35, a.beginPath(), e.forEach(([e, t], n) => n ? a.lineTo(e, t) : a.moveTo(e, t)), a.lineTo(...J(t, r)), a.stroke());
+		e.length < 2 || (a.strokeStyle = M(n, r) ? "rgba(232, 131, 58, 0.35)" : "rgba(223, 230, 238, 0.25)", a.lineWidth = s * .35, a.beginPath(), e.forEach(([e, t], n) => n ? a.lineTo(e, t) : a.moveTo(e, t)), a.lineTo(...q(t, r)), a.stroke());
 	});
 	for (let e = 0; e < n.foxes; e += 1) {
-		let [r, i] = J(t, e);
+		let [r, i] = q(t, e);
 		a.strokeStyle = "rgba(232, 131, 58, 0.35)", a.lineWidth = .04, a.beginPath(), a.arc(r, i, n.catch_distance, 0, Math.PI * 2), a.stroke();
 	}
 	t.current.position.forEach((r, i) => {
-		let [o, c] = J(t, i), [l, u] = t.headings[i], d = Math.atan2(u, l);
-		M(n, i) ? Y(a, o, c, d, s) : me(a, o, c, d, s, t.current.alive[i] ? fe : pe), i === t.player && (a.strokeStyle = p(e, "--ag-accent-ink"), a.lineWidth = .06, a.beginPath(), a.arc(o, c, s * 1.6, 0, Math.PI * 2), a.stroke());
+		let [o, c] = q(t, i), [l, u] = t.headings[i], d = Math.atan2(u, l);
+		M(n, i) ? he(a, o, c, d, s) : J(a, o, c, d, s, t.current.alive[i] ? pe : me), i === t.player && (a.strokeStyle = p(e, "--ag-accent-ink"), a.lineWidth = .06, a.beginPath(), a.arc(o, c, s * 1.6, 0, Math.PI * 2), a.stroke());
 	});
 }
 // src/arena/page.ts
-var X = "predators-and-prey", Z = [
+var Y = "predators-and-prey", X = [
 	1,
 	2,
 	4
-], ge = 12, Q = {
+], _e = 12, Z = {
 	ArrowUp: [0, 1],
 	ArrowDown: [0, -1],
 	ArrowLeft: [-1, 0],
@@ -1053,27 +1863,27 @@ var X = "predators-and-prey", Z = [
 	a: [-1, 0],
 	d: [1, 0]
 };
-function $(e) {
+function Q(e) {
 	return `${Math.round(e * 100)}%`;
 }
-function _e(e) {
+function ve(e) {
 	return e < .001 ? "p < 0.001" : `p = ${e.toFixed(3)}`;
 }
-function ve(e, t) {
-	h(e.ownerDocument, X, ue);
-	let n = ne(e, X), s = new te(t), c = E.grid.generations, l = null, u = c[c.length - 1], d = u, f = !1, p = 1, m = !1, g = null, _ = null, v = [], y = [], b = 0, x = null, S = 0, C = 0, w = /* @__PURE__ */ new Set(), D = null, O = (e, t) => {
+function ye(e, t) {
+	h(e.ownerDocument, Y, de);
+	let n = ne(e, Y), s = new te(t), c = E.grid.generations, l = null, u = c[c.length - 1], d = u, f = !1, p = 1, m = !1, g = null, _ = null, v = [], y = [], b = 0, x = null, S = 0, C = 0, w = /* @__PURE__ */ new Set(), D = null, O = (e, t) => {
 		let n = i("select", {
 			class: "ag-select",
 			"aria-label": e
 		});
 		for (let t of c) n.append(i("option", { value: String(t) }, `${e}: generation ${t}`));
 		return n.addEventListener("change", () => {
-			t(Number(n.value)), W();
+			t(Number(n.value)), U();
 		}), n;
-	}, k = O("Foxes", (e) => u = e), j = O("Hares", (e) => d = e), M = a("Start", () => void G(), { class: "ag-button ag-primary" }), N = a("New starts", () => W()), P = a("Speed 1x", () => {
-		p = Z[(Z.indexOf(p) + 1) % Z.length], P.textContent = `Speed ${p}x`;
+	}, k = O("Foxes", (e) => u = e), j = O("Hares", (e) => d = e), M = a("Start", () => void W(), { class: "ag-button ag-primary" }), N = a("New starts", () => U()), P = a("Speed 1x", () => {
+		p = X[(X.indexOf(p) + 1) % X.length], P.textContent = `Speed ${p}x`;
 	}), F = a("Play as a hare", () => {
-		f = !f, F.setAttribute("aria-pressed", String(f)), W();
+		f = !f, F.setAttribute("aria-pressed", String(f)), U();
 	});
 	F.setAttribute("aria-pressed", "false"), n.top.append(i("div", { class: "ag-row" }, k, j), i("div", { class: "ag-row" }, M, N, P, F));
 	let I = i("canvas", {
@@ -1084,14 +1894,18 @@ function ve(e, t) {
 	}), L = i("p", { class: "pp-status ag-numbers" }), R = i("p", { class: "pp-note ag-muted" });
 	n.stage.append(I, L, R);
 	let z = i("div", {});
-	n.side.append(o("Who gets better?", ...B()), o("Against a fixed crowd of opponents", r(V(1), 140, "gen", "foxes: caught"), r(V(2), 140, "gen", "hares: survived"), i("p", { class: "pp-note ag-muted" }, "Each side's champion every 25 generations, scored against the other side's champions from every other run plus a hand-written bot, on starts training never used. Median over seeds. A rising line is real progress, not just a change of opponent.")), o("Generation against generation", z, i("p", { class: "pp-note ag-muted" }, "One run's foxes (rows) against its hares (columns). Brighter means more hares caught. Click a square to watch that pair.")), o("How it works", i("p", { class: "pp-note" }, `Two foxes and three hares in a 10 m arena. Foxes are faster (2.0 against 1.6 m/s), hares turn quicker. Each species is steered by one small neural network of 242 numbers that sees the nearest enemies, the nearest ally and the walls. Nobody programmed them: both species evolved at the same time, each scored by playing the other, for ${Math.round(E.stepsPerRun / 1e6)} million simulation steps per run.`)));
-	function B() {
+	n.side.append(o("Who gets better?", ...se()), o("Against a fixed crowd of opponents", r(V(1), 140, "gen", "foxes: caught"), r(V(2), 140, "gen", "hares: survived"), i("p", { class: "pp-note ag-muted" }, "Each side's champion every 25 generations, scored against the other side's champions from every other run plus a hand-written bot, on starts training never used. Median over seeds. A rising line is real progress, not just a change of opponent.")), o("Generation against generation", z, i("p", { class: "pp-note ag-muted" }, `One run's foxes (rows) against its hares (columns). Brighter means more hares caught. Foxes catch ${Q(B((e, t) => e > t))} of hares from older generations and ${Q(B((e, t) => e < t))} of hares from newer ones. Click a square to watch that pair.`)), o("How it works", i("p", { class: "pp-note" }, `Two foxes and three hares in a 10 m arena. Foxes are faster (2.0 against 1.6 m/s), hares turn quicker. Each species is steered by one small neural network of 242 numbers that sees the nearest enemies, the nearest ally and the walls. Nobody programmed them: both species evolved at the same time, each scored by playing the other, for ${Math.round(E.stepsPerRun / 1e6)} million simulation steps per run.`)));
+	function B(e) {
+		let t = E.grid.catch.flatMap((t, n) => t.filter((t, r) => e(n, r)));
+		return t.reduce((e, t) => e + t, 0) / Math.max(1, t.length);
+	}
+	function se() {
 		let e = E.verdict, t = E.experiment !== "headline", n = E.last.hall_of_fame, r = E.last.plain;
 		return [
 			...t ? [i("p", { class: "pp-note pp-warn" }, `Preview from a short trial (${e.seeds} seeds a side). The full test with 10 seeds a side is still running, so treat these numbers as a direction, not a result.`)] : [],
 			i("p", { class: "pp-note" }, `Arms race: in ${e.armsRaceBoth} of ${e.seeds} runs with a hall of fame, both the last foxes and the last hares beat their generation-50 ancestors against the same crowd of opponents. ${e.armsRaceHolds ? "The test holds." : "The test does not hold."}`),
-			i("p", { class: "pp-note" }, `Remembering old opponents (a hall of fame) against playing only today's: last foxes catch ${$(n.foxPanel)} against ${$(r.foxPanel)} (${_e(e.foxP)}), last hares survive ${$(n.harePanel)} against ${$(r.harePanel)} of the time (${_e(e.hareP)}). ${e.hallOfFameHelps ? "The hall of fame wins on both sides." : "The hall of fame does not win on both sides."}`),
-			i("p", { class: "pp-note ag-muted" }, `Hand-written bots for scale: a fox that runs straight at the nearest hare catches ${$(E.botsCatch)} of hares that run straight away. The evolved foxes catch ${$(n.foxVsBot)} of those hares.`)
+			i("p", { class: "pp-note" }, `Remembering old opponents (a hall of fame) against playing only today's: last foxes catch ${Q(n.foxPanel)} against ${Q(r.foxPanel)} (${ve(e.foxP)}), last hares survive ${Q(n.harePanel)} against ${Q(r.harePanel)} of the time (${ve(e.hareP)}). ${e.hallOfFameHelps ? "The hall of fame wins on both sides." : "The hall of fame does not win on both sides."}`),
+			i("p", { class: "pp-note ag-muted" }, `Hand-written bots for scale: a fox that runs straight at the nearest hare catches ${Q(E.botsCatch)} of hares that run straight away. The evolved foxes catch ${Q(n.foxVsBot)} of those hares.`)
 		];
 	}
 	function V(e) {
@@ -1103,12 +1917,12 @@ function ve(e, t) {
 			points: E.curves.hall_of_fame.map((t) => [t[0], t[e]])
 		}];
 	}
-	function H() {
+	function ce() {
 		z.replaceChildren(ae(c, E.grid.catch, [u, d], (e, t) => {
-			u = e, d = t, l ? W() : G();
+			u = e, d = t, l ? U() : W();
 		}));
 	}
-	function U(e, t) {
+	function H(e, t) {
 		let n = l.generations.indexOf(t);
 		return {
 			kind: "brain",
@@ -1116,23 +1930,23 @@ function ve(e, t) {
 			hidden: l.hidden
 		};
 	}
-	function W() {
-		if (k.value = String(u), j.value = String(d), H(), !l) {
-			Y();
+	function U() {
+		if (k.value = String(u), j.value = String(d), ce(), !l) {
+			J();
 			return;
 		}
 		let e = oe(A);
-		g = se(A, e, U("foxes", u), U("hares", d), f ? A.foxes : null), _ = g.state, v = e.map(([e]) => [e < A.size / 2 ? 1 : -1, 0]), y = e.map(() => []), b = 0, m = !0, f && I.focus({ preventScroll: !0 }), Y();
+		g = le(A, e, H("foxes", u), H("hares", d), f ? A.foxes : null), _ = g.state, v = e.map(([e]) => [e < A.size / 2 ? 1 : -1, 0]), y = e.map(() => []), b = 0, m = !0, f && I.focus({ preventScroll: !0 }), J();
 	}
-	async function G() {
-		if (l) !g || q(g) ? W() : m = !m, Y();
+	async function W() {
+		if (l) !g || K(g) ? U() : m = !m, J();
 		else {
 			M.disabled = !0;
 			try {
 				let e = await s.entry("champions");
 				L.textContent = `Loading the champions (${T(e.bytes)}).`, l = await s.load("champions", ie, (e, t) => {
 					L.textContent = `Loading the champions: ${T(e)} of ${T(t)}.`;
-				}), W();
+				}), U();
 			} catch (e) {
 				L.textContent = e instanceof Error ? e.message : "The champions could not be loaded.", L.classList.add("ag-error");
 			} finally {
@@ -1140,44 +1954,44 @@ function ve(e, t) {
 			}
 		}
 	}
-	function ce() {
+	function fe() {
 		if (!g || g.player === null) return [0, 0];
 		if (D) {
 			let [e, t] = g.state.position[g.player], n = D[0] - e, r = D[1] - t, i = Math.hypot(n, r);
 			return i > 0 ? [n / Math.max(1, i), r / Math.max(1, i)] : [0, 0];
 		}
 		let e = 0, t = 0;
-		for (let n of w) e += Q[n][0], t += Q[n][1];
+		for (let n of w) e += Z[n][0], t += Z[n][1];
 		return [e, t];
 	}
-	function de(e) {
-		_ = e.state, le(e, ce()), e.state.velocity.forEach(([t, n], r) => {
+	function pe(e) {
+		_ = e.state, ue(e, fe()), e.state.velocity.forEach(([t, n], r) => {
 			Math.hypot(t, n) > .05 && (v[r] = [t, n]);
 			let i = y[r];
-			e.state.alive[r] && i.push(_.position[r]), i.length > ge && i.shift();
+			e.state.alive[r] && i.push(_.position[r]), i.length > _e && i.shift();
 		});
 	}
-	function fe(e) {
+	function me(e) {
 		m = !1;
 		let t = e.steps * A.dt;
 		if (e.player !== null) {
 			let r = !e.state.alive[e.player];
 			C = Math.max(C, t), n.live.textContent = r ? `Caught after ${t.toFixed(1)} seconds.` : "You survived all 30 seconds.";
 		} else {
-			let r = A.hares - K(e);
+			let r = A.hares - G(e);
 			n.live.textContent = `Foxes of generation ${u} caught ${r} of ${A.hares} hares in ${t.toFixed(1)} seconds.`;
 		}
 	}
-	function pe(e) {
-		S = requestAnimationFrame(pe);
+	function q(e) {
+		S = requestAnimationFrame(q);
 		let t = x === null ? 0 : Math.min(.1, (e - x) / 1e3);
 		if (x = e, g && m) {
-			for (b += t * (f ? 1 : p) / A.dt; b >= 1 && !q(g);) de(g), --b;
-			q(g) && (b = 1, fe(g)), Y();
+			for (b += t * (f ? 1 : p) / A.dt; b >= 1 && !K(g);) pe(g), --b;
+			K(g) && (b = 1, me(g)), J();
 		}
-		J();
+		he();
 	}
-	function J() {
+	function he() {
 		let e = g && _ ? {
 			world: A,
 			previous: _,
@@ -1187,10 +2001,10 @@ function ve(e, t) {
 			trails: y,
 			player: g.player
 		} : null;
-		he(I, e, A);
+		ge(I, e, A);
 	}
-	function Y() {
-		if (P.disabled = f, M.textContent = l ? m ? "Pause" : g && q(g) ? "Again" : "Play" : "Start", R.textContent = f ? "Your hare has a ring. Steer it with the arrow keys or WASD, or touch and hold where you want it to run. Stay out of the orange rings." : "Each fox's orange ring is its catch distance. Pick generations above, or click a square in the grid, to see early and late brains meet.", !l) {
+	function J() {
+		if (P.disabled = f, M.textContent = l ? m ? "Pause" : g && K(g) ? "Again" : "Play" : "Start", R.textContent = f ? "Your hare has a ring. Steer it with the arrow keys or WASD, or touch and hold where you want it to run. Stay out of the orange rings." : "Each fox's orange ring is its catch distance. Pick generations above, or click a square in the grid, to see early and late brains meet.", !l) {
 			L.textContent ||= "The trained foxes and hares load when you press Start.";
 			return;
 		}
@@ -1199,40 +2013,40 @@ function ve(e, t) {
 		if (g.player !== null) {
 			let t = !g.state.alive[g.player];
 			L.textContent = t ? `Caught after ${e} s. Your best: ${C.toFixed(1)} s of 30.` : `${e} s of 30 survived.${C ? ` Your best: ${C.toFixed(1)} s.` : ""}`;
-		} else L.textContent = `${e} s of 30. Hares left: ${K(g)} of ${A.hares}.`;
+		} else L.textContent = `${e} s of 30. Hares left: ${G(g)} of ${A.hares}.`;
 	}
-	function me() {
+	function ye() {
 		return e.ownerDocument.activeElement === I || ee(e);
 	}
-	function ve(e) {
-		if (e.altKey || e.ctrlKey || e.metaKey || !me()) return;
+	function $(e) {
+		if (e.altKey || e.ctrlKey || e.metaKey || !ye()) return;
 		let t = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-		f && t in Q ? (e.preventDefault(), w.add(t), g && !m && !q(g) && (m = !0)) : e.key === " " && (e.preventDefault(), G());
-	}
-	function ye(e) {
-		w.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+		f && t in Z ? (e.preventDefault(), w.add(t), g && !m && !K(g) && (m = !0)) : e.key === " " && (e.preventDefault(), W());
 	}
 	function be(e) {
+		w.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+	}
+	function xe(e) {
 		let t = I.getBoundingClientRect();
 		return [(e.clientX - t.left) / t.width * A.size, (1 - (e.clientY - t.top) / t.height) * A.size];
 	}
-	function xe(e) {
-		f && (e.preventDefault(), I.setPointerCapture(e.pointerId), D = be(e));
-	}
 	function Se(e) {
-		D &&= be(e);
+		f && (e.preventDefault(), I.setPointerCapture(e.pointerId), D = xe(e));
 	}
-	function Ce() {
+	function Ce(e) {
+		D &&= xe(e);
+	}
+	function we() {
 		D = null;
 	}
-	return e.ownerDocument.addEventListener("keydown", ve), e.ownerDocument.addEventListener("keyup", ye), I.addEventListener("pointerdown", xe), I.addEventListener("pointermove", Se), I.addEventListener("pointerup", Ce), I.addEventListener("pointercancel", Ce), W(), S = requestAnimationFrame(pe), { destroy() {
-		cancelAnimationFrame(S), e.ownerDocument.removeEventListener("keydown", ve), e.ownerDocument.removeEventListener("keyup", ye), re(e, X);
+	return e.ownerDocument.addEventListener("keydown", $), e.ownerDocument.addEventListener("keyup", be), I.addEventListener("pointerdown", Se), I.addEventListener("pointermove", Ce), I.addEventListener("pointerup", we), I.addEventListener("pointercancel", we), U(), S = requestAnimationFrame(q), { destroy() {
+		cancelAnimationFrame(S), e.ownerDocument.removeEventListener("keydown", $), e.ownerDocument.removeEventListener("keyup", be), re(e, Y);
 	} };
 }
 // src/games/predators-and-prey.ts
-var ye = new URL(
+var $ = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), be = v(X, (e, t) => ve(e, t.modelBase ?? ye));
+), be = v(Y, (e, t) => ye(e, t.modelBase ?? $));
 export { be as mount };
