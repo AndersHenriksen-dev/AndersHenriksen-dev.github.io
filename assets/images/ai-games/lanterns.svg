@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A five by five board of lanterns, some lit and some dark, with two lanterns marked as the presses that turn every lantern dark">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <rect x="117" y="12" width="246" height="246" rx="12" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2.5"/>
+  <circle cx="148" cy="43" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="194" cy="43" r="17" fill="{{ .accent }}"/>
+  <circle cx="240" cy="43" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="286" cy="43" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="332" cy="43" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="148" cy="89" r="17" fill="{{ .accent }}"/>
+  <circle cx="194" cy="89" r="17" fill="{{ .accent }}"/>
+  <circle cx="194" cy="89" r="6" fill="{{ .text }}"/>
+  <circle cx="240" cy="89" r="17" fill="{{ .accent }}"/>
+  <circle cx="286" cy="89" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="332" cy="89" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="148" cy="135" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="194" cy="135" r="17" fill="{{ .accent }}"/>
+  <circle cx="240" cy="135" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="286" cy="135" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="332" cy="135" r="17" fill="{{ .accent }}"/>
+  <circle cx="148" cy="181" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="194" cy="181" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="240" cy="181" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="286" cy="181" r="17" fill="{{ .accent }}"/>
+  <circle cx="332" cy="181" r="17" fill="{{ .accent }}"/>
+  <circle cx="332" cy="181" r="6" fill="{{ .text }}"/>
+  <circle cx="148" cy="227" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="194" cy="227" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="240" cy="227" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="286" cy="227" r="17" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="2"/>
+  <circle cx="332" cy="227" r="17" fill="{{ .accent }}"/>
+</svg>
