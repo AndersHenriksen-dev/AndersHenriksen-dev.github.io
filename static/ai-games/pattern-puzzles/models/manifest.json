@@ -1,0 +1,24 @@
+{
+ "models": [
+  {
+   "name": "novel_pairs-flat_cnn",
+   "file": "novel_pairs-flat_cnn.bin",
+   "bytes": 171682,
+   "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af",
+   "settings": {
+    "budget": 1000000,
+    "test_accuracy": 0.6483
+   }
+  },
+  {
+   "name": "novel_pairs-row_relation",
+   "file": "novel_pairs-row_relation.bin",
+   "bytes": 176786,
+   "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af",
+   "settings": {
+    "budget": 1000000,
+    "test_accuracy": 0.5307
+   }
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "format": "float16-le",
+ "tensors": [
+  {
+   "name": "convs.0.weight",
+   "shape": [
+    32,
+    9,
+    3,
+    3
+   ],
+   "offset": 0,
+   "count": 2592
+  },
+  {
+   "name": "convs.0.bias",
+   "shape": [
+    32
+   ],
+   "offset": 2592,
+   "count": 32
+  },
+  {
+   "name": "convs.2.weight",
+   "shape": [
+    48,
+    32,
+    3,
+    3
+   ],
+   "offset": 2624,
+   "count": 13824
+  },
+  {
+   "name": "convs.2.bias",
+   "shape": [
+    48
+   ],
+   "offset": 16448,
+   "count": 48
+  },
+  {
+   "name": "convs.4.weight",
+   "shape": [
+    48,
+    48,
+    3,
+    3
+   ],
+   "offset": 16496,
+   "count": 20736
+  },
+  {
+   "name": "convs.4.bias",
+   "shape": [
+    48
+   ],
+   "offset": 37232,
+   "count": 48
+  },
+  {
+   "name": "convs.6.weight",
+   "shape": [
+    48,
+    48,
+    3,
+    3
+   ],
+   "offset": 37280,
+   "count": 20736
+  },
+  {
+   "name": "convs.6.bias",
+   "shape": [
+    48
+   ],
+   "offset": 58016,
+   "count": 48
+  },
+  {
+   "name": "head.0.weight",
+   "shape": [
+    64,
+    432
+   ],
+   "offset": 58064,
+   "count": 27648
+  },
+  {
+   "name": "head.0.bias",
+   "shape": [
+    64
+   ],
+   "offset": 85712,
+   "count": 64
+  },
+  {
+   "name": "head.2.weight",
+   "shape": [
+    1,
+    64
+   ],
+   "offset": 85776,
+   "count": 64
+  },
+  {
+   "name": "head.2.bias",
+   "shape": [
+    1
+   ],
+   "offset": 85840,
+   "count": 1
+  }
+ ],
+ "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af"
+}

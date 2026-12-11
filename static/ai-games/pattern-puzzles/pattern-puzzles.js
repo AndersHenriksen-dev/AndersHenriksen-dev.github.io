@@ -1,26 +1,43 @@
+// src/shell/dom.ts
+function e(e, t = {}, ...n) {
+	let r = document.createElement(e);
+	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
+	return r.append(...n), r;
+}
+function t(t, n, r = {}) {
+	let i = e("button", {
+		type: "button",
+		class: "ag-button",
+		...r
+	}, t);
+	return i.addEventListener("click", n), i;
+}
+function n(t, ...n) {
+	return e("section", { class: "ag-panel" }, e("h3", { class: "ag-panel-title" }, t), ...n);
+}
 // src/shell/compat.ts
-function e(t) {
-	if (t === void 0) return 0;
-	if (typeof t == "number") return t;
-	if (Symbol.iterator in Object(t)) {
-		for (let n of t) return e(n);
+function r(e) {
+	if (e === void 0) return 0;
+	if (typeof e == "number") return e;
+	if (Symbol.iterator in Object(e)) {
+		for (let t of e) return r(t);
 		return 0;
 	}
-	return t.x ?? 0;
+	return e.x ?? 0;
 }
-function t(t, n, r, i, a, o) {
-	let s = Math.max(0, Math.min(e(o), Math.abs(i) / 2, Math.abs(a) / 2));
-	t.moveTo(n + s, r), t.arcTo(n + i, r, n + i, r + a, s), t.arcTo(n + i, r + a, n, r + a, s), t.arcTo(n, r + a, n, r, s), t.arcTo(n, r, n + i, r, s), t.closePath();
+function i(e, t, n, i, a, o) {
+	let s = Math.max(0, Math.min(r(o), Math.abs(i) / 2, Math.abs(a) / 2));
+	e.moveTo(t + s, n), e.arcTo(t + i, n, t + i, n + a, s), e.arcTo(t + i, n + a, t, n + a, s), e.arcTo(t, n + a, t, n, s), e.arcTo(t, n, t + i, n, s), e.closePath();
 }
-function n() {
+function a() {
 	if (typeof CanvasRenderingContext2D > "u") return;
 	let e = CanvasRenderingContext2D.prototype;
-	typeof e.roundRect != "function" && (e.roundRect = function(e, n, r, i, a) {
-		t(this, e, n, r, i, a);
+	typeof e.roundRect != "function" && (e.roundRect = function(e, t, n, r, a) {
+		i(this, e, t, n, r, a);
 	});
 }
 // src/shell/theme.ts
-var r = "#3b74b8", i = {
+var o = "#3b74b8", s = {
 	"--ag-bg": "#0d141d",
 	"--ag-frame": "#111b27",
 	"--ag-panel": "#16222f",
@@ -28,12 +45,12 @@ var r = "#3b74b8", i = {
 	"--ag-ink": "#e4ebf3",
 	"--ag-muted": "#9aabbd",
 	"--ag-line": "#2a3b4f",
-	"--ag-accent": r,
+	"--ag-accent": o,
 	"--ag-accent-ink": "#8fb5e4",
 	"--ag-good": "#3fb59f",
 	"--ag-bad": "#e06a78",
 	"--ag-warn": "#e0a43a",
-	"--ag-series-1": r,
+	"--ag-series-1": o,
 	"--ag-series-2": "#e0a43a",
 	"--ag-series-3": "#3fb59f",
 	"--ag-series-4": "#c27bd6",
@@ -42,13 +59,13 @@ var r = "#3b74b8", i = {
 	"--ag-gap": "12px",
 	"--ag-radius": "8px"
 };
-function a() {
-	return Object.entries(i).map(([e, t]) => `${e}: ${t};`).join("\n  ");
+function c() {
+	return Object.entries(s).map(([e, t]) => `${e}: ${t};`).join("\n  ");
 }
 // src/shell/styles.ts
-var o = `
+var l = `
 .ai-game {
-  ${a()}
+  ${c()}
   container-type: inline-size;
   box-sizing: border-box;
   display: block;
@@ -126,91 +143,74 @@ var o = `
   .ai-game .ag-main { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 }
 `;
-function s(e, t, n) {
+function u(e, t, n) {
 	if (e.head.querySelector(`style[data-ai-game-css="${t}"]`)) return;
 	let r = e.createElement("style");
 	r.setAttribute("data-ai-game-css", t), r.textContent = n, e.head.append(r);
 }
-function c(e) {
-	s(e, "base", o);
+function d(e) {
+	u(e, "base", l);
 }
 // src/shell/mount.ts
-var l = /* @__PURE__ */ new WeakMap();
-function u(e, t) {
-	let r = (e, r = {}) => {
-		let i = l.get(e);
-		if (i) return i;
-		n(), c(e.ownerDocument);
-		let a;
+var f = /* @__PURE__ */ new WeakMap();
+function p(e, t) {
+	let n = (e, n = {}) => {
+		let r = f.get(e);
+		if (r) return r;
+		a(), d(e.ownerDocument);
+		let i;
 		try {
-			a = t(e, r);
+			i = t(e, n);
 		} catch (t) {
-			throw d(e, t), t;
+			throw m(e, t), t;
 		}
 		let o = { destroy: () => {
-			a.destroy(), l.delete(e);
+			i.destroy(), f.delete(e);
 		} };
-		return l.set(e, o), o;
+		return f.set(e, o), o;
 	};
 	if (typeof document < "u") {
 		let t = () => {
-			for (let t of document.querySelectorAll(`[data-ai-game="${e}"]`)) r(t);
+			for (let t of document.querySelectorAll(`[data-ai-game="${e}"]`)) n(t);
 		};
 		document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", t, { once: !0 }) : t();
 	}
-	return r;
+	return n;
 }
-function d(e, t) {
+function m(e, t) {
 	let n = t instanceof Error ? t.message : String(t), r = e.ownerDocument.createElement("p");
 	r.className = "ag-start-error", r.setAttribute("role", "alert"), r.textContent = `The game could not start in this browser. ${n}`, e.replaceChildren(r);
 }
-function f(e) {
+function h(e) {
 	let t = e.getBoundingClientRect(), n = e.ownerDocument.defaultView;
 	return n !== null && t.bottom > 0 && t.right > 0 && t.top < n.innerHeight && t.left < n.innerWidth;
 }
-function ee(e) {
+function g(e) {
 	let t = e.ownerDocument, n = t.activeElement;
 	if (n !== null && n !== t.body && n !== t.documentElement) return !1;
-	for (let n of t.querySelectorAll(".ai-game")) if (l.has(n) && f(n)) return n === e;
+	for (let n of t.querySelectorAll(".ai-game")) if (f.has(n) && h(n)) return n === e;
 	return !1;
 }
-// src/shell/dom.ts
-function p(e, t = {}, ...n) {
-	let r = document.createElement(e);
-	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
-	return r.append(...n), r;
-}
-function m(e, t, n = {}) {
-	let r = p("button", {
-		type: "button",
-		class: "ag-button",
-		...n
-	}, e);
-	return r.addEventListener("click", t), r;
-}
-function h(e, ...t) {
-	return p("section", { class: "ag-panel" }, p("h3", { class: "ag-panel-title" }, e), ...t);
-}
 // src/shell/page.ts
-function g(e, t) {
-	e.classList.add("ai-game", `ai-game--${t}`);
-	let n = {
-		top: p("div", { class: "ag-top" }),
-		stage: p("div", { class: "ag-stage" }),
-		side: p("div", { class: "ag-side" }),
-		live: p("div", {
+function _(t, n) {
+	t.classList.add("ai-game", `ai-game--${n}`);
+	let r = {
+		top: e("div", { class: "ag-top" }),
+		stage: e("div", { class: "ag-stage" }),
+		side: e("div", { class: "ag-side" }),
+		live: e("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, p("div", { class: "ag-main" }, n.stage, n.side), n.live), n;
+	return t.replaceChildren(r.top, e("div", { class: "ag-main" }, r.stage, r.side), r.live), r;
 }
-function te(e, t) {
+function v(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/puzzle/tiles.ts
-var _ = [
+var y = [
 	{
 		name: "shape",
 		kind: "ordered",
@@ -256,80 +256,80 @@ var _ = [
 		ordered: []
 	}
 ];
-function v(e) {
-	let t = _[e];
+function b(e) {
+	let t = y[e];
 	if (t === void 0) throw RangeError(`no group ${e}`);
 	return t;
 }
-function y(e, t, n) {
+function x(e, t, n) {
 	let r = [...e];
 	return r[t] = n, r;
 }
-function b(e, t) {
+function S(e, t) {
 	return e.every((e, n) => e === t[n]);
 }
 // src/puzzle/explain.ts
-var x = [
+var C = [
 	"The outline",
 	"The dot",
 	"The bars",
 	"The edge ticks",
 	"The corner marks"
-], S = [
+], w = [
 	["gains a side at each step", "loses a side at each step"],
 	["moves one place down at each step", "moves one place up at each step"],
 	["gains a bar at each step", "loses a bar at each step"]
-], C = [
+], T = [
 	"Each row holds the same three outlines, in a different order.",
 	"Each row puts the dot in the same three places, in a different order.",
 	"Each row holds the same three numbers of bars, in a different order."
-], w = {
+], E = {
 	xor: "in the third tile are the ones in exactly one of the first two",
 	or: "in the third tile are all the ones in either of the first two",
 	and: "in the third tile are only the ones in both of the first two",
 	rotate: "turn a quarter clockwise at each step"
 };
-function T(e, t) {
-	let n = e.rules[t] ?? "constant", r = x[t] ?? v(t).name;
+function D(e, t) {
+	let n = e.rules[t] ?? "constant", r = C[t] ?? b(t).name;
 	if (n === "constant") return `${r} ${t < 3 ? "stays" : "stay"} the same along each row.`;
 	if (n === "progression") {
-		let n = e.context[0]?.[t] ?? 0, i = e.context[1]?.[t] ?? 0, [a, o] = S[t] ?? ["steps up", "steps down"];
+		let n = e.context[0]?.[t] ?? 0, i = e.context[1]?.[t] ?? 0, [a, o] = w[t] ?? ["steps up", "steps down"];
 		return `${r} ${i > n ? a : o}.`;
 	}
-	return n === "distribute_three" ? C[t] ?? `${r} spreads three values over each row.` : `${r} ${w[n] ?? n}.`;
+	return n === "distribute_three" ? T[t] ?? `${r} spreads three values over each row.` : `${r} ${E[n] ?? n}.`;
 }
-function E(e) {
-	let t = e.rules.flatMap((t, n) => t === "constant" ? [] : [T(e, n)]), n = e.rules.flatMap((e, t) => e === "constant" ? [x[t]?.toLowerCase().slice(4) ?? ""] : []);
+function ee(e) {
+	let t = e.rules.flatMap((t, n) => t === "constant" ? [] : [D(e, n)]), n = e.rules.flatMap((e, t) => e === "constant" ? [C[t]?.toLowerCase().slice(4) ?? ""] : []);
 	return n.length > 0 && t.push(`Everything else (${n.join(", ")}) stays the same along each row.`), t;
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
-function D(e) {
+function O(e) {
 	"@babel/helpers - typeof";
-	return D = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+	return O = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
 		return typeof e;
 	} : function(e) {
 		return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
-	}, D(e);
+	}, O(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
-function O(e, t) {
-	if (D(e) != "object" || !e) return e;
+function k(e, t) {
+	if (O(e) != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
 		var r = n.call(e, t || "default");
-		if (D(r) != "object") return r;
+		if (O(r) != "object") return r;
 		throw TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (t === "string" ? String : Number)(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
-function k(e) {
-	var t = O(e, "string");
-	return D(t) == "symbol" ? t : t + "";
+function A(e) {
+	var t = k(e, "string");
+	return O(t) == "symbol" ? t : t + "";
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
-function A(e, t, n) {
-	return (t = k(t)) in e ? Object.defineProperty(e, t, {
+function j(e, t, n) {
+	return (t = A(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -337,9 +337,9 @@ function A(e, t, n) {
 	}) : e[t] = n, e;
 }
 // src/puzzle/rng.ts
-var j = class {
+var M = class {
 	constructor(e) {
-		A(this, "state", void 0), this.state = e >>> 0;
+		j(this, "state", void 0), this.state = e >>> 0;
 	}
 	nextU32() {
 		this.state = this.state + 0x6d2b79f5 >>> 0;
@@ -366,89 +366,89 @@ var j = class {
 		}
 		return t;
 	}
-}, ne = [
+}, te = [
 	"constant",
 	"progression",
 	"distribute_three"
-], re = [
+], ne = [
 	"constant",
 	"xor",
 	"or",
 	"and",
 	"rotate"
 ];
-function M(e) {
-	return e.kind === "ordered" ? ne : re;
-}
 function N(e) {
+	return e.kind === "ordered" ? te : ne;
+}
+function P(e) {
 	return (e << 1 | e >> 3) & 15;
 }
-function P(e, t, n) {
+function F(e, t, n) {
 	if (e === "xor") return t ^ n;
 	if (e === "or") return t | n;
 	if (e === "and") return t & n;
 	throw Error(`${e} is not a set operation`);
 }
-function F(e, t) {
+function I(e, t) {
 	let n = e[t];
 	if (n === void 0) throw RangeError(`no value ${t} in a row of ${e.length}`);
 	return n;
 }
-function ie(e, t) {
-	return e.every((e) => F(e, 0) === F(e, 1) && F(e, 1) === F(e, 2)) && F(t, 0) === F(t, 1) ? F(t, 0) : null;
+function re(e, t) {
+	return e.every((e) => I(e, 0) === I(e, 1) && I(e, 1) === I(e, 2)) && I(t, 0) === I(t, 1) ? I(t, 0) : null;
 }
-function ae(e, t, n) {
+function ie(e, t, n) {
 	let r = new Set(e.ordered);
 	if ([...t.flat(), ...n].some((e) => !r.has(e))) return null;
-	for (let e of [1, -1]) if (t.every((t) => F(t, 1) - F(t, 0) === e && F(t, 2) - F(t, 1) === e) && F(n, 1) - F(n, 0) === e && r.has(F(n, 1) + e)) return F(n, 1) + e;
+	for (let e of [1, -1]) if (t.every((t) => I(t, 1) - I(t, 0) === e && I(t, 2) - I(t, 1) === e) && I(n, 1) - I(n, 0) === e && r.has(I(n, 1) + e)) return I(n, 1) + e;
 	return null;
 }
-function oe(e, t, n) {
+function ae(e, t, n) {
 	let [r, i] = [t[0] ?? [], t[1] ?? []], a = new Set(r);
 	if (a.size !== 3 || ![...a].every((t) => e.ordered.includes(t))) return null;
 	let o = new Set(i);
-	if (o.size !== a.size || ![...o].every((e) => a.has(e)) || F(n, 0) === F(n, 1) || !n.every((e) => a.has(e))) return null;
+	if (o.size !== a.size || ![...o].every((e) => a.has(e)) || I(n, 0) === I(n, 1) || !n.every((e) => a.has(e))) return null;
 	let s = [...a].find((e) => !n.includes(e));
 	return s === void 0 ? null : (/* @__PURE__ */ new Set([
 		r.join(","),
 		i.join(","),
 		[
-			F(n, 0),
-			F(n, 1),
+			I(n, 0),
+			I(n, 1),
 			s
 		].join(",")
 	])).size === 3 ? s : null;
 }
-function se(e, t, n) {
-	return t.every((t) => F(t, 2) === P(e, F(t, 0), F(t, 1))) ? P(e, F(n, 0), F(n, 1)) : null;
+function oe(e, t, n) {
+	return t.every((t) => I(t, 2) === F(e, I(t, 0), I(t, 1))) ? F(e, I(n, 0), I(n, 1)) : null;
 }
-function ce(e, t) {
-	return e.every((e) => F(e, 1) === N(F(e, 0)) && F(e, 2) === N(F(e, 1))) && F(t, 1) === N(F(t, 0)) ? N(F(t, 1)) : null;
+function se(e, t) {
+	return e.every((e) => I(e, 1) === P(I(e, 0)) && I(e, 2) === P(I(e, 1))) && I(t, 1) === P(I(t, 0)) ? P(I(t, 1)) : null;
 }
-function le(e, t, n) {
+function ce(e, t, n) {
 	if (n.length !== 8) throw RangeError(`a matrix has eight known cells, got ${n.length}`);
-	if (!M(t).includes(e)) throw Error(`${e} does not apply to the ${t.kind} group ${t.name}`);
+	if (!N(t).includes(e)) throw Error(`${e} does not apply to the ${t.kind} group ${t.name}`);
 	let r = [n.slice(0, 3), n.slice(3, 6)], i = n.slice(6, 8);
-	return e === "constant" ? ie(r, i) : e === "progression" ? ae(t, r, i) : e === "distribute_three" ? oe(t, r, i) : e === "rotate" ? ce(r, i) : se(e, r, i);
+	return e === "constant" ? re(r, i) : e === "progression" ? ie(t, r, i) : e === "distribute_three" ? ae(t, r, i) : e === "rotate" ? se(r, i) : oe(e, r, i);
 }
-function I(e, t) {
+function L(e, t) {
 	let n = /* @__PURE__ */ new Map();
-	for (let r of M(e)) {
-		let i = le(r, e, t);
+	for (let r of N(e)) {
+		let i = ce(r, e, t);
 		i !== null && n.set(r, i);
 	}
 	return n;
 }
 // src/puzzle/generator.ts
-function L(e, t) {
+function R(e, t) {
 	return `${e}/${t}`;
 }
-var R = {
+var z = {
 	choiceGroups: 3,
 	alternativeDraws: 16,
 	maxAttempts: 2e3
 };
-function z(e = [
+function B(e = [
 	1,
 	2,
 	3
@@ -459,27 +459,27 @@ function z(e = [
 		required: new Set(n)
 	};
 }
-function B(e, t) {
+function V(e, t) {
 	let n = t[e.below(t.length)];
 	if (n === void 0) throw RangeError("pick from an empty list");
 	return n;
 }
-function V(e, t) {
-	let n = B(e, t.ruleCounts), r = new Set(e.sample([
+function le(e, t) {
+	let n = V(e, t.ruleCounts), r = new Set(e.sample([
 		0,
 		1,
 		2,
 		3,
 		4
 	], n)), i = [];
-	for (let [n, a] of _.entries()) {
+	for (let [n, a] of y.entries()) {
 		if (!r.has(n)) {
 			i.push("constant");
 			continue;
 		}
-		let o = M(a).slice(1).filter((e) => !t.excluded.has(L(e, a.name)));
+		let o = N(a).slice(1).filter((e) => !t.excluded.has(R(e, a.name)));
 		if (o.length === 0) return null;
-		i.push(B(e, o));
+		i.push(V(e, o));
 	}
 	return i;
 }
@@ -506,7 +506,7 @@ function U(e, t, n) {
 			1,
 			2
 		].map(() => {
-			let t = B(e, i);
+			let t = V(e, i);
 			return [
 				t,
 				t + n,
@@ -526,8 +526,8 @@ function U(e, t, n) {
 		let t = e.below(16);
 		return [
 			t,
-			N(t),
-			N(N(t))
+			P(t),
+			P(P(t))
 		];
 	}) : [
 		0,
@@ -538,53 +538,53 @@ function U(e, t, n) {
 		return [
 			t,
 			r,
-			P(n, t, r)
+			F(n, t, r)
 		];
 	});
 }
-function W(e, t, n, r) {
-	let i = I(e, n);
-	return new Set(i.values()).size === 1 ? t === "constant" || i.size === 1 && i.has(t) && !r.excluded.has(L(t, e.name)) : !1;
-}
 function ue(e, t, n, r) {
-	for (let i = 0; i < R.alternativeDraws; i += 1) {
+	let i = L(e, n);
+	return new Set(i.values()).size === 1 ? t === "constant" || i.size === 1 && i.has(t) && !r.excluded.has(R(t, e.name)) : !1;
+}
+function de(e, t, n, r) {
+	for (let i = 0; i < z.alternativeDraws; i += 1) {
 		let i = U(e, t, n)[2]?.[2];
 		if (i !== void 0 && i !== r) return i;
 	}
 	return t.kind === "set" ? r ^ 1 << e.below(4) : (r + 1 + e.below(t.size - 1)) % t.size;
 }
-function de(e, t, n) {
-	let r = n.flatMap((e, t) => e === "constant" ? [] : [t]), i = n.flatMap((e, t) => e === "constant" ? [t] : []), a = [...e.shuffle(r), ...e.shuffle(i)].slice(0, R.choiceGroups), o = /* @__PURE__ */ new Map();
-	for (let r of a) o.set(r, ue(e, v(r), n[r] ?? "constant", t[r] ?? 0));
+function fe(e, t, n) {
+	let r = n.flatMap((e, t) => e === "constant" ? [] : [t]), i = n.flatMap((e, t) => e === "constant" ? [t] : []), a = [...e.shuffle(r), ...e.shuffle(i)].slice(0, z.choiceGroups), o = /* @__PURE__ */ new Map();
+	for (let r of a) o.set(r, de(e, b(r), n[r] ?? "constant", t[r] ?? 0));
 	let s = [];
 	for (let e = 0; e < 1 << a.length; e += 1) {
 		let n = t;
 		a.forEach((t, r) => {
-			e >> a.length - 1 - r & 1 && (n = y(n, t, o.get(t) ?? 0));
+			e >> a.length - 1 - r & 1 && (n = x(n, t, o.get(t) ?? 0));
 		}), s.push(n);
 	}
 	let c = e.shuffle(s);
 	return {
 		choices: c,
-		answer: c.findIndex((e) => b(e, t))
+		answer: c.findIndex((e) => S(e, t))
 	};
 }
-function fe(e) {
+function pe(e) {
 	let t = [];
 	for (let n = 0; n < 3; n += 1) for (let r = 0; r < 3; r += 1) t.push(e.map((e) => e[n]?.[r] ?? 0));
 	return t;
 }
-function pe(e, t, n) {
-	let r = V(e, n);
-	if (r === null || n.required.size > 0 && !r.some((e, t) => n.required.has(L(e, v(t).name)))) return null;
-	let i = _.map((t, n) => U(e, t, r[n] ?? "constant"));
-	for (let [e, t] of _.entries()) {
+function me(e, t, n) {
+	let r = le(e, n);
+	if (r === null || n.required.size > 0 && !r.some((e, t) => n.required.has(R(e, b(t).name)))) return null;
+	let i = y.map((t, n) => U(e, t, r[n] ?? "constant"));
+	for (let [e, t] of y.entries()) {
 		let a = (i[e] ?? []).flat().slice(0, 8);
-		if (!W(t, r[e] ?? "constant", a, n)) return null;
+		if (!ue(t, r[e] ?? "constant", a, n)) return null;
 	}
-	let a = fe(i), o = a[8];
+	let a = pe(i), o = a[8];
 	if (o === void 0) throw Error("a grid without a ninth tile");
-	let s = de(e, o, r);
+	let s = fe(e, o, r);
 	return {
 		seed: t,
 		context: a.slice(0, 8),
@@ -593,70 +593,68 @@ function pe(e, t, n) {
 		rules: r
 	};
 }
-function me(e, t) {
-	let n = new j(e);
-	for (let r = 1; r <= R.maxAttempts; r += 1) {
-		let i = pe(n, e, t);
+function he(e, t) {
+	let n = new M(e);
+	for (let r = 1; r <= z.maxAttempts; r += 1) {
+		let i = me(n, e, t);
 		if (i !== null) return {
 			puzzle: i,
 			attempts: r
 		};
 	}
-	throw Error(`no well-posed puzzle for seed ${e} in ${R.maxAttempts} attempts`);
+	throw Error(`no well-posed puzzle for seed ${e} in ${z.maxAttempts} attempts`);
 }
-function G(e, t) {
-	return me(e, t).puzzle;
+function W(e, t) {
+	return he(e, t).puzzle;
 }
-// src/puzzle/regimes.ts
-var he = [
-	L("progression", "dot"),
-	L("distribute_three", "bars"),
-	L("xor", "corners"),
-	L("rotate", "ticks")
-], ge = 2 ** 28, _e = 2 ** 26, ve = 2, ye = 1e4;
-function K(e, t, n) {
-	return {
-		name: e,
-		test: n,
-		firstTestSeed: t * ge + ve * _e,
-		testSize: ye
-	};
-}
-var q = {
-	same: K("same", 0, z()),
-	novel_pairs: K("novel_pairs", 1, z([
-		1,
-		2,
-		3
-	], [], [...he])),
-	more_rules: K("more_rules", 2, z([3]))
+// src/shell/models.ts
+var ge = class {
+	constructor(e, t = (...e) => fetch(...e)) {
+		j(this, "base", void 0), j(this, "fetcher", void 0), j(this, "manifestPromise", null), j(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
+	}
+	manifest() {
+		return this.manifestPromise ??= this.fetcher(new URL("manifest.json", this.base)).then(async (e) => {
+			if (!e.ok) throw Error(`The model list could not be loaded (HTTP ${e.status}).`);
+			return await e.json();
+		}), this.manifestPromise;
+	}
+	async entry(e) {
+		let t = (await this.manifest()).models.find((t) => t.name === e);
+		if (!t) throw Error(`No model called ${e}.`);
+		return t;
+	}
+	isLoaded(e) {
+		return this.loaded.has(e);
+	}
+	load(e, t, n) {
+		let r = this.loaded.get(e);
+		if (r) return r;
+		let i = (async () => {
+			let r = await this.entry(e);
+			return t(await this.download(new URL(r.file, this.base), r.bytes, n));
+		})();
+		return this.loaded.set(e, i), i.catch(() => this.loaded.delete(e)), i;
+	}
+	async download(e, t, n) {
+		let r = await this.fetcher(e);
+		if (!r.ok) throw Error(`The model could not be downloaded (HTTP ${r.status}).`);
+		if (!r.body || !n) return r.arrayBuffer();
+		let i = r.body.getReader(), a = [], o = 0;
+		for (;;) {
+			let { done: e, value: r } = await i.read();
+			if (e) break;
+			a.push(r), o += r.length, n(o, Math.max(t, o));
+		}
+		let s = new Uint8Array(o), c = 0;
+		for (let e of a) s.set(e, c), c += e.length;
+		return s.buffer;
+	}
 };
-// src/puzzle/ruleSearch.ts
-function be(e, t) {
-	if (e.length !== 8) throw RangeError(`a matrix has eight known tiles, got ${e.length}`);
-	let n = [], r = [];
-	if (_.forEach((t, i) => {
-		let a = I(t, e.map((e) => e[i] ?? 0));
-		n.push([...a.keys()]);
-		let o = new Set(a.values());
-		o.size === 1 && r.push(...o);
-	}), r.length !== _.length) return {
-		rules: n,
-		predicted: null,
-		matching: []
-	};
-	let i = r;
-	return {
-		rules: n,
-		predicted: i,
-		matching: t.flatMap((e, t) => b(e, i) ? [t] : [])
-	};
-}
-function xe(e) {
-	return e.matching.length === 1 ? e.matching[0] ?? null : null;
+function _e(e) {
+	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/puzzle/sprites.ts
-var J = {
+var G = {
 	size: 48,
 	stroke_radius: 1,
 	sprites: {
@@ -983,30 +981,211 @@ var J = {
 		}
 	}
 };
-function Se(e) {
-	let t = J.sprites[e];
+function K(e) {
+	let t = G.sprites[e];
 	if (t === void 0) throw Error(`no sprite called ${e}`);
 	return t;
 }
-function Y(e, t) {
-	let n = _[e], r = n === void 0 ? void 0 : J.groups[n.name];
+function ve(e, t) {
+	let n = y[e], r = n === void 0 ? void 0 : G.groups[n.name];
 	if (n === void 0 || r === void 0) throw Error(`no sprites for group ${e}`);
 	if (r.kind === "ordered" && r.values !== void 0) return r.values[t] ?? [];
 	if (r.kind === "set" && r.bits !== void 0) return r.bits.filter((e, n) => t >> n & 1);
 	throw Error(`group ${n.name} in the sprite file has neither values nor bits`);
 }
-function Ce(e) {
-	return e.flatMap((e, t) => Y(t, e).map(Se));
+function ye(e) {
+	return e.flatMap((e, t) => ve(t, e).map(K));
+}
+// src/puzzle/raster.ts
+function be(e, [t, n, r, i], a, o) {
+	let s = r - t, c = i - n, l = s * s + c * c;
+	for (let r = 0; r < a; r += 1) {
+		let i = r + .5;
+		for (let u = 0; u < a; u += 1) {
+			let d = u + .5, f = Math.min(Math.max(((d - t) * s + (i - n) * c) / l, 0), 1), p = d - (t + f * s), m = i - (n + f * c);
+			p * p + m * m <= o * o && (e[r * a + u] = 1);
+		}
+	}
+}
+function xe(e, [t, n, r], i) {
+	for (let a = 0; a < i; a += 1) {
+		let o = a + .5 - n;
+		for (let n = 0; n < i; n += 1) {
+			let s = n + .5 - t;
+			s * s + o * o <= r * r && (e[a * i + n] = 1);
+		}
+	}
+}
+function Se(e) {
+	let t = new Uint8Array(G.size * G.size), { segments: n, discs: r } = K(e);
+	for (let e of n) be(t, e, G.size, G.stroke_radius);
+	for (let e of r) xe(t, e, G.size);
+	return t;
+}
+var Ce = /* @__PURE__ */ new Map();
+function we(e) {
+	let t = Ce.get(e);
+	return t === void 0 && (t = Se(e), Ce.set(e, t)), t;
+}
+function Te(e) {
+	let t = new Uint8Array(G.size * G.size);
+	return e.forEach((e, n) => {
+		for (let r of ve(n, e)) {
+			let e = we(r);
+			for (let n = 0; n < t.length; n += 1) t[n] = (t[n] ?? 0) | (e[n] ?? 0);
+		}
+	}), t;
+}
+function Ee(e) {
+	return [...e.context, ...e.choices].map(Te);
+}
+// src/puzzle/modelsPanel.ts
+var q = [{
+	kind: "flat_cnn",
+	label: "Whole-grid network",
+	about: "sees all nine tiles at once"
+}, {
+	kind: "row_relation",
+	label: "Row-by-row network",
+	about: "reads each row with the same weights"
+}];
+function De(r) {
+	let i = new ge(r), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = null, c = !1, l = e("div", { class: "pp-models" }), u = e("p", {
+		class: "ag-muted",
+		role: "status"
+	}), d = e("span"), f = e("div", {
+		class: "ag-meter",
+		hidden: ""
+	}, d), p = t("Ask the trained networks", () => void g(), { class: "ag-button ag-primary" }), m = n("The trained networks", l, p, f, u);
+	function h(e) {
+		return q.map(({ kind: t }) => `${e}-${t}`);
+	}
+	async function g() {
+		if (s === null || c) return;
+		let { regime: e } = s;
+		c = !0, p.disabled = !0;
+		try {
+			let t = await i.manifest(), n = h(e).map((e) => t.models.find((t) => t.name === e));
+			if (n.some((e) => e === void 0)) {
+				u.textContent = "The networks for this set are still training. The New pairings tab has them now.";
+				return;
+			}
+			let r = n.reduce((e, t) => e + (t?.bytes ?? 0), 0);
+			u.textContent = `Downloading ${_e(r)}.`, f.hidden = !1;
+			let o = 0, s = [];
+			for (let [e, { kind: t, label: a }] of q.entries()) {
+				let c = n[e];
+				if (c === void 0) continue;
+				let l = await i.load(c.name, async (e) => (await import("./chunks/infer-4u7HQAaH.js")).parseModel(t, e), (e) => {
+					d.style.width = `${Math.round((o + e) / r * 100)}%`;
+				});
+				o += c.bytes;
+				let u = c.settings ?? {};
+				s.push({
+					kind: t,
+					label: a,
+					model: l,
+					accuracy: u.test_accuracy ?? 0,
+					budget: u.budget ?? 0
+				});
+			}
+			a.set(e, s), u.textContent = "";
+		} catch (e) {
+			u.textContent = e instanceof Error ? e.message : "The networks could not be loaded.", u.classList.add("ag-error");
+		} finally {
+			c = !1, f.hidden = !0, v();
+		}
+	}
+	async function _(e, t) {
+		let n = `${e.kind}|${t.seed}`, r = o.get(n);
+		if (r !== void 0) return r;
+		let { bestChoice: i, scorePuzzle: a } = await import("./chunks/infer-4u7HQAaH.js"), s = i(a(e.model, Ee(t)));
+		return o.set(n, s), s;
+	}
+	function v() {
+		if (s === null) return;
+		let { regime: t, puzzle: n, open: r } = s, i = a.get(t);
+		p.hidden = i !== void 0, p.disabled = c, i === void 0 ? l.replaceChildren(e("p", {}, "Two small networks of about 87,000 numbers each learned these puzzles from a million examples. They answer here in your browser.")) : l.replaceChildren(...i.map((t) => {
+			let i = q.find((e) => e.kind === t.kind)?.about ?? "", a = e("p", { class: "pp-pick" }, r ? "Thinking..." : "Answer first to see its pick.");
+			r && window.setTimeout(() => {
+				_(t, n).then((e) => {
+					if (s?.puzzle !== n) return;
+					let t = e === n.answer;
+					a.textContent = `Picks choice ${e + 1}: ${t ? "right" : "wrong"}.`, a.className = `pp-pick ${t ? "pp-good" : "pp-bad"}`;
+				});
+			}, 30);
+			let o = `${Math.round(t.accuracy * 100)}% right on this set's test puzzles after ${t.budget.toLocaleString("en")} training puzzles.`;
+			return e("div", { class: "pp-model" }, e("p", {}, e("strong", {}, t.label), ` (${i})`), a, e("p", { class: "ag-muted" }, o));
+		}));
+	}
+	return {
+		element: m,
+		show(e, t, n) {
+			s = {
+				regime: e,
+				puzzle: t,
+				open: n
+			}, c || (u.textContent = "", u.classList.remove("ag-error")), v();
+		}
+	};
+}
+// src/puzzle/regimes.ts
+var Oe = [
+	R("progression", "dot"),
+	R("distribute_three", "bars"),
+	R("xor", "corners"),
+	R("rotate", "ticks")
+], ke = 2 ** 28, Ae = 2 ** 26, je = 2, Me = 1e4;
+function J(e, t, n) {
+	return {
+		name: e,
+		test: n,
+		firstTestSeed: t * ke + je * Ae,
+		testSize: Me
+	};
+}
+var Y = {
+	same: J("same", 0, B()),
+	novel_pairs: J("novel_pairs", 1, B([
+		1,
+		2,
+		3
+	], [], [...Oe])),
+	more_rules: J("more_rules", 2, B([3]))
+};
+// src/puzzle/ruleSearch.ts
+function Ne(e, t) {
+	if (e.length !== 8) throw RangeError(`a matrix has eight known tiles, got ${e.length}`);
+	let n = [], r = [];
+	if (y.forEach((t, i) => {
+		let a = L(t, e.map((e) => e[i] ?? 0));
+		n.push([...a.keys()]);
+		let o = new Set(a.values());
+		o.size === 1 && r.push(...o);
+	}), r.length !== y.length) return {
+		rules: n,
+		predicted: null,
+		matching: []
+	};
+	let i = r;
+	return {
+		rules: n,
+		predicted: i,
+		matching: t.flatMap((e, t) => S(e, i) ? [t] : [])
+	};
+}
+function Pe(e) {
+	return e.matching.length === 1 ? e.matching[0] ?? null : null;
 }
 // src/puzzle/svg.ts
-var we = "http://www.w3.org/2000/svg";
+var Fe = "http://www.w3.org/2000/svg";
 function X(e, t) {
-	let n = document.createElementNS(we, e);
+	let n = document.createElementNS(Fe, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
 function Z(e) {
-	let t = J.size, n = X("svg", {
+	let t = G.size, n = X("svg", {
 		viewBox: `0 0 ${t} ${t}`,
 		class: "pp-tile",
 		"aria-hidden": "true",
@@ -1025,10 +1204,10 @@ function Z(e) {
 	let r = X("g", {
 		fill: "none",
 		stroke: "currentColor",
-		"stroke-width": 2 * J.stroke_radius,
+		"stroke-width": 2 * G.stroke_radius,
 		"stroke-linecap": "round"
 	}), i = X("g", { fill: "currentColor" });
-	for (let { segments: t, discs: n } of Ce(e)) {
+	for (let { segments: t, discs: n } of ye(e)) {
 		for (let [e, n, i, a] of t) r.append(X("line", {
 			x1: e,
 			y1: n,
@@ -1060,7 +1239,7 @@ var Q = "pattern-puzzles", $ = [
 		label: "Three rules",
 		about: "Three parts change at once. The models in this regime trained on puzzles with one or two."
 	}
-], Te = `
+], Ie = `
 .ai-game--${Q} .pp-board { display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .ai-game--${Q} .pp-matrix {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 360px);
@@ -1090,98 +1269,108 @@ var Q = "pattern-puzzles", $ = [
 .ai-game--${Q} .pp-verdict { min-height: 1.4em; font-weight: 600; text-align: center; }
 .ai-game--${Q} .pp-verdict.pp-good { color: var(--ag-good); }
 .ai-game--${Q} .pp-verdict.pp-bad { color: var(--ag-bad); }
+.ai-game--${Q} .pp-model { display: flex; flex-direction: column; gap: 2px; }
+.ai-game--${Q} .pp-pick { font-weight: 600; }
+.ai-game--${Q} .pp-pick.pp-good { color: var(--ag-good); }
+.ai-game--${Q} .pp-pick.pp-bad { color: var(--ag-bad); }
+.ai-game--${Q} .pp-models { display: flex; flex-direction: column; gap: 10px; }
 .ai-game--${Q} .pp-rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 `;
-function Ee(e) {
+function Le(e) {
 	return Math.floor(Math.random() * e);
 }
-function De(e) {
-	s(e.ownerDocument, Q, Te);
-	let t = g(e, Q), n = new Map($.map(({ regime: e }) => [e, {
+function Re(r, i) {
+	u(r.ownerDocument, Q, Ie);
+	let a = _(r, Q), o = new Map($.map(({ regime: e }) => [e, {
 		right: 0,
 		tried: 0
-	}])), r = "same", i = 0, a = G(q.same.firstTestSeed, q.same.test), o = null, c = !1, l = $.map((e) => p("button", {
+	}])), s = "same", c = 0, l = W(Y.same.firstTestSeed, Y.same.test), d = null, f = !1, p = $.map((t) => e("button", {
 		type: "button",
 		class: "ag-tab",
 		role: "tab",
 		"aria-selected": "false"
-	}, e.label)), u = p("div", {
+	}, t.label)), m = e("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Puzzle set"
-	}, ...l), d = m("Next puzzle", () => T(), { "aria-keyshortcuts": "N" }), f = m("Show the rules", () => {
-		c = !0, O();
+	}, ...p), h = t("Next puzzle", () => k(), { "aria-keyshortcuts": "N" }), y = t("Show the rules", () => {
+		f = !0, j();
 	});
-	t.top.append(u, p("div", { class: "ag-row" }, f, d));
-	let _ = p("p", { class: "ag-muted" }), v = p("div", {
+	a.top.append(m, e("div", { class: "ag-row" }, y, h));
+	let b = e("p", { class: "ag-muted" }), x = e("div", {
 		class: "pp-matrix",
 		role: "img"
-	}), y = p("p", {
+	}), S = e("p", {
 		class: "pp-verdict",
 		"aria-hidden": "true"
-	}), b = p("div", {
+	}), C = e("div", {
 		class: "pp-choices",
 		role: "group",
 		"aria-label": "Answer choices, keys 1 to 8"
 	});
-	t.stage.append(_, p("div", { class: "pp-board" }, v, y, b));
-	let x = p("div"), S = p("p", { class: "ag-numbers" }), C = p("p", { class: "ag-muted ag-numbers" });
-	t.side.append(h("The rules", x), h("This visit", S, C), h("How to play", p("p", {}, "Each row follows the same rules. Work out the missing tile and pick it from the eight below, or press 1 to 8.")));
-	function w(e) {
-		if (o !== null) return;
-		o = e;
-		let i = n.get(r) ?? {
+	a.stage.append(b, e("div", { class: "pp-board" }, x, S, C));
+	let w = e("div"), T = e("p", { class: "ag-numbers" }), E = e("p", { class: "ag-muted ag-numbers" }), D = De(i);
+	a.side.append(n("The rules", w), D.element, n("This visit", T, E), n("How to play", e("p", {}, "Each row follows the same rules. Work out the missing tile and pick it from the eight below, or press 1 to 8.")));
+	function O(e) {
+		if (d !== null) return;
+		d = e;
+		let t = o.get(s) ?? {
 			right: 0,
 			tried: 0
 		};
-		i.tried += 1, e === a.answer && (i.right += 1), n.set(r, i), t.live.textContent = e === a.answer ? "Right." : `Not this one. The answer is choice ${a.answer + 1}.`, O();
+		t.tried += 1, e === l.answer && (t.right += 1), o.set(s, t), a.live.textContent = e === l.answer ? "Right." : `Not this one. The answer is choice ${l.answer + 1}.`, j();
 	}
-	function T() {
-		let { firstTestSeed: e, testSize: n, test: s } = q[r];
-		i = Ee(n), a = G(e + i, s), o = null, c = !1, t.live.textContent = "New puzzle.", O();
+	function k() {
+		let { firstTestSeed: e, testSize: t, test: n } = Y[s];
+		c = Le(t), l = W(e + c, n), d = null, f = !1, a.live.textContent = "New puzzle.", j();
 	}
-	function D(e) {
-		r = e, T();
+	function A(e) {
+		s = e, k();
 	}
-	l.forEach((e, t) => {
+	p.forEach((e, t) => {
 		let n = $[t]?.regime ?? "same";
-		e.addEventListener("click", () => D(n));
+		e.addEventListener("click", () => A(n));
 	});
-	function O() {
-		let e = $.find((e) => e.regime === r) ?? $[0];
-		l.forEach((e, t) => e.setAttribute("aria-selected", String($[t]?.regime === r))), _.textContent = e?.about ?? "";
-		let t = o !== null;
-		if (v.setAttribute("aria-label", "A three by three grid of line drawings; the last tile is missing."), v.replaceChildren(...a.context.map((e) => p("div", { class: "pp-cell" }, Z(e))), p("div", { class: "pp-cell pp-gap" }, Z(t ? a.choices[a.answer] ?? null : null))), b.replaceChildren(...a.choices.map((e, n) => {
-			let r = ["pp-choice"];
-			t && n === a.answer ? r.push("pp-right") : t && n === o ? r.push("pp-wrong") : t && r.push("pp-faded");
-			let i = p("button", {
+	function j() {
+		let t = $.find((e) => e.regime === s) ?? $[0];
+		p.forEach((e, t) => e.setAttribute("aria-selected", String($[t]?.regime === s))), b.textContent = t?.about ?? "";
+		let n = d !== null;
+		if (x.setAttribute("aria-label", "A three by three grid of line drawings; the last tile is missing."), x.replaceChildren(...l.context.map((t) => e("div", { class: "pp-cell" }, Z(t))), e("div", { class: "pp-cell pp-gap" }, Z(n ? l.choices[l.answer] ?? null : null))), C.replaceChildren(...l.choices.map((t, r) => {
+			let i = ["pp-choice"];
+			n && r === l.answer ? i.push("pp-right") : n && r === d ? i.push("pp-wrong") : n && i.push("pp-faded");
+			let a = e("button", {
 				type: "button",
-				class: r.join(" "),
-				"aria-label": `Choice ${n + 1}`
-			}, Z(e), p("span", {
+				class: i.join(" "),
+				"aria-label": `Choice ${r + 1}`
+			}, Z(t), e("span", {
 				class: "pp-number",
 				"aria-hidden": "true"
-			}, String(n + 1)));
-			return i.disabled = t, i.addEventListener("click", () => w(n)), i;
-		})), y.className = "pp-verdict", t ? o === a.answer ? (y.textContent = "Right.", y.classList.add("pp-good")) : (y.textContent = `Not this one. The answer is choice ${a.answer + 1}.`, y.classList.add("pp-bad")) : y.textContent = "", f.disabled = t || c, t || c) {
-			let e = xe(be(a.context, a.choices));
-			x.replaceChildren(p("ul", { class: "pp-rules" }, ...E(a).map((e) => p("li", {}, e))), p("p", { class: "ag-muted" }, e === null ? "The rule search finds no single answer here." : `A search that tries every rule on every part finds choice ${e + 1}, and no other.`));
-		} else x.replaceChildren(p("p", { class: "ag-muted" }, "Pick an answer, or press Show the rules."));
-		let s = n.get(r) ?? {
+			}, String(r + 1)));
+			return a.disabled = n, a.addEventListener("click", () => O(r)), a;
+		})), S.className = "pp-verdict", n ? d === l.answer ? (S.textContent = "Right.", S.classList.add("pp-good")) : (S.textContent = `Not this one. The answer is choice ${l.answer + 1}.`, S.classList.add("pp-bad")) : S.textContent = "", y.disabled = n || f, n || f) {
+			let t = Pe(Ne(l.context, l.choices));
+			w.replaceChildren(e("ul", { class: "pp-rules" }, ...ee(l).map((t) => e("li", {}, t))), e("p", { class: "ag-muted" }, t === null ? "The rule search finds no single answer here." : `A search that tries every rule on every part finds choice ${t + 1}, and no other.`));
+		} else w.replaceChildren(e("p", { class: "ag-muted" }, "Pick an answer, or press Show the rules."));
+		D.show(s, l, n || f);
+		let r = o.get(s) ?? {
 			right: 0,
 			tried: 0
 		};
-		S.textContent = `${e?.label ?? ""}: ${s.right} right out of ${s.tried}.`, C.textContent = `Puzzle ${(i + 1).toLocaleString("en")} of ${q[r].testSize.toLocaleString("en")} in this set.`;
+		T.textContent = `${t?.label ?? ""}: ${r.right} right out of ${r.tried}.`, E.textContent = `Puzzle ${(c + 1).toLocaleString("en")} of ${Y[s].testSize.toLocaleString("en")} in this set.`;
 	}
-	function k(t) {
-		if (t.altKey || t.ctrlKey || t.metaKey || !e.contains(e.ownerDocument.activeElement) && !ee(e)) return;
-		let n = t.target;
-		n instanceof HTMLInputElement || n instanceof HTMLTextAreaElement || (t.key >= "1" && t.key <= "8" ? (w(Number(t.key) - 1), t.preventDefault()) : (t.key === "n" || t.key === "N") && (T(), t.preventDefault()));
+	function M(e) {
+		if (e.altKey || e.ctrlKey || e.metaKey || !r.contains(r.ownerDocument.activeElement) && !g(r)) return;
+		let t = e.target;
+		t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (e.key >= "1" && e.key <= "8" ? (O(Number(e.key) - 1), e.preventDefault()) : (e.key === "n" || e.key === "N") && (k(), e.preventDefault()));
 	}
-	return e.ownerDocument.addEventListener("keydown", k), D("same"), { destroy() {
-		e.ownerDocument.removeEventListener("keydown", k), te(e, Q);
+	return r.ownerDocument.addEventListener("keydown", M), A("same"), { destroy() {
+		r.ownerDocument.removeEventListener("keydown", M), v(r, Q);
 	} };
 }
 // src/games/pattern-puzzles.ts
-var Oe = u(Q, (e) => De(e));
-export { Oe as mount };
+var ze = new URL(
+	/* @vite-ignore */
+	"./models/",
+	import.meta.url
+), Be = p(Q, (e, t) => Re(e, t.modelBase ?? ze));
+export { Be as mount };

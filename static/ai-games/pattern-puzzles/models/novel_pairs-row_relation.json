@@ -1,0 +1,133 @@
+{
+ "format": "float16-le",
+ "tensors": [
+  {
+   "name": "convs.0.weight",
+   "shape": [
+    32,
+    3,
+    3,
+    3
+   ],
+   "offset": 0,
+   "count": 864
+  },
+  {
+   "name": "convs.0.bias",
+   "shape": [
+    32
+   ],
+   "offset": 864,
+   "count": 32
+  },
+  {
+   "name": "convs.2.weight",
+   "shape": [
+    48,
+    32,
+    3,
+    3
+   ],
+   "offset": 896,
+   "count": 13824
+  },
+  {
+   "name": "convs.2.bias",
+   "shape": [
+    48
+   ],
+   "offset": 14720,
+   "count": 48
+  },
+  {
+   "name": "convs.4.weight",
+   "shape": [
+    48,
+    48,
+    3,
+    3
+   ],
+   "offset": 14768,
+   "count": 20736
+  },
+  {
+   "name": "convs.4.bias",
+   "shape": [
+    48
+   ],
+   "offset": 35504,
+   "count": 48
+  },
+  {
+   "name": "convs.6.weight",
+   "shape": [
+    40,
+    48,
+    3,
+    3
+   ],
+   "offset": 35552,
+   "count": 17280
+  },
+  {
+   "name": "convs.6.bias",
+   "shape": [
+    40
+   ],
+   "offset": 52832,
+   "count": 40
+  },
+  {
+   "name": "row.0.weight",
+   "shape": [
+    64,
+    360
+   ],
+   "offset": 52872,
+   "count": 23040
+  },
+  {
+   "name": "row.0.bias",
+   "shape": [
+    64
+   ],
+   "offset": 75912,
+   "count": 64
+  },
+  {
+   "name": "score.0.weight",
+   "shape": [
+    64,
+    192
+   ],
+   "offset": 75976,
+   "count": 12288
+  },
+  {
+   "name": "score.0.bias",
+   "shape": [
+    64
+   ],
+   "offset": 88264,
+   "count": 64
+  },
+  {
+   "name": "score.2.weight",
+   "shape": [
+    1,
+    64
+   ],
+   "offset": 88328,
+   "count": 64
+  },
+  {
+   "name": "score.2.bias",
+   "shape": [
+    1
+   ],
+   "offset": 88392,
+   "count": 1
+  }
+ ],
+ "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af"
+}
