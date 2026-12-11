@@ -368,7 +368,7 @@ function le(e, t, n, r = 180) {
 	}), i.setAttribute("aria-label", `${n} against ${t}, log scales: ${e.map((e) => e.name).join(", ")}`), i;
 }
 var S = {
-	commit: "96f1e99",
+	commit: "e9c5a3b",
 	bots: {
 		probabilist: {
 			callBelow: .5,
@@ -386,6 +386,7 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "table",
+			note: "",
 			exploitability: 0,
 			curves: {
 				cfr_plus: [
@@ -434,6 +435,7 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "network",
+			note: "",
 			exploitability: .08471,
 			curves: {
 				cfr_plus: [
@@ -504,6 +506,7 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "network",
+			note: "",
 			exploitability: null,
 			matches: [
 				[
@@ -523,6 +526,69 @@ var S = {
 				]
 			],
 			networkStates: 0x8356532
+		},
+		"3v3": {
+			label: "Three dice each",
+			dice: [3, 3],
+			faces: 6,
+			onesWild: !1,
+			kind: "network",
+			note: "",
+			exploitability: null,
+			matches: [
+				[
+					"random",
+					.9724,
+					.9448
+				],
+				[
+					"probabilist",
+					.5381,
+					.0762
+				],
+				[
+					"truthful",
+					.5322,
+					.0644
+				]
+			],
+			networkStates: 0x92463dc
+		},
+		"4v4": {
+			label: "Four dice each",
+			dice: [4, 4],
+			faces: 6,
+			onesWild: !1,
+			kind: "none",
+			note: "The trained 4v4 bot is held back: after 221 million states of training it wins only 48.8% of rounds against Hard and 46.6% against Medium, so it is weaker than the hand-written bots. It needs a longer run.",
+			exploitability: null,
+			matches: [
+				[
+					"random",
+					.9726,
+					.9452
+				],
+				[
+					"probabilist",
+					.4882,
+					-.0236
+				],
+				[
+					"truthful",
+					.4658,
+					-.0684
+				]
+			],
+			networkStates: 0xd2eef44
+		},
+		"5v5": {
+			label: "Five dice each",
+			dice: [5, 5],
+			faces: 6,
+			onesWild: !1,
+			kind: "none",
+			note: "The trained 5v5 bot is still training. Until it is ready, play the hand-written levels.",
+			exploitability: null
 		}
 	}
 };
@@ -976,7 +1042,7 @@ var Ae = class {
 		}
 		this.frame.top.append(a, this.scoreText);
 		let l = e("div", { class: "ld-table" }, this.botHand, this.log, this.yourHand);
-		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false: whoever was wrong loses the round. Keys: L calls liar, N deals.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.variant = "1v1", this.variantButtons.get("1v1").setAttribute("aria-pressed", "true"), this.renderLearned(), this.setLevel("easy");
+		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false: whoever was wrong loses the round. Keys: L calls liar, N deals.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
 	}
 	destroy() {
 		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, H);
@@ -993,12 +1059,18 @@ var Ae = class {
 	setVariant(e) {
 		this.variant = e;
 		for (let [t, n] of this.variantButtons) n.setAttribute("aria-pressed", String(t === e));
-		this.renderLearned(), this.restart();
+		this.renderLearned();
+		let t = this.levelButtons.get("expert");
+		t.disabled = !this.hasTrained, t.title = this.hasTrained ? "" : this.results.note, this.setLevel(this.level === "expert" && !this.hasTrained ? "hard" : this.level);
 	}
 	setLevel(e) {
 		this.level = e;
 		for (let [t, n] of this.levelButtons) n.setAttribute("aria-pressed", String(t === e));
-		this.levelText.textContent = W.find((t) => t.id === e).about, this.restart();
+		let t = W.find((t) => t.id === e).about;
+		this.levelText.textContent = this.hasTrained ? t : `${t} No Expert here yet: ${this.results.note}`, this.restart();
+	}
+	get hasTrained() {
+		return this.results.kind !== "none";
 	}
 	restart() {
 		clearTimeout(this.timer), this.round = null, this.score = {
@@ -1168,7 +1240,16 @@ var Ae = class {
 		}], 1, !0), e("p", { class: "ld-hint" }, "Dice: from your dice and the odds of the roll alone. Read: also weighing how likely the bot was to bid this way with each hand it could hold."));
 	}
 	renderLearned() {
-		let t = this.results, n = [], r = t.exploitability, i = t.kind === "table" ? "the CFR+ solution, stored at one byte per probability" : "a Deep CFR policy network, stored as 16-bit weights";
+		let t = this.results, n = [];
+		if (!this.hasTrained) {
+			n.push(e("p", {}, t.note)), t.matches && n.push(e("p", { class: "ld-hint" }, "Share of rounds the held-back network won against each hand-written bot (Random is Easy, Truthful is Medium, Probabilist is Hard):"), $(t.matches.map(([e, t]) => ({
+				label: J[String(e)] ?? String(e),
+				value: Number(t),
+				text: X(Number(t))
+			})), 1, !0)), this.learnedPanel.replaceChildren(...n);
+			return;
+		}
+		let r = t.exploitability, i = t.kind === "table" ? "the CFR+ solution, stored at one byte per probability" : "a Deep CFR policy network, stored as 16-bit weights";
 		if (r !== null) {
 			let t = r < 1e-4 ? "less than 0.0001" : r.toFixed(3);
 			n.push(e("p", {}, `The Expert bot plays ${i}. A perfect counter-strategy would gain ${t} points per round against it, on top of the game's value.`));
