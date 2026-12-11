@@ -4,7 +4,7 @@
       "name": "1v1",
       "file": "1v1-table.bin",
       "bytes": 49140,
-      "commit": "96f1e99"
+      "commit": "e9c5a3b"
     },
     {
       "name": "2v1",
@@ -23,6 +23,16 @@
       "commit": "470f519",
       "settings": {
         "hidden": 128,
+        "hiddenLayers": 2
+      }
+    },
+    {
+      "name": "3v3",
+      "file": "3v3-network.bin",
+      "bytes": 195658,
+      "commit": "d7325c7",
+      "settings": {
+        "hidden": 256,
         "hiddenLayers": 2
       }
     }
