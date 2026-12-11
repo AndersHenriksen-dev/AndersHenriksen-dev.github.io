@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "name": "value",
+      "file": "value.bin",
+      "bytes": 34369,
+      "commit": "82c0529"
+    },
+    {
+      "name": "policy",
+      "file": "policy.bin",
+      "bytes": 34472,
+      "commit": "82c0529"
+    },
+    {
+      "name": "zero",
+      "file": "zero.bin",
+      "bytes": 34504,
+      "commit": "82c0529",
+      "settings": {
+        "exploration": 1.5,
+        "simulations": 16
+      }
+    }
+  ]
+}
