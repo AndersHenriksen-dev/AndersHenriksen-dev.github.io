@@ -1,6 +1,6 @@
 ---
 title: "Pattern puzzles"
-summary: "Matrix puzzles like the ones in IQ tests, made by a generator. Solve them yourself; the networks learning them join soon."
+summary: "Matrix puzzles like the ones in IQ tests, made by a generator, and small networks that learn to solve them."
 weight: 60
 game: pattern-puzzles
 repo: https://github.com/AndersHenriksen-dev/pattern-puzzles
@@ -15,4 +15,7 @@ A generator makes every puzzle from a seed and checks that exactly one choice fi
 sets the learned models were scored on: puzzles like their training ones, rules on parts they never saw them on, and
 three rules at once where they trained on one or two.
 
-The learned models are still training. Their answers will show here next to yours once they are done.
+On the New pairings tab, press "Ask the trained networks" to see how two small networks answer the same puzzle: one
+reads the whole grid at once, the other compares the rows. Both trained on a million puzzles with four (rule, part) pairs held out. On test
+puzzles that use a held-out pair the whole-grid network gets 66.1% and the row-by-row network 53.4%, where chance is
+12.5%. I expected the row-by-row network to win, and it did not. The networks, about 350 KB, load only when you ask.
