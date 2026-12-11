@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A cross-shaped peg solitaire board part way through a game, with one peg jumping over its neighbour into an empty hole">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <rect x="197.0" y="32.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="45.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="45.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="32.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="45.0" r="5" fill="{{ .border }}"/>
+  <rect x="257.0" y="32.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="45.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="45.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="197.0" y="62.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="75.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="75.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="62.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="75.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="75.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="257.0" y="62.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="75.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="75.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="137.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="150.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="150.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="167.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="180.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="180.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="197.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <rect x="227.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="257.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="287.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="300.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="300.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="317.0" y="92.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="330.0" cy="105.0" r="5" fill="{{ .border }}"/>
+  <circle cx="330.0" cy="105.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="137.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="150.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="150.0" cy="135.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="167.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="180.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="180.0" cy="135.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="197.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="135.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="135.0" r="12" fill="none" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <rect x="257.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="135.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="287.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="300.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <rect x="317.0" y="122.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="330.0" cy="135.0" r="5" fill="{{ .border }}"/>
+  <circle cx="330.0" cy="135.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="137.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="150.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="150.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="167.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="180.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <rect x="197.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="257.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="287.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="300.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="300.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="317.0" y="152.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="330.0" cy="165.0" r="5" fill="{{ .border }}"/>
+  <circle cx="330.0" cy="165.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="197.0" y="182.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="195.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="195.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="182.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="195.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="195.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="257.0" y="182.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="195.0" r="5" fill="{{ .border }}"/>
+  <rect x="197.0" y="212.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="210.0" cy="225.0" r="5" fill="{{ .border }}"/>
+  <circle cx="210.0" cy="225.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="227.0" y="212.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="240.0" cy="225.0" r="5" fill="{{ .border }}"/>
+  <circle cx="240.0" cy="225.0" r="10" fill="{{ .secondary }}"/>
+  <rect x="257.0" y="212.0" width="26" height="26" rx="7" fill="{{ .card }}"/>
+  <circle cx="270.0" cy="225.0" r="5" fill="{{ .border }}"/>
+  <circle cx="270.0" cy="225.0" r="10" fill="{{ .secondary }}"/>
+  <path d="M300.0 129.0 Q270.0 87.0 240.0 127.0" fill="none" stroke="{{ .accent }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <circle cx="270.0" cy="107.0" r="11" fill="{{ .accent }}"/>
+</svg>
