@@ -1236,7 +1236,9 @@ function lt(e, t) {
 function ut(e) {
 	let t = e.ownerDocument, n = t.defaultView ?? window;
 	s(t, $, ot);
-	let r = ne(e, $), i = st(), a = [...i.generated, ...i.handmade], o = i.handmade[0], c = 0, l = !1, u, d = !1, f = 1, g = Qe(), _ = Ue(o.track, 1), v = Te(_.track), y = (() => {
+	let r = ne(e, $);
+	e.dataset.version = "0eb2bc2";
+	let i = st(), a = [...i.generated, ...i.handmade], o = i.handmade[0], c = 0, l = !1, u, d = !1, f = 1, g = Qe(), _ = Ue(o.track, 1), v = Te(_.track), y = (() => {
 		try {
 			return n.localStorage;
 		} catch {
@@ -1313,7 +1315,7 @@ function ut(e) {
 	r.stage.append(k, A, I, m("div", { class: "ag-row" }, j, he, m("label", {
 		for: M,
 		class: "ag-muted"
-	}, "Speed"), N, P), ge, m("p", { class: "ag-muted dr-version" }, "Version 3d63b44"));
+	}, "Speed"), N, P), ge);
 	let L = m("p", {
 		class: "ag-status",
 		role: "status"
