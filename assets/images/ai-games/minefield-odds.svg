@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A small mine field: open squares show how many mines touch them, and hidden squares show their chance of hiding a mine, with one square proven safe">
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <rect x="54" y="30" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="108" y="30" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="132" y="62" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">1</text>
+  <rect x="162" y="30" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="186" y="59" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">40%</text>
+  <rect x="216" y="30" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <rect x="270" y="30" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="294" y="59" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">25%</text>
+  <rect x="324" y="30" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="348" y="59" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">25%</text>
+  <rect x="378" y="30" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="402" y="59" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">25%</text>
+  <rect x="54" y="84" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="108" y="84" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="132" y="116" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">1</text>
+  <rect x="162" y="84" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="186" y="116" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">2</text>
+  <rect x="216" y="84" width="48" height="48" rx="6" fill="{{ .fill }}" stroke="{{ .accent }}" stroke-width="2.5"/>
+  <text x="240" y="113" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .text }}" text-anchor="middle">0%</text>
+  <rect x="270" y="84" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="294" y="116" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">3</text>
+  <rect x="324" y="84" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="348" y="113" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">60%</text>
+  <rect x="378" y="84" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <rect x="54" y="138" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="108" y="138" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="162" y="138" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="186" y="170" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">1</text>
+  <rect x="216" y="138" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="240" y="170" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">1</text>
+  <rect x="270" y="138" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="294" y="170" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">2</text>
+  <rect x="324" y="138" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="348" y="167" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">60%</text>
+  <rect x="378" y="138" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <rect x="54" y="192" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="108" y="192" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="162" y="192" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="216" y="192" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <rect x="270" y="192" width="48" height="48" rx="6" fill="{{ .page }}" stroke="{{ .border }}" stroke-width="1.5"/>
+  <text x="294" y="224" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="{{ .text }}" text-anchor="middle">1</text>
+  <rect x="324" y="192" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="348" y="221" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">33%</text>
+  <rect x="378" y="192" width="48" height="48" rx="6" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <text x="402" y="221" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="{{ .secondary }}" text-anchor="middle">33%</text>
+</svg>
