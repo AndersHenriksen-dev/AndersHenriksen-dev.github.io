@@ -26,5 +26,7 @@ On the other two tabs the two networks come out about level on average, at 87.7%
 they trained on, but that average hides the part I find most interesting. The whole-grid network never learned the
 rule where marks turn a quarter at each step, which holds it at about 88%, while one of my three row-by-row training
 runs got past that rule late in training and reached 98.4%. None of the row-by-row runs on New pairings did that within
-a million puzzles, so I would like to train those for longer before I call the question settled. The networks for a
+a million puzzles, so I would like to train those for longer before I call the question settled. Each tab uses
+whichever of the three runs did best on practice puzzles like the training ones, so on Familiar and Three rules you are
+looking at the row-by-row run that got past the turning rule. The networks for a
 tab are about 350 KB together and only load when you ask for them.
