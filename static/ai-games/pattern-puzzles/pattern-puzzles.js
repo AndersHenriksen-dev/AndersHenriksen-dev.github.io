@@ -1114,7 +1114,7 @@ function De(r) {
 					a.textContent = `It picks choice ${e + 1}, which is ${t ? "right" : "wrong"}.`, a.className = `pp-pick ${t ? "pp-good" : "pp-bad"}`;
 				});
 			}, 30);
-			let o = `It got ${Math.round(t.accuracy * 100)}% of this set's test puzzles right after training on ${t.budget.toLocaleString("en")} puzzles.`;
+			let o = `This is the best of my three training runs on practice puzzles, and it got ${Math.round(t.accuracy * 100)}% of this set's test puzzles right after training on ${t.budget.toLocaleString("en")} puzzles.`;
 			return e("div", { class: "pp-model" }, e("p", {}, e("strong", {}, t.label), ` (${i})`), a, e("p", { class: "ag-muted" }, o));
 		}));
 	}
