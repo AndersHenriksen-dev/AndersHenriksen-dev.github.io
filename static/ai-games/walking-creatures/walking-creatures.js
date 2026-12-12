@@ -3382,32 +3382,32 @@ function lt(e, t, n, r, i) {
 	});
 }
 // src/walkers/page.ts
-var ut = "walking-creatures", dt = [
+var $ = "walking-creatures", ut = [
 	.25,
 	.5,
 	1,
 	2,
 	4
-], ft = .1, pt = 1e3, mt = [
+], dt = .1, ft = 1e3, pt = [
 	"1st",
 	"2nd",
 	"3rd",
 	"4th",
 	"5th"
-], ht = 1e7, gt = 12, _t = N.levels[0]?.levels ?? ["flat"];
-function vt(e, t) {
-	let n = e.p < 5e-4 ? "p < 0.001" : `p = ${e.p.toFixed(3)}`;
-	return `${e.challenger_median.toFixed(2)} m against ${e.baseline_median.toFixed(2)} m, one-sided ${n} with ${t} runs each. ${e.significant ? "Significant at 0.05." : "Not significant at 0.05."}`;
+], mt = 1e7, ht = 12, gt = N.levels[0]?.levels ?? ["flat"];
+function _t(e, t) {
+	let n = M[e.baseline] ?? e.baseline, r = e.p < 5e-4 ? "under 0.1%" : `${(e.p * 100).toFixed(1)}%`, i = e.significant ? "which is under the usual 5% line, so I count it as a real difference" : "which is above the usual 5% line, so I cannot call it a real difference from these runs alone";
+	return `Over ${t} runs each, the median co-evolved walker went ${e.challenger_median.toFixed(2)} m against ${e.baseline_median.toFixed(2)} m for ${n}. If the two methods were really equally good, the chance of co-evolution coming out this far ahead by luck would be ${r} (a one-sided test), ${i}.`;
 }
-function yt(e) {
+function vt(e) {
 	return `${Math.max(.001, e * 1e3).toFixed(3)} mm`;
 }
-function $(e) {
+function yt(e) {
 	return e[0].toUpperCase() + e.slice(1);
 }
 function bt(e, t) {
-	c(e.ownerDocument, ut, Ze);
-	let n = se(e, ut), r = new ae(t), i = null, a = "tripod", o = "flat", s = 1, l = 0, u = 1, d = !1, f = null, p = {
+	c(e.ownerDocument, $, Ze);
+	let n = se(e, $), r = new ae(t), i = null, a = "tripod", o = "flat", s = 1, l = 0, u = 1, d = !1, f = null, p = {
 		x: 0,
 		y: 0,
 		scale: 70
@@ -3420,7 +3420,7 @@ function bt(e, t) {
 			type: "button",
 			class: "ag-tab",
 			role: "tab"
-		}, $(e));
+		}, yt(e));
 		return t.addEventListener("click", () => {
 			a = e, Z();
 		}), re.append(t), t;
@@ -3428,7 +3428,7 @@ function bt(e, t) {
 		class: "ag-select",
 		"aria-label": "Level"
 	});
-	_t.forEach((e, t) => T.append(b("option", { value: e }, `Level ${t + 1}: ${$(e)}`))), T.addEventListener("change", () => {
+	gt.forEach((e, t) => T.append(b("option", { value: e }, `Level ${t + 1}: ${yt(e)}`))), T.addEventListener("change", () => {
 		o = T.value, J();
 	});
 	let le = x("New ground", () => {
@@ -3437,14 +3437,14 @@ function bt(e, t) {
 		id: ne("wc-speed"),
 		class: "ag-select"
 	});
-	for (let e of dt) {
+	for (let e of ut) {
 		let t = b("option", { value: String(e) }, `${e}x`);
 		t.selected = e === u, D.append(t);
 	}
 	D.addEventListener("change", () => {
 		u = Number(D.value);
 	});
-	let pe = x("Step", () => Ue(), { title: `Pause and play ${ft} s of the race` });
+	let pe = x("Step", () => Ue(), { title: `Pause and play ${dt} s of the race` });
 	n.top.append(re, b("div", { class: "ag-row" }, T, le), b("div", { class: "ag-row" }, E, fe, b("label", {
 		for: D.id,
 		class: "ag-muted"
@@ -3459,7 +3459,7 @@ function bt(e, t) {
 		Y().then((e) => {
 			e && (f || J(), W());
 		});
-	}), ge = b("p", { class: "wc-note ag-muted" }, "Draw a body and then train its brain here in your browser with the same genetic algorithm I used for the project, and your walker then joins every race as a fifth lane."), ye = b("div", { class: "ag-row" }), P = x("Remove mode", () => {
+	}), ge = b("p", { class: "wc-note ag-muted" }, "Draw a body and then train its brain here in your browser with the same genetic algorithm I used in the project, and your walker then joins every race in a fifth lane."), ye = b("div", { class: "ag-row" }), P = x("Remove mode", () => {
 		H = !H, P.setAttribute("aria-pressed", String(H)), V?.setRemoving(H);
 	}, { "aria-pressed": "false" }), F = b("div", {}), I = b("p", {
 		class: "wc-note ag-numbers",
@@ -3469,7 +3469,7 @@ function bt(e, t) {
 	}), z = b("p", {
 		class: "wc-note ag-numbers",
 		"aria-live": "polite"
-	}), B = b("div", { class: "wc-train-curve" }), xe = b("div", { hidden: "" }, ye, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring, tap the same two again to make it a muscle (thick), and tap them a third time to remove it."), F, I, b("div", { class: "ag-row" }, L, P, R), z, B);
+	}), B = b("div", { class: "wc-train-curve" }), xe = b("div", { hidden: "" }, ye, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring, tap the same two again to turn that spring into a muscle (drawn thick), and tap them a third time to remove it."), F, I, b("div", { class: "ag-row" }, L, P, R), z, B);
 	n.stage.append(C("Build your own walker", ge, A, xe));
 	let V = null, H = !1, U = 0;
 	function W() {
@@ -3499,26 +3499,26 @@ function bt(e, t) {
 			return;
 		}
 		let e = V.body();
-		Ke(e, i.rules).length || (Ce() || (S = new Ge(i.params, i.brain_settings, i.rules, e, Date.now() >>> 0)), w = S.steps + ht, d = !1, X(), G());
+		Ke(e, i.rules).length || (Ce() || (S = new Ge(i.params, i.brain_settings, i.rules, e, Date.now() >>> 0)), w = S.steps + mt, d = !1, X(), G());
 	}
 	function Ee() {
 		S && (w = S.steps);
 	}
 	function De(e) {
-		!S || S.steps >= w || (S.work(() => performance.now() - e > gt || S.steps >= w) && S.best && (!y || y !== S.best) && (y = S.best, Xe(y)), S.steps >= w && (J(), n.live.textContent = `Training finished. Your walker walked ${(y?.tested ?? 0).toFixed(2)} m from new starts and joins the race.`), G());
+		!S || S.steps >= w || (S.work(() => performance.now() - e > ht || S.steps >= w) && S.best && (!y || y !== S.best) && (y = S.best, Xe(y)), S.steps >= w && (J(), n.live.textContent = `Training finished, and your walker went ${(y?.tested ?? 0).toFixed(2)} m from starting positions it never trained on, so it now joins the race.`), G());
 	}
 	function G() {
 		if (!i || !V) return;
 		let e = Se(), t = Ke(e, i.rules), n = e.springs.filter((e) => e.muscle).length, r = `${e.nodes.length} nodes, ${e.springs.length} springs, ${n} muscles`;
-		I.textContent = t.length ? `${r}. Cannot train yet: ${t.join("; ")}.` : `${r}. Ready to train.`, I.classList.toggle("ag-error", t.length > 0);
+		I.textContent = t.length ? `${r}, and it cannot train yet because ${t.join(" and ")}.` : `${r}, and it is ready to train.`, I.classList.toggle("ag-error", t.length > 0);
 		let a = S !== null && S.steps < w;
 		if (L.textContent = a ? "Stop training" : Ce() ? "Train more" : "Train", L.disabled = !a && t.length > 0, R.hidden = y === null || a, S && S.curve.length) {
-			let e = S.curve[S.curve.length - 1], t = S.best ? ` From 5 starts it never trained on, it walks ${S.best.tested.toFixed(2)} m.` : "";
-			z.textContent = `Generation ${S.curve.length}, ${(S.steps / 1e6).toFixed(1)} million physics steps. Best in training ${e.best.toFixed(2)} m, population mean ${e.mean.toFixed(2)} m.${t}${a ? "" : " It is in the race above."}`, B.replaceChildren(ee([{
+			let e = S.curve[S.curve.length - 1], t = S.best ? ` From 5 starting positions it never trained on, the best one walks ${S.best.tested.toFixed(2)} m.` : "";
+			z.textContent = `Generation ${S.curve.length}, after ${(S.steps / 1e6).toFixed(1)} million physics steps. The best walker in training went ${e.best.toFixed(2)} m and the population went ${e.mean.toFixed(2)} m on average.${t}${a ? "" : " It is racing in the fifth lane above."}`, B.replaceChildren(ee([{
 				name: "Best so far, m",
 				points: S.curve.map((e) => [e.steps / 1e6, Math.max(0, e.best)])
 			}], 140, "million steps"));
-		} else a ? (z.textContent = "Scoring the first 64 random brains.", B.replaceChildren()) : (z.textContent = y ? `Your saved walker walks ${y.tested.toFixed(2)} m from 5 starts it never trained on (${y.fitness.toFixed(2)} m in training, after ${(y.steps / 1e6).toFixed(1)} million steps). It races in the fifth lane above.` : `Each press of Train runs ${ht / 1e6} million physics steps, which takes about 35 seconds on a fast computer and longer on a phone, while the headline runs had 50 million each.`, B.replaceChildren());
+		} else a ? (z.textContent = "Scoring the first 64 brains, which all start out random.", B.replaceChildren()) : (z.textContent = y ? `Your saved walker walks ${y.tested.toFixed(2)} m from 5 starting positions it never trained on, against ${y.fitness.toFixed(2)} m in training after ${(y.steps / 1e6).toFixed(1)} million steps, and it races in the fifth lane above.` : `Each press of Train runs ${mt / 1e6} million physics steps, which takes about 35 seconds on a fast computer and longer on a phone, and for comparison each of my headline runs had 50 million.`, B.replaceChildren());
 	}
 	let Oe = b("div", {}), je = b("div", { class: "wc-verdicts" }), K = b("div", {}), Me = b("div", {
 		class: "ag-tabs",
@@ -3537,7 +3537,7 @@ function bt(e, t) {
 			scored: e
 		};
 	}), q = b("div", {}), Pe = b("p", { class: "wc-note ag-muted" });
-	n.side.append(C("Held-out distance in 10 seconds", Oe, je), C("Learning curves", K, b("p", { class: "wc-note ag-muted" }, "This is the median of 5 runs per method with the middle half of runs shaded, and each run had the same budget of physics steps.")), ...N.levels.length ? [C("Every run on every level", Me, q, Pe)] : []);
+	n.side.append(C("How far each method walks in 10 seconds", Oe, je), C("Learning curves", K, b("p", { class: "wc-note ag-muted" }, "Each line is the median of 5 training runs per method and the shaded band holds the middle half of the runs. Every run had the same budget of physics steps, so the methods are compared on the same amount of work.")), ...N.levels.length ? [C("Every run on every level", Me, q, Pe)] : []);
 	function Fe() {
 		return !i || o === "flat" ? ue : ke(i.levels, o, s);
 	}
@@ -3603,7 +3603,7 @@ function bt(e, t) {
 	function Be(e) {
 		e.done = !0, d = !1;
 		let t = [...e.lanes].sort((e, t) => t.distance - e.distance);
-		t.forEach((e, t) => e.place = mt[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
+		t.forEach((e, t) => e.place = pt[t]), n.live.textContent = `Race over. ${t.map((e) => `${e.label} ${e.distance.toFixed(2)} m`).join(", ")}.`;
 	}
 	function Ve(e) {
 		g = requestAnimationFrame(Ve);
@@ -3616,14 +3616,14 @@ function bt(e, t) {
 		We();
 	}
 	function He(e, t) {
-		for (let n = 0; n < t && e.steps < pt; n += 1) {
+		for (let n = 0; n < t && e.steps < ft; n += 1) {
 			for (let t of e.walkers) t.advance();
 			e.steps += 1;
 		}
-		e.lanes.forEach((t, n) => t.distance = e.walkers[n].distance()), e.steps >= pt && Be(e), X();
+		e.lanes.forEach((t, n) => t.distance = e.walkers[n].distance()), e.steps >= ft && Be(e), X();
 	}
 	function Ue() {
-		f && !f.done && i && (d = !1, v = 0, He(f, Math.round(ft / i.params.dt)));
+		f && !f.done && i && (d = !1, v = 0, He(f, Math.round(dt / i.params.dt)));
 	}
 	function We() {
 		O.style.height = `${at(f?.lanes.length ?? j.length)}px`, lt(O, f?.lanes ?? [], p, f?.terrain ?? ue, h), V && V.canvas.clientWidth !== U && (U = V.canvas.clientWidth, V.draw()), f && (h = !1);
@@ -3634,10 +3634,10 @@ function bt(e, t) {
 			let e = (f.steps * i.params.dt).toFixed(1);
 			if (k.classList.remove("ag-error"), k.textContent = `${e} s of 10 s.`, f.done && f.expected) {
 				let e = f.expected, t = f.walkers.flatMap((t, n) => e[n] === null ? [] : [Math.abs(t.distance() - e[n])]), n = Math.max(...t);
-				k.textContent += ` Every evolved walker ended within ${yt(n)} of where the Python code that trained it put it.`;
+				k.textContent += ` Every evolved walker ended within ${vt(n)} of where the Python code that trained it put it, so the browser runs the same physics as the training did.`;
 			}
-		} else !e && !k.textContent && (k.textContent = "The four walkers for each body load when you start the race.");
-		me.textContent = o === "flat" ? "This is flat ground with the first held-out start, which is the same episode the Python code ran, and each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${$(o)} ground${Le() ? `, number ${s}` : ""}. Every walker trained on flat ground only, and every lane shares one x axis, so the walker furthest right is ahead.`, y && (me.textContent += " Yours is the walker you trained here, and it starts without the test nudge.");
+		} else !e && !k.textContent && (k.textContent = "The four walkers for each body, one per method, load when you start the race.");
+		me.textContent = o === "flat" ? "This is flat ground from the first test start, a starting position none of the walkers trained from, and it is the same walk the Python code ran. Each walker is the best of its method's 5 runs, and all the lanes share one distance scale, so the walker furthest to the right is in the lead." : `This is ${o} ground${Le() ? `, number ${s}` : ""}, and since every walker trained on flat ground only, it shows how they cope with ground they have never seen. All the lanes share one distance scale, so the walker furthest to the right is in the lead.`, y && (me.textContent += " Yours is the walker you trained here, and it starts without the small nudge the test walkers get.");
 	}
 	function Z() {
 		ie.forEach((e, t) => e.setAttribute("aria-selected", String(_e[t] === a)));
@@ -3649,25 +3649,25 @@ function bt(e, t) {
 				value: n,
 				note: `${n.toFixed(2)} m`
 			};
-		})), b("p", { class: "wc-note ag-muted" }, "Median over 5 runs per method, each walker scored on 20 starts it never trained on."));
+		})), b("p", { class: "wc-note ag-muted" }, "Each bar is the median over 5 training runs per method, and every walker is scored from 20 slightly nudged starting positions it never trained from."));
 		let t = N.results.verdicts[a], n = N.confirm?.verdicts[a], r = (e) => e?.scores[a]?.coevolution?.seeds ?? 0;
-		je.replaceChildren(...t ? [b("p", { class: "wc-note" }, `Co-evolution, which also changes the body, against the best brain-only method (${M[t.baseline] ?? t.baseline}): ${vt(t, r(N.results))}`)] : [], ...n ? [b("p", { class: "wc-note" }, `Repeated with ${r(N.confirm)} fresh runs per method, tested the same way: ${vt(n, r(N.confirm))}`)] : []);
+		je.replaceChildren(...t ? [b("p", { class: "wc-note" }, `Co-evolution can change the body as well as the brain, and I compare it with ${M[t.baseline] ?? t.baseline}, the best of the methods that only train the brain. ${_t(t, r(N.results))}`)] : [], ...n ? [b("p", { class: "wc-note" }, `I then repeated the comparison with ${r(N.confirm)} fresh runs per method, tested in the same way. ${_t(n, r(N.confirm))}`)] : []);
 		let o = N.curves[a] ?? {};
 		K.replaceChildren(be(j.filter((e) => o[e]).map((e) => [e, o[e]]))), qe(), i ? J() : X();
 	}
 	function qe() {
 		let e = Ne[l];
 		if (Ne.forEach(({ tab: e }, t) => e.setAttribute("aria-selected", String(t === l))), !e) return;
-		let t = Object.fromEntries(_t.map((e, t) => [e, `${t + 1} ${$(e)}`]));
+		let t = Object.fromEntries(gt.map((e, t) => [e, `${t + 1} ${yt(e)}`]));
 		q.replaceChildren(we(e.scored, a, t));
 		let n = new Set(e.scored.runs.filter((e) => e.body === a).map((e) => e.seed)).size;
-		Pe.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start, and the ticks mark the median. A broken episode counts as -1 m.`;
+		Pe.textContent = `Each dot is the best walker from one training run, with ${n} runs per method, and its score is its average over ${e.scored.ground_seeds.length} grounds of the level, each with its own slightly nudged start. The tick marks the median, and a walk where a spring stretched or squashed by more than 60% counts as a broken body and scores -1 m.`;
 	}
 	function Je(t) {
 		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), ze()) : (t.key === "r" || t.key === "R") && i && J());
 	}
 	return e.ownerDocument.addEventListener("keydown", Je), Z(), g = requestAnimationFrame(Ve), { destroy() {
-		cancelAnimationFrame(g), e.ownerDocument.removeEventListener("keydown", Je), ce(e, ut);
+		cancelAnimationFrame(g), e.ownerDocument.removeEventListener("keydown", Je), ce(e, $);
 	} };
 }
 // src/games/walking-creatures.ts
@@ -3675,5 +3675,5 @@ var xt = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), St = d(ut, (e, t) => bt(e, t.modelBase ?? xt));
+), St = d($, (e, t) => bt(e, t.modelBase ?? xt));
 export { St as mount };

@@ -618,7 +618,7 @@ function ie(e) {
 	let { reset_every: t, settle_share: n, games: r } = e.run;
 	if (t <= 0) return [];
 	let a = (1 - n) * r / 1e6;
-	return [i("p", { class: "ag-muted" }, `A newcomer replaced one agent every ${t.toLocaleString("en-US")} games until ${a.toFixed(2)} million games, and after that the population settled, which is when it got good at new objects.`)];
+	return [i("p", { class: "ag-muted" }, `During training a newcomer replaced one agent every ${t.toLocaleString("en-US")} games until ${a.toFixed(2)} million games, and after that the population was left alone to settle, which is when it got good at describing new objects.`)];
 }
 function ae(e, t, n) {
 	S(e.ownerDocument, Z, re);
@@ -668,12 +668,12 @@ function ae(e, t, n) {
 			let s = C(i, r.has(i) ? "new" : null, () => T(a));
 			e !== void 0 && (i === n.target ? s.classList.add("il-right") : a === e && s.classList.add("il-wrong"), a === t && s.classList.add("il-agent")), o.append(s);
 		});
-		let s = "Pick the object you think the glyphs describe. You can press 1 to 5 too.";
+		let s = "Pick the object you think the glyphs describe, by clicking it or by pressing 1 to 5.";
 		if (e !== void 0 && t !== void 0) {
 			let r = n.candidates[e] === n.target, i = n.candidates[t] === n.target;
-			s = `${r ? "Right." : "Not quite."} It was the ${_(n.target)}. The receiver network picked ${i ? "it too" : `the ${_(n.candidates[t])}`} (dashed outline).`, g(s);
+			s = `It was the ${_(n.target)}, so ${r ? "you got it right" : "you picked the wrong one"}, and the receiver network picked ${i ? "it as well" : `the ${_(n.candidates[t])}`}, which has the dashed outline.`, g(s);
 		}
-		return i("div", { class: "ag-stage" }, Q(v(n.target), "The sender's message. Which object does it mean?"), o, i("p", { "aria-live": "polite" }, s), i("div", { class: "ag-row" }, a("Next round", w, { class: "ag-button ag-primary" })));
+		return i("div", { class: "ag-stage" }, Q(v(n.target), "This is the message the sender wrote, so which object do you think it means?"), o, i("p", { "aria-live": "polite" }, s), i("div", { class: "ag-row" }, a("Next round", w, { class: "ag-button ag-primary" })));
 	}
 	function D() {
 		let e = f.round, t = l.language.run.length, n = [...f.message, ...Array(t - f.message.length).fill(null)], r = i("div", { class: "il-keys" });
@@ -683,10 +683,10 @@ function ae(e, t, n) {
 			}, { "aria-label": `Glyph ${I(e)}` });
 			n.append(L(e), i("span", { class: "ag-muted" }, I(e))), r.append(n);
 		}
-		let o = i("div", { class: "il-cands" }), s = i("div", { class: "ag-stage" }), c = `Describe the outlined ${_(e.target)}. ${t - f.message.length} glyph${t - f.message.length === 1 ? "" : "s"} to go.`, u = -1;
+		let o = i("div", { class: "il-cands" }), s = i("div", { class: "ag-stage" }), c = `Write a message for the outlined ${_(e.target)}, and you have ${t - f.message.length} glyph${t - f.message.length === 1 ? "" : "s"} left.`, u = -1;
 		if (f.message.length === t) {
 			let t = J(x(f.message, e.candidates));
-			u = t.indexOf(Math.max(...t)), c = e.candidates[u] === e.target ? `The receiver understood and picked your object, ${(t[u] * 100).toFixed(0)}% sure.` : `The receiver misread it and picked the ${_(e.candidates[u])}.`, g(c), e.candidates.forEach((n, r) => {
+			u = t.indexOf(Math.max(...t)), c = e.candidates[u] === e.target ? `The receiver understood you and picked your object, and it was ${(t[u] * 100).toFixed(0)}% sure.` : `The receiver misread your message and picked the ${_(e.candidates[u])}.`, g(c), e.candidates.forEach((n, r) => {
 				let a = i("div", { class: "ag-meter" }, i("span", { style: `width:${(t[r] * 100).toFixed(1)}%` }));
 				s.append(i("p", { class: "ag-numbers" }, `${_(n)}${n === e.target ? " (yours)" : ""}: ${(t[r] * 100).toFixed(0)}%`), a);
 			});
@@ -694,7 +694,7 @@ function ae(e, t, n) {
 		return e.candidates.forEach((t, n) => {
 			let r = C(t, t === e.target ? "yours" : null, null);
 			t === e.target && r.classList.add("il-target"), n === u && r.classList.add(e.candidates[u] === e.target ? "il-right" : "il-wrong"), o.append(r);
-		}), i("div", { class: "ag-stage" }, Q(n, "Your message. Describe the outlined object."), r, i("div", { class: "ag-row" }, a("Erase", () => {
+		}), i("div", { class: "ag-stage" }, Q(n, "This is your message, so pick glyphs that describe the outlined object."), r, i("div", { class: "ag-row" }, a("Erase", () => {
 			f.message.pop(), P();
 		}), a("Show the sender's words", () => {
 			f.message = v(e.target), P();
@@ -712,7 +712,7 @@ function ae(e, t, n) {
 			}
 			e.append(n);
 		}
-		return i("div", { class: "ag-stage" }, i("p", { class: "ag-muted" }, "This is what each glyph most often means at each place in a message, read off the sender's message for all 256 objects, and near 100% pure is a clean word while anything lower means the glyph mixes meanings."), e);
+		return i("div", { class: "ag-stage" }, i("p", { class: "ag-muted" }, "This is what each glyph most often means at each of the four places in a message, which I read off the sender's messages for all 256 objects. A glyph near 100% pure always means the same thing there, like a word, and a lower number means it mixes several meanings."), e);
 	}
 	function j() {
 		let e = l.language.snapshots;
@@ -741,24 +741,24 @@ function ae(e, t, n) {
 			h = Number(t.value), o();
 		}), o();
 		let s = l.language.history, c = r([{
-			name: "New objects, out of 256",
+			name: "New objects picked out of all 256",
 			points: s.map((e) => [e.games / 1e6, e.full_held_out_accuracy])
 		}, {
 			name: "Topographic similarity",
 			points: s.map((e) => [e.games / 1e6, e.topsim])
 		}], 160, "M games");
-		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "These are 16 large plain objects in 4 shapes and 4 colours, and you can watch their messages change and then settle."), c, ...ie(l.language));
+		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "These are 16 large plain objects, one for each of the 4 shapes in each of the 4 colours, so you can drag the slider and watch their messages change during training and then settle. Topographic similarity measures how much objects that look alike also get messages that look alike, so a higher number means a language built from parts that combine."), c, ...ie(l.language));
 	}
 	function M() {
-		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers${e.run.reset_every > 0 ? `, one replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity is ${t.topsim.toFixed(2)}, and ${t.unique_messages} of 256 objects get a message of their own.`));
+		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `${e.run.senders === 1 ? "This sender and receiver" : `These ${e.run.senders} senders and ${e.run.receivers} receivers`} played ${(e.run.games / 1e6).toFixed(2)} million games${e.run.senders === 1 ? " together" : ` in random pairs${e.run.reset_every > 0 ? `, with one of them replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, and they learned with ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"}. They had ${e.run.vocab} glyphs to choose from and ${e.run.length} places in each message, and ${e.run.distractors === "close" ? "the four wrong objects in each training game were mostly ones that differ from the right one in a single way, so a message had to describe everything about the object to win" : "the four wrong objects in each training game were picked at random"}.`), i("p", {}, `On the ${e.heldOut.length} objects they never saw in training, they win ${(t.held_out_accuracy * 100).toFixed(0)}% of the five-object games, and the receiver picks the right object ${(t.full_held_out_accuracy * 100).toFixed(0)}% of the time when it has to choose from all 256, which is the harder test since the message has to pin down every part of the object.`), i("p", {}, `Their topographic similarity is ${t.topsim.toFixed(2)} on a scale where 0 means similar objects get unrelated messages and 1 means the message changes exactly as much as the object does, and on average ${t.unique_messages} of the 256 objects get a message that no other object shares.`));
 		if (u !== "read") return [n];
 		let r = c("Round settings", i("p", { class: "ag-muted" }, "Targets"), $([["held", "Never seen in training"], ["seen", "Seen in training"]], d.targets, (e) => {
 			d.targets = e, w();
-		}), i("p", { class: "ag-muted" }, "The other four"), $([["random", "Random"], ["close", "One attribute off"]], d.close ? "close" : "random", (e) => {
+		}), i("p", { class: "ag-muted" }, "The four wrong objects"), $([["random", "Random"], ["close", "One attribute off"]], d.close ? "close" : "random", (e) => {
 			d.close = e === "close", w();
 		}));
 		return [
-			c("Score", i("p", { class: "ag-numbers" }, d.played ? `You ${d.you} of ${d.played}, receiver network ${d.agent} of ${d.played}` : "No rounds yet.")),
+			c("Score", i("p", { class: "ag-numbers" }, d.played ? `You got ${d.you} of ${d.played} right and the receiver network got ${d.agent} of ${d.played}.` : "No rounds played yet.")),
 			r,
 			n
 		];
@@ -818,11 +818,11 @@ function ae(e, t, n) {
 			5,
 			2,
 			8
-		], "Four glyphs from a language two neural networks invented."), i("p", {}, "The sender sees one object and writes four glyphs, and the receiver sees the glyphs and five objects and picks one, without either of them ever being told what any glyph means."), t, e)), s.manifest().then((t) => {
+		], "Four glyphs from a language that small neural networks invented between them."), i("p", {}, "In each game the sender sees one object and writes four glyphs about it, and the receiver sees those glyphs and five objects and has to pick the right one. Nobody told either network what any glyph means, so the meanings are the ones they settled on themselves."), t, e)), s.manifest().then((t) => {
 			let n = t.models.reduce((e, t) => e + t.bytes, 0);
-			e.textContent = `Start downloads the language and the receiver network, which is ${m(n)} in all.`;
+			e.textContent = `Start downloads the language and the receiver network, which is ${m(n)}.`;
 		}).catch(() => {
-			e.textContent = "The download size could not be read, but Start will try anyway.";
+			e.textContent = "I could not read the download size, but Start will try to load the agents anyway.";
 		});
 	}
 	let z = (t) => {

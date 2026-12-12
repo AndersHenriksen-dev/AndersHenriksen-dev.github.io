@@ -864,22 +864,22 @@ var U = [
 	{
 		level: "odds",
 		label: "Full odds",
-		note: "Every hidden square is shaded by its exact chance of a mine, and where squares are big enough the chance is written on them in %, while elsewhere you can point at a square to read it."
+		note: "Every hidden square is shaded by its exact chance of hiding a mine, and where the squares are big enough the chance is written on them in percent, so on a small screen you point at a square to read it."
 	},
 	{
 		level: "certain",
 		label: "Certain only",
-		note: "Squares that are certainly safe or certainly mines are marked."
+		note: "Only the squares that the numbers prove are safe, or prove are mines, are marked, so you still have to judge the rest yourself."
 	},
 	{
 		level: "check",
 		label: "Check my clicks",
-		note: "There are no marks, and after each click the coach says whether it was a guess."
+		note: "Nothing is marked on the board, but after each click the coach tells you whether it was a safe move or a guess."
 	},
 	{
 		level: "off",
 		label: "Off",
-		note: "There is no help while playing, and the guess count still shows at the end."
+		note: "There is no help while you play, and the coach only shows how many guesses you made once the game is over."
 	}
 ], W = 1e-9, G = 4e5;
 function he(e, t) {
@@ -951,11 +951,11 @@ function K(e) {
 }
 function ye(e) {
 	switch (e.kind) {
-		case "certain": return "That was certain, since the numbers proved the square safe.";
-		case "known-mine": return "The numbers proved that square was a mine.";
-		case "unforced": return `A guess you did not need${e.chance === null ? "" : ` (${K(e.chance)} mine)`}: ${e.safeCount} square${e.safeCount === 1 ? " was" : "s were"} certain to be safe.`;
-		case "best-guess": return `A forced guess, and the best one, with a ${K(e.chance)} chance of a mine, which was the lowest on the board.`;
-		case "worse-guess": return `A forced guess, but ${K(e.chance)} mine where the best square was ${K(e.lowest)}.`;
+		case "certain": return "That was a certain move, since the numbers proved the square was safe.";
+		case "known-mine": return "The numbers already proved that square was a mine.";
+		case "unforced": return `That was a guess you did not need${e.chance === null ? "" : `, with a ${K(e.chance)} chance of a mine`}, since ${e.safeCount} square${e.safeCount === 1 ? " was" : "s were"} certain to be safe.`;
+		case "best-guess": return `No square was certain, so you had to guess, and you picked the best one with a ${K(e.chance)} chance of a mine, the lowest on the board.`;
+		case "worse-guess": return `No square was certain, so you had to guess, but your square had a ${K(e.chance)} chance of a mine where the best one had ${K(e.lowest)}.`;
 	}
 }
 // src/mines/view.ts
@@ -965,8 +965,8 @@ var q = "minefield-odds", be = "minefield-odds:v1", xe = {
 	large: "Large"
 }, Se = {
 	local: "One number at a time",
-	exact_random: "Exact, random guess",
-	coach: "Exact, lowest odds"
+	exact_random: "Exact, guesses at random",
+	coach: "Exact, guesses the lowest odds"
 }, Ce = "\n.ai-game--minefield-odds .mo-board-wrap { overflow-x: auto; padding-bottom: 2px; }\n.ai-game--minefield-odds .mo-board {\n  display: grid; gap: 2px; width: max-content; margin: 0 auto; padding: 6px;\n  background: var(--ag-bg); border: 1px solid var(--ag-line); border-radius: var(--ag-radius);\n  user-select: none; -webkit-user-select: none; touch-action: manipulation;\n}\n.ai-game--minefield-odds .mo-cell {\n  position: relative; width: var(--mo-cell); height: var(--mo-cell); padding: 0; margin: 0;\n  display: flex; align-items: center; justify-content: center;\n  font: 600 calc(var(--mo-cell) * 0.55)/1 var(--ag-font); font-variant-numeric: tabular-nums;\n  border: 0; border-radius: 4px; cursor: pointer; color: var(--ag-ink);\n  -webkit-touch-callout: none;\n}\n.ai-game--minefield-odds .mo-hidden {\n  background: linear-gradient(180deg, #2a3e55 0%, #22344a 100%);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -2px 0 rgba(0,0,0,0.25);\n}\n.ai-game--minefield-odds .mo-hidden:hover { background: #2f4763; }\n.ai-game--minefield-odds .mo-tint { position: absolute; inset: 0; border-radius: 4px; pointer-events: none; }\n.ai-game--minefield-odds .mo-pct {\n  position: relative; font-size: calc(var(--mo-cell) * 0.36); font-weight: 600; color: #fff;\n  text-shadow: 0 1px 2px rgba(0,0,0,0.7);\n}\n.ai-game--minefield-odds .mo-open { background: var(--ag-panel); cursor: default; }\n.ai-game--minefield-odds .mo-n1 { color: #8fb5e4; }\n.ai-game--minefield-odds .mo-n2 { color: #3fb59f; }\n.ai-game--minefield-odds .mo-n3 { color: #e0a43a; }\n.ai-game--minefield-odds .mo-n4 { color: #c27bd6; }\n.ai-game--minefield-odds .mo-n5 { color: #e06a78; }\n.ai-game--minefield-odds .mo-n6 { color: #5fd0e6; }\n.ai-game--minefield-odds .mo-n7 { color: #e4ebf3; }\n.ai-game--minefield-odds .mo-n8 { color: #9aabbd; }\n.ai-game--minefield-odds .mo-safe::after {\n  content: \"\"; position: absolute; width: 38%; height: 38%; border-radius: 50%;\n  border: 2px solid var(--ag-good); box-sizing: border-box;\n}\n.ai-game--minefield-odds .mo-known::after {\n  content: \"\"; position: absolute; width: 34%; height: 34%; transform: rotate(45deg);\n  border: 2px solid var(--ag-bad); box-sizing: border-box;\n}\n.ai-game--minefield-odds .mo-flag::before {\n  content: \"\"; position: absolute; left: 38%; top: 22%; width: 0; height: 0;\n  border-top: calc(var(--mo-cell) * 0.16) solid transparent; border-bottom: calc(var(--mo-cell) * 0.16) solid transparent;\n  border-left: calc(var(--mo-cell) * 0.3) solid var(--ag-warn);\n}\n.ai-game--minefield-odds .mo-flag::after {\n  content: \"\"; position: absolute; left: 34%; top: 20%; width: 2px; height: 58%; background: var(--ag-ink);\n}\n.ai-game--minefield-odds .mo-mine::before {\n  content: \"\"; position: absolute; width: 44%; height: 44%; border-radius: 50%;\n  background: radial-gradient(circle at 35% 35%, #c9d4e0 0 18%, #3a4757 20% 100%);\n  box-shadow: 0 0 0 2px rgba(201, 212, 224, 0.35);\n}\n.ai-game--minefield-odds .mo-blast { background: var(--ag-bad); }\n.ai-game--minefield-odds .mo-wrong::after {\n  content: \"\\00d7\"; position: absolute; color: var(--ag-bad); font-size: calc(var(--mo-cell) * 0.8);\n}\n.ai-game--minefield-odds .mo-hint { outline: 3px solid var(--ag-good); outline-offset: -1px; z-index: 1; }\n.ai-game--minefield-odds .mo-bar { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }\n.ai-game--minefield-odds .mo-verdict { min-height: 2.8em; }\n.ai-game--minefield-odds .mo-verdict.mo-good { color: var(--ag-good); }\n.ai-game--minefield-odds .mo-verdict.mo-poor { color: var(--ag-warn); }\n.ai-game--minefield-odds .mo-verdict.mo-bad { color: var(--ag-bad); }\n.ai-game--minefield-odds .mo-tally { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 14px; }\n.ai-game--minefield-odds .mo-tally dt { color: var(--ag-muted); }\n.ai-game--minefield-odds .mo-tally dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }\n.ai-game--minefield-odds .mo-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ag-muted); }\n.ai-game--minefield-odds .mo-legend i {\n  display: inline-block; width: 90px; height: 8px; border-radius: 4px;\n  background: linear-gradient(90deg, rgba(63,181,159,0.8), rgba(63,181,159,0.1), rgba(224,106,120,0.1), rgba(224,106,120,0.9));\n}\n";
 function we(e, t) {
 	if (e <= t) return `rgba(63, 181, 159, ${(.1 + .7 * (t > 0 ? (t - e) / t : 0)).toFixed(2)})`;
@@ -1050,12 +1050,12 @@ function ke(e) {
 	let le = w("strong", { class: "ag-numbers" }), N = w("span", {
 		class: "ag-status",
 		"aria-live": "polite"
-	}), P = w("span", { class: "mo-legend" }, "safer", w("i"), "riskier than a random square"), F = w("div", {
+	}), P = w("span", { class: "mo-legend" }, "safer", w("i"), "riskier than a hidden square picked at random"), F = w("div", {
 		class: "mo-board",
 		role: "grid",
 		"aria-label": "Minefield"
 	}), I = w("div", { class: "mo-board-wrap" }, F);
-	n.stage.append(w("div", { class: "mo-bar" }, le, N, P), I, w("p", { class: "ag-muted" }, w("span", { class: "ag-keys-only" }, "Click to open a square, right-click to flag it. "), w("span", { class: "ag-touch-only" }, "Tap to open a square, hold or use Flag mode to flag it. "), "Click a number whose flags are all placed to open the rest around it."));
+	n.stage.append(w("div", { class: "mo-bar" }, le, N, P), I, w("p", { class: "ag-muted" }, w("span", { class: "ag-keys-only" }, "Click to open a square, right-click to flag it. "), w("span", { class: "ag-touch-only" }, "Tap to open a square, hold or use Flag mode to flag it. "), "Clicking a number that already has all its flags around it opens the rest of the squares next to it."));
 	let L = w("p", { class: "ag-muted" }), R = w("p", { class: "mo-verdict" }), z = w("p", { class: "ag-muted ag-numbers" }), fe = w("dl", { class: "mo-tally" }), pe = w("p", { class: "ag-muted" });
 	n.side.append(te("Coach", L, R, z), te("This game", fe, pe));
 	let me = w("div", { class: "ag-wide-inner" });
@@ -1178,7 +1178,7 @@ function ke(e) {
 		let t = Q(e);
 		if (t === null || o !== "odds" || !l || l.status !== "playing") return;
 		let n = h?.odds?.chances.get(t);
-		z.textContent = n === void 0 ? "" : `Square under the pointer: ${K(n)} chance of a mine.`;
+		z.textContent = n === void 0 ? "" : `The square under the pointer has a ${K(n)} chance of a mine.`;
 	});
 	function Fe(e, t) {
 		let n = B[e], r = ["mo-cell"], i = "";
@@ -1206,17 +1206,17 @@ function ke(e) {
 		oe.disabled = l !== null && !e, ce.disabled = l === null;
 		let t = l ? l.view.filter((e) => e === -1).length : 1, n = W().mines / Math.max(1, t);
 		for (let e = 0; e < B.length; e++) Fe(e, n);
-		le.textContent = `${W().mines - f.size} mines left`, l ? l.status === "won" ? N.textContent = "Cleared. Every safe square is open." : l.status === "lost" ? N.textContent = "A mine. The whole field is shown below." : N.textContent = h && !h.odds ? "There are too many layouts to count exactly here, so this shows what single numbers prove." : "" : N.textContent = "Open any square. The first one is always safe and opens an area.", N.classList.toggle("ag-error", l?.status === "lost"), P.hidden = o !== "odds", L.textContent = U.find((e) => e.level === o).note;
+		le.textContent = `${W().mines - f.size} mines left`, l ? l.status === "won" ? N.textContent = "You cleared the board, so every safe square is open." : l.status === "lost" ? N.textContent = "That was a mine, so the game is over and the whole field is shown." : N.textContent = h && !h.odds ? "There are too many ways the mines could lie to count them all here, so for now the coach only shows what single numbers prove." : "" : N.textContent = "Open any square to start, and since the first one is always safe, it opens up an area for you.", N.classList.toggle("ag-error", l?.status === "lost"), P.hidden = o !== "odds", L.textContent = U.find((e) => e.level === o).note;
 		let r = o !== "off" || !e;
 		R.className = `mo-verdict ${g && r ? Oe(g) : ""}`, R.textContent = g && r ? ye(g) : "", e || (z.textContent = "");
 		let i = [
 			["Certain clicks", m.certain],
-			["Forced guesses at the best odds", m.bestGuesses],
-			["Forced guesses at worse odds", m.worseGuesses],
+			["Needed guesses at the best odds", m.bestGuesses],
+			["Needed guesses at worse odds", m.worseGuesses],
 			["Guesses you did not need", m.unforced],
 			["Hints used", m.hints]
 		];
-		fe.replaceChildren(...i.flatMap(([t, n]) => [w("dt", {}, t), w("dd", {}, o === "off" && e && t !== "Hints used" ? "?" : String(n))])), pe.textContent = c.games === 0 ? "Your record on this device shows here after your first game." : `On this device: ${c.wins} of ${c.games} games won, ${c.unforced} of ${c.guesses} guesses not needed.`;
+		fe.replaceChildren(...i.flatMap(([t, n]) => [w("dt", {}, t), w("dd", {}, o === "off" && e && t !== "Hints used" ? "?" : String(n))])), pe.textContent = c.games === 0 ? "Your record on this device shows up here after your first game." : `On this device you have won ${c.wins} of ${c.games} games, and ${c.unforced} of your ${c.guesses} guesses were not needed.`;
 	}
 	function Ie() {
 		let e = D.sizes.find((e) => e.size === a) ?? D.sizes[D.sizes.length - 1], t = D.sizes.find((e) => e.calibration.length > 0), n = e.players.find((e) => e.player === "coach"), r = e.players.find((e) => e.player === "local"), i = (e) => `${(100 * e).toFixed(1)}%`, o = e.players.map((e) => ({
@@ -1226,14 +1226,14 @@ function ke(e) {
 		})), s = w("div"), c = w("div");
 		S.push(ee(s, (e) => C(o, 100, { width: e })));
 		let l = [
-			w("p", {}, "The coach counts every layout of the remaining mines that fits the numbers on show, so the chance it gives each square is exact. ", `On ${D.games.toLocaleString("en")} ${xe[e.size].toLowerCase()} boards (${e.width} by ${e.height}, ${e.mines} mines), `, `playing by those odds wins ${i(n.wins.value)} of games, while reading one number at a time and guessing at random wins ${i(r.wins.value)}. `, "All three players played the same boards from the same first click."),
-			w("div", { class: "ag-stats" }, E(i(n.wins.value), `games won by the coach, ${xe[e.size].toLowerCase()} board`), E(`+${(100 * e.coach_over_local.value).toFixed(1)}`, "points over reading one number at a time"), E(`${D.exactness.positions.toLocaleString("en")}`, `small positions checked against listing every layout: largest difference ${D.exactness.largest_error}`)),
-			w("div", { class: "ag-grid" }, ne("Games won, with 95% intervals", s), ne("Stated chance against what happened", c))
+			w("p", {}, "The coach counts every way the remaining mines could lie that fits the numbers on show, so the chance it gives each square is exact and not an estimate. ", `I had three players play the same ${D.games.toLocaleString("en")} ${xe[e.size].toLowerCase()} boards (${e.width} by ${e.height}, ${e.mines} mines) from the same first click. `, `The first reads one number at a time and guesses at random when no single number proves a square safe, and it wins ${i(r.wins.value)} of games. `, `The other two use the exact odds to find every certain move, and where they have to guess, one picks at random and the coach picks the square with the lowest chance of a mine, which wins ${i(n.wins.value)}.`),
+			w("div", { class: "ag-stats" }, E(i(n.wins.value), `games won by the coach, ${xe[e.size].toLowerCase()} board`), E(`+${(100 * e.coach_over_local.value).toFixed(1)}`, "percentage points more games won than reading one number at a time"), E(`${D.exactness.positions.toLocaleString("en")}`, `small positions where I checked the coach against a list of every possible layout, and the largest difference was ${D.exactness.largest_error}`)),
+			w("div", { class: "ag-grid" }, ne("Games won, with 95% intervals", s), ne("The chance the coach gave against how often there was a mine", c))
 		];
 		if (t) {
 			let e = t.calibration.filter((e) => e.squares > 0).map((e) => [Math.round(1e3 * (e.stated / e.squares)) / 10, Math.round(1e3 * (e.mines / e.squares)) / 10]);
 			S.push(ee(c, (t) => x([{
-				name: "Perfectly calibrated",
+				name: "Exactly right",
 				points: [[0, 0], [100, 100]],
 				colour: "var(--ag-muted)"
 			}, {
