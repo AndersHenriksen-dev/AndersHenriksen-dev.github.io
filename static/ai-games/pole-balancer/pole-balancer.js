@@ -952,30 +952,30 @@ function b(e, t, n, r, i) {
 	let a = v(_(e, t, n.slice(1, e + 1)), y(e, t, n, r, i));
 	return [...n.slice(e + 1), ...a];
 }
-function x(e, t, n, r, i, a) {
+function te(e, t, n, r, i, a) {
 	let o = (e, t, n) => e.map((e, r) => e + n * t[r]), s = b(e, t, n, r, i), c = b(e, t, o(n, s, a / 2), r, i), l = b(e, t, o(n, c, a / 2), r, i), u = b(e, t, o(n, l, a), r, i);
 	return n.map((e, t) => e + a / 6 * (s[t] + 2 * c[t] + 2 * l[t] + u[t]));
 }
-function S(e, t) {
+function x(e, t) {
 	return Math.max(-e.max_force, Math.min(e.max_force, t));
 }
-function C(e, t, n, r, i = 0) {
-	let a = S(t, r);
-	for (let r = 0; r < t.steps_per_decision; r++) n = x(e, t, n, a, i, t.step);
+function S(e, t, n, r, i = 0) {
+	let a = x(t, r);
+	for (let r = 0; r < t.steps_per_decision; r++) n = te(e, t, n, a, i, t.step);
 	return n;
 }
-function w(e, t, n) {
+function C(e, t, n) {
 	let r = t.fallen_angle_deg * Math.PI / 180;
 	return Math.abs(n[0]) > t.track_half_width || n.slice(1, e + 1).some((e) => Math.abs(e) > r);
 }
-function T(e, t, n, r, i = e) {
+function w(e, t, n, r, i = e) {
 	let a = n.slice(1, e + 1), o = Array(e + 1).fill(0);
 	o[0] = r;
 	for (let e = 0; e < i; e++) o[e + 1] = t.link_length * Math.cos(a[e]) * r;
 	let s = v(_(e, t, a), o);
 	return n.map((t, n) => n > e ? t + s[n - e - 1] : t);
 }
-function te(e, t, n) {
+function ne(e, t, n) {
 	let r = [[n[0], 0]];
 	for (let i = 0; i < e; i++) {
 		let [e, a] = r[i];
@@ -984,8 +984,8 @@ function te(e, t, n) {
 	return r;
 }
 // src/pole/pilots.ts
-var ne = () => 0;
-function re(e) {
+var re = () => 0;
+function ie(e) {
 	let t = e >>> 0;
 	return () => {
 		t = t + 0x6d2b79f5 >>> 0;
@@ -993,10 +993,10 @@ function re(e) {
 		return e = Math.imul(e ^ e >>> 15, e | 1), e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
 	};
 }
-function ie(e, t) {
+function ae(e, t) {
 	return () => e * (2 * t() - 1);
 }
-function ae(e, t, n) {
+function oe(e, t, n) {
 	return (r) => {
 		let i = 0, a = 0;
 		for (let n = 0; n < e; n++) i += t * Math.sin(r[n + 1]), a += t * Math.cos(r[n + 1]) * r[e + 2 + n];
@@ -1004,23 +1004,23 @@ function ae(e, t, n) {
 		return n.lean_gain * (i - o) + n.lean_rate_gain * a;
 	};
 }
-function oe(e) {
+function se(e) {
 	return (t) => -e.reduce((e, n, r) => e + n * t[r], 0);
 }
-function E(e) {
+function T(e) {
 	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
 	return n === 0 ? t * 2 ** -14 * (r / 1024) : n === 31 ? r ? NaN : t * 1e400 : t * 2 ** (n - 15) * (1 + r / 1024);
 }
-function D(e) {
+function E(e) {
 	let t = Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), n = [];
-	for (let e = 0; e < t.length; e += 2) n.push(E(t[e] | t[e + 1] << 8));
+	for (let e = 0; e < t.length; e += 2) n.push(T(t[e] | t[e + 1] << 8));
 	return n;
 }
-function se(e) {
+function ce(e) {
 	let t = e.layers.map((e) => ({
 		...e,
-		w: D(e.weight),
-		b: D(e.bias)
+		w: E(e.weight),
+		b: E(e.bias)
 	}));
 	return (n) => {
 		let r = n.map((t, n) => t / e.scale[n]);
@@ -1036,42 +1036,42 @@ function se(e) {
 	};
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
-function O(e) {
+function D(e) {
 	"@babel/helpers - typeof";
-	return O = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+	return D = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
 		return typeof e;
 	} : function(e) {
 		return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
-	}, O(e);
+	}, D(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
-function k(e, t) {
-	if (O(e) != "object" || !e) return e;
+function O(e, t) {
+	if (D(e) != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
 		var r = n.call(e, t || "default");
-		if (O(r) != "object") return r;
+		if (D(r) != "object") return r;
 		throw TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (t === "string" ? String : Number)(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
-function A(e) {
-	var t = k(e, "string");
-	return O(t) == "symbol" ? t : t + "";
+function k(e) {
+	var t = O(e, "string");
+	return D(t) == "symbol" ? t : t + "";
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
-function j(e, t, n) {
-	return (t = A(t)) in e ? Object.defineProperty(e, t, {
+function A(e, t, n) {
+	return (t = k(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-var M = .002, ce = class {
+var le = .002, ue = class {
 	constructor(e, t, n, r = 1) {
-		j(this, "links", void 0), j(this, "config", void 0), j(this, "panels", void 0), j(this, "wind", 0), j(this, "noise", !1), j(this, "gaussian", void 0), this.links = e, this.config = t, this.panels = n.map(({ name: t, pilot: n }) => ({
+		A(this, "links", void 0), A(this, "config", void 0), A(this, "panels", void 0), A(this, "wind", 0), A(this, "noise", !1), A(this, "gaussian", void 0), this.links = e, this.config = t, this.panels = n.map(({ name: t, pilot: n }) => ({
 			name: t,
 			pilot: n,
 			state: h(e),
@@ -1083,7 +1083,7 @@ var M = .002, ce = class {
 			sinceKnock: null,
 			lastForce: 0
 		}));
-		let i = re(r);
+		let i = ie(r);
 		this.gaussian = () => Math.sqrt(-2 * Math.log(1 - i())) * Math.cos(2 * Math.PI * i());
 	}
 	get decisionTime() {
@@ -1094,14 +1094,14 @@ var M = .002, ce = class {
 		n && (n.pilot = t);
 	}
 	reading(e) {
-		return this.noise ? e.map((e, t) => t >= 1 && t <= this.links ? e + M * this.gaussian() : e) : e;
+		return this.noise ? e.map((e, t) => t >= 1 && t <= this.links ? e + le * this.gaussian() : e) : e;
 	}
 	tick() {
 		let e = this.decisionTime;
-		for (let t of this.panels) t.downFor === null ? t.pilot !== null && (t.lastForce = t.pilot(this.reading(t.state)), t.state = C(this.links, this.config, t.state, t.lastForce, this.wind), t.upFor += e, w(this.links, this.config, t.state) ? (t.downFor = 0, t.falls += 1, t.sinceKnock = null) : t.sinceKnock !== null && (t.sinceKnock += e, t.sinceKnock >= 3 && (t.knocksSurvived += 1, t.sinceKnock = null))) : (t.downFor += e, t.downFor >= 1.5 && this.restart(t));
+		for (let t of this.panels) t.downFor === null ? t.pilot !== null && (t.lastForce = t.pilot(this.reading(t.state)), t.state = S(this.links, this.config, t.state, t.lastForce, this.wind), t.upFor += e, C(this.links, this.config, t.state) ? (t.downFor = 0, t.falls += 1, t.sinceKnock = null) : t.sinceKnock !== null && (t.sinceKnock += e, t.sinceKnock >= 3 && (t.knocksSurvived += 1, t.sinceKnock = null))) : (t.downFor += e, t.downFor >= 1.5 && this.restart(t));
 	}
 	knock(e) {
-		for (let t of this.panels) t.downFor === null && t.pilot !== null && (t.state = T(this.links, this.config, t.state, e), t.knocksTaken += 1, t.sinceKnock = 0);
+		for (let t of this.panels) t.downFor === null && t.pilot !== null && (t.state = w(this.links, this.config, t.state, e), t.knocksTaken += 1, t.sinceKnock = 0);
 	}
 	restart(e) {
 		e.state = h(this.links), e.upFor = 0, e.downFor = null, e.lastForce = 0;
@@ -1109,32 +1109,32 @@ var M = .002, ce = class {
 	reset() {
 		for (let e of this.panels) this.restart(e), e.knocksTaken = e.knocksSurvived = e.falls = 0, e.sinceKnock = null;
 	}
-}, N = "http://www.w3.org/2000/svg", P = 6.2;
-function F(e) {
+}, j = "http://www.w3.org/2000/svg", M = 6.2;
+function de(e) {
 	return `var(--ag-series-${e % 4 + 1})`;
 }
-function I(e) {
-	return Math.ceil(e.length * P);
+function N(e) {
+	return Math.ceil(e.length * M);
 }
-function L(e, t) {
-	let n = document.createElementNS(N, e);
+function P(e, t) {
+	let n = document.createElementNS(j, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
-function R(e, t, n, r = "start") {
-	let i = L("text", {
+function F(e, t, n, r = "start") {
+	let i = P("text", {
 		x: e,
 		y: t,
 		"text-anchor": r
 	});
 	return i.textContent = n, i;
 }
-function z(e, t) {
-	let n = L("title", {});
+function I(e, t) {
+	let n = P("title", {});
 	return n.textContent = t, e.append(n), e;
 }
-function B(e, t, n = 320) {
-	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => I(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => I(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
+function L(e, t, n = 320) {
+	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => N(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => N(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
 	return {
 		labelEnd: i,
 		barStart: a,
@@ -1147,14 +1147,14 @@ function B(e, t, n = 320) {
 		})
 	};
 }
-function le(e, t, n = {}) {
-	let r = n.width ?? 320, i = L("svg", {
+function fe(e, t, n = {}) {
+	let r = n.width ?? 320, i = P("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${r} ${e.length * 22 + 4}`,
 		role: "img"
-	}), a = B(e, t, r);
+	}), a = L(e, t, r);
 	return e.forEach((e, t) => {
-		let n = 2 + t * 22, r = e.colour ?? F(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
+		let n = 2 + t * 22, r = e.colour ?? de(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
 			fill: "none",
 			stroke: r,
 			"stroke-width": 1.5,
@@ -1169,13 +1169,13 @@ function le(e, t, n = {}) {
 			width: o,
 			height: 14
 		}, l = e.note ?? String(e.value);
-		i.append(R(a.labelEnd, n + 14, e.label, "end"), z(L("rect", {
+		i.append(F(a.labelEnd, n + 14, e.label, "end"), I(P("rect", {
 			...c,
 			rx: 2
-		}), `${e.label}: ${l}`), R(s, n + 14, l));
+		}), `${e.label}: ${l}`), F(s, n + 14, l));
 	}), i.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), i;
 }
-function ue(e, t) {
+function pe(e, t) {
 	let n = 0, r = () => {
 		let r = Math.round(e.clientWidth) || 320;
 		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
@@ -1187,43 +1187,43 @@ function ue(e, t) {
 	return a.observe(e), () => a.disconnect();
 }
 // src/shell/dom.ts
-function V(e, t = {}, ...n) {
+function R(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function H(e, t, n = {}) {
-	let r = V("button", {
+function z(e, t, n = {}) {
+	let r = R("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-var U = 0;
-function de(e) {
-	return U += 1, `${e}-${U}`;
+var B = 0;
+function V(e) {
+	return B += 1, `${e}-${B}`;
 }
-function fe(e, t) {
-	let n = de("ag-check"), r = V("input", {
+function me(e, t) {
+	let n = V("ag-check"), r = R("input", {
 		id: n,
 		type: "checkbox"
 	});
 	return r.checked = t, {
-		wrap: V("div", { class: "ag-check" }, r, V("label", { for: n }, e)),
+		wrap: R("div", { class: "ag-check" }, r, R("label", { for: n }, e)),
 		input: r
 	};
 }
-function pe(e, ...t) {
-	return V("section", { class: "ag-panel" }, V("h3", { class: "ag-panel-title" }, e), ...t);
+function he(e, ...t) {
+	return R("section", { class: "ag-panel" }, R("h3", { class: "ag-panel-title" }, e), ...t);
 }
-function me(e, ...t) {
-	return V("figure", { class: "ag-figure" }, V("h4", { class: "ag-figure-title" }, e), ...t);
+function ge(e, ...t) {
+	return R("figure", { class: "ag-figure" }, R("h4", { class: "ag-figure-title" }, e), ...t);
 }
 // src/shell/models.ts
-var he = class {
+var _e = class {
 	constructor(e, t = (...e) => fetch(...e)) {
-		j(this, "base", void 0), j(this, "fetcher", void 0), j(this, "manifestPromise", null), j(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
+		A(this, "base", void 0), A(this, "fetcher", void 0), A(this, "manifestPromise", null), A(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
 	}
 	manifest() {
 		return this.manifestPromise ??= this.fetcher(new URL("manifest.json", this.base)).then(async (e) => {
@@ -1263,51 +1263,51 @@ var he = class {
 		return s.buffer;
 	}
 };
-function ge(e) {
+function ve(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/page.ts
-function _e(e, t) {
+function ye(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: V("div", { class: "ag-top" }),
-		stage: V("div", { class: "ag-stage" }),
-		side: V("div", { class: "ag-side" }),
-		wide: V("div", { class: "ag-wide" }),
-		live: V("div", {
+		top: R("div", { class: "ag-top" }),
+		stage: R("div", { class: "ag-stage" }),
+		side: R("div", { class: "ag-side" }),
+		wide: R("div", { class: "ag-wide" }),
+		live: R("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, V("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
+	return e.replaceChildren(n.top, R("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function ve(e, t) {
+function be(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/pole/view.ts
-var W = "pole-balancer", G = m.physics, ye = {
+var H = "pole-balancer", U = m.physics, xe = {
 	1: .6,
 	2: .22,
 	3: .04
-}, K = [
+}, W = [
 	.25,
 	.5,
 	1,
 	2,
 	4,
 	8
-], be = 30, xe = 4, q = 190, Se = `
+], G = 8, Se = 30, Ce = .3, we = 4, K = 190, Te = `
 .ai-game--pole-balancer .pb-panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: var(--ag-gap); }
 .ai-game--pole-balancer .pb-panel { margin: 0; }
-.ai-game--pole-balancer .pb-panel canvas { display: block; width: 100%; height: ${q}px; border-radius: var(--ag-radius); background: var(--ag-surface-2, #111a24); cursor: crosshair; touch-action: manipulation; }
+.ai-game--pole-balancer .pb-panel canvas { display: block; width: 100%; height: ${K}px; border-radius: var(--ag-radius); background: var(--ag-surface-2, #111a24); cursor: crosshair; touch-action: manipulation; }
 .ai-game--pole-balancer .pb-name { margin: 6px 0 0; font-size: 14px; }
 .ai-game--pole-balancer .pb-status { margin: 2px 0 0; font-size: 13px; color: var(--ag-muted); min-height: 2.6em; }
 .ai-game--pole-balancer .pb-range { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ag-muted); }
 .ai-game--pole-balancer .pb-range input { width: 11em; }
 .ai-game--pole-balancer .pb-speed { min-width: 3.5em; text-align: center; }
 .ai-game--pole-balancer .pb-you-buttons button { flex: 1; user-select: none; -webkit-user-select: none; touch-action: none; }
-`, J = [
+`, q = [
 	{
 		name: "Do nothing",
 		key: "do nothing"
@@ -1334,114 +1334,125 @@ var W = "pole-balancer", G = m.physics, ye = {
 		key: "reinforcement learning",
 		model: "ppo"
 	}
-], Y = "You";
-function X(e, t) {
+], J = "You";
+function Y(e, t) {
 	return m.seeds[`${e}-${t}`];
 }
-function Ce(e, t, n) {
-	let r = t ? X(t, n) : void 0;
+function Ee(e, t, n) {
+	let r = t ? Y(t, n) : void 0;
 	return p.results.find((t) => t.pilot === e && t.links === n && (t.seed ?? void 0) === r);
 }
-function we(e) {
+function De(e) {
 	return e === 1 ? "1 link" : `${e} links`;
 }
-function Te(e) {
-	return 120 / (e * G.link_length + .15);
+function Oe(e) {
+	return 120 / (e * U.link_length + .15);
 }
-function Ee(e, t, n, r) {
+function ke(e, t, n, r) {
 	let i = window.devicePixelRatio || 1, a = e.clientWidth || 260;
-	e.width !== Math.round(a * i) && (e.width = Math.round(a * i), e.height = Math.round(q * i));
+	e.width !== Math.round(a * i) && (e.width = Math.round(a * i), e.height = Math.round(K * i));
 	let o = e.getContext("2d");
 	if (!o) return;
-	o.setTransform(i, 0, 0, i, 0, 0), o.clearRect(0, 0, a, q);
-	let s = Te(n), c = a / 2 / s, l = Math.max(-G.track_half_width - .3 + c, Math.min(G.track_half_width + .3 - c, t.state[0])), u = (e) => a / 2 + (e - l) * s, d = (e) => 156 - e * s, f = getComputedStyle(e), ee = f.getPropertyValue("--ag-ink").trim() || "#e6edf3", p = f.getPropertyValue("--ag-muted").trim() || "#8b98a5", m = f.getPropertyValue("--ag-accent").trim() || "#3b74b8", h = f.getPropertyValue("--ag-series-3").trim() || "#d9822b", g = t.downFor !== null;
-	o.strokeStyle = p, o.lineWidth = 1, o.beginPath(), o.moveTo(u(-G.track_half_width), 156), o.lineTo(u(G.track_half_width), 156);
-	for (let e = -G.track_half_width; e <= G.track_half_width + 1e-9; e += .5) {
-		let t = Math.abs(Math.abs(e) - G.track_half_width) < 1e-9;
+	o.setTransform(i, 0, 0, i, 0, 0), o.clearRect(0, 0, a, K);
+	let s = Oe(n), c = a / 2 / s, l = Math.max(-U.track_half_width - .3 + c, Math.min(U.track_half_width + .3 - c, t.state[0])), u = (e) => a / 2 + (e - l) * s, d = (e) => 156 - e * s, f = getComputedStyle(e), ee = f.getPropertyValue("--ag-ink").trim() || "#e6edf3", p = f.getPropertyValue("--ag-muted").trim() || "#8b98a5", m = f.getPropertyValue("--ag-accent").trim() || "#3b74b8", h = f.getPropertyValue("--ag-series-3").trim() || "#d9822b", g = t.downFor !== null;
+	o.strokeStyle = p, o.lineWidth = 1, o.beginPath(), o.moveTo(u(-U.track_half_width), 156), o.lineTo(u(U.track_half_width), 156);
+	for (let e = -U.track_half_width; e <= U.track_half_width + 1e-9; e += .5) {
+		let t = Math.abs(Math.abs(e) - U.track_half_width) < 1e-9;
 		o.moveTo(u(e), 156 - (t ? 10 : 0)), o.lineTo(u(e), 156 + (t ? 10 : 4));
 	}
 	o.stroke(), r !== 0 && (o.fillStyle = p, o.font = "12px system-ui, sans-serif", o.textAlign = r > 0 ? "left" : "right", o.fillText(r > 0 ? `wind ${r.toFixed(1)} N →` : `← wind ${(-r).toFixed(1)} N`, r > 0 ? 8 : a - 8, 16));
-	let _ = te(n, G, t.state), v = u(_[0][0]);
+	let _ = ne(n, U, t.state), v = u(_[0][0]);
 	o.globalAlpha = g ? .45 : 1, o.fillStyle = p, o.fillRect(v - 20, 144, 40, 12), o.strokeStyle = g ? h : ee, o.lineWidth = 4, o.lineCap = "round", o.beginPath(), o.moveTo(v, 150);
 	for (let [e, t] of _.slice(1)) o.lineTo(u(e), d(t) - 6);
 	o.stroke(), o.fillStyle = m;
 	for (let [e, t] of _.slice(1)) o.beginPath(), o.arc(u(e), d(t) - 6, 5, 0, 2 * Math.PI), o.fill();
 	if (!g && t.lastForce !== 0) {
-		let e = t.lastForce / G.max_force * .8 * s;
+		let e = t.lastForce / U.max_force * .8 * s;
 		o.strokeStyle = m, o.lineWidth = 3, o.beginPath(), o.moveTo(v, 174), o.lineTo(v + e, 174), o.stroke();
 	}
 	o.globalAlpha = 1;
 }
-function De(e, t) {
+function Ae(e, t) {
 	return t === null ? e.downFor === null ? `Up for ${Math.floor(e.upFor)} s ${e.knocksTaken === 0 ? "and has taken no knocks yet" : `and has survived ${e.knocksSurvived} of ${e.knocksTaken} knocks`}${e.falls === 0 ? "" : `, after ${e.falls} fall${e.falls > 1 ? "s" : ""}`}.` : "It fell, so it starts again upright in a moment." : t;
 }
-function Oe(e, t = {}) {
+function X(e, t = {}) {
 	let n = e.ownerDocument;
-	s(n, W, Se);
-	let r = _e(e, W), i = new he(t.modelBase ?? new URL(
+	s(n, H, Te);
+	let r = ye(e, H), i = new _e(t.modelBase ?? new URL(
 		/* @vite-ignore */
 		"./models/",
 		import.meta.url
-	)), a = /* @__PURE__ */ new Map(), o = 2, c, l = 1, u = !1, d = ye[o], f = !1, p = !1, h = /* @__PURE__ */ new Map(), g = 0, _ = performance.now(), v = 0, y = V("div", {
+	)), a = /* @__PURE__ */ new Map(), o = 2, c, l = 1, u = !1, d = xe[o], f = !1, p = !1, h = G, g = /* @__PURE__ */ new Map(), _ = 0, v = performance.now(), y = 0, b = R("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Links on the pole"
-	}), b = [
+	}), te = [
 		1,
 		2,
 		3
 	].map((e) => {
-		let t = H(we(e), () => Z(e), {
+		let t = z(De(e), () => Ie(e), {
 			class: "ag-tab",
 			role: "tab"
 		});
-		return y.append(t), t;
-	}), x = V("input", {
+		return b.append(t), t;
+	}), x = R("input", {
 		type: "range",
 		min: "0",
 		step: "0.001",
 		"aria-label": "Knock size"
-	}), S = V("span", { class: "ag-numbers" }), C = V("input", {
+	}), S = R("span", { class: "ag-numbers" }), C = R("input", {
 		type: "range",
 		min: "-4",
-		max: String(xe),
+		max: String(we),
 		step: "0.5",
 		value: "0",
 		"aria-label": "Wind"
-	}), w = V("span", { class: "ag-numbers" }, "No wind"), T = fe("Shaky sensors", !1);
-	r.top.append(y, V("div", { class: "ag-row" }, H("Knock left", () => z(-1)), H("Knock right", () => z(1), { class: "ag-button ag-primary" }), V("label", { class: "pb-range" }, S, x), V("label", { class: "pb-range" }, w, C), T.wrap));
-	let E = H("Pause", () => U()), D = H("Step 0.05 s", () => de(), { "aria-label": "Move on 0.05 seconds" }), O = V("span", {
+	}), w = R("span", { class: "ag-numbers" }, "No wind"), T = me("Shaky sensors", !1);
+	r.top.append(b, R("div", { class: "ag-row" }, z("Knock left", () => K(-1)), z("Knock right", () => K(1), { class: "ag-button ag-primary" }), R("label", { class: "pb-range" }, S, x), R("label", { class: "pb-range" }, w, C), T.wrap));
+	let E = z("Pause", () => X()), D = z("Step 0.05 s", () => Me(), { "aria-label": "Move on 0.05 seconds" }), O = R("span", {
 		class: "pb-speed ag-numbers",
 		"aria-live": "polite"
-	}, "1×"), k = H("Slower", () => B(-1)), A = H("Faster", () => B(1)), j = V("div", {
+	}, "1×"), k = z("Slower", () => Y(-1)), A = z("Faster", () => Y(1)), le = R("div", {
 		class: "ag-row",
 		role: "group",
 		"aria-label": "Clock"
-	}, E, D, k, O, A, H("Reset", () => c.reset())), M = V("div", { class: "pb-panels" }), N = [], P = V("div", { class: "ag-row pb-you-buttons ag-touch-only" }, R("Push left", (e) => f = e), R("Push right", (e) => p = e));
-	for (let e of [...J.map((e) => e.name), Y]) {
-		let t = V("canvas", {
+	}, E, D, k, O, A, z("Reset", () => c.reset())), j = R("div", { class: "pb-panels" }), M = [], de = R("div", { class: "ag-row pb-you-buttons ag-touch-only" }, V("Push left", (e) => f = e), V("Push right", (e) => p = e)), N = R("input", {
+		type: "range",
+		min: "2",
+		max: String(Se),
+		step: "1",
+		value: String(G),
+		"aria-label": "Your push"
+	}), P = R("span", { class: "ag-numbers" }, `Your push of ${G} N`);
+	N.addEventListener("input", () => {
+		h = Number(N.value), P.textContent = `Your push of ${h} N`;
+	});
+	let F = R("label", { class: "pb-range" }, P, N);
+	for (let e of [...q.map((e) => e.name), J]) {
+		let t = R("canvas", {
 			role: "img",
 			"aria-label": `${e} balancing the pole`
-		}), n = V("p", {
+		}), n = R("p", {
 			class: "pb-status",
 			"aria-live": "off"
-		}), r = V("figure", { class: "pb-panel" }, t, V("h4", { class: "pb-name" }, e), n);
-		e === Y && r.append(P), t.addEventListener("pointerdown", (e) => {
-			let n = c.panels[N.findIndex((e) => e.canvas === t)];
+		}), r = R("figure", { class: "pb-panel" }, t, R("h4", { class: "pb-name" }, e), n);
+		e === J && r.append(F, de), t.addEventListener("pointerdown", (e) => {
+			let n = c.panels[M.findIndex((e) => e.canvas === t)];
 			if (!n) return;
-			let [r] = te(o, G, n.state).at(-1), i = t.getBoundingClientRect().left + t.clientWidth / 2 + (r - n.state[0]) * Te(o);
-			z(e.clientX < i ? 1 : -1);
-		}), N.push({
+			let [r] = ne(o, U, n.state).at(-1), i = t.getBoundingClientRect().left + t.clientWidth / 2 + (r - n.state[0]) * Oe(o);
+			K(e.clientX < i ? 1 : -1);
+		}), M.push({
 			canvas: t,
 			status: n
-		}), M.append(r);
+		}), j.append(r);
 	}
-	r.stage.append(j, M), r.side.append(pe("What you are seeing", V("p", {}, "Every panel is the same cart with the same 50 N motor, and every knock you give hits all of them at the same moment, so the only thing that differs is the pilot deciding how hard to push and which way."), V("p", {}, "The control law is worked out from the equations of motion, so it needed no training, and the two networks each trained for 5 million decisions, which is about 7 hours of simulated balancing."), V("p", { class: "ag-muted ag-keys-only" }, "Press A or D to knock the poles left or right and the arrow keys to push your own cart, and space pauses the clock."), V("p", { class: "ag-muted ag-touch-only" }, "Tap a panel to knock every pole away from where you tapped, and hold the buttons under your panel to push your own cart.")));
-	let F = V("div", { class: "ag-chart-box" }), I = V("p", {});
-	r.wide.append(me("Biggest knock each pilot survives, as a share of the control law's", F, I));
-	let L = () => {};
-	function R(e, t) {
-		let n = H(e, () => {});
+	r.stage.append(le, j), r.side.append(he("What you are seeing", R("p", {}, "Every panel is the same cart with the same 50 N motor, and every knock you give hits all of them at the same moment, so the only thing that differs is the pilot deciding how hard to push and which way."), R("p", {}, "The control law is worked out from the equations of motion, so it needed no training, and the two networks each trained for 5 million decisions, which is about 7 hours of simulated balancing."), R("p", { class: "ag-muted ag-keys-only" }, "Press A or D to knock the poles left or right and hold the arrow keys to push your own cart (the push builds up over 0.3 s, and the slider under your panel sets how hard), and space pauses the clock."), R("p", { class: "ag-muted ag-touch-only" }, "Tap a panel to knock every pole away from where you tapped, and hold the buttons under your panel to push your own cart.")));
+	let I = R("div", { class: "ag-chart-box" }), L = R("p", {});
+	r.wide.append(ge("Biggest knock each pilot survives, as a share of the control law's", I, L));
+	let B = () => {};
+	function V(e, t) {
+		let n = z(e, () => {});
 		n.addEventListener("pointerdown", (e) => {
 			e.preventDefault(), t(!0);
 		});
@@ -1452,28 +1463,32 @@ function Oe(e, t = {}) {
 		]) n.addEventListener(e, () => t(!1));
 		return n;
 	}
-	function z(e) {
+	function K(e) {
 		c.knock(e * d);
 	}
-	function B(e) {
-		let t = Math.max(0, Math.min(K.length - 1, K.indexOf(l) + e));
-		l = K[t], O.textContent = `${l}×`, k.disabled = t === 0, A.disabled = t === K.length - 1;
-	}
-	function U() {
-		u = !u, E.textContent = u ? "Play" : "Pause", D.disabled = !u;
-	}
-	function de() {
-		for (let e = 0; e < Math.round(.05 / c.decisionTime); e++) X();
-	}
-	function q() {
-		return () => (p ? be : 0) - (f ? be : 0);
+	function Y(e) {
+		let t = Math.max(0, Math.min(W.length - 1, W.indexOf(l) + e));
+		l = W[t], O.textContent = `${l}×`, k.disabled = t === 0, A.disabled = t === W.length - 1;
 	}
 	function X() {
+		u = !u, E.textContent = u ? "Play" : "Pause", D.disabled = !u;
+	}
+	function Me() {
+		for (let e = 0; e < Math.round(.05 / c.decisionTime); e++) Ne();
+	}
+	function Z() {
+		let e = 0, t = U.step * U.steps_per_decision / Ce;
+		return () => {
+			let n = !!p - +!!f;
+			return e = n > e ? Math.min(n, e + t) : Math.max(n, e - t), e * h;
+		};
+	}
+	function Ne() {
 		c.tick();
 	}
-	function Oe() {
-		let e = Ce("control law", void 0, o).median, t = J.map((t, n) => {
-			let r = Ce(t.key, "model" in t ? t.model : void 0, o), i = r ? Math.round(100 * r.median / e) : 0;
+	function Pe() {
+		let e = Ee("control law", void 0, o).median, t = q.map((t, n) => {
+			let r = Ee(t.key, "model" in t ? t.model : void 0, o), i = r ? Math.round(100 * r.median / e) : 0;
 			return {
 				label: t.name,
 				value: i,
@@ -1481,42 +1496,42 @@ function Oe(e, t = {}) {
 				colour: `var(--ag-series-${n % 4 + 1})`
 			};
 		});
-		L(), L = ue(F, (e) => le(t, Math.max(100, ...t.map((e) => e.value)), { width: e })), I.textContent = ke[o];
+		B(), B = pe(I, (e) => fe(t, Math.max(100, ...t.map((e) => e.value)), { width: e })), L.textContent = je[o];
 	}
-	async function Ae() {
-		for (let e of J) {
+	async function Fe() {
+		for (let e of q) {
 			if (!("model" in e)) continue;
 			let t = `${e.model}-${o}`, n = o, r = a.get(t);
 			if (r) c.setPilot(e.name, r);
 			else try {
 				let r = await i.entry(t);
-				h.set(e.name, `Loading the network (${ge(r.bytes)}).`);
-				let s = se(await i.load(t, (e) => JSON.parse(new TextDecoder().decode(e))));
-				a.set(t, s), h.delete(e.name), n === o && c.setPilot(e.name, s);
+				g.set(e.name, `Loading the network (${ve(r.bytes)}).`);
+				let s = ce(await i.load(t, (e) => JSON.parse(new TextDecoder().decode(e))));
+				a.set(t, s), g.delete(e.name), n === o && c.setPilot(e.name, s);
 			} catch (t) {
-				h.set(e.name, `The network could not load, so this panel is idle. ${t instanceof Error ? t.message : ""}`);
+				g.set(e.name, `The network could not load, so this panel is idle. ${t instanceof Error ? t.message : ""}`);
 			}
 		}
 	}
-	function Z(e) {
-		o = e, b.forEach((t, n) => t.setAttribute("aria-selected", String(n + 1 === e)));
-		let t = re(e);
-		c = new ce(e, G, [
+	function Ie(e) {
+		o = e, te.forEach((t, n) => t.setAttribute("aria-selected", String(n + 1 === e)));
+		let t = ie(e);
+		c = new ue(e, U, [
 			{
 				name: "Do nothing",
-				pilot: ne
+				pilot: re
 			},
 			{
 				name: "Random pushes",
-				pilot: ie(G.max_force, t)
+				pilot: ae(U.max_force, t)
 			},
 			{
 				name: "Hand rule",
-				pilot: ae(e, G.link_length, m.handRule)
+				pilot: oe(e, U.link_length, m.handRule)
 			},
 			{
 				name: "Control law",
-				pilot: oe(m.gains[String(e)])
+				pilot: se(m.gains[String(e)])
 			},
 			{
 				name: "Imitation",
@@ -1527,12 +1542,12 @@ function Oe(e, t = {}) {
 				pilot: null
 			},
 			{
-				name: Y,
-				pilot: q()
+				name: J,
+				pilot: Z()
 			}
 		]), c.wind = Number(C.value), c.noise = T.input.checked;
 		let n = m.upperBracket[e - 1];
-		x.max = String(n), d = ye[e], x.value = String(d), S.textContent = `Knock of ${d.toFixed(3)} N s`, h.clear(), Ae(), Oe();
+		x.max = String(n), d = xe[e], x.value = String(d), S.textContent = `Knock of ${d.toFixed(3)} N s`, g.clear(), Fe(), Pe();
 	}
 	x.addEventListener("input", () => {
 		d = Number(x.value), S.textContent = `Knock of ${d.toFixed(3)} N s`;
@@ -1544,38 +1559,38 @@ function Oe(e, t = {}) {
 		if (i !== null && e.contains(i) || ee(e)) {
 			if (t.key === "ArrowLeft") f = r;
 			else if (t.key === "ArrowRight") p = r;
-			else if (r && !Q.get(t.key) && (t.key === "a" || t.key === "A")) z(-1);
-			else if (r && !Q.get(t.key) && (t.key === "d" || t.key === "D")) z(1);
-			else if (r && t.key === " " && !(i instanceof HTMLButtonElement)) U();
+			else if (r && !Q.get(t.key) && (t.key === "a" || t.key === "A")) K(-1);
+			else if (r && !Q.get(t.key) && (t.key === "d" || t.key === "D")) K(1);
+			else if (r && t.key === " " && !(i instanceof HTMLButtonElement)) X();
 			else return;
 			Q.set(t.key, r), t.preventDefault();
 		}
 	};
 	n.addEventListener("keydown", $), n.addEventListener("keyup", $);
-	function je(e) {
-		let t = Math.min(.1, (e - _) / 1e3);
-		if (_ = e, !u) for (g += t * l; g >= c.decisionTime;) X(), g -= c.decisionTime;
+	function Le(e) {
+		let t = Math.min(.1, (e - v) / 1e3);
+		if (v = e, !u) for (_ += t * l; _ >= c.decisionTime;) Ne(), _ -= c.decisionTime;
 		c.panels.forEach((e, t) => {
-			let n = N[t];
-			Ee(n.canvas, e, o, c.wind);
-			let r = De(e, h.get(e.name) ?? null);
+			let n = M[t];
+			ke(n.canvas, e, o, c.wind);
+			let r = Ae(e, g.get(e.name) ?? null);
 			n.status.textContent !== r && (n.status.textContent = r);
-		}), v = requestAnimationFrame(je);
+		}), y = requestAnimationFrame(Le);
 	}
-	return B(0), D.disabled = !0, Z(2), v = requestAnimationFrame(je), { destroy: () => {
-		cancelAnimationFrame(v), L(), n.removeEventListener("keydown", $), n.removeEventListener("keyup", $), ve(e, W);
+	return Y(0), D.disabled = !0, Ie(2), y = requestAnimationFrame(Le), { destroy: () => {
+		cancelAnimationFrame(y), B(), n.removeEventListener("keydown", $), n.removeEventListener("keyup", $), be(e, H);
 	} };
 }
-var ke = {
+var je = {
 	1: "With 1 link the control law takes the biggest knock at 1.15 N s, and the network copying it matches it almost exactly, while the hand rule manages about 60% of it and reinforcement learning between 27 and 44% over my three training runs, since its pole sways a little and its cart drifts.",
 	2: "With 2 links reinforcement learning takes a bigger knock than the control law on all three of my training runs, between 45 and 76% more, and I think that is because a big knock pushes the pole into the motor's 50 N limit, where the control law's straight-line model no longer holds and the network has learned to do better. The hand rule cannot hold 2 links even without a knock.",
 	3: "With 3 links the control law takes the biggest knock again, though only 0.062 N s, and the network copying it gets to 94% of that while reinforcement learning reaches between 35 and 81% depending on the training run. Each extra link makes the pole fall faster when left alone, so every pilot's margin shrinks."
-}, Ae = new URL(
+}, Me = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), Z = u(W, (e, t) => Oe(e, {
-	modelBase: Ae,
+), Z = u(H, (e, t) => X(e, {
+	modelBase: Me,
 	...t
 }));
 export { Z as mount };
