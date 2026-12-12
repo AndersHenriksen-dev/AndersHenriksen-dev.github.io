@@ -1,6 +1,6 @@
 ---
 title: "Liar's Dice"
-summary: "Bid and bluff against bots that learned the game by playing it, and see what they believe about your dice."
+summary: "Bid and bluff against bots that learned Liar's Dice by playing it against themselves, and see what they believe about your dice."
 weight: 30
 game: liars-dice
 repo: https://github.com/AndersHenriksen-dev/liars-dice-ai
@@ -8,9 +8,13 @@ card_image: /images/ai-games/liars-dice.svg
 draft: false
 ---
 
-Each of you rolls dice under a cup. Take turns raising the bid on how many dice on the whole table show a face, or
-call liar on the last bid. Whoever was wrong loses the round. You can see your own dice, never the bot's.
+Each of you rolls dice under a cup, and you can see your own dice but never the bot's. You take turns raising the bid on
+how many dice on the whole table show a given face, or you call liar on the last bid, and whoever was wrong loses the
+round.
 
-The bot with one die each plays the exact solution, found by CFR+: no strategy beats it on average. The bigger games
-are played by a small neural network trained with Deep CFR. On the right, the bot shows its picture of your dice as
-you bid, and the chance its own bid is true once its way of bidding is taken into account.
+With one die each, the bot plays the exact solution to the game, and no strategy beats that solution on average. I found
+it with CFR+, an algorithm that plays the game against itself many times and keeps shifting towards the moves it regrets
+not having made. The games with more dice are too big to solve that way, so there the bot is a small neural network
+trained with Deep CFR, which is the same idea with a network learning the strategy. While you play, the panel on the
+right shows what the bot believes about your dice and how likely its own last bid is to be true once you take its way of
+bidding into account.
