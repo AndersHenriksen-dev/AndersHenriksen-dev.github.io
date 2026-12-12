@@ -261,7 +261,7 @@ var re = {
 		drive_force: 14e3,
 		brake_force: 12e3,
 		handbrake_force: 12e3,
-		drag: 10,
+		drag: 7,
 		rolling: 20,
 		min_slip_speed: 2,
 		stop_speed: .5,
@@ -269,6 +269,7 @@ var re = {
 		reverse_speed: 6,
 		countersteer: 1,
 		release_countersteer: .75,
+		release_band: .1,
 		steer_speed: 18,
 		grip_coupling: .4,
 		drift_coupling: .56,
@@ -628,8 +629,8 @@ function T(e, t, n) {
 	return y(e, -r, r);
 }
 function E(e, t) {
-	let n = Math.atan2(e.vy, Math.max(Math.abs(e.vx), w.minSlipSpeed)), r = y(t.steer, -1, 1), i = w.releaseCountersteer + (w.countersteer - w.releaseCountersteer) * Math.abs(r), a = y(r * w.maxSteer / (1 + (e.vx / w.steerSpeed) ** 2) + i * ae(e) * n, -2 * w.maxSteer, 2 * w.maxSteer), o = w.steerRate * w.dt;
-	return e.steer + y(a - e.steer, -o, o);
+	let n = Math.atan2(e.vy, Math.max(Math.abs(e.vx), w.minSlipSpeed)), r = y(t.steer, -1, 1), i = y(Math.abs(r) / w.releaseBand, 0, 1), a = w.releaseCountersteer + (w.countersteer - w.releaseCountersteer) * i, o = y(r * w.maxSteer / (1 + (e.vx / w.steerSpeed) ** 2) + a * ae(e) * n, -2 * w.maxSteer, 2 * w.maxSteer), s = w.steerRate * w.dt;
+	return e.steer + y(o - e.steer, -s, s);
 }
 function se(e, t, n, r) {
 	let i = w.cgToFront + w.cgToRear, a = w.mass * w.gravity, o = ae(e), s = 1 + w.driftGrip * o, c = y(n.throttle, -1, 1), l = Math.max(-c, 0), u = w.liftShift * (1 - Math.max(c, 0)) + w.brakeShift * l, d = (1 + u) * s * r.frontGrip * w.grip * a * w.cgToRear / i, f = (1 - u) * s * r.rearGrip * w.grip * w.rearGrip * a * w.cgToFront / i, p = Math.max(Math.abs(e.vx), w.minSlipSpeed), m = Math.atan2(e.vy + w.cgToFront * e.yawRate, p) - t * Math.sign(e.vx + 1e-9), h = Math.atan2(e.vy - w.cgToRear * e.yawRate, p), g = y(e.vx / w.stopSpeed, -1, 1), ee = y(n.handbrake, 0, 1), _ = y(e.vx / w.stopSpeed, 0, 1), te = l * w.brakeForce * _, ne = l * w.reverseForce * (1 - _) * y(1 + e.vx / w.reverseSpeed, 0, 1), v = -te * (w.cgToRear / i), b = Math.max(c, 0) * w.driveForce, x = -te * (w.cgToFront / i) - ne - ee * w.handbrakeForce * g, re = y(b + x, -f, f), S = y(w.driftCoupling + w.driftHoldGain * (w.driftAngle - Math.abs(h)), 0, 1), C = w.gripCoupling + (S - w.gripCoupling) * o, ie = Math.min(C * b + Math.abs(x), f);
@@ -1083,8 +1084,8 @@ function ze(e, t, n, r) {
 		lapSteps: u ? l : t.lapSteps
 	};
 }
-var Be = .7, Ve = 1200, He = .5;
-function Ue(e, t) {
+var Be = .7, Ve = 1200, He = .5, Ue = .5;
+function We(e, t) {
 	return {
 		track: e,
 		grip: t,
@@ -1095,37 +1096,46 @@ function Ue(e, t) {
 		marks: [],
 		driftSteps: 0,
 		run: 0,
-		longestRun: 0
+		longestRun: 0,
+		pending: []
 	};
 }
 function X(e) {
 	return Ie(e) ? "finished" : e.disqualified ? "disqualified" : e.steps * w.dt >= 180 ? "out of time" : "racing";
 }
-function We(e) {
+function Ge(e) {
 	return X(e.you) !== "racing" && X(e.ghost) !== "racing";
 }
-function Ge(e) {
+function Ke(e) {
 	return ae(e.car) > He && Math.abs(e.car.vx) > 3;
 }
-function Ke(e, t) {
-	let n = t.car;
-	if (!Ge(t)) {
-		let t = e[e.length - 1];
-		t !== void 0 && !t.gap && e.push({
-			x: t.x,
-			y: t.y,
-			gap: !0
-		});
+function qe(e) {
+	let t = e.car;
+	return {
+		x: t.x - w.cgToRear * Math.cos(t.heading),
+		y: t.y - w.cgToRear * Math.sin(t.heading),
+		gap: !1
+	};
+}
+function Je(e) {
+	let t = e.marks;
+	if (Ke(e.you) && X(e.you) === "racing") {
+		t.push(...e.pending, qe(e.you)), t.length > Ve && t.splice(0, t.length - Ve), e.driftSteps += e.pending.length + 1, e.run = e.run > 0 ? e.run + e.pending.length + 1 : 1, e.longestRun = Math.max(e.longestRun, e.run), e.pending = [];
 		return;
 	}
-	let r = n.x - w.cgToRear * Math.cos(n.heading), i = n.y - w.cgToRear * Math.sin(n.heading);
-	e.push({
-		x: r,
-		y: i,
-		gap: !1
-	}), e.length > Ve && e.splice(0, e.length - Ve);
+	if (e.run > 0 && e.pending.length < Ue / w.dt) {
+		e.pending.push(qe(e.you));
+		return;
+	}
+	e.run = 0, e.pending = [];
+	let n = t[t.length - 1];
+	n !== void 0 && !n.gap && t.push({
+		x: n.x,
+		y: n.y,
+		gap: !0
+	});
 }
-function qe(e, t) {
+function Ye(e, t) {
 	if (!e.started) return;
 	let { track: n, grip: r } = e, i = {
 		steer: 0,
@@ -1134,36 +1144,36 @@ function qe(e, t) {
 	}, a = X(e.you) === "out of time" || Ie(e.you) ? i : t;
 	e.you = ze(n, e.you, a, r);
 	let o = Le(e.ghost) ? Pe(n, e.ghost, r) : i;
-	e.ghost = ze(n, e.ghost, o, r), e.steps += 1, Ke(e.marks, e.you), Ge(e.you) && X(e.you) === "racing" ? (e.driftSteps += 1, e.run += 1, e.longestRun = Math.max(e.longestRun, e.run)) : e.run = 0;
+	e.ghost = ze(n, e.ghost, o, r), e.steps += 1, Je(e);
 }
-function Je(e) {
+function Xe(e) {
 	return e.steps * w.dt;
 }
 function Z(e) {
 	return Ie(e) ? e.lapSteps * w.dt : void 0;
 }
-function Ye(e, t) {
+function Ze(e, t) {
 	return Math.min(Math.max(t.progress / e.track.length, 0), 1);
 }
-function Xe(e, t) {
-	let n = Ue(e, t);
+function Qe(e, t) {
+	let n = We(e, t);
 	n.started = !0;
 	let r = {
 		steer: 0,
 		throttle: 0,
 		handbrake: 0
 	};
-	for (; X(n.ghost) === "racing";) qe(n, r);
+	for (; X(n.ghost) === "racing";) Ye(n, r);
 	return Z(n.ghost);
 }
-function Ze(e) {
+function $e(e) {
 	let t = Math.round(100 * e.dirt.reduce((e, [t, n]) => e + v(n - t, 1), 0));
 	return {
 		road: 100 - t,
 		dirt: t
 	};
 }
-function Qe() {
+function et() {
 	return {
 		left: !1,
 		right: !1,
@@ -1172,14 +1182,14 @@ function Qe() {
 		handbrake: !1
 	};
 }
-function $e(e) {
+function tt(e) {
 	return {
 		steer: +!!e.left - !!e.right,
 		throttle: e.brake ? -1 : +!!e.gas,
 		handbrake: +!!e.handbrake
 	};
 }
-function et(e) {
+function nt(e) {
 	switch (e) {
 		case "ArrowLeft":
 		case "KeyA": return "left";
@@ -1197,14 +1207,14 @@ function Q(e) {
 	return `${e.toFixed(1)} s`;
 }
 // src/drift/view.ts
-var $ = "drift-racers", tt = [
+var $ = "drift-racers", rt = [
 	.25,
 	.5,
 	1,
 	2,
 	4
-], nt = 40, rt = 560, it = 3, at = 4, ot = "\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
-function st() {
+], it = 40, at = 560, ot = 3, st = 4, ct = "\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
+function lt() {
 	let e = {
 		easy: "Easy",
 		medium: "Medium",
@@ -1224,10 +1234,10 @@ function st() {
 		}))
 	};
 }
-function ct() {
+function ut() {
 	return 1 + Math.floor(Math.random() * 99999);
 }
-function lt(e, t) {
+function dt(e, t) {
 	for (let n = 0; n < 20; n++) try {
 		return {
 			track: ge(t + n, e),
@@ -1236,12 +1246,12 @@ function lt(e, t) {
 	} catch {}
 	throw Error(`No ${e} track near seed ${t}`);
 }
-function ut(e) {
+function ft(e) {
 	let t = e.ownerDocument, n = t.defaultView ?? window;
-	s(t, $, ot);
+	s(t, $, ct);
 	let r = te(e, $);
-	e.dataset.version = "bdc0617";
-	let i = st(), a = [...i.generated, ...i.handmade], o = i.handmade[0], c = 0, l = !1, u, d = !1, f = 1, g = Qe(), v = Ue(o.track, 1), y = Te(v.track), b = (() => {
+	e.dataset.version = "0ccac95";
+	let i = lt(), a = [...i.generated, ...i.handmade], o = i.handmade[0], c = 0, l = !1, u, d = !1, f = 1, g = et(), v = We(o.track, 1), y = Te(v.track), b = (() => {
 		try {
 			return n.localStorage;
 		} catch {
@@ -1261,7 +1271,7 @@ function ut(e) {
 				b?.setItem(`${$}:runs`, String(C + 1));
 			} catch {}
 		}
-	}, oe = () => C >= it ? 0 : Math.min(Math.max(at - Je(v), 0), 1), T = !1, E = "", se = ee("dr-track"), D = m("select", {
+	}, oe = () => C >= ot ? 0 : Math.min(Math.max(st - Xe(v), 0), 1), T = !1, E = "", se = ee("dr-track"), D = m("select", {
 		id: se,
 		class: "ag-select"
 	});
@@ -1272,7 +1282,7 @@ function ut(e) {
 	}
 	D.value = o.id;
 	let ce = h("New track", () => {
-		c = ct(), H();
+		c = ut(), H();
 	}), O = m("span", { class: "ag-muted ag-numbers" }), k = m("span", { class: "ag-muted ag-numbers" }), le = h("Wet track", () => {
 		l = !l, H(!1);
 	}, { "aria-pressed": "false" }), ue = h("Reset", () => U(), { class: "ag-button ag-primary" });
@@ -1287,12 +1297,12 @@ function ut(e) {
 	}), pe = j.getContext("2d");
 	if (pe === null) throw Error("This browser cannot draw on a canvas.");
 	let M = h("Pause", () => ve(!d), { "aria-pressed": "false" }), me = h("Step", () => {
-		v.started = !0, qe(v, $e(g));
+		v.started = !0, Ye(v, tt(g));
 	}), N = ee("dr-speed"), P = m("select", {
 		id: N,
 		class: "ag-select"
 	});
-	for (let e of tt) P.append(m("option", { value: String(e) }, `${e}x`));
+	for (let e of rt) P.append(m("option", { value: String(e) }, `${e}x`));
 	P.value = "1";
 	let F = h("Follow car", () => {
 		u = !(u ?? Oe()), F.setAttribute("aria-pressed", String(!u)), V();
@@ -1338,19 +1348,19 @@ function ut(e) {
 		let n;
 		if (o.level !== void 0) {
 			if (e || c === 0) {
-				let e = lt(o.level, c === 0 ? ct() : c);
+				let e = dt(o.level, c === 0 ? ut() : c);
 				c = e.seed, n = e.track;
 			} else n = v.track;
 			O.textContent = `Track ${c}`;
 		} else c = 0, n = o.track, O.textContent = "";
-		ce.disabled = o.level === void 0, le.setAttribute("aria-pressed", String(l)), v = Ue(n, l ? Be : 1), y = Te(n);
-		let r = Ze(n);
+		ce.disabled = o.level === void 0, le.setAttribute("aria-pressed", String(l)), v = We(n, l ? Be : 1), y = Te(n);
+		let r = $e(n);
 		k.textContent = r.dirt === 0 ? "100% road" : `${r.road}% road, ${r.dirt}% dirt`;
-		let i = Xe(n, v.grip);
+		let i = Qe(n, v.grip);
 		fe.textContent = i === void 0 ? "Does not finish" : Q(i), T = !1, E = "", t && V();
 	}
 	function U() {
-		v = Ue(v.track, v.grip), T = !1, E = "", V();
+		v = We(v.track, v.grip), T = !1, E = "", V();
 	}
 	function ve(e) {
 		d = e, M.textContent = d ? "Resume" : "Pause", M.setAttribute("aria-pressed", String(d)), me.disabled = !d;
@@ -1361,7 +1371,7 @@ function ut(e) {
 		f = Number(P.value), V();
 	});
 	function W(e, t, n, r) {
-		let i = X(r), a = Z(r), o = i === "finished" ? "Finished" : i === "disqualified" ? "DQ" : i === "out of time" ? "Out of time" : `${Math.floor(100 * Ye(v, r))}%`, s = Q(a === void 0 ? Math.min(r.steps * w.dt, 180) : a);
+		let i = X(r), a = Z(r), o = i === "finished" ? "Finished" : i === "disqualified" ? "DQ" : i === "out of time" ? "Out of time" : `${Math.floor(100 * Ze(v, r))}%`, s = Q(a === void 0 ? Math.min(r.steps * w.dt, 180) : a);
 		e.replaceChildren(m("td", {}, m("span", {
 			class: "dr-dot",
 			style: `background:${n}`
@@ -1388,7 +1398,7 @@ function ut(e) {
 	}
 	function xe() {
 		let e = n.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? !1;
-		return v.started ? d ? "Paused" : v.you.disqualified ? "You are out, so press Reset to race again" : We(v) ? "The race is over, so press Reset to race again" : "" : e ? "Hold Gas to start the race" : "Press up or W to start the race";
+		return v.started ? d ? "Paused" : v.you.disqualified ? "You are out, so press Reset to race again" : Ge(v) ? "The race is over, so press Reset to race again" : "" : e ? "Hold Gas to start the race" : "Press up or W to start the race";
 	}
 	function Se() {
 		let n = t.activeElement;
@@ -1396,19 +1406,19 @@ function ut(e) {
 	}
 	let G = (e) => {
 		if (e.ctrlKey || e.metaKey || e.altKey || !Se()) return;
-		let t = et(e.code);
+		let t = nt(e.code);
 		t === void 0 ? e.code === "KeyR" && !e.repeat ? (e.preventDefault(), U()) : e.code === "KeyP" && !e.repeat && (e.preventDefault(), ve(!d)) : (e.preventDefault(), g = {
 			...g,
 			[t]: !0
 		}, t !== "handbrake" && (v.started = !0));
 	}, Ce = (e) => {
-		let t = et(e.code);
+		let t = nt(e.code);
 		t !== void 0 && (Se() && e.preventDefault(), g = {
 			...g,
 			[t]: !1
 		});
 	}, we = () => {
-		g = Qe();
+		g = et();
 	};
 	n.addEventListener("keydown", G), n.addEventListener("keyup", Ce), n.addEventListener("blur", we);
 	let K = 0, q, J = 0, Ee = 0, De = (e) => {
@@ -1416,13 +1426,13 @@ function ut(e) {
 		if (q = e, ae(), !d && v.started) {
 			K += t * f;
 			let e = 0;
-			for (; K >= w.dt && e < nt;) qe(v, $e(g)), K -= w.dt, e += 1;
-			e === nt && (K = 0);
+			for (; K >= w.dt && e < it;) Ye(v, tt(g)), K -= w.dt, e += 1;
+			e === it && (K = 0);
 		} else K = 0;
 		ke(), Ee += 1, Ee % 4 == 0 && be(), J = n.requestAnimationFrame(De);
 	};
 	function Oe() {
-		return j.getBoundingClientRect().width >= rt;
+		return j.getBoundingClientRect().width >= at;
 	}
 	function ke() {
 		let e = j.getBoundingClientRect(), t = Math.min(n.devicePixelRatio || 1, 2), r = Math.max(1, Math.round(e.width)), i = Math.max(1, Math.round(e.height));
@@ -1436,9 +1446,9 @@ function ut(e) {
 			marks: v.marks,
 			whole: u ?? Oe(),
 			readout: [
-				`${Q(Je(v))}`,
+				`${Q(Xe(v))}`,
 				`${a} km/h`,
-				...Ge(v.you) ? [`Drift ${Q(v.run * w.dt)}`] : []
+				...v.run > 0 ? [`Drift ${Q(v.run * w.dt)}`] : []
 			],
 			banner: xe(),
 			glow: oe()
@@ -1449,5 +1459,5 @@ function ut(e) {
 	} };
 }
 // src/games/drift-racers.ts
-var dt = u($, (e) => ut(e));
-export { dt as mount };
+var pt = u($, (e) => ft(e));
+export { pt as mount };
