@@ -980,7 +980,7 @@ var Fe = class {
 	}
 	changed() {
 		this.validation = this.grid.validate(this.title);
-		let e = this.validation.ok ? `Ready to play: ${this.validation.puzzle.start.boxes.length} boxes.` : `Not playable yet: ${this.validation.message}`;
+		let e = this.validation.ok ? `Ready to play with ${this.validation.puzzle.start.boxes.length} boxes.` : `Not playable yet: ${this.validation.message}`;
 		this.status.textContent !== e && (this.status.textContent = e), this.status.classList.toggle("ag-error", !this.validation.ok), this.playButton.disabled = !this.validation.ok, this.host.show(this.grid);
 	}
 	play() {
@@ -2626,8 +2626,8 @@ function tn(e, t) {
 			return a && a.length < r && (i += ` Then ${a.length} pushes after ${a.examined.toLocaleString("en")}.`), e.proven && (i += " Proven shortest."), i;
 		}
 		case "unsolvable": return `No solution exists (${n} positions).`;
-		case "budget": return `Out of budget: all ${t.toLocaleString("en")} positions used.`;
-		case "stuck": return `Stuck after ${n} positions: every push left leads back or is lost.`;
+		case "budget": return `Out of budget, with all ${t.toLocaleString("en")} positions used.`;
+		case "stuck": return `Stuck after ${n} positions, since every push left leads back or is lost.`;
 	}
 }
 function nn(e, t) {
@@ -2738,7 +2738,7 @@ var an = class {
 		let n = this.lanes.filter((e) => e.solution?.status === "solved"), r = Math.min(...n.map((e) => e.solution.positionsExamined));
 		if (n.length === 1) n[0].result.classList.add("sl-won");
 		else for (let e of n) e.solution.positionsExamined === r && e.result.classList.add("sl-won");
-		let i = n.filter((e) => e.solution.positionsExamined === r), a = i.length === 0 ? "No solver found a solution within the budget." : i.length > 1 ? "A tie: the fastest needed the same number of positions." : `${i[0].entry.name} needed the fewest positions.`;
+		let i = n.filter((e) => e.solution.positionsExamined === r), a = i.length === 0 ? "No solver found a solution within the budget." : i.length > 1 ? "It is a tie, since the fastest needed the same number of positions." : `${i[0].entry.name} needed the fewest positions.`;
 		this.message.textContent = a, this.host.announce(a);
 		let o = this.lanes.map((e) => ({
 			label: e.entry.name,
@@ -2874,7 +2874,7 @@ var fn = {
 	r: "right"
 };
 function pn(e, t) {
-	if (e.matching === null) return "The matching proves this position lost: some box can never reach a goal.";
+	if (e.matching === null) return "The matching proves this position lost, since some box can never reach a goal.";
 	let n = [];
 	if (e.correction !== null) {
 		let t = Math.max(0, e.matching + e.correction), r = e.correction >= 0 ? "+" : "-";
@@ -3130,7 +3130,7 @@ var Nn = class {
 			},
 			announce: (e) => this.announce(e)
 		}), this.editor.element.hidden = !0;
-		let c = ze((e) => this.load(e, null), (e) => this.announce(e)), l = w("div", { class: "ag-row" }, this.picker.element, this.editButton), u = w("p", { class: "sl-stats" }, this.moves, this.pushes, w("span", { class: "sl-hint ag-keys-only" }, "Arrows or WASD to move, Z to undo, R to restart"), w("span", { class: "sl-hint ag-touch-only" }, "Tap a square to walk there, or use the arrows to push"));
+		let c = ze((e) => this.load(e, null), (e) => this.announce(e)), l = w("div", { class: "ag-row" }, this.picker.element, this.editButton), u = w("p", { class: "sl-stats" }, this.moves, this.pushes, w("span", { class: "sl-hint ag-keys-only" }, "Use the arrows or WASD to move, Z to undo and R to restart"), w("span", { class: "sl-hint ag-touch-only" }, "Tap a square to walk there, or use the arrows to push"));
 		this.board.append(this.badge);
 		let d = w("div", { class: "sl-controls" }, w("div", { class: "ag-row" }, this.undoButton, this.redoButton, T("Restart", () => this.act({ kind: "restart" }))), this.buildDpad());
 		this.playOnly = [

@@ -1042,7 +1042,7 @@ var Ae = class {
 		}
 		this.frame.top.append(a, this.scoreText);
 		let l = e("div", { class: "ld-table" }, this.botHand, this.log, this.yourHand);
-		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false: whoever was wrong loses the round. Keys: L calls liar, N deals.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
+		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false, and whoever was wrong loses the round. Press L to call liar and N to deal.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
 	}
 	destroy() {
 		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, H);
@@ -1163,7 +1163,7 @@ var Ae = class {
 		let o = !this.loading && (n === null || this.over);
 		if (this.dealButton.disabled = !o, this.opponent() && (this.dealButton.textContent = n === null ? "Deal" : "Next round"), this.dealButton.classList.toggle("ag-primary", o), n && !this.over) {
 			let e = this.humanSeat === 0 ? "You open." : "The bot opens.";
-			this.setStatus(this.humanToAct ? `${n.history.length ? "" : `${e} `}Your turn: raise the bid or call liar.` : "The bot is thinking...", !1);
+			this.setStatus(this.humanToAct ? `${n.history.length ? "" : `${e} `}It is your turn to raise the bid or call liar.` : "The bot is thinking...", !1);
 		} else n || this.loading || this.status.classList.contains("ag-error") || this.setStatus("", !1);
 		this.renderBelief(), this.renderOdds();
 	}

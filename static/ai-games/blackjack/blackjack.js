@@ -1376,7 +1376,7 @@ function de(e, t) {
 }
 function fe(e) {
 	if (e.correct) return `Right: ${G[e.chosen]} on ${e.situation}.`;
-	let t = G[e.advice.action], n = e.cost === null ? "" : ` That costs about ${J(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one: the index is ${q(e.advice.index.index)}.`;
+	let t = G[e.advice.action], n = e.cost === null ? "" : ` That costs about ${J(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one, since the index is ${q(e.advice.index.index)}.`;
 	return `Not quite: ${e.situation} calls for a ${t}, not a ${G[e.chosen]}.${r}${n}`;
 }
 var pe = {
@@ -1409,7 +1409,7 @@ function he(e, t, n) {
 	};
 }
 function ge(e, t, n) {
-	let r = `Insurance: you ${e ? "took it" : "refused it"}.`;
+	let r = `You ${e ? "took" : "refused"} insurance.`;
 	return {
 		text: t ? `${r} Right.` : `${r} Right move: ${e ? "refuse" : "take"} it. ${n}`,
 		correct: t
@@ -1712,7 +1712,7 @@ function ke(e, t) {
 	let k = m("label", {
 		for: "bj-counting",
 		class: "bj-check"
-	}, O, " Practise counting too: bet by the count, use the index plays and take insurance only when it pays"), A = m("div", { class: "bj-coach" }), ee = m("dl", { class: "bj-stats ag-numbers" }), te = m("div", { class: "bj-side" }, g("Help", T, D, k), g("Coach", A), g("This visit", ee));
+	}, O, " Practise counting too, so you bet by the count, use the index plays and take insurance only when it pays"), A = m("div", { class: "bj-coach" }), ee = m("dl", { class: "bj-stats ag-numbers" }), te = m("div", { class: "bj-side" }, g("Help", T, D, k), g("Coach", A), g("This visit", ee));
 	for (let e of W) T.append(h(e.name, () => {
 		n.level = e.id, r = se(e.id), Ee(n), Z();
 	}));
@@ -1733,7 +1733,7 @@ function ke(e, t) {
 		let t = null;
 		if (n.counting) {
 			let n = e === I();
-			_.bets += 1, f.bets += 1, n ? (_.betsRight += 1, f.betsRight += 1) : (t = `You bet ${e} at true count ${q(F(), 1)}; the ramp says ${I()}.`, u.push(t)), d.push(he(e, I(), F()));
+			_.bets += 1, f.bets += 1, n ? (_.betsRight += 1, f.betsRight += 1) : (t = `You bet ${e} at true count ${q(F(), 1)}, and the ramp says ${I()}.`, u.push(t)), d.push(he(e, I(), F()));
 		}
 		if (o = new xe(a, i, e), s = "round", y = !1, o.phase === "done") V();
 		else {
@@ -1754,7 +1754,7 @@ function ke(e, t) {
 		if (o === null || o.phase !== "insurance") return;
 		let t = e === ae(L, F(), n.counting);
 		_.moves += 1, f.moves += 1, t && (_.movesRight += 1, f.movesRight += 1);
-		let i = n.counting ? `Insurance pays from true count ${q(L.insurance_index)} up; it is ${q(F(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
+		let i = n.counting ? `Insurance pays from true count ${q(L.insurance_index)} up, and the count is ${q(F(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
 		t || u.push(a), d.push(ge(e, t, i)), r.checkEachMove && N(a, t), o.answerInsurance(e), o.phase === "done" && V(), y = !1, Z();
 	}
 	function ie(e) {
@@ -1768,9 +1768,9 @@ function ke(e, t) {
 		let e = `${o.endedAtDeal && o.net > 0 && o.insurance === 0 ? "Blackjack! " : ""}${o.net > 0 ? "You win" : o.net < 0 ? "You lose" : "Push"}: ${q(o.net, o.net % 1 ? 1 : 0)} units.`, t = e, i = null;
 		if (r.checkAfterRound) {
 			let n = d.filter((e) => !e.correct).length;
-			t = `${e} ${d.length ? `${d.length - n} of ${d.length} decisions right; the right move for each is listed under Coach.` : "No decisions this round."}`, i = d.length ? n === 0 : null;
+			t = `${e} ${d.length ? `You got ${d.length - n} of ${d.length} decisions right, and the right move for each is listed under Coach.` : "No decisions this round."}`, i = d.length ? n === 0 : null;
 		} else r.checkEachMove && l === !1 && (t = `${c} ${e}`, i = !1);
-		v = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out. Before the report: what is the running count?` : `${t} ${ce()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Count check: what is the running count now?`) : s = "bet", N(t, i);
+		v = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out, so before the report, what is the running count?` : `${t} ${ce()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Time for a count check. What is the running count now?`) : s = "bet", N(t, i);
 	}
 	function U(e) {
 		let t = Number.parseInt(e.value, 10), n = t === a.runningCount;
@@ -1807,7 +1807,7 @@ function ke(e, t) {
 		}
 		x.append(m("div", { class: "bj-dealer" }, e, m("p", { class: "bj-total ag-numbers" }, t)));
 		let n = m("div", { class: "bj-hands" });
-		o === null ? n.append(m("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(le(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), x.append(n), x.append(m("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe; the cut card comes out with ${a.cards.length - a.cut} left`));
+		o === null ? n.append(m("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(le(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), x.append(n), x.append(m("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe, and the cut card comes out with ${a.cards.length - a.cut} left`));
 	}
 	function Y() {
 		return !r.showMoveBefore && !y ? null : s === "bet" ? I() : o === null ? null : o.phase === "insurance" ? ae(L, F(), n.counting) ? "insure" : "no-insure" : o.phase === "player" ? H(L, o.decision(), n.counting).action : null;
@@ -1873,7 +1873,7 @@ function ke(e, t) {
 				v = !0, ye();
 			}));
 		}
-		o !== null && o.phase === "player" && (r.showMoveBefore || y) ? e.push(m("p", {}, de(H(L, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || y) ? e.push(m("p", {}, `True count ${q(F(), 1)}: bet ${I()} unit${I() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || y) && e.push(m("p", {}, ae(L, F(), n.counting) ? "Take insurance: the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !y && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(h("Hint", () => {
+		o !== null && o.phase === "player" && (r.showMoveBefore || y) ? e.push(m("p", {}, de(H(L, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || y) ? e.push(m("p", {}, `True count ${q(F(), 1)}: bet ${I()} unit${I() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || y) && e.push(m("p", {}, ae(L, F(), n.counting) ? "Take insurance, since the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !y && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(h("Hint", () => {
 			y = !0, Z();
 		}));
 		let t = e.filter((e) => e instanceof HTMLButtonElement);

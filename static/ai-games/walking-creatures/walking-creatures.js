@@ -3451,7 +3451,7 @@ function gt(e, t) {
 	}), B = b("p", {
 		class: "wc-note ag-numbers",
 		"aria-live": "polite"
-	}), V = b("div", { class: "wc-train-curve" }), ve = b("div", { hidden: "" }, he, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring; tap the same two again to make it a muscle (thick), and a third time to remove it."), ge, L, b("div", { class: "ag-row" }, R, I, z), B, V);
+	}), V = b("div", { class: "wc-train-curve" }), ve = b("div", { hidden: "" }, he, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring, tap the same two again to make it a muscle (thick), and tap them a third time to remove it."), ge, L, b("div", { class: "ag-row" }, R, I, z), B, V);
 	n.stage.append(S("Build your own walker", fe, M, ve));
 	let H = null, U = !1, W = 0;
 	function G() {
@@ -3612,7 +3612,7 @@ function gt(e, t) {
 				j.textContent += ` Every evolved walker ended within ${mt(n)} of where the Python code that trained it put it.`;
 			}
 		} else !e && !j.textContent && (j.textContent = "The four walkers for each body load when you start the race.");
-		ue.textContent = o === "flat" ? "This is flat ground with the first held-out start, which is the same episode the Python code ran, and each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${ht(o)} ground${Fe() ? `, number ${s}` : ""}. Every walker trained on flat ground only, and every lane shares one x axis, so the walker furthest right is ahead.`, y && (ue.textContent += " Yours is the walker you trained here; it starts without the test nudge.");
+		ue.textContent = o === "flat" ? "This is flat ground with the first held-out start, which is the same episode the Python code ran, and each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${ht(o)} ground${Fe() ? `, number ${s}` : ""}. Every walker trained on flat ground only, and every lane shares one x axis, so the walker furthest right is ahead.`, y && (ue.textContent += " Yours is the walker you trained here, and it starts without the test nudge.");
 	}
 	function Ve() {
 		T.forEach((e, t) => e.setAttribute("aria-selected", String(pe[t] === a)));

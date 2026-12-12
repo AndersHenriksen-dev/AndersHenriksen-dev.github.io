@@ -519,7 +519,7 @@ function K(e, t) {
 		let n = e.subarray(s, s + t);
 		return s += t, n;
 	}, l = c(r * n), u = c(3 * i * r), d = c(3 * i * i), f = c(3 * i), p = c(3 * i), m = c(a * i), h = c(a), g = c(a * o), _ = c(a);
-	if (s !== e.length) throw Error(`The receiver holds ${e.length} numbers; its settings describe ${s}.`);
+	if (s !== e.length) throw Error(`The receiver holds ${e.length} numbers, but its settings describe ${s}.`);
 	return {
 		settings: t,
 		read: (e) => {
@@ -668,7 +668,7 @@ function ae(e, t, n) {
 			let s = C(i, r.has(i) ? "new" : null, () => T(a));
 			e !== void 0 && (i === n.target ? s.classList.add("il-right") : a === e && s.classList.add("il-wrong"), a === t && s.classList.add("il-agent")), o.append(s);
 		});
-		let s = "Pick the object you think the glyphs describe. Keys 1 to 5 work too.";
+		let s = "Pick the object you think the glyphs describe. You can press 1 to 5 too.";
 		if (e !== void 0 && t !== void 0) {
 			let r = n.candidates[e] === n.target, i = n.candidates[t] === n.target;
 			s = `${r ? "Right." : "Not quite."} It was the ${_(n.target)}. The receiver network picked ${i ? "it too" : `the ${_(n.candidates[t])}`} (dashed outline).`, g(s);
@@ -686,7 +686,7 @@ function ae(e, t, n) {
 		let o = i("div", { class: "il-cands" }), s = i("div", { class: "ag-stage" }), c = `Describe the outlined ${_(e.target)}. ${t - f.message.length} glyph${t - f.message.length === 1 ? "" : "s"} to go.`, u = -1;
 		if (f.message.length === t) {
 			let t = J(x(f.message, e.candidates));
-			u = t.indexOf(Math.max(...t)), c = e.candidates[u] === e.target ? `Understood: the receiver picked your object, ${(t[u] * 100).toFixed(0)}% sure.` : `Misread: the receiver picked the ${_(e.candidates[u])}.`, g(c), e.candidates.forEach((n, r) => {
+			u = t.indexOf(Math.max(...t)), c = e.candidates[u] === e.target ? `The receiver understood and picked your object, ${(t[u] * 100).toFixed(0)}% sure.` : `The receiver misread it and picked the ${_(e.candidates[u])}.`, g(c), e.candidates.forEach((n, r) => {
 				let a = i("div", { class: "ag-meter" }, i("span", { style: `width:${(t[r] * 100).toFixed(1)}%` }));
 				s.append(i("p", { class: "ag-numbers" }, `${_(n)}${n === e.target ? " (yours)" : ""}: ${(t[r] * 100).toFixed(0)}%`), a);
 			});
@@ -750,7 +750,7 @@ function ae(e, t, n) {
 		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "These are 16 large plain objects in 4 shapes and 4 colours, and you can watch their messages change and then settle."), c, ...ie(l.language));
 	}
 	function M() {
-		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers${e.run.reset_every > 0 ? `, one replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity ${t.topsim.toFixed(2)}; ${t.unique_messages} of 256 objects get a message of their own.`));
+		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers${e.run.reset_every > 0 ? `, one replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity is ${t.topsim.toFixed(2)}, and ${t.unique_messages} of 256 objects get a message of their own.`));
 		if (u !== "read") return [n];
 		let r = c("Round settings", i("p", { class: "ag-muted" }, "Targets"), $([["held", "Never seen in training"], ["seen", "Seen in training"]], d.targets, (e) => {
 			d.targets = e, w();
@@ -820,9 +820,9 @@ function ae(e, t, n) {
 			8
 		], "Four glyphs from a language two neural networks invented."), i("p", {}, "The sender sees one object and writes four glyphs, and the receiver sees the glyphs and five objects and picks one, without either of them ever being told what any glyph means."), t, e)), s.manifest().then((t) => {
 			let n = t.models.reduce((e, t) => e + t.bytes, 0);
-			e.textContent = `Start downloads the language and the receiver network: ${m(n)}.`;
+			e.textContent = `Start downloads the language and the receiver network, which is ${m(n)} in all.`;
 		}).catch(() => {
-			e.textContent = "The download size could not be read; Start will try anyway.";
+			e.textContent = "The download size could not be read, but Start will try anyway.";
 		});
 	}
 	let z = (t) => {

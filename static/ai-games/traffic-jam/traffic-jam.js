@@ -1277,8 +1277,8 @@ function W(e, t, n) {
 			return `Solved in ${t} moves${n === null ? "" : t === n ? ", the shortest" : `, ${t - n} over the shortest`}, after ${r} positions.`;
 		}
 		case "unsolvable": return `No solution exists (${r} positions).`;
-		case "budget": return e.positionsExamined >= t ? `Out of budget: all ${t.toLocaleString("en")} positions used.` : `Out of budget: stopped after ${r} positions and ${(4 * t).toLocaleString("en")} tries.`;
-		case "stuck": return `Stuck after ${r} positions: every move left leads back.`;
+		case "budget": return e.positionsExamined >= t ? `Out of budget, with all ${t.toLocaleString("en")} positions used.` : `Out of budget, so it stopped after ${r} positions and ${(4 * t).toLocaleString("en")} tries.`;
+		case "stuck": return `Stuck after ${r} positions, since every move left leads back.`;
 	}
 }
 var rt = class {

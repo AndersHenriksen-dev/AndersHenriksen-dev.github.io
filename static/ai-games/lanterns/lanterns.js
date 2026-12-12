@@ -1515,7 +1515,7 @@ function Z(e, t, n) {
 		}
 		case "unsolvable": return `No solution exists (${r} positions).`;
 		case "budget": return `Out of budget after ${r} positions (budget ${I(t)}).`;
-		case "stuck": return `Stuck after ${r} positions: every press left leads back.`;
+		case "stuck": return `Stuck after ${r} positions, since every press left leads back.`;
 	}
 }
 function yt(e, t) {
@@ -1655,7 +1655,7 @@ var bt = class {
 			}[i.status], s = a && r !== null ? String(i.moves.length - r) : "", c = a ? t("Play", () => this.host.play(i.moves), { "aria-label": `Play ${n.entry.name}'s solution` }) : "";
 			return e("tr", {}, e("th", { scope: "row" }, n.entry.name), e("td", {}, a ? String(i.moves.length) : o), e("td", {}, s), e("td", {}, I(i.positionsExamined)), e("td", {}, c));
 		});
-		return e("table", { class: "lo-table ag-numbers" }, e("caption", { class: "ag-muted" }, r === null ? `Budget ${I(n)} positions each. This board has no solution: the exact solver proves it.` : `Budget ${I(n)} positions each. The proven shortest solution is ${L(r, "press", "presses")}.`), e("thead", {}, i), e("tbody", {}, ...a));
+		return e("table", { class: "lo-table ag-numbers" }, e("caption", { class: "ag-muted" }, r === null ? `Budget ${I(n)} positions each. This board has no solution, and the exact solver proves it.` : `Budget ${I(n)} positions each. The proven shortest solution is ${L(r, "press", "presses")}.`), e("thead", {}, i), e("tbody", {}, ...a));
 	}
 };
 function xt(e) {
@@ -1813,7 +1813,7 @@ var Ft = class {
 	}
 	update() {
 		let t = N(this.level.board, this.lights), n = this.lights === 0n;
-		if (this.title.textContent = this.editing ? "Editing: tap a cell to make it dark, lit or a gap." : this.level.title || "Your board", this.pressCount.textContent = `Presses: ${this.index}`, this.shortest.textContent = t.presses === null ? "No set of presses darkens this board." : `Shortest from here: ${t.presses.length} (proven, no search)`, this.board.classList.toggle("lo-solved", n && !this.editing), this.board.classList.toggle("lo-editing", this.editing), this.undoButton.disabled = this.editing || this.index === 0, this.redoButton.disabled = this.editing || this.index >= this.presses.length, n && this.index > 0 && !this.editing) {
+		if (this.title.textContent = this.editing ? "You are editing, so tap a cell to make it dark, lit or a gap." : this.level.title || "Your board", this.pressCount.textContent = `Presses: ${this.index}`, this.shortest.textContent = t.presses === null ? "No set of presses darkens this board." : `Shortest from here: ${t.presses.length} (proven, no search)`, this.board.classList.toggle("lo-solved", n && !this.editing), this.board.classList.toggle("lo-editing", this.editing), this.undoButton.disabled = this.editing || this.index === 0, this.redoButton.disabled = this.editing || this.index >= this.presses.length, n && this.index > 0 && !this.editing) {
 			let e = N(this.level.board, this.level.lights).presses?.length, t = e === this.index ? ", the shortest possible." : `. The shortest is ${e}.`;
 			this.setStatus(`All dark in ${L(this.index, "press", "presses")}${t} Random start gives a new board of this shape.`);
 		} else this.setStatus("");

@@ -1891,8 +1891,8 @@ function Y(e, t, n) {
 			return c && a < i && (s += ` Then ${a} moves${o(a)}, after ${c.examined.toLocaleString("en")}.`), e.proven && (s += " Proven shortest."), s;
 		}
 		case "unsolvable": return `No solution exists (${r} positions).`;
-		case "budget": return e.positionsExamined >= t ? `Out of budget: all ${t.toLocaleString("en")} positions used.` : `Out of budget: stopped after ${r} positions and ${(4 * t).toLocaleString("en")} tries.`;
-		case "stuck": return `Stuck after ${r} positions: every move left leads back.`;
+		case "budget": return e.positionsExamined >= t ? `Out of budget, with all ${t.toLocaleString("en")} positions used.` : `Out of budget, so it stopped after ${r} positions and ${(4 * t).toLocaleString("en")} tries.`;
+		case "stuck": return `Stuck after ${r} positions, since every move left leads back.`;
 	}
 }
 function Rt(e, t) {
@@ -2043,7 +2043,7 @@ var zt = class {
 			}[n.status], a = r && t !== null ? String(n.moves.length - t) : "", o = n.improvements?.[0]?.length ?? n.moves.length, s = r ? T("Play", () => this.host.play(n.moves), { "aria-label": `Play ${e.entry.name}'s solution` }) : "";
 			return w("tr", {}, w("th", { scope: "row" }, e.entry.name), w("td", {}, r ? String(o) : i), w("td", {}, r ? String(n.moves.length) : ""), w("td", {}, a), w("td", {}, n.positionsExamined.toLocaleString("en")), w("td", {}, s));
 		});
-		return w("table", { class: "st-table ag-numbers" }, w("caption", { class: "ag-muted" }, t === null ? `Budget ${e.toLocaleString("en")} positions each. The shortest length is unknown: classical A* ran out of budget.` : `Budget ${e.toLocaleString("en")} positions each. The shortest solution is ${t} moves.`), w("thead", {}, n), w("tbody", {}, ...r));
+		return w("table", { class: "st-table ag-numbers" }, w("caption", { class: "ag-muted" }, t === null ? `Budget ${e.toLocaleString("en")} positions each. The shortest length is unknown, since classical A* ran out of budget.` : `Budget ${e.toLocaleString("en")} positions each. The shortest solution is ${t} moves.`), w("thead", {}, n), w("tbody", {}, ...r));
 	}
 };
 // src/sliding-learned/results.ts

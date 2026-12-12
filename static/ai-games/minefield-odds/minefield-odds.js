@@ -951,10 +951,10 @@ function K(e) {
 }
 function ye(e) {
 	switch (e.kind) {
-		case "certain": return "Certain: the numbers proved that square safe.";
+		case "certain": return "That was certain, since the numbers proved the square safe.";
 		case "known-mine": return "The numbers proved that square was a mine.";
 		case "unforced": return `A guess you did not need${e.chance === null ? "" : ` (${K(e.chance)} mine)`}: ${e.safeCount} square${e.safeCount === 1 ? " was" : "s were"} certain to be safe.`;
-		case "best-guess": return `A forced guess, and the best one: ${K(e.chance)} chance of a mine, the lowest on the board.`;
+		case "best-guess": return `A forced guess, and the best one, with a ${K(e.chance)} chance of a mine, which was the lowest on the board.`;
 		case "worse-guess": return `A forced guess, but ${K(e.chance)} mine where the best square was ${K(e.lowest)}.`;
 	}
 }
@@ -1206,7 +1206,7 @@ function ke(e) {
 		oe.disabled = l !== null && !e, ce.disabled = l === null;
 		let t = l ? l.view.filter((e) => e === -1).length : 1, n = W().mines / Math.max(1, t);
 		for (let e = 0; e < B.length; e++) Fe(e, n);
-		le.textContent = `${W().mines - f.size} mines left`, l ? l.status === "won" ? N.textContent = "Cleared. Every safe square is open." : l.status === "lost" ? N.textContent = "A mine. The whole field is shown below." : N.textContent = h && !h.odds ? "Too many layouts to count exactly here; showing what single numbers prove." : "" : N.textContent = "Open any square. The first one is always safe and opens an area.", N.classList.toggle("ag-error", l?.status === "lost"), P.hidden = o !== "odds", L.textContent = U.find((e) => e.level === o).note;
+		le.textContent = `${W().mines - f.size} mines left`, l ? l.status === "won" ? N.textContent = "Cleared. Every safe square is open." : l.status === "lost" ? N.textContent = "A mine. The whole field is shown below." : N.textContent = h && !h.odds ? "There are too many layouts to count exactly here, so this shows what single numbers prove." : "" : N.textContent = "Open any square. The first one is always safe and opens an area.", N.classList.toggle("ag-error", l?.status === "lost"), P.hidden = o !== "odds", L.textContent = U.find((e) => e.level === o).note;
 		let r = o !== "off" || !e;
 		R.className = `mo-verdict ${g && r ? Oe(g) : ""}`, R.textContent = g && r ? ye(g) : "", e || (z.textContent = "");
 		let i = [
