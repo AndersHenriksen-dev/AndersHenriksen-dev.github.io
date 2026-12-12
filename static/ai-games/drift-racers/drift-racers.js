@@ -268,7 +268,7 @@ var re = {
 		reverse_force: 4e3,
 		reverse_speed: 6,
 		countersteer: 1,
-		release_countersteer: .75,
+		release_countersteer: .65,
 		release_band: .1,
 		steer_speed: 18,
 		grip_coupling: .4,
@@ -1097,7 +1097,7 @@ function We(e, t) {
 		driftSteps: 0,
 		run: 0,
 		longestRun: 0,
-		pending: []
+		lapse: 0
 	};
 }
 function X(e) {
@@ -1118,22 +1118,18 @@ function qe(e) {
 	};
 }
 function Je(e) {
-	let t = e.marks;
-	if (Ke(e.you) && X(e.you) === "racing") {
-		t.push(...e.pending, qe(e.you)), t.length > Ve && t.splice(0, t.length - Ve), e.driftSteps += e.pending.length + 1, e.run = e.run > 0 ? e.run + e.pending.length + 1 : 1, e.longestRun = Math.max(e.longestRun, e.run), e.pending = [];
-		return;
+	let t = e.marks, n = Ke(e.you) && X(e.you) === "racing", r = !n && e.run > 0 && e.lapse < Ue / w.dt;
+	if ((n || r) && (t.push(qe(e.you)), t.length > Ve && t.splice(0, t.length - Ve)), n) e.driftSteps += e.lapse + 1, e.run = e.run > 0 ? e.run + e.lapse + 1 : 1, e.longestRun = Math.max(e.longestRun, e.run), e.lapse = 0;
+	else if (r) e.lapse += 1;
+	else {
+		e.run = 0, e.lapse = 0;
+		let n = t[t.length - 1];
+		n !== void 0 && !n.gap && t.push({
+			x: n.x,
+			y: n.y,
+			gap: !0
+		});
 	}
-	if (e.run > 0 && e.pending.length < Ue / w.dt) {
-		e.pending.push(qe(e.you));
-		return;
-	}
-	e.run = 0, e.pending = [];
-	let n = t[t.length - 1];
-	n !== void 0 && !n.gap && t.push({
-		x: n.x,
-		y: n.y,
-		gap: !0
-	});
 }
 function Ye(e, t) {
 	if (!e.started) return;
@@ -1250,7 +1246,7 @@ function ft(e) {
 	let t = e.ownerDocument, n = t.defaultView ?? window;
 	s(t, $, ct);
 	let r = te(e, $);
-	e.dataset.version = "0ccac95";
+	e.dataset.version = "39f47b8";
 	let i = lt(), a = [...i.generated, ...i.handmade], o = i.handmade[0], c = 0, l = !1, u, d = !1, f = 1, g = et(), v = We(o.track, 1), y = Te(v.track), b = (() => {
 		try {
 			return n.localStorage;
@@ -1324,7 +1320,7 @@ function ft(e) {
 			"pointerleave"
 		]) r.addEventListener(e, i(!1));
 		return r.addEventListener("contextmenu", (e) => e.preventDefault()), r;
-	}, L = m("div", { class: "dr-pads" }, m("div", { class: "ag-row" }, I("◀", "left", "Steer left"), I("▶", "right", "Steer right")), m("div", { class: "ag-row" }, I("Brake", "brake", "Brake"), I("Slide", "handbrake", "Handbrake"), I("Gas", "gas", "Gas"))), he = m("p", { class: "ag-muted" }, m("span", { class: "ag-keys-only" }, "You drive the orange car and the ghost is the pale blue one. Drive with the arrow keys or WASD and press space to pull the handbrake, so the back steps out into a slide. Hold down or S to brake, and keep holding it once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Tap the steering to keep a drift going through a gentle bend, and let go or lift to end it. Press R to reset and P to pause."), m("span", { class: "ag-touch-only" }, "You drive the orange car and the ghost is the pale blue one. Hold the buttons under the track to drive and hold Slide to pull the handbrake, so the back steps out into a slide. Keep holding Brake once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Tap the steering to keep a drift going through a gentle bend, and let go or lift to end it."));
+	}, L = m("div", { class: "dr-pads" }, m("div", { class: "ag-row" }, I("◀", "left", "Steer left"), I("▶", "right", "Steer right")), m("div", { class: "ag-row" }, I("Brake", "brake", "Brake"), I("Slide", "handbrake", "Handbrake"), I("Gas", "gas", "Gas"))), he = m("p", { class: "ag-muted" }, m("span", { class: "ag-keys-only" }, "You drive the orange car and the ghost is the pale blue one. Drive with the arrow keys or WASD and press space to pull the handbrake, so the back steps out into a slide. Hold down or S to brake, and keep holding it once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it. Press R to reset and P to pause."), m("span", { class: "ag-touch-only" }, "You drive the orange car and the ghost is the pale blue one. Hold the buttons under the track to drive and hold Slide to pull the handbrake, so the back steps out into a slide. Keep holding Brake once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it."));
 	r.stage.append(A, j, L, m("div", { class: "ag-row" }, M, me, m("label", {
 		for: N,
 		class: "ag-muted"
