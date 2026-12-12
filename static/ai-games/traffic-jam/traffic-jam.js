@@ -307,7 +307,7 @@ var ae = class {
 	heuristic(e) {
 		return p(this.puzzle.board, e);
 	}
-}, b = class {
+}, oe = class {
 	constructor(t, n, r = 1) {
 		e(this, "search", void 0), this.search = new ae(t, n, r);
 	}
@@ -329,10 +329,10 @@ var ae = class {
 		};
 	}
 };
-function oe(e, t) {
-	return new b(new y(e), t);
+function se(e, t) {
+	return new oe(new y(e), t);
 }
-var se = class {
+var ce = class {
 	constructor(t, n) {
 		e(this, "puzzle", void 0), e(this, "budget", void 0), e(this, "parents", /* @__PURE__ */ new Map()), e(this, "queue", void 0), e(this, "head", 0), e(this, "examined", 0), e(this, "latest", null), e(this, "result", null), e(this, "onExamine", null), this.puzzle = t, this.budget = n, this.queue = [t.start], this.parents.set(v(t.start), null);
 	}
@@ -374,7 +374,7 @@ var se = class {
 		};
 	}
 };
-function ce(e, t, n) {
+function le(e, t, n) {
 	let r = /* @__PURE__ */ new Set([v(t)]), i = [t];
 	for (let t = 0; t < i.length; t++) for (let [, a] of u(e, i[t])) {
 		let e = v(a);
@@ -385,7 +385,7 @@ function ce(e, t, n) {
 	}
 	return i;
 }
-function le(e, t) {
+function ue(e, t) {
 	let n = t.filter((t) => f(e, t)), r = new Map(n.map((e) => [v(e), 0]));
 	for (let t = 0; t < n.length; t++) {
 		let i = n[t], a = r.get(v(i));
@@ -397,7 +397,7 @@ function le(e, t) {
 	return r;
 }
 // src/learned/solvers.ts
-var ue = class {
+var de = class {
 	constructor(t) {
 		e(this, "puzzle", void 0), e(this, "problem", void 0), this.puzzle = t, this.problem = new y(t);
 	}
@@ -407,7 +407,7 @@ var ue = class {
 	action(e, t) {
 		return ne(this.puzzle.board, e, t);
 	}
-}, de = class {
+}, fe = class {
 	constructor(t, n) {
 		e(this, "adapter", void 0), e(this, "net", void 0), e(this, "estimates", /* @__PURE__ */ new Map()), this.adapter = t, this.net = n;
 	}
@@ -432,14 +432,14 @@ var ue = class {
 		return t === null ? null : Math.max(0, t + this.net.forward(this.adapter.planes(e)));
 	}
 };
-function fe(e, t, n, r) {
-	return new b(new de(e, t), n, r);
-}
 function pe(e, t, n, r) {
+	return new oe(new fe(e, t), n, r);
+}
+function me(e, t, n, r) {
 	let i = e.forward(t.planes(n));
 	return r.map((e) => i[t.action(n, e)]);
 }
-var me = class {
+var he = class {
 	constructor(t, n, r) {
 		e(this, "adapter", void 0), e(this, "net", void 0), e(this, "budget", void 0), e(this, "state", void 0), e(this, "seen", /* @__PURE__ */ new Set()), e(this, "moves", []), e(this, "result", null), e(this, "onExamine", null), this.adapter = t, this.net = n, this.budget = r, this.state = t.problem.start(), this.seen.add(t.problem.key(this.state));
 	}
@@ -462,7 +462,7 @@ var me = class {
 		if (e.isGoal(this.state)) return this.finish("solved");
 		let t = [...e.successors(this.state)].filter(([, t]) => !this.seen.has(e.key(t)));
 		if (t.length === 0) return this.finish("stuck");
-		let n = pe(this.net, this.adapter, this.state, t.map(([e]) => e)), r = 0;
+		let n = me(this.net, this.adapter, this.state, t.map(([e]) => e)), r = 0;
 		for (let e = 1; e < n.length; e++) n[e] > n[r] && (r = e);
 		let [i, a] = t[r];
 		this.state = a, this.seen.add(e.key(a)), this.moves.push(i), this.onExamine?.(a);
@@ -476,11 +476,11 @@ var me = class {
 		};
 	}
 };
-function he(e) {
+function ge(e) {
 	let t = Math.max(...e), n = Float64Array.from(e, (e) => Math.exp(e - t)), r = n.reduce((e, t) => e + t, 0);
 	return n.map((e) => e / r);
 }
-var ge = class {
+var _e = class {
 	constructor(t, n, r, i) {
 		e(this, "adapter", void 0), e(this, "net", void 0), e(this, "budget", void 0), e(this, "settings", void 0), e(this, "nodes", /* @__PURE__ */ new Map()), e(this, "examined", 0), e(this, "latest", null), e(this, "solution", null), e(this, "result", null), e(this, "simulations", 0), e(this, "start", void 0), e(this, "onExamine", null), this.adapter = t, this.net = n, this.budget = r, this.settings = i, this.start = t.problem.start();
 	}
@@ -513,7 +513,7 @@ var ge = class {
 		};
 		if (!l.terminal) {
 			let { scores: t, logit: n } = this.net.forward(this.adapter.planes(e));
-			l.prior = he(a.map((n) => t[this.adapter.action(e, n)])), l.value = 1 / (1 + Math.exp(-n));
+			l.prior = ge(a.map((n) => t[this.adapter.action(e, n)])), l.value = 1 / (1 + Math.exp(-n));
 		}
 		return this.nodes.set(t, l), l;
 	}
@@ -585,25 +585,25 @@ var ge = class {
 	}
 };
 // src/shell/dom.ts
-function x(e, t = {}, ...n) {
+function b(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function S(e, t, n = {}) {
-	let r = x("button", {
+function x(e, t, n = {}) {
+	let r = b("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-var C = 0;
-function _e(e) {
-	return C += 1, `${e}-${C}`;
+var S = 0;
+function ve(e) {
+	return S += 1, `${e}-${S}`;
 }
-function w(e, t, n, r) {
-	let i = _e("ag-field"), a = x("input", {
+function C(e, t, n, r) {
+	let i = ve("ag-field"), a = b("input", {
 		id: i,
 		type: "number",
 		inputmode: "numeric",
@@ -613,20 +613,20 @@ function w(e, t, n, r) {
 		value: String(t)
 	});
 	return {
-		wrap: x("div", { class: "ag-field" }, x("label", { for: i }, e), a),
+		wrap: b("div", { class: "ag-field" }, b("label", { for: i }, e), a),
 		input: a
 	};
 }
+function w(e, ...t) {
+	return b("section", { class: "ag-panel" }, b("h3", { class: "ag-panel-title" }, e), ...t);
+}
+function ye(e, t) {
+	return b("div", { class: "ag-stat" }, b("strong", {}, e), b("span", {}, t));
+}
 function T(e, ...t) {
-	return x("section", { class: "ag-panel" }, x("h3", { class: "ag-panel-title" }, e), ...t);
+	return b("figure", { class: "ag-figure" }, b("h4", { class: "ag-figure-title" }, e), ...t);
 }
-function E(e, t) {
-	return x("div", { class: "ag-stat" }, x("strong", {}, e), x("span", {}, t));
-}
-function D(e, ...t) {
-	return x("figure", { class: "ag-figure" }, x("h4", { class: "ag-figure-title" }, e), ...t);
-}
-function ve(e) {
+function E(e) {
 	let t = e.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 	e.scrollIntoView?.({
 		block: "nearest",
@@ -634,8 +634,130 @@ function ve(e) {
 		behavior: t ? "auto" : "smooth"
 	});
 }
-// src/shell/models.ts
-var ye = class {
+// src/shell/replay.ts
+var be = 8e3, xe = 90, Se = 30, D = [
+	.125,
+	.25,
+	.5,
+	1,
+	2,
+	4
+], Ce = D.indexOf(1), we = (e) => {
+	let t = requestAnimationFrame(e);
+	return () => cancelAnimationFrame(t);
+};
+function Te(e) {
+	return Math.min(xe, Math.max(Se, be / Math.max(1, e)));
+}
+function Ee(e) {
+	return `${e === .125 ? "⅛" : String(e)}×`;
+}
+var De = class {
+	constructor(t, n) {
+		e(this, "frames", void 0), e(this, "options", void 0), e(this, "current", 0), e(this, "shown", -1), e(this, "speedIndex", Ce), e(this, "cancel", null), e(this, "anchor", {
+			index: 0,
+			time: null
+		}), e(this, "step", void 0), e(this, "schedule", void 0), e(this, "now", void 0), this.frames = t, this.options = n, this.step = n.step ?? Te(t - 1), this.schedule = n.schedule ?? we, this.now = n.now ?? (() => performance.now());
+	}
+	get index() {
+		return this.current;
+	}
+	get playing() {
+		return this.cancel !== null;
+	}
+	get speed() {
+		return D[this.speedIndex];
+	}
+	get atStart() {
+		return this.current === 0;
+	}
+	get atEnd() {
+		return this.current >= this.frames - 1;
+	}
+	play() {
+		this.playing || (this.atEnd && this.shown >= 0 && this.show(0), this.anchor = {
+			index: this.current,
+			time: null
+		}, this.cancel = this.schedule(() => this.tick()), this.options.onChange?.());
+	}
+	pause() {
+		this.halt() && this.options.onChange?.();
+	}
+	toggle() {
+		this.playing ? this.pause() : this.play();
+	}
+	stepBy(e) {
+		this.halt(), this.show(Math.max(0, Math.min(this.frames - 1, this.current + e))), this.options.onChange?.();
+	}
+	faster() {
+		this.setSpeed(this.speedIndex + 1);
+	}
+	slower() {
+		this.setSpeed(this.speedIndex - 1);
+	}
+	get fastest() {
+		return this.speedIndex === D.length - 1;
+	}
+	get slowest() {
+		return this.speedIndex === 0;
+	}
+	stop() {
+		this.halt();
+	}
+	setSpeed(e) {
+		let t = Math.max(0, Math.min(D.length - 1, e));
+		t !== this.speedIndex && (this.speedIndex = t, this.playing && (this.anchor = {
+			index: this.current,
+			time: this.now()
+		}), this.options.onChange?.());
+	}
+	halt() {
+		return this.cancel ? (this.cancel(), this.cancel = null, !0) : !1;
+	}
+	show(e) {
+		this.current = e, e !== this.shown && (this.shown = e, this.options.show(e));
+	}
+	tick() {
+		this.cancel = null;
+		let e = this.now();
+		this.anchor.time ??= e;
+		let t = this.anchor.index + Math.floor((e - this.anchor.time) * this.speed / this.step);
+		this.show(Math.min(this.frames - 1, t)), this.atEnd ? (this.options.onChange?.(), this.options.onEnd?.()) : (this.cancel = this.schedule(() => this.tick()), this.options.onChange?.());
+	}
+}, Oe = class {
+	constructor() {
+		e(this, "element", void 0), e(this, "player", null), e(this, "onClose", null), e(this, "unit", "Move"), e(this, "title", b("span", { class: "ag-playback-title" })), e(this, "position", b("span", { class: "ag-playback-position ag-numbers" })), e(this, "back", x("‹ Back", () => this.player?.stepBy(-1), { "aria-label": "Back one move" })), e(this, "playButton", x("Pause", () => this.player?.toggle(), { class: "ag-button ag-primary ag-playback-play" })), e(this, "next", x("Next ›", () => this.player?.stepBy(1), { "aria-label": "Forward one move" })), e(this, "slower", x("Slower", () => this.player?.slower())), e(this, "speed", b("span", {
+			class: "ag-playback-speed ag-numbers",
+			"aria-live": "polite"
+		})), e(this, "faster", x("Faster", () => this.player?.faster())), e(this, "close", x("Stop replay", () => this.stop())), this.element = b("div", {
+			class: "ag-playback",
+			role: "group",
+			"aria-label": "Replay controls",
+			hidden: ""
+		}, b("div", { class: "ag-playback-head" }, this.title, this.position), b("div", { class: "ag-playback-buttons" }, b("div", { class: "ag-row" }, this.back, this.playButton, this.next), b("div", { class: "ag-row" }, this.slower, this.speed, this.faster), this.close));
+	}
+	get active() {
+		return this.player !== null;
+	}
+	start(e, t, n, r) {
+		this.stop(), this.title.textContent = e, this.unit = n.unit ?? "Move";
+		let i = new De(t, {
+			show: n.show,
+			onChange: () => this.refresh(),
+			...n.schedule ? { schedule: n.schedule } : {},
+			...n.step ? { step: n.step } : {}
+		});
+		this.player = i, this.onClose = () => r?.(i.atEnd), this.element.hidden = !1, i.play(), this.refresh();
+	}
+	stop() {
+		let e = this.player, t = this.onClose;
+		this.player = null, this.onClose = null, this.element.hidden = !0, e && (e.stop(), t?.());
+	}
+	refresh() {
+		let e = this.player;
+		e && (this.position.textContent = `${this.unit} ${e.index} of ${e.frames - 1}`, this.playButton.textContent = e.playing ? "Pause" : e.atEnd ? "Play again" : "Play", this.back.disabled = e.atStart, this.next.disabled = e.atEnd, this.slower.disabled = e.slowest, this.faster.disabled = e.fastest, this.speed.textContent = Ee(e.speed));
+	}
+}, ke = class {
 	constructor(t, n = (...e) => fetch(...e)) {
 		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "manifestPromise", null), e(this, "loaded", /* @__PURE__ */ new Map()), this.base = t, this.fetcher = n;
 	}
@@ -677,32 +799,32 @@ var ye = class {
 		return s.buffer;
 	}
 };
-function O(e) {
+function Ae(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/compat.ts
-function k(e) {
+function O(e) {
 	if (e === void 0) return 0;
 	if (typeof e == "number") return e;
 	if (Symbol.iterator in Object(e)) {
-		for (let t of e) return k(t);
+		for (let t of e) return O(t);
 		return 0;
 	}
 	return e.x ?? 0;
 }
-function be(e, t, n, r, i, a) {
-	let o = Math.max(0, Math.min(k(a), Math.abs(r) / 2, Math.abs(i) / 2));
+function je(e, t, n, r, i, a) {
+	let o = Math.max(0, Math.min(O(a), Math.abs(r) / 2, Math.abs(i) / 2));
 	e.moveTo(t + o, n), e.arcTo(t + r, n, t + r, n + i, o), e.arcTo(t + r, n + i, t, n + i, o), e.arcTo(t, n + i, t, n, o), e.arcTo(t, n, t + r, n, o), e.closePath();
 }
-function xe() {
+function Me() {
 	if (typeof CanvasRenderingContext2D > "u") return;
 	let e = CanvasRenderingContext2D.prototype;
 	typeof e.roundRect != "function" && (e.roundRect = function(e, t, n, r, i) {
-		be(this, e, t, n, r, i);
+		je(this, e, t, n, r, i);
 	});
 }
 // src/shell/theme.ts
-var A = "#3b74b8", Se = {
+var k = "#3b74b8", Ne = {
 	"--ag-bg": "#0d141d",
 	"--ag-frame": "#111b27",
 	"--ag-panel": "#16222f",
@@ -710,12 +832,12 @@ var A = "#3b74b8", Se = {
 	"--ag-ink": "#e4ebf3",
 	"--ag-muted": "#9aabbd",
 	"--ag-line": "#2a3b4f",
-	"--ag-accent": A,
+	"--ag-accent": k,
 	"--ag-accent-ink": "#8fb5e4",
 	"--ag-good": "#3fb59f",
 	"--ag-bad": "#e06a78",
 	"--ag-warn": "#e0a43a",
-	"--ag-series-1": A,
+	"--ag-series-1": k,
 	"--ag-series-2": "#e0a43a",
 	"--ag-series-3": "#3fb59f",
 	"--ag-series-4": "#c27bd6",
@@ -724,13 +846,13 @@ var A = "#3b74b8", Se = {
 	"--ag-gap": "12px",
 	"--ag-radius": "8px"
 };
-function Ce() {
-	return Object.entries(Se).map(([e, t]) => `${e}: ${t};`).join("\n  ");
+function Pe() {
+	return Object.entries(Ne).map(([e, t]) => `${e}: ${t};`).join("\n  ");
 }
 // src/shell/styles.ts
-var we = `
+var Fe = `
 .ai-game {
-  ${Ce()}
+  ${Pe()}
   container-type: inline-size;
   box-sizing: border-box;
   display: block;
@@ -811,6 +933,17 @@ var we = `
 .ai-game .ag-chart-box { min-width: 0; }
 .ai-game .ag-chart text { fill: var(--ag-muted); font: 11px var(--ag-font); }
 .ai-game .ag-chart .ag-hit:hover { fill: var(--ag-ink); fill-opacity: 0.35; }
+.ai-game .ag-playback {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; grid-column: 1 / -1;
+  border: 1px solid var(--ag-line); border-radius: 6px; background: var(--ag-bg);
+}
+.ai-game .ag-playback[hidden] { display: none; }
+.ai-game .ag-playback-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.ai-game .ag-playback-title { font-weight: 600; }
+.ai-game .ag-playback-position { color: var(--ag-muted); }
+.ai-game .ag-playback-buttons { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.ai-game .ag-playback-play { min-width: 6.5em; }
+.ai-game .ag-playback-speed { min-width: 2.6em; text-align: center; font-size: 14px; }
 .ai-game .ag-touch-only { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .ai-game .ag-keys-only { display: none; }
@@ -824,31 +957,31 @@ var we = `
   .ai-game .ag-main { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 }
 `;
-function j(e, t, n) {
+function A(e, t, n) {
 	if (e.head.querySelector(`style[data-ai-game-css="${t}"]`)) return;
 	let r = e.createElement("style");
 	r.setAttribute("data-ai-game-css", t), r.textContent = n, e.head.append(r);
 }
-function Te(e) {
-	j(e, "base", we);
+function Ie(e) {
+	A(e, "base", Fe);
 }
 // src/shell/mount.ts
-var M = /* @__PURE__ */ new WeakMap();
-function Ee(e, t) {
+var j = /* @__PURE__ */ new WeakMap();
+function Le(e, t) {
 	let n = (e, n = {}) => {
-		let r = M.get(e);
+		let r = j.get(e);
 		if (r) return r;
-		xe(), Te(e.ownerDocument);
+		Me(), Ie(e.ownerDocument);
 		let i;
 		try {
 			i = t(e, n);
 		} catch (t) {
-			throw De(e, t), t;
+			throw Re(e, t), t;
 		}
 		let a = { destroy: () => {
-			i.destroy(), M.delete(e);
+			i.destroy(), j.delete(e);
 		} };
-		return M.set(e, a), a;
+		return j.set(e, a), a;
 	};
 	if (typeof document < "u") {
 		let t = () => {
@@ -858,49 +991,49 @@ function Ee(e, t) {
 	}
 	return n;
 }
-function De(e, t) {
+function Re(e, t) {
 	let n = t instanceof Error ? t.message : String(t), r = e.ownerDocument.createElement("p");
 	r.className = "ag-start-error", r.setAttribute("role", "alert"), r.textContent = `The game could not start in this browser. ${n}`, e.replaceChildren(r);
 }
-function Oe(e) {
+function ze(e) {
 	let t = e.getBoundingClientRect(), n = e.ownerDocument.defaultView;
 	return n !== null && t.bottom > 0 && t.right > 0 && t.top < n.innerHeight && t.left < n.innerWidth;
 }
-function ke(e) {
+function Be(e) {
 	let t = e.ownerDocument, n = t.activeElement;
 	if (n !== null && n !== t.body && n !== t.documentElement) return !1;
-	for (let n of t.querySelectorAll(".ai-game")) if (M.has(n) && Oe(n)) return n === e;
+	for (let n of t.querySelectorAll(".ai-game")) if (j.has(n) && ze(n)) return n === e;
 	return !1;
 }
 // src/shell/page.ts
-function Ae(e, t) {
+function Ve(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: x("div", { class: "ag-top" }),
-		stage: x("div", { class: "ag-stage" }),
-		side: x("div", { class: "ag-side" }),
-		wide: x("div", { class: "ag-wide" }),
-		live: x("div", {
+		top: b("div", { class: "ag-top" }),
+		stage: b("div", { class: "ag-stage" }),
+		side: b("div", { class: "ag-side" }),
+		wide: b("div", { class: "ag-wide" }),
+		live: b("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, x("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
+	return e.replaceChildren(n.top, b("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function je(e, t) {
+function He(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/jam/catalog.ts
-var Me = .6, N = {
+var Ue = .6, M = {
 	exploration: 1.5,
 	gamma: .98
-}, P = [
+}, N = [
 	{
 		id: "classical",
 		name: "Classical A*",
 		about: "A* with a lower bound: the target needs one move and every vehicle in its way needs one more. Its solution is always the shortest, however many positions that takes.",
-		create: (e, t) => oe(e.puzzle, t)
+		create: (e, t) => se(e.puzzle, t)
 	},
 	{
 		id: "learned",
@@ -909,7 +1042,7 @@ var Me = .6, N = {
 		model: "heuristic",
 		create(e, t, n) {
 			if (!n.heuristic) throw Error("The learned heuristic needs its model loaded first.");
-			return fe(e, n.heuristic, t, n.costWeight);
+			return pe(e, n.heuristic, t, n.costWeight);
 		}
 	},
 	{
@@ -919,7 +1052,7 @@ var Me = .6, N = {
 		model: "policy",
 		create(e, t, n) {
 			if (!n.policy) throw Error("The policy needs its model loaded first.");
-			return new me(e, n.policy, t);
+			return new he(e, n.policy, t);
 		}
 	},
 	{
@@ -929,26 +1062,26 @@ var Me = .6, N = {
 		model: "zero",
 		create(e, t, n) {
 			if (!n.zero) throw Error("The tree search needs its model loaded first.");
-			return new ge(e, n.zero, t, n.search);
+			return new _e(e, n.zero, t, n.search);
 		}
 	}
 ];
-async function F(e, t, n) {
+async function P(e, t, n) {
 	let r = {
-		costWeight: Me,
-		search: N
+		costWeight: Ue,
+		search: M
 	};
 	if (!e.model) return r;
 	let i = e.model, a = (await t.entry(i)).settings ?? {};
 	r.costWeight = a.costWeight ?? .6, r.search = {
-		exploration: a.exploration ?? N.exploration,
-		gamma: a.gamma ?? N.gamma
+		exploration: a.exploration ?? M.exploration,
+		gamma: a.gamma ?? M.gamma
 	};
 	let o = () => import("./chunks/net-DKJY_3s7.js");
 	return i === "heuristic" ? r.heuristic = await t.load(i, async (e) => (await o()).parseHeuristic(e), n) : i === "policy" ? r.policy = await t.load(i, async (e) => (await o()).parsePolicy(e), n) : r.zero = await t.load(i, async (e) => (await o()).parseZero(e), n), r;
 }
 // src/core/random.ts
-var Ne = class {
+var We = class {
 	constructor(t) {
 		e(this, "state", void 0), this.state = t >>> 0;
 	}
@@ -961,11 +1094,11 @@ var Ne = class {
 		return Math.floor(this.next() * e);
 	}
 };
-function Pe(e) {
+function Ge(e) {
 	return Math.floor((e - 1) / 2);
 }
-function Fe(e, t) {
-	let { width: n, height: r } = e, i = Pe(r), o = {
+function Ke(e, t) {
+	let { width: n, height: r } = e, i = Ge(r), o = {
 		letter: "X",
 		length: 2,
 		across: !0,
@@ -1013,20 +1146,20 @@ function Fe(e, t) {
 		}))]
 	}, [s, ...l.map(([, , , e]) => e)]];
 }
-function Ie(e, t, n) {
-	let r = ce(e, t, n);
+function qe(e, t, n) {
+	let r = le(e, t, n);
 	if (r === null) return null;
-	let i = le(e, r), a = null;
+	let i = ue(e, r), a = null;
 	for (let e of r) {
 		let t = i.get(v(e));
 		t !== void 0 && (a === null || t > a[1]) && (a = [e, t]);
 	}
 	return a;
 }
-function Le(e, t = "") {
-	let n = new Ne(e.seed), r = null;
+function Je(e, t = "") {
+	let n = new We(e.seed), r = null;
 	for (let t = 0; t < e.attempts; t++) {
-		let [t, i] = Fe(e, n), a = Ie(t, i, e.max_positions);
+		let [t, i] = Ke(e, n), a = qe(t, i, e.max_positions);
 		a !== null && (r === null || a[1] > r[2]) && (r = [
 			t,
 			a[0],
@@ -1042,7 +1175,7 @@ function Le(e, t = "") {
 		shortest: r[2]
 	};
 }
-function Re(e, t) {
+function Ye(e, t) {
 	let { name: n, ...r } = e;
 	return {
 		...r,
@@ -1050,12 +1183,12 @@ function Re(e, t) {
 	};
 }
 // src/jam/numbers.ts
-function I(e, t, n, r) {
+function F(e, t, n, r) {
 	let i = Number.parseInt(e.trim(), 10);
 	return Number.isFinite(i) ? Math.min(n, Math.max(t, i)) : r;
 }
 // src/shell/heat.ts
-var L = class {
+var I = class {
 	constructor(t, n) {
 		e(this, "values", void 0), e(this, "growth", void 0), e(this, "weight", 1), this.values = new Float64Array(t), this.growth = 2 ** (1 / n);
 	}
@@ -1074,27 +1207,7 @@ var L = class {
 		for (let t of this.values) e = Math.max(e, t);
 		return this.values.map((t) => e > 0 ? Math.sqrt(t / e) : 0);
 	}
-}, ze = 8e3, Be = 90, Ve = 30, He = (e) => {
-	let t = requestAnimationFrame(e);
-	return () => cancelAnimationFrame(t);
-};
-function Ue(e) {
-	return Math.min(Be, Math.max(Ve, ze / Math.max(1, e)));
-}
-function We(e, t) {
-	let n = t.step ?? Ue(e - 1), r = t.schedule ?? He, i = t.now ?? (() => performance.now()), a = null, o = null, s = -1, c = () => {
-		a = null;
-		let l = i();
-		o ??= l;
-		let u = Math.min(e - 1, Math.floor((l - o) / n));
-		u !== s && (t.show(u), s = u), u >= e - 1 ? t.onEnd?.() : a = r(c);
-	};
-	return a = r(c), () => {
-		a?.(), a = null;
-	};
-}
-// src/jam/view.ts
-var R = [
+}, L = [
 	"#3b74b8",
 	"#3fb59f",
 	"#c27bd6",
@@ -1103,22 +1216,22 @@ var R = [
 	"#6fae6a",
 	"#b58a5a",
 	"#8d7fd6"
-], z = .35;
-function B(e) {
+], R = .35;
+function z(e) {
 	return {
-		width: e.width + z,
+		width: e.width + R,
 		height: e.height
 	};
 }
-function Ge(e) {
+function Xe(e) {
 	return e < .5 ? 2 * e * e : 1 - (-2 * e + 2) ** 2 / 2;
 }
-function Ke(e, t) {
-	return e === 0 ? t.target : R[(e - 1) % R.length];
+function Ze(e, t) {
+	return e === 0 ? t.target : L[(e - 1) % L.length];
 }
-function V(e, t, n, r, i, a, o, s) {
+function B(e, t, n, r, i, a, o, s) {
 	let { width: c, height: l } = n, u = n.vehicles[0].line;
-	e.fillStyle = o.board, e.fillRect(0, 0, (c + z) * t, l * t);
+	e.fillStyle = o.board, e.fillRect(0, 0, (c + R) * t, l * t);
 	let d = Math.max(1, t * .04);
 	for (let r = 0; r < l; r++) for (let i = 0; i < c; i++) {
 		let a = n.walls.has(r * c + i);
@@ -1127,32 +1240,32 @@ function V(e, t, n, r, i, a, o, s) {
 		!a && l > 0 && (e.globalAlpha = .12 + .55 * l, e.fillStyle = o.heat, e.fillRect(i * t + d, r * t + d, t - 2 * d, t - 2 * d), e.globalAlpha = 1);
 	}
 	e.fillStyle = o.exit;
-	let f = z * t;
+	let f = R * t;
 	e.beginPath(), e.moveTo(c * t + f * .2, u * t + t * .25), e.lineTo(c * t + f * .9, u * t + t * .5), e.lineTo(c * t + f * .2, u * t + t * .75), e.closePath(), e.fill();
-	let p = Ge(Math.min(1, Math.max(0, a))), m = t * .09;
+	let p = Xe(Math.min(1, Math.max(0, a))), m = t * .09;
 	n.vehicles.forEach((n, a) => {
 		let c = r[a] + (i[a] - r[a]) * p;
 		s.drag && s.drag.vehicle === a && (c += s.drag.offset);
 		let l = (n.across ? c : n.line) * t + m, u = (n.across ? n.line : c) * t + m, d = (n.across ? n.length : 1) * t - 2 * m, f = (n.across ? 1 : n.length) * t - 2 * m;
-		e.fillStyle = Ke(a, o), e.beginPath(), e.roundRect(l, u, d, f, t * .18), e.fill(), e.fillStyle = "rgba(13, 20, 29, 0.35)";
+		e.fillStyle = Ze(a, o), e.beginPath(), e.roundRect(l, u, d, f, t * .18), e.fill(), e.fillStyle = "rgba(13, 20, 29, 0.35)";
 		let h = t * .16;
 		n.across ? (e.fillRect(l + d - h * 2.2, u + f * .2, h, f * .6), e.fillRect(l + h * 1.2, u + f * .2, h * .8, f * .6)) : (e.fillRect(l + d * .2, u + h * 1.2, d * .6, h), e.fillRect(l + d * .2, u + f - h * 2.2, d * .6, h * .8)), a === s.selected && (e.strokeStyle = o.selected, e.lineWidth = Math.max(2, t * .06), e.beginPath(), e.roundRect(l, u, d, f, t * .18), e.stroke()), s.letters && t >= 28 && (e.fillStyle = o.ink, e.font = `600 ${Math.round(t * .32)}px system-ui, sans-serif`, e.textAlign = "center", e.textBaseline = "middle", e.fillText(n.letter, l + d / 2, u + f / 2));
 	});
 }
 // src/jam/race.ts
-var H = 2e3, qe = 2e5, Je = 4, Ye = 14, U = 24;
-function Xe(e, t, n) {
+var V = 2e3, H = 2e5, Qe = 4, $e = 14, U = 24;
+function et(e, t, n) {
 	let r = [t];
 	for (let t of n) r.push(d(e, r[r.length - 1], t));
 	return r;
 }
-function Ze(e, t, n) {
+function tt(e, t, n) {
 	let r = [];
 	return e.vehicles.forEach((i, o) => {
 		n[o] !== t[o] && r.push(...a(i, n[o], e.width));
 	}), r;
 }
-function Qe(e, t) {
+function nt(e, t) {
 	for (let n of e) n.done === null && n.run && (n.done = n.run.run(t));
 	return e.every((e) => e.done !== null);
 }
@@ -1168,63 +1281,63 @@ function W(e, t, n) {
 		case "stuck": return `Stuck after ${r} positions: every move left leads back.`;
 	}
 }
-var $e = class {
+var rt = class {
 	constructor(t, n) {
-		e(this, "host", void 0), e(this, "loader", void 0), e(this, "element", void 0), e(this, "lanes", void 0), e(this, "budget", void 0), e(this, "startButton", void 0), e(this, "stopButton", void 0), e(this, "message", x("p", { class: "ag-muted tj-message" })), e(this, "table", x("div", { class: "tj-scroll" })), e(this, "cancel", null), e(this, "generation", 0), e(this, "finished", null), this.host = t, this.loader = n;
-		let r = w("Budget for each (positions examined)", H, 1, qe);
-		this.budget = r.input, this.startButton = S("Race all four", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = S("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = P.map((e) => ({
+		e(this, "host", void 0), e(this, "loader", void 0), e(this, "element", void 0), e(this, "lanes", void 0), e(this, "budget", void 0), e(this, "startButton", void 0), e(this, "stopButton", void 0), e(this, "message", b("p", { class: "ag-muted tj-message" })), e(this, "table", b("div", { class: "tj-scroll" })), e(this, "playback", new Oe()), e(this, "cancel", null), e(this, "generation", 0), e(this, "finished", null), this.host = t, this.loader = n;
+		let r = C("Budget for each (positions examined)", V, 1, H);
+		this.budget = r.input, this.startButton = x("Race all four", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = x("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = N.map((e) => ({
 			entry: e,
-			canvas: x("canvas", { "aria-hidden": "true" }),
-			meter: x("span"),
-			result: x("p", { class: "tj-lane-result" }),
+			canvas: b("canvas", { "aria-hidden": "true" }),
+			meter: b("span"),
+			result: b("p", { class: "tj-lane-result" }),
 			run: null,
 			done: null,
-			heat: new L(0, 150),
-			replay: x("button", {
+			heat: new I(0, 150),
+			replay: b("button", {
 				type: "button",
 				class: "ag-button tj-lane-replay",
 				hidden: ""
 			}, "Replay solution"),
-			stopReplay: null
+			replaying: !1
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = T("Race", x("p", { class: "ag-muted" }, "The four solvers on this level with the same budget of positions examined. Each lane shows the position its solver looked at last. The pink tint marks the cells of vehicles it has moved from the start, its latest positions counting most, so you can see which part of the jam it is working on. Searching more finds shorter solutions; knowing where to look needs fewer positions."), x("div", { class: "tj-race-controls" }, r.wrap, x("div", { class: "ag-row" }, this.startButton, this.stopButton)), x("div", { class: "tj-race" }, ...this.lanes.map((e) => x("div", { class: "tj-lane" }, x("span", { class: "tj-lane-name" }, e.entry.name), e.canvas, x("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.message, this.table);
+		this.element = w("Race", b("p", { class: "ag-muted" }, "The four solvers on this level with the same budget of positions examined. Each lane shows the position its solver looked at last. The pink tint marks the cells of vehicles it has moved from the start, its latest positions counting most, so you can see which part of the jam it is working on. Searching more finds shorter solutions; knowing where to look needs fewer positions."), b("div", { class: "tj-race-controls" }, r.wrap, b("div", { class: "ag-row" }, this.startButton, this.stopButton)), b("div", { class: "tj-race" }, ...this.lanes.map((e) => b("div", { class: "tj-lane" }, b("span", { class: "tj-lane-name" }, e.entry.name), e.canvas, b("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table);
 	}
 	reset() {
 		this.generation += 1, this.cancel?.(), this.cancel = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.table.replaceChildren(), this.finished = null;
 		let { puzzle: e } = this.host.level().adapter;
-		for (let t of this.lanes) t.stopReplay?.(), t.stopReplay = null, t.replay.textContent = "Replay solution", t.replay.hidden = !0, t.heat = new L(e.board.width * e.board.height, 150), t.run = null, t.done = null, t.result.textContent = "", t.result.classList.remove("tj-won"), t.meter.style.width = "0", this.drawLane(t, e.start, null);
+		for (let t of this.lanes) t.replay.hidden = !0, t.heat = new I(e.board.width * e.board.height, 150), t.run = null, t.done = null, t.result.textContent = "", t.result.classList.remove("tj-won"), t.meter.style.width = "0", this.drawLane(t, e.start, null);
+		this.playback.stop();
 	}
 	destroy() {
-		this.generation += 1, this.cancel?.();
-		for (let e of this.lanes) e.stopReplay?.();
+		this.generation += 1, this.cancel?.(), this.playback.stop();
 	}
 	drawLane(e, t, n) {
-		let { board: r } = this.host.level().adapter.puzzle, i = B(r), a = e.canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, o = Math.round(i.width * U * a), s = Math.round(i.height * U * a);
+		let { board: r } = this.host.level().adapter.puzzle, i = z(r), a = e.canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, o = Math.round(i.width * U * a), s = Math.round(i.height * U * a);
 		e.canvas.width !== o && (e.canvas.width = o), e.canvas.height !== s && (e.canvas.height = s), e.canvas.style.width = `${i.width * U}px`, e.canvas.style.height = `${i.height * U}px`;
 		let c = e.canvas.getContext("2d");
-		c !== null && (c.setTransform(a, 0, 0, a, 0, 0), V(c, U, r, t, t, 1, this.host.colours(), {
+		c !== null && (c.setTransform(a, 0, 0, a, 0, 0), B(c, U, r, t, t, 1, this.host.colours(), {
 			selected: -1,
 			heat: n?.shades() ?? null
 		}));
 	}
 	async start() {
 		this.reset();
-		let e = this.generation, t = I(this.budget.value, 1, qe, H);
+		let e = this.generation, t = F(this.budget.value, 1, H, V);
 		this.budget.value = String(t), this.startButton.disabled = !0, this.stopButton.disabled = !1;
 		let { adapter: n } = this.host.level(), { board: r, start: i } = n.puzzle;
 		try {
 			for (let a of this.lanes) {
 				let o = a.entry.model;
 				if (o && !this.loader.isLoaded(o)) {
-					let e = O((await this.loader.entry(o)).bytes);
+					let e = Ae((await this.loader.entry(o)).bytes);
 					this.message.textContent = `Loading the ${a.entry.name.toLowerCase()} model (${e}).`;
 				}
-				let s = await F(a.entry, this.loader);
+				let s = await P(a.entry, this.loader);
 				if (e !== this.generation) return;
 				a.run = a.entry.create(n, t, s);
 				let c = a.heat;
-				a.run.watch((e) => c.add(Ze(r, i, e)));
+				a.run.watch((e) => c.add(tt(r, i, e)));
 			}
 		} catch (t) {
 			e === this.generation && (this.reset(), this.message.textContent = t instanceof Error ? t.message : String(t));
@@ -1233,8 +1346,8 @@ var $e = class {
 		this.message.textContent = "Racing.";
 		let a = () => {
 			this.cancel = null;
-			let e = performance.now(), n = Qe(this.lanes, Je);
-			for (; !n && performance.now() - e < Ye;) n = Qe(this.lanes, Je);
+			let e = performance.now(), n = nt(this.lanes, Qe);
+			for (; !n && performance.now() - e < $e;) n = nt(this.lanes, Qe);
 			for (let e of this.lanes) this.update(e, t);
 			if (n) this.finish(t);
 			else {
@@ -1262,53 +1375,52 @@ var $e = class {
 		this.message.textContent = i, this.host.announce(i), this.table.replaceChildren(this.resultTable(e, t));
 	}
 	toggleReplay(e) {
-		if (e.stopReplay) return this.endReplay(e, !1);
+		if (e.replaying) return this.playback.stop();
 		let t = e.done;
 		if (t?.status !== "solved") return;
-		let { board: n, start: r } = this.host.level().adapter.puzzle, i = Xe(n, r, t.moves);
-		e.replay.textContent = "Stop replay", e.stopReplay = We(i.length, {
+		let { board: n, start: r } = this.host.level().adapter.puzzle, i = et(n, r, t.moves);
+		e.replaying = !0, e.replay.textContent = "Stop replay", e.canvas.parentElement?.after(this.playback.element), this.playback.start(`${e.entry.name}, ${t.moves.length} moves`, i.length, {
 			show: (t) => {
 				this.drawLane(e, i[t], null), e.result.textContent = `Move ${t} of ${i.length - 1}.`;
 			},
-			onEnd: () => this.endReplay(e, !0),
 			step: Math.max(120, Math.min(400, 6e3 / i.length))
-		});
+		}, (t) => this.endReplay(e, t)), E(this.playback.element);
 	}
 	endReplay(e, t) {
-		e.stopReplay?.(), e.stopReplay = null, e.replay.textContent = "Replay solution", e.done && e.run && this.finished && (e.result.textContent = W(e.done, this.finished.budget, this.finished.shortest), !t && e.run.lastExamined && this.drawLane(e, e.run.lastExamined, e.heat));
+		e.replaying = !1, e.replay.textContent = "Replay solution", e.done && e.run && this.finished && (e.result.textContent = W(e.done, this.finished.budget, this.finished.shortest), !t && e.run.lastExamined && this.drawLane(e, e.run.lastExamined, e.heat));
 	}
 	resultTable(e, t) {
-		let n = x("tr", {}, ...[
+		let n = b("tr", {}, ...[
 			"Solver",
 			"Moves",
 			"Over the shortest",
 			"Positions examined",
 			""
-		].map((e) => x("th", { scope: "col" }, e))), r = this.lanes.map((e) => {
+		].map((e) => b("th", { scope: "col" }, e))), r = this.lanes.map((e) => {
 			let n = e.done, r = n.status === "solved", i = {
 				solved: "",
 				budget: "Out of budget",
 				stuck: "Stuck",
 				unsolvable: "No solution"
-			}[n.status], a = r && t !== null ? String(n.moves.length - t) : "", o = r ? S("Play", () => this.host.play(n.moves), { "aria-label": `Play ${e.entry.name}'s solution` }) : "";
-			return x("tr", {}, x("th", { scope: "row" }, e.entry.name), x("td", {}, r ? String(n.moves.length) : i), x("td", {}, a), x("td", {}, n.positionsExamined.toLocaleString("en")), x("td", {}, o));
+			}[n.status], a = r && t !== null ? String(n.moves.length - t) : "", o = r ? x("Play", () => this.host.play(n.moves), { "aria-label": `Play ${e.entry.name}'s solution` }) : "";
+			return b("tr", {}, b("th", { scope: "row" }, e.entry.name), b("td", {}, r ? String(n.moves.length) : i), b("td", {}, a), b("td", {}, n.positionsExamined.toLocaleString("en")), b("td", {}, o));
 		});
-		return x("table", { class: "tj-table ag-numbers" }, x("caption", { class: "ag-muted" }, t === null ? `Budget ${e.toLocaleString("en")} positions each.` : `Budget ${e.toLocaleString("en")} positions each. The shortest solution is ${t} moves, proven by breadth-first search.`), x("thead", {}, n), x("tbody", {}, ...r));
+		return b("table", { class: "tj-table ag-numbers" }, b("caption", { class: "ag-muted" }, t === null ? `Budget ${e.toLocaleString("en")} positions each.` : `Budget ${e.toLocaleString("en")} positions each. The shortest solution is ${t} moves, proven by breadth-first search.`), b("thead", {}, n), b("tbody", {}, ...r));
 	}
-}, et = "http://www.w3.org/2000/svg", G = {
+}, it = "http://www.w3.org/2000/svg", G = {
 	left: 44,
 	right: 8,
 	top: 8,
 	bottom: 22
-}, tt = 6.2;
-function nt(e) {
+}, at = 6.2;
+function ot(e) {
 	return `var(--ag-series-${e % 4 + 1})`;
 }
-function rt(e) {
-	return Math.ceil(e.length * tt);
+function st(e) {
+	return Math.ceil(e.length * at);
 }
 function K(e, t) {
-	let n = document.createElementNS(et, e);
+	let n = document.createElementNS(it, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
@@ -1320,14 +1432,14 @@ function q(e, t, n, r = "start") {
 	});
 	return i.textContent = n, i;
 }
-function it(e, t) {
+function ct(e, t) {
 	let n = K("title", {});
 	return n.textContent = t, e.append(n), e;
 }
-function at(e, t, n) {
+function lt(e, t, n) {
 	let r = t, i = 0;
 	return e.map((e) => {
-		let a = 14 + rt(e) + 12;
+		let a = 14 + st(e) + 12;
 		r > t && r + a > n && (r = t, i += 1);
 		let o = {
 			x: r,
@@ -1336,8 +1448,8 @@ function at(e, t, n) {
 		return r += a, o;
 	});
 }
-function ot(e, t = {}) {
-	let { xLabel: n = "", yLabel: r = "", yUnit: i = "" } = t, a = t, o = a.width ?? 320, s = a.height ?? 160, c = at(e.map((e) => e.name), G.left, o - G.right), l = K("svg", {
+function ut(e, t = {}) {
+	let { xLabel: n = "", yLabel: r = "", yUnit: i = "" } = t, a = t, o = a.width ?? 320, s = a.height ?? 160, c = lt(e.map((e) => e.name), G.left, o - G.right), l = K("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${o} ${s + 18 * Math.max(1, ...c.map((e) => e.row + 1))}`,
 		role: "img"
@@ -1355,7 +1467,7 @@ function ot(e, t = {}) {
 		y2: G.top + h,
 		stroke: "var(--ag-line)"
 	}), q(G.left - 4, G.top + 8, String(Math.round(p)), "end"), q(G.left - 4, G.top + h, "0", "end"), q(o - G.right, s - 6, `${Math.round(f)}${n ? ` ${n}` : ""}`, "end")), r && l.append(q(G.left + 4, G.top + 8, r)), e.forEach((e, t) => {
-		let r = e.colour ?? nt(t);
+		let r = e.colour ?? ot(t);
 		if (e.points.length) {
 			let t = e.points.map(([e, t], n) => `${n ? "L" : "M"}${g(e).toFixed(1)},${_(t).toFixed(1)}`).join("");
 			l.append(K("path", {
@@ -1373,7 +1485,7 @@ function ot(e, t = {}) {
 					fill: "transparent",
 					class: "ag-hit"
 				});
-				l.append(it(a, `${e.name}, ${n || "x"} ${t}: ${r}${i}`));
+				l.append(ct(a, `${e.name}, ${n || "x"} ${t}: ${r}${i}`));
 			}
 		}
 		let { x: a, row: o } = c[t], u = s + 6 + o * 18;
@@ -1387,7 +1499,7 @@ function ot(e, t = {}) {
 		}), q(a + 14, u + 9, e.name));
 	}), l.setAttribute("aria-label", e.map((e) => e.name).join(", ")), l;
 }
-function st(e, t) {
+function dt(e, t) {
 	let n = 0, r = () => {
 		let r = Math.round(e.clientWidth) || 320;
 		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
@@ -1399,7 +1511,7 @@ function st(e, t) {
 	return a.observe(e), () => a.disconnect();
 }
 // src/jam/results.ts
-var ct = [
+var ft = [
 	"classical",
 	"learned",
 	"policy",
@@ -1408,29 +1520,29 @@ var ct = [
 function J(e) {
 	return `${Math.round(e * 100)}%`;
 }
-function lt(e, t) {
-	let n = x("tr", {}, ...[
+function pt(e, t) {
+	let n = b("tr", {}, ...[
 		"Solver",
 		"Solved",
 		"Median positions",
 		"Moves over the shortest",
 		"Shortest found"
-	].map((e) => x("th", { scope: "col" }, e))), r = Object.entries(t).map(([t, n]) => {
+	].map((e) => b("th", { scope: "col" }, e))), r = Object.entries(t).map(([t, n]) => {
 		let r = e.cells[t];
-		if (!r) return x("tr", {}, x("th", { scope: "row" }, n));
+		if (!r) return b("tr", {}, b("th", { scope: "row" }, n));
 		let i = r.solved > 0;
-		return x("tr", {}, x("th", { scope: "row" }, n), x("td", {}, J(r.solved)), x("td", {}, i ? r.median_examined.toLocaleString("en") : ""), x("td", {}, i ? `+${r.extra_moves.toFixed(1)}` : ""), x("td", {}, J(r.optimal)));
+		return b("tr", {}, b("th", { scope: "row" }, n), b("td", {}, J(r.solved)), b("td", {}, i ? r.median_examined.toLocaleString("en") : ""), b("td", {}, i ? `+${r.extra_moves.toFixed(1)}` : ""), b("td", {}, J(r.optimal)));
 	});
-	return x("table", { class: "tj-table ag-numbers" }, x("caption", { class: "ag-muted" }, `${e.name}: ${e.count} held-out levels, shortest solution ${e.mean_shortest.toFixed(1)} moves on average.`), x("thead", {}, n), x("tbody", {}, ...r));
+	return b("table", { class: "tj-table ag-numbers" }, b("caption", { class: "ag-muted" }, `${e.name}: ${e.count} held-out levels, shortest solution ${e.mean_shortest.toFixed(1)} moves on average.`), b("thead", {}, n), b("tbody", {}, ...r));
 }
-function ut(e) {
+function mt(e) {
 	let { solvers: t } = e.benchmark, n = e.benchmark.bands.filter((e) => e.count >= 5);
-	return ct.map((e) => ({
+	return ft.map((e) => ({
 		name: t[e] ?? e,
 		points: n.map((t) => [Number.parseInt(t.name, 10) + 2, Math.round((t.cells[e]?.solved ?? 0) * 100)])
 	}));
 }
-function dt(e) {
+function ht(e) {
 	let t = e.benchmark.groups.reduce((e, t) => e === null || t.mean_shortest > e.mean_shortest ? t : e, null);
 	return t ? {
 		tier: t.name,
@@ -1438,9 +1550,9 @@ function dt(e) {
 		learned: t.cells.learned?.solved ?? 0
 	} : null;
 }
-var ft = class {
+var gt = class {
 	constructor(t, n = (...e) => fetch(...e)) {
-		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", x("div", { class: "tj-scroll" })), e(this, "loadButton", void 0), e(this, "stops", []), this.base = t, this.fetcher = n, this.loadButton = S("Show the benchmark", () => void this.load()), this.element = T("Benchmark", x("p", { class: "ag-muted" }, "Every solver on the same held-out levels, never trained on, with the same budget of positions examined. Every level's shortest solution is proven by breadth-first search, so the extra moves are exact."), this.loadButton, this.body);
+		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", b("div", { class: "tj-scroll" })), e(this, "loadButton", void 0), e(this, "stops", []), this.base = t, this.fetcher = n, this.loadButton = x("Show the benchmark", () => void this.load()), this.element = w("Benchmark", b("p", { class: "ag-muted" }, "Every solver on the same held-out levels, never trained on, with the same budget of positions examined. Every level's shortest solution is proven by breadth-first search, so the extra moves are exact."), this.loadButton, this.body);
 	}
 	destroy() {
 		for (let e of this.stops) e();
@@ -1452,24 +1564,24 @@ var ft = class {
 			if (!e.ok) throw Error(`The results could not be loaded (HTTP ${e.status}).`);
 			this.render(await e.json()), this.loadButton.hidden = !0;
 		} catch (e) {
-			this.loadButton.disabled = !1, this.body.replaceChildren(x("p", { class: "ag-error" }, e instanceof Error ? e.message : String(e)));
+			this.loadButton.disabled = !1, this.body.replaceChildren(b("p", { class: "ag-error" }, e instanceof Error ? e.message : String(e)));
 		}
 	}
 	render(e) {
-		let { budget: t, groups: n, solvers: r } = e.benchmark, i = dt(e), a = i ? x("div", { class: "ag-stats" }, E(J(i.learned), `of "${i.tier}" levels solved by the learned heuristic`), E(J(i.classical), `solved by classical A* with the same ${t.toLocaleString("en")} positions`)) : "", o = x("div"), s = x("div");
-		this.body.replaceChildren(a, x("p", { class: "ag-muted" }, `Budget: ${t.toLocaleString("en")} positions examined per solver per level.`), x("div", { class: "ag-grid" }, D("Share solved, by the shortest solution's length (bands of 5 or more levels)", o), D("Self-play: share of its own games solved, per round", s)), ...n.map((e) => lt(e, r)));
-		let c = ut(e), l = [...new Set(e.selfPlay.flatMap((e) => Object.keys(e.solved)))].slice(-4).map((t) => ({
+		let { budget: t, groups: n, solvers: r } = e.benchmark, i = ht(e), a = i ? b("div", { class: "ag-stats" }, ye(J(i.learned), `of "${i.tier}" levels solved by the learned heuristic`), ye(J(i.classical), `solved by classical A* with the same ${t.toLocaleString("en")} positions`)) : "", o = b("div"), s = b("div");
+		this.body.replaceChildren(a, b("p", { class: "ag-muted" }, `Budget: ${t.toLocaleString("en")} positions examined per solver per level.`), b("div", { class: "ag-grid" }, T("Share solved, by the shortest solution's length (bands of 5 or more levels)", o), T("Self-play: share of its own games solved, per round", s)), ...n.map((e) => pt(e, r)));
+		let c = mt(e), l = [...new Set(e.selfPlay.flatMap((e) => Object.keys(e.solved)))].slice(-4).map((t) => ({
 			name: t,
 			points: e.selfPlay.map((e) => [e.round, Math.round((e.solved[t] ?? 0) * 100)])
 		}));
 		requestAnimationFrame(() => {
-			this.stops.push(st(o, (e) => ot(c, {
+			this.stops.push(dt(o, (e) => ut(c, {
 				width: e,
 				height: 200,
 				xLabel: "moves",
 				yLabel: "% solved",
 				yUnit: "%"
-			})), st(s, (e) => ot(l, {
+			})), dt(s, (e) => ut(l, {
 				width: e,
 				height: 200,
 				xLabel: "round",
@@ -1478,7 +1590,7 @@ var ft = class {
 			})));
 		});
 	}
-}, Y = ".ai-game--traffic-jam", pt = `
+}, Y = ".ai-game--traffic-jam", _t = `
 ${Y} {
   --tj-board: var(--ag-bg);
   --tj-floor: #152130;
@@ -1508,7 +1620,7 @@ ${Y} .tj-hint { font-size: 13px; color: var(--ag-muted); }
 ${Y} .tj-progress { color: var(--ag-muted); font-variant-numeric: tabular-nums; }
 ${Y} .tj-progress:empty { display: none; }
 ${Y} .tj-race-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
-${Y} .tj-race { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+${Y} .tj-race { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(auto-fit, minmax(max(150px, (100% - 36px) / 4), 1fr)); gap: 12px; }
 ${Y} .tj-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 ${Y} .tj-lane canvas { align-self: flex-start; }
 ${Y} .tj-lane-name { font-weight: 600; }
@@ -1531,11 +1643,11 @@ ${Y} .tj-table thead th { color: var(--ag-muted); font-weight: 400; white-space:
   ${Y} .tj-board { transition: none; }
 }
 `;
-function mt(e) {
-	j(e, "traffic-jam", pt);
+function vt(e) {
+	A(e, "traffic-jam", _t);
 }
 // src/jam/page.ts
-var X = "traffic-jam", Z = 110, ht = 260, gt = 2e4, _t = 1e6, vt = 2e5, Q = 2 ** 31 - 1, yt = 12, bt = 200, xt = 64, $ = n, St = {
+var X = "traffic-jam", Z = 110, yt = 260, bt = 2e4, xt = 1e6, St = 2e5, Q = 2 ** 31 - 1, Ct = 12, wt = 200, Tt = 64, $ = n, Et = {
 	ArrowUp: "u",
 	ArrowDown: "d",
 	ArrowLeft: "l",
@@ -1545,7 +1657,7 @@ var X = "traffic-jam", Z = 110, ht = 260, gt = 2e4, _t = 1e6, vt = 2e5, Q = 2 **
 	a: "l",
 	d: "r"
 };
-function Ct(e) {
+function Dt(e) {
 	let t = null;
 	return () => {
 		if (t) return t;
@@ -1562,24 +1674,24 @@ function Ct(e) {
 		};
 	};
 }
-var wt = class {
+var Ot = class {
 	constructor(n, r) {
-		e(this, "root", void 0), e(this, "showcase", void 0), e(this, "colours", void 0), e(this, "puzzle", void 0), e(this, "adapter", void 0), e(this, "shortest", null), e(this, "history", []), e(this, "index", 0), e(this, "selected", 0), e(this, "animation", null), e(this, "queue", []), e(this, "queueMs", Z), e(this, "frame", 0), e(this, "solveFrame", 0), e(this, "proofFrame", 0), e(this, "drag", null), e(this, "solveRun", 0), e(this, "solution", []), e(this, "loader", void 0), e(this, "race", void 0), e(this, "results", void 0), e(this, "live", void 0), e(this, "picker", x("select", {
+		e(this, "root", void 0), e(this, "showcase", void 0), e(this, "colours", void 0), e(this, "puzzle", void 0), e(this, "adapter", void 0), e(this, "shortest", null), e(this, "history", []), e(this, "index", 0), e(this, "selected", 0), e(this, "animation", null), e(this, "frame", 0), e(this, "solveFrame", 0), e(this, "proofFrame", 0), e(this, "drag", null), e(this, "solveRun", 0), e(this, "solution", []), e(this, "playback", new Oe()), e(this, "loader", void 0), e(this, "race", void 0), e(this, "results", void 0), e(this, "live", void 0), e(this, "picker", b("select", {
 			class: "ag-select",
 			"aria-label": "Level"
-		})), e(this, "title", x("p", { class: "tj-title" })), e(this, "canvas", x("canvas", {
+		})), e(this, "title", b("p", { class: "tj-title" })), e(this, "canvas", b("canvas", {
 			tabindex: "0",
 			"aria-label": "Traffic jam board"
-		})), e(this, "board", x("div", { class: "tj-board" }, this.canvas, x("span", { class: "tj-badge" }, "Out!"))), e(this, "moves", x("span")), e(this, "shortestText", x("span")), e(this, "status", x("p", {
+		})), e(this, "board", b("div", { class: "tj-board" }, this.canvas, b("span", { class: "tj-badge" }, "Out!"))), e(this, "moves", b("span")), e(this, "shortestText", b("span")), e(this, "status", b("p", {
 			class: "ag-status",
 			role: "status"
-		})), e(this, "undoButton", S("Undo", () => this.undo())), e(this, "redoButton", S("Redo", () => this.redo())), e(this, "tierPicker", x("select", {
+		})), e(this, "undoButton", x("Undo", () => this.undo())), e(this, "redoButton", x("Redo", () => this.redo())), e(this, "tierPicker", b("select", {
 			class: "ag-select",
 			id: "tj-tier"
-		}, ...$.map((e, t) => x("option", { value: String(t) }, e.name)))), e(this, "seed", w("Seed", 1, 0, Q)), e(this, "budget", w("Positions to examine", gt, 1, _t)), e(this, "solverPicker", x("select", {
+		}, ...$.map((e, t) => b("option", { value: String(t) }, e.name)))), e(this, "seed", C("Seed", 1, 0, Q)), e(this, "budget", C("Positions to examine", bt, 1, xt)), e(this, "solverPicker", b("select", {
 			class: "ag-select",
 			"aria-label": "Solver"
-		}, ...P.map((e) => x("option", { value: e.id }, e.name)))), e(this, "solverAbout", x("p", { class: "tj-hint" })), e(this, "solveButton", S("Solve", () => void this.solve(), { class: "ag-button ag-primary" })), e(this, "playButton", S("Play solution", () => this.playMoves(this.solution))), e(this, "progress", x("p", {
+		}, ...N.map((e) => b("option", { value: e.id }, e.name)))), e(this, "solverAbout", b("p", { class: "tj-hint" })), e(this, "solveButton", x("Solve", () => void this.solve(), { class: "ag-button ag-primary" })), e(this, "playButton", x("Play solution", () => this.playMoves(this.solution))), e(this, "progress", b("p", {
 			class: "tj-progress",
 			"aria-live": "polite"
 		})), e(this, "onKey", (e) => {
@@ -1587,7 +1699,7 @@ var wt = class {
 			let t = e.target;
 			if (t instanceof Element && t.closest("input, textarea, select")) return;
 			let n = this.root.ownerDocument.activeElement;
-			if (!(n !== null && this.root.contains(n)) && !ke(this.root)) return;
+			if (!(n !== null && this.root.contains(n)) && !Be(this.root)) return;
 			let r = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 			if (r === " ") {
 				if (t instanceof HTMLButtonElement) return;
@@ -1600,13 +1712,13 @@ var wt = class {
 				e.preventDefault(), this.undo();
 				return;
 			}
-			let i = St[r];
-			i !== void 0 && (e.preventDefault(), this.queue.length || this.animation || this.nudge(i));
+			let i = Et[r];
+			i !== void 0 && (e.preventDefault(), this.animation || this.nudge(i));
 		}), e(this, "onPointerDown", (e) => {
-			if (this.queue.length || this.animation) return;
+			if (this.animation) return;
 			let { col: t, row: n } = this.pointerCell(e), r = this.vehicleAt(t, n);
 			if (r < 0) return;
-			this.selected = r;
+			this.playback.stop(), this.selected = r;
 			let i = this.puzzle.board.vehicles[r].across;
 			this.drag = {
 				vehicle: r,
@@ -1633,18 +1745,19 @@ var wt = class {
 			o[e.vehicle] = i[e.vehicle] + e.offset, this.animate(o, a, Z / 2), this.update();
 		}), e(this, "onResize", () => {
 			this.resize(), this.draw(this.state, this.state, 1);
-		}), this.root = n, this.loader = new ye(r), this.showcase = g(t), this.colours = Ct(n), this.picker.replaceChildren(...this.showcase.map((e, t) => x("option", { value: String(t) }, `${t + 1}. ${e.title}`))), this.picker.addEventListener("change", () => this.pick(Number(this.picker.value))), this.tierPicker.value = "1";
-		let i = x("p", { class: "tj-hint" }, x("span", { class: "ag-keys-only" }, "Drag a vehicle along its line, or pick one with Space and slide it with the arrow keys. Z undoes. Get the red car out on the right."), x("span", { class: "ag-touch-only" }, "Drag a vehicle along its line. Get the red car out on the right.")), a = [
+		}), this.root = n, this.loader = new ke(r), this.showcase = g(t), this.colours = Dt(n), this.picker.replaceChildren(...this.showcase.map((e, t) => b("option", { value: String(t) }, `${t + 1}. ${e.title}`))), this.picker.addEventListener("change", () => this.pick(Number(this.picker.value))), this.tierPicker.value = "1";
+		let i = b("p", { class: "tj-hint" }, b("span", { class: "ag-keys-only" }, "Drag a vehicle along its line, or pick one with Space and slide it with the arrow keys. Z undoes. Get the red car out on the right."), b("span", { class: "ag-touch-only" }, "Drag a vehicle along its line. Get the red car out on the right.")), a = [
 			this.title,
 			this.board,
-			x("div", { class: "tj-stats" }, this.moves, this.shortestText),
+			b("div", { class: "tj-stats" }, this.moves, this.shortestText),
 			this.status,
-			x("div", { class: "ag-row" }, this.undoButton, this.redoButton, S("Restart", () => this.restart())),
+			this.playback.element,
+			b("div", { class: "ag-row" }, this.undoButton, this.redoButton, x("Restart", () => this.restart())),
 			i
-		], o = T("New level", x("div", { class: "ag-fields" }, x("div", { class: "ag-field" }, x("label", { for: "tj-tier" }, "Difficulty"), this.tierPicker), this.seed.wrap), S("Make level", () => this.makeLevel()));
+		], o = w("New level", b("div", { class: "ag-fields" }, b("div", { class: "ag-field" }, b("label", { for: "tj-tier" }, "Difficulty"), this.tierPicker), this.seed.wrap), x("Make level", () => this.makeLevel()));
 		this.solverPicker.addEventListener("change", () => this.pickSolver());
-		let s = T("Solve", this.solverPicker, this.solverAbout, this.budget.wrap, x("div", { class: "ag-row" }, this.solveButton, this.playButton), this.progress);
-		this.race = new $e({
+		let s = w("Solve", this.solverPicker, this.solverAbout, this.budget.wrap, b("div", { class: "ag-row" }, this.solveButton, this.playButton), this.progress);
+		this.race = new rt({
 			level: () => ({
 				adapter: this.adapter,
 				shortest: this.shortest
@@ -1654,31 +1767,31 @@ var wt = class {
 			announce: (e) => {
 				this.live.textContent = e;
 			}
-		}, this.loader), this.results = new ft(r);
-		let c = Ae(n, X);
+		}, this.loader), this.results = new gt(r);
+		let c = Ve(n, X);
 		this.live = c.live, c.top.append(this.picker), c.stage.append(...a), c.side.append(s, o), c.wide.append(this.race.element, this.results.element), this.pickSolver(), this.canvas.addEventListener("pointerdown", this.onPointerDown), this.canvas.addEventListener("pointermove", this.onPointerMove), this.canvas.addEventListener("pointerup", this.onPointerUp), this.canvas.addEventListener("pointercancel", this.onPointerUp), n.ownerDocument.addEventListener("keydown", this.onKey), n.ownerDocument.defaultView?.addEventListener("resize", this.onResize), this.pick(0);
 	}
 	destroy() {
-		this.stopSolver(), cancelAnimationFrame(this.proofFrame), this.race.destroy(), this.results.destroy(), cancelAnimationFrame(this.frame), this.root.ownerDocument.removeEventListener("keydown", this.onKey), this.root.ownerDocument.defaultView?.removeEventListener("resize", this.onResize), je(this.root, X);
+		this.stopSolver(), this.playback.stop(), cancelAnimationFrame(this.proofFrame), this.race.destroy(), this.results.destroy(), cancelAnimationFrame(this.frame), this.root.ownerDocument.removeEventListener("keydown", this.onKey), this.root.ownerDocument.defaultView?.removeEventListener("resize", this.onResize), He(this.root, X);
 	}
 	pick(e) {
 		let t = this.showcase[e];
 		t && (this.picker.value = String(e), this.load(t, null));
 	}
 	makeLevel() {
-		let e = $[Number(this.tierPicker.value)] ?? $[0], t = I(this.seed.input.value, 0, Q, 1), n = Le(Re(e, t), `${e.name}, seed ${t}`);
+		let e = $[Number(this.tierPicker.value)] ?? $[0], t = F(this.seed.input.value, 0, Q, 1), n = Je(Ye(e, t), `${e.name}, seed ${t}`);
 		this.seed.input.value = String(t === Q ? 0 : t + 1), n === null ? this.setStatus(`Seed ${t} gave no solvable level. Try the next one.`, !0) : (this.picker.value = "", this.load(n.puzzle, n.shortest));
 	}
 	load(e, t) {
-		this.stopSolver(), cancelAnimationFrame(this.proofFrame), this.queue = [], this.animation = null, this.drag = null, this.puzzle = e, this.adapter = new ue(e), this.shortest = t, this.history = [e.start], this.index = 0, this.selected = 0, this.solution = [], this.title.textContent = e.title || "Untitled level", this.progress.textContent = "", this.setStatus("", !1), this.resize(), this.update(), this.race.reset(), t === null && this.prove();
+		this.stopSolver(), this.playback.stop(), cancelAnimationFrame(this.proofFrame), this.animation = null, this.drag = null, this.puzzle = e, this.adapter = new de(e), this.shortest = t, this.history = [e.start], this.index = 0, this.selected = 0, this.solution = [], this.title.textContent = e.title || "Untitled level", this.progress.textContent = "", this.setStatus("", !1), this.resize(), this.update(), this.race.reset(), t === null && this.prove();
 	}
 	prove() {
-		let e = this.puzzle, t = new se(e, vt);
+		let e = this.puzzle, t = new ce(e, St);
 		this.shortestText.textContent = "Shortest: working it out...";
 		let n = () => {
 			if (e !== this.puzzle) return;
 			let r = performance.now(), i = null;
-			for (; i === null && performance.now() - r < yt;) i = t.run(2e3);
+			for (; i === null && performance.now() - r < Ct;) i = t.run(2e3);
 			i === null ? this.proofFrame = requestAnimationFrame(n) : (i.status === "solved" && (this.shortest = i.moves.length), this.update(), this.race.reset());
 		};
 		this.proofFrame = requestAnimationFrame(n);
@@ -1687,15 +1800,9 @@ var wt = class {
 		return this.history[this.index];
 	}
 	apply(e, t = Z) {
+		this.playback.stop();
 		let n = this.state, r = d(this.puzzle.board, n, e);
 		this.history = [...this.history.slice(0, this.index + 1), r], this.index += 1, this.animate(n, r, t), this.update();
-	}
-	enqueue(e, t) {
-		this.queue.push(...e), this.queueMs = t, this.animation === null && this.next();
-	}
-	next() {
-		let e = this.queue.shift();
-		e !== void 0 && this.apply(e, this.queueMs);
 	}
 	animate(e, t, n) {
 		let r = this.root.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -1709,29 +1816,29 @@ var wt = class {
 			let t = this.animation;
 			if (t === null) return;
 			let n = t.duration ? Math.min(1, (e - t.started) / t.duration) : 1;
-			this.draw(t.from, t.to, n), n < 1 ? this.frame = requestAnimationFrame(i) : (this.animation = null, this.next());
+			this.draw(t.from, t.to, n), n < 1 ? this.frame = requestAnimationFrame(i) : this.animation = null;
 		};
 		this.frame = requestAnimationFrame(i);
 	}
 	undo() {
-		this.index !== 0 && (this.queue = [], --this.index, this.animate(this.history[this.index + 1], this.state, Z), this.update());
+		this.index !== 0 && (this.playback.stop(), --this.index, this.animate(this.history[this.index + 1], this.state, Z), this.update());
 	}
 	redo() {
-		this.index >= this.history.length - 1 || (this.queue = [], this.index += 1, this.animate(this.history[this.index - 1], this.state, Z), this.update());
+		this.index >= this.history.length - 1 || (this.playback.stop(), this.index += 1, this.animate(this.history[this.index - 1], this.state, Z), this.update());
 	}
 	restart() {
-		this.queue = [], this.animation = null, this.history = [this.history[0]], this.index = 0, this.update(), this.draw(this.state, this.state, 1);
+		this.playback.stop(), this.animation = null, this.history = [this.history[0]], this.index = 0, this.update(), this.draw(this.state, this.state, 1);
 	}
 	nudge(e) {
 		let t = `${this.puzzle.board.vehicles[this.selected].letter}${e}1`;
 		u(this.puzzle.board, this.state).some(([e]) => e === t) && this.apply(t);
 	}
 	cellSize() {
-		let e = B(this.puzzle.board), t = Math.max(160, (this.board.clientWidth || 360) - 16);
-		return Math.max(24, Math.min(xt, Math.floor(t / e.width)));
+		let e = z(this.puzzle.board), t = Math.max(160, (this.board.clientWidth || 360) - 16);
+		return Math.max(24, Math.min(Tt, Math.floor(t / e.width)));
 	}
 	pointerCell(e) {
-		let t = this.canvas.getBoundingClientRect(), n = B(this.puzzle.board);
+		let t = this.canvas.getBoundingClientRect(), n = z(this.puzzle.board);
 		return {
 			col: (e.clientX - t.left) / t.width * n.width,
 			row: (e.clientY - t.top) / t.height * n.height
@@ -1757,19 +1864,19 @@ var wt = class {
 		};
 	}
 	resize() {
-		let e = B(this.puzzle.board), t = this.cellSize(), n = this.root.ownerDocument.defaultView?.devicePixelRatio ?? 1;
+		let e = z(this.puzzle.board), t = this.cellSize(), n = this.root.ownerDocument.defaultView?.devicePixelRatio ?? 1;
 		this.canvas.width = Math.round(e.width * t * n), this.canvas.height = Math.round(e.height * t * n), this.canvas.style.width = `${e.width * t}px`, this.canvas.style.height = `${e.height * t}px`;
 	}
 	draw(e, t, n) {
 		let r = this.canvas.getContext("2d");
 		if (r === null) return;
-		let i = Number.parseFloat(this.canvas.style.width) || this.canvas.width, a = this.canvas.width / i, o = i / B(this.puzzle.board).width;
+		let i = Number.parseFloat(this.canvas.style.width) || this.canvas.width, a = this.canvas.width / i, o = i / z(this.puzzle.board).width;
 		r.setTransform(a, 0, 0, a, 0, 0);
 		let s = this.drag ? {
 			vehicle: this.drag.vehicle,
 			offset: this.drag.offset
 		} : null;
-		V(r, o, this.puzzle.board, e, t, n, this.colours(), {
+		B(r, o, this.puzzle.board, e, t, n, this.colours(), {
 			selected: this.selected,
 			drag: s,
 			letters: !1
@@ -1791,21 +1898,21 @@ var wt = class {
 		this.status.textContent = e, this.status.classList.toggle("ag-error", t);
 	}
 	pickSolver() {
-		let e = P.find((e) => e.id === this.solverPicker.value) ?? P[0];
+		let e = N.find((e) => e.id === this.solverPicker.value) ?? N[0];
 		this.solverAbout.textContent = e.about;
 	}
 	async solve() {
 		this.stopSolver();
-		let e = ++this.solveRun, t = P.find((e) => e.id === this.solverPicker.value) ?? P[0], n = I(this.budget.input.value, 1, _t, gt);
+		let e = ++this.solveRun, t = N.find((e) => e.id === this.solverPicker.value) ?? N[0], n = F(this.budget.input.value, 1, xt, bt);
 		this.budget.input.value = String(n), this.restart(), this.solution = [], this.playButton.disabled = !0, this.solveButton.disabled = !0;
 		let r;
 		try {
 			if (t.model && !this.loader.isLoaded(t.model)) {
 				let n = (await this.loader.entry(t.model)).bytes;
 				if (e !== this.solveRun) return;
-				this.progress.textContent = `Loading the model (${O(n)})...`;
+				this.progress.textContent = `Loading the model (${Ae(n)})...`;
 			}
-			r = await F(t, this.loader);
+			r = await P(t, this.loader);
 		} catch (t) {
 			if (e !== this.solveRun) return;
 			this.solveButton.disabled = !1, this.progress.textContent = t instanceof Error ? t.message : String(t);
@@ -1814,7 +1921,7 @@ var wt = class {
 		if (e !== this.solveRun) return;
 		let i = t.create(this.adapter, n, r), a = () => {
 			let e = performance.now(), t = null;
-			for (; t === null && performance.now() - e < yt;) t = i.run(bt);
+			for (; t === null && performance.now() - e < Ct;) t = i.run(wt);
 			t === null ? (this.progress.textContent = `Examined ${i.positionsExamined.toLocaleString("en")} positions...`, this.solveFrame = requestAnimationFrame(a)) : (this.solveButton.disabled = !1, t.status === "solved" && (this.solution = t.moves, this.playButton.disabled = !1), this.progress.textContent = W(t, n, this.shortest));
 		};
 		this.solveFrame = requestAnimationFrame(a);
@@ -1823,18 +1930,29 @@ var wt = class {
 		this.solveRun += 1, cancelAnimationFrame(this.solveFrame), this.solveButton.disabled = !1, this.playButton.disabled = this.solution.length === 0;
 	}
 	playMoves(e) {
-		e.length !== 0 && (this.restart(), this.enqueue([...e], ht), ve(this.board));
+		if (e.length === 0) return;
+		this.restart();
+		let t = [this.state];
+		for (let n of e) t.push(d(this.puzzle.board, t[t.length - 1], n));
+		this.history = t, this.update(), this.playback.start(`Solution: ${e.length} moves`, t.length, {
+			show: (e) => this.seek(e),
+			step: yt
+		}), E(this.board);
+	}
+	seek(e) {
+		let t = this.state;
+		this.index = e, this.animate(t, this.state, yt), this.update();
 	}
 };
-function Tt(e, t) {
-	mt(e.ownerDocument);
-	let n = new wt(e, t);
+function kt(e, t) {
+	vt(e.ownerDocument);
+	let n = new Ot(e, t);
 	return { destroy: () => n.destroy() };
 }
 // src/games/traffic-jam.ts
-var Et = new URL(
+var At = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), Dt = Ee(X, (e, t) => Tt(e, t.modelBase ?? Et));
-export { Dt as mount };
+), jt = Le(X, (e, t) => kt(e, t.modelBase ?? At));
+export { jt as mount };
