@@ -14,6 +14,9 @@ tighten or open it, and swap sides in rhythm to drift the whole lap. A held slid
 only turning, so a drift takes you further round a bend than gripping does. Grass and dirt both grip less than road,
 and a car with all four wheels on the grass is out of the race until you press Reset.
 
+Drift mode scores a lap differently: every second of drifting takes time off your lap, and the longer one drift lasts
+the more each second is worth, so the best score comes from holding one drift for the whole lap.
+
 The ghost is a fixed rule that aims at a point on the middle of the track ahead and brakes early enough for each bend
 to keep its grip. It never drifts on purpose, so a good drift through the bends is how you beat it.
 
