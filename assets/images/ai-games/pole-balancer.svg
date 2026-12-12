@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Three carts on a track balancing poles of 1, 2 and 3 links, with a knock arriving at the top of the middle pole">
+  <!-- Three carts, each with a pole of 1, 2 or 3 links leaning slightly, and an arrow knocking the middle pole. -->
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <line x1="30" y1="222" x2="450" y2="222" stroke="{{ .border }}" stroke-width="3" stroke-linecap="round"/>
+  <rect x="69" y="204" width="52" height="16" rx="4" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polyline points="95.0,204.0 104.5,109.5" fill="none" stroke="{{ .text }}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104.5" cy="109.5" r="8" fill="{{ .secondary }}"/>
+  <text x="95" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="{{ .text }}">1 link</text>
+  <rect x="214" y="204" width="52" height="16" rx="4" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polyline points="240.0,204.0 234.6,136.2 244.1,68.9" fill="none" stroke="{{ .text }}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="234.6" cy="136.2" r="8" fill="{{ .secondary }}"/>
+  <circle cx="244.1" cy="68.9" r="8" fill="{{ .secondary }}"/>
+  <line x1="182.1" y1="68.9" x2="228.1" y2="68.9" stroke="{{ .secondary }}" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="232.1,68.9 220.1,60.9 220.1,76.9" fill="{{ .secondary }}"/>
+  <text x="240" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="{{ .text }}">2 links</text>
+  <rect x="359" y="204" width="52" height="16" rx="4" fill="{{ .card }}" stroke="{{ .border }}" stroke-width="2"/>
+  <polyline points="385.0,204.0 387.6,152.1 384.0,100.2 388.6,48.4" fill="none" stroke="{{ .text }}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="387.6" cy="152.1" r="8" fill="{{ .secondary }}"/>
+  <circle cx="384.0" cy="100.2" r="8" fill="{{ .secondary }}"/>
+  <circle cx="388.6" cy="48.4" r="8" fill="{{ .secondary }}"/>
+  <text x="385" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="{{ .text }}">3 links</text>
+</svg>
