@@ -8,11 +8,11 @@ card_image: /images/ai-games/drift-racers.svg
 draft: false
 ---
 
-You drive a small car seen from above, and the whole track fits on the screen. Hold the gas and turn in fully and the
-back steps out, and the slide holds for as long as you keep the gas and steering held. Swap sides in rhythm and you
-can drift the whole lap. A held slide grips harder than a tyre that is only turning, so a drift takes you further
-round a bend than gripping does. Grass and dirt both grip less than road, and a car with all four wheels on the grass
-is out of the race until you press Reset.
+You drive a small car seen from above, and the whole track fits on the screen. Turn in fully with the gas held, or
+lift or brake as you turn in, and the back steps out. Keep the gas on and tap the steering to hold the slide through a
+gentle bend, and swap sides in rhythm to drift the whole lap. A held slide grips harder than a tyre that is only
+turning, so a drift takes you further round a bend than gripping does. Grass and dirt both grip less than road, and a
+car with all four wheels on the grass is out of the race until you press Reset.
 
 The ghost is a fixed rule that aims at a point on the middle of the track ahead and brakes early enough for each bend
 to keep its grip. It never drifts on purpose, so a good drift through the bends is how you beat it.
