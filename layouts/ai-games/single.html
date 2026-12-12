@@ -17,7 +17,10 @@
   <div class="ai-game-host" data-ai-game="{{ .Params.game }}">
     <noscript><p class="ai-games-load-error">This game needs JavaScript, which is turned off in this browser.</p></noscript>
   </div>
-  <script type="module" src="{{ printf "ai-games/%s/%s.js" .Params.game .Params.game | relURL }}"></script>
+  {{- /* The script name never changes, so a query with a hash of its contents makes browsers and the Pages cache
+     fetch each new build at once instead of after their cache runs out. */}}
+  {{- $script := printf "ai-games/%s/%s.js" .Params.game .Params.game }}
+  <script type="module" src="{{ $script | relURL }}?v={{ readFile (printf "static/%s" $script) | md5 | truncate 8 "" }}"></script>
   {{- /* A phone has no console, so if the game script never fills the host (an old browser, a blocked or failed
      download), say so on the page instead of leaving an empty space. */}}
   <script>
