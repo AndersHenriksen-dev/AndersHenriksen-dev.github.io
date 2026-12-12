@@ -864,7 +864,7 @@ var U = [
 	{
 		level: "odds",
 		label: "Full odds",
-		note: "Every hidden square is shaded by its exact chance of a mine. Where squares are big enough the chance is written on them in %; otherwise point at a square to read it."
+		note: "Every hidden square is shaded by its exact chance of a mine, and where squares are big enough the chance is written on them in %, while elsewhere you can point at a square to read it."
 	},
 	{
 		level: "certain",
@@ -874,12 +874,12 @@ var U = [
 	{
 		level: "check",
 		label: "Check my clicks",
-		note: "No marks. After each click the coach says whether it was a guess."
+		note: "There are no marks, and after each click the coach says whether it was a guess."
 	},
 	{
 		level: "off",
 		label: "Off",
-		note: "No help while playing. The guess count still shows at the end."
+		note: "There is no help while playing, and the guess count still shows at the end."
 	}
 ], W = 1e-9, G = 4e5;
 function he(e, t) {
@@ -1226,7 +1226,7 @@ function ke(e) {
 		})), s = w("div"), c = w("div");
 		S.push(ee(s, (e) => C(o, 100, { width: e })));
 		let l = [
-			w("p", {}, "The coach counts every layout of the remaining mines that fits the numbers on show, so the chance it gives each square is exact. ", `On ${D.games.toLocaleString("en")} ${xe[e.size].toLowerCase()} boards (${e.width} by ${e.height}, ${e.mines} mines), `, `playing by those odds wins ${i(n.wins.value)} of games. Reading one number at a time and guessing at random wins ${i(r.wins.value)}. `, "All three players played the same boards from the same first click."),
+			w("p", {}, "The coach counts every layout of the remaining mines that fits the numbers on show, so the chance it gives each square is exact. ", `On ${D.games.toLocaleString("en")} ${xe[e.size].toLowerCase()} boards (${e.width} by ${e.height}, ${e.mines} mines), `, `playing by those odds wins ${i(n.wins.value)} of games, while reading one number at a time and guessing at random wins ${i(r.wins.value)}. `, "All three players played the same boards from the same first click."),
 			w("div", { class: "ag-stats" }, E(i(n.wins.value), `games won by the coach, ${xe[e.size].toLowerCase()} board`), E(`+${(100 * e.coach_over_local.value).toFixed(1)}`, "points over reading one number at a time"), E(`${D.exactness.positions.toLocaleString("en")}`, `small positions checked against listing every layout: largest difference ${D.exactness.largest_error}`)),
 			w("div", { class: "ag-grid" }, ne("Games won, with 95% intervals", s), ne("Stated chance against what happened", c))
 		];

@@ -618,7 +618,7 @@ function ie(e) {
 	let { reset_every: t, settle_share: n, games: r } = e.run;
 	if (t <= 0) return [];
 	let a = (1 - n) * r / 1e6;
-	return [i("p", { class: "ag-muted" }, `A newcomer replaced one agent every ${t.toLocaleString("en-US")} games until ${a.toFixed(2)} million games. After that the population settled, and that is when it got good at new objects.`)];
+	return [i("p", { class: "ag-muted" }, `A newcomer replaced one agent every ${t.toLocaleString("en-US")} games until ${a.toFixed(2)} million games, and after that the population settled, which is when it got good at new objects.`)];
 }
 function ae(e, t, n) {
 	S(e.ownerDocument, Z, re);
@@ -712,7 +712,7 @@ function ae(e, t, n) {
 			}
 			e.append(n);
 		}
-		return i("div", { class: "ag-stage" }, i("p", { class: "ag-muted" }, "What each glyph most often means at each place in a message, read off the sender's message for all 256 objects. Near 100% pure is a clean word; lower means the glyph mixes meanings."), e);
+		return i("div", { class: "ag-stage" }, i("p", { class: "ag-muted" }, "This is what each glyph most often means at each place in a message, read off the sender's message for all 256 objects, and near 100% pure is a clean word while anything lower means the glyph mixes meanings."), e);
 	}
 	function j() {
 		let e = l.language.snapshots;
@@ -747,7 +747,7 @@ function ae(e, t, n) {
 			name: "Topographic similarity",
 			points: s.map((e) => [e.games / 1e6, e.topsim])
 		}], 160, "M games");
-		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "16 large plain objects, 4 shapes by 4 colours. Watch their messages change, then settle."), c, ...ie(l.language));
+		return i("div", { class: "ag-stage" }, t, n, a, i("p", { class: "ag-muted" }, "These are 16 large plain objects in 4 shapes and 4 colours, and you can watch their messages change and then settle."), c, ...ie(l.language));
 	}
 	function M() {
 		let e = l.language, t = e.final, n = c("These agents", i("p", {}, `One ${e.run.method === "gumbel" ? "Gumbel-softmax" : "REINFORCE"} ${e.run.senders === 1 ? "pair" : `population of ${e.run.senders} senders and ${e.run.receivers} receivers${e.run.reset_every > 0 ? `, one replaced by a newcomer every ${e.run.reset_every.toLocaleString("en-US")} games` : ""}`}, ${(e.run.games / 1e6).toFixed(2)} million games, ${e.run.distractors} distractors, ${e.run.vocab} glyphs, messages of ${e.run.length}.`), i("p", { class: "ag-numbers" }, `On the ${e.heldOut.length} objects never seen in training: ${(t.held_out_accuracy * 100).toFixed(0)}% of five-object games won, ${(t.full_held_out_accuracy * 100).toFixed(0)}% picked out of all 256.`), i("p", { class: "ag-numbers" }, `Topographic similarity ${t.topsim.toFixed(2)}; ${t.unique_messages} of 256 objects get a message of their own.`));
@@ -818,7 +818,7 @@ function ae(e, t, n) {
 			5,
 			2,
 			8
-		], "Four glyphs from a language two neural networks invented."), i("p", {}, "The sender sees one object and writes four glyphs. The receiver sees the glyphs and five objects, and picks one. Neither was told what any glyph means."), t, e)), s.manifest().then((t) => {
+		], "Four glyphs from a language two neural networks invented."), i("p", {}, "The sender sees one object and writes four glyphs, and the receiver sees the glyphs and five objects and picks one, without either of them ever being told what any glyph means."), t, e)), s.manifest().then((t) => {
 			let n = t.models.reduce((e, t) => e + t.bytes, 0);
 			e.textContent = `Start downloads the language and the receiver network: ${m(n)}.`;
 		}).catch(() => {

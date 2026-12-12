@@ -1299,17 +1299,17 @@ var W = [
 	{
 		id: "hints",
 		name: "Hints",
-		blurb: "Ask for a hint when you want one. Each move is checked as you make it."
+		blurb: "Ask for a hint when you want one, and each move is checked as you make it."
 	},
 	{
 		id: "check",
 		name: "Check",
-		blurb: "No hints. After each round, every move is listed with the right one, and the count is quizzed now and then."
+		blurb: "There are no hints here. After each round every move is listed with the right one, and the count is quizzed now and then."
 	},
 	{
 		id: "solo",
 		name: "Solo",
-		blurb: "No help at all until the shoe ends, then a full report."
+		blurb: "There is no help at all until the shoe ends, and then you get a full report."
 	}
 ];
 function se(e) {
@@ -2235,7 +2235,7 @@ function Fe() {
 	o.append(m("tr", {}, m("td", {}, "Dealer ace"), m("td", {}, "insure"), m("td", {}, q(L.insurance_index)), m("td", {}, "+3")));
 	for (let e of L.indices) o.append(m("tr", {}, m("td", {}, `${Q(e.kind, e.row)} v ${Pe(e.upcard)}`), m("td", {}, G[e.at_or_above]), m("td", {}, q(e.index)), m("td", {}, q(e.published))));
 	a.append(o);
-	let s = m("div", { class: "bj-side" }, g("Square", e), g("Index plays", m("p", { class: "ag-muted" }, "With the count on, make the play when the true count is at or above the index, and the chart move below it. Ours are worked out from exact values; the books' are shown to compare."), a));
+	let s = m("div", { class: "bj-side" }, g("Square", e), g("Index plays", m("p", { class: "ag-muted" }, "With the count on, you make the play when the true count is at or above the index and the chart move below it. Ours are worked out from exact values, and the books' are shown next to them so you can compare."), a));
 	function c(t, n, r, i) {
 		let a = U(L, t, n, r), o = Math.max(...Object.values(a)), s = m("ul", { class: "bj-values ag-numbers" });
 		for (let [e, t] of Object.entries(a).sort((e, t) => t[1] - e[1])) {
@@ -2296,7 +2296,7 @@ function Re() {
 	let e = new Map(Ae.map((e) => [e.method, e])), t = e.get("basic_flat"), n = e.get("count_spread"), r = [];
 	if (t && n) {
 		let e = (t.hands / 1e6).toFixed(1);
-		r.push(m("p", {}, `Played by the chart with the same bet every hand, this table keeps ${J(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${J(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands). Counting, betting 1 to 8 units by the true count and using the index plays turns it around: ${q(n.units_per_100_hands, 2)} units per 100 hands, a ${J(n.edge, 2)} edge on all money bet.`));
+		r.push(m("p", {}, `Played by the chart with the same bet every hand, this table keeps ${J(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${J(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands), and counting, betting 1 to 8 units by the true count and using the index plays turns it around to ${q(n.units_per_100_hands, 2)} units per 100 hands, which is a ${J(n.edge, 2)} edge on all money bet.`));
 	}
 	r.push(m("h4", {}, "Result per 100 hands, same shoes for every method"), Le(Ae.map((e) => ({
 		label: je[e.method] ?? e.method,
@@ -2306,11 +2306,11 @@ function Re() {
 		label: `${e.true_count === -6 ? "≤ " : e.true_count === 8 ? "≥ " : ""}${q(e.true_count)} (${J(e.share_of_hands, 1)} of hands)`,
 		value: e.edge,
 		note: J(e.edge, 1)
-	})), "edge"), m("p", { class: "ag-muted" }, "This is why counting works: the player has the edge only when the count is high, so that is when the bet goes up."));
+	})), "edge"), m("p", { class: "ag-muted" }, "This is why counting works, given that the player has the edge only when the count is high, and so that is when the bet goes up."));
 	let i = L.indices.filter((e) => e.index === e.published).length;
 	return {
 		stage: m("div", { class: "bj-numbers" }, ...r),
-		side: m("div", { class: "bj-side" }, g("How these were made", m("p", {}, "The chart is worked out from exact expected values for these rules, not copied, and a test checks it against the chart printed in the counting books: every square agrees."), m("p", {}, `The index plays come from the same values at each true count. ${i} of ${L.indices.length} match the books exactly; the rest are within one or two.`), m("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
+		side: m("div", { class: "bj-side" }, g("How these were made", m("p", {}, "I worked the chart out from exact expected values for these rules instead of copying it, and a test checks it against the chart printed in the counting books, where every square agrees."), m("p", {}, `The index plays come from the same values at each true count, and ${i} of ${L.indices.length} match the books exactly while the rest are within one or two.`), m("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
 	};
 }
 // src/blackjack/view.ts

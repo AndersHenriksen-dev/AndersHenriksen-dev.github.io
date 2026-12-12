@@ -1492,13 +1492,13 @@ var dt = class {
 	{
 		id: "classical",
 		name: "Classical A*",
-		about: "A* with a lower bound on the moves left. Its solution is always the shortest, however long that takes.",
+		about: "A* with a lower bound on the moves left, so its solution is always the shortest, however long that takes.",
 		create: (e, t, n, r = !1) => at(e, t, 1, r)
 	},
 	{
 		id: "learned",
 		name: "Learned heuristic",
-		about: "The same A*, with a small net's correction to the lower bound, trusted over the moves made so far. Far fewer positions, a few moves longer.",
+		about: "The same A* with a small net's correction to the lower bound, trusted over the moves made so far, which means far fewer positions for solutions a few moves longer.",
 		model: "heuristic",
 		create(e, t, n, r = !1) {
 			if (!n.heuristic) throw Error("The learned heuristic needs its model loaded first.");
@@ -1508,7 +1508,7 @@ var dt = class {
 	{
 		id: "policy",
 		name: "Policy, no search",
-		about: "No search: a net trained on shortest solutions picks one move at a time and never goes back. Fewest positions, longest solutions.",
+		about: "There is no search here, since a net trained on shortest solutions picks one move at a time and never goes back, which gives the fewest positions and the longest solutions.",
 		model: "policy",
 		create(e, t, n) {
 			if (!n.policy) throw Error("The policy needs its model loaded first.");
@@ -1920,7 +1920,7 @@ var zt = class {
 			replaying: !1
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = D("Race", w("p", { class: "ag-muted" }, "The four solvers on this board with the same budget of positions examined. Each lane shows the position its solver looked at last. The pink tint shows where it has been looking, its latest positions counting most: where the gap went on the tiles, where the target block went on the blocks. Searching more finds shorter solutions; knowing where to look needs fewer positions."), w("div", { class: "st-race-controls" }, r.wrap, i.wrap, w("div", { class: "ag-row" }, this.startButton, this.stopButton)), w("div", { class: "st-race" }, ...this.lanes.map((e) => w("div", { class: "st-lane" }, w("span", { class: "st-lane-name" }, e.entry.name), e.canvas, w("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table, this.curve.element), this.curve.element.hidden = !0;
+		this.element = D("Race", w("p", { class: "ag-muted" }, "These are the four solvers on this board with the same budget of positions examined, and each lane shows the position its solver looked at last. The pink tint shows where it has been looking, with its latest positions counting most, which is where the gap went on the tiles and where the target block went on the blocks. Searching more finds shorter solutions, and knowing where to look needs fewer positions."), w("div", { class: "st-race-controls" }, r.wrap, i.wrap, w("div", { class: "ag-row" }, this.startButton, this.stopButton)), w("div", { class: "st-race" }, ...this.lanes.map((e) => w("div", { class: "st-lane" }, w("span", { class: "st-lane-name" }, e.entry.name), e.canvas, w("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table, this.curve.element), this.curve.element.hidden = !0;
 	}
 	reset() {
 		this.generation += 1, this.cancel?.(), this.cancel = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.table.replaceChildren(), this.curve.clear(), this.curve.element.hidden = !0, this.finished = null;
@@ -2077,7 +2077,7 @@ function Ht(e, t) {
 }
 var Ut = class {
 	constructor(t, n = (...e) => fetch(...e)) {
-		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", w("div", { class: "st-results" })), e(this, "loadButton", void 0), e(this, "results", null), e(this, "stops", []), e(this, "variant", "8-puzzle"), this.base = t, this.fetcher = n, this.loadButton = T("Show the benchmark", () => void this.load()), this.element = D("Benchmark", w("p", { class: "ag-muted" }, "Every solver on the same held-out boards, never trained on, with the same budget of positions examined. Each board's shortest solution is proven, so the extra moves are exact."), this.loadButton, this.body);
+		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", w("div", { class: "st-results" })), e(this, "loadButton", void 0), e(this, "results", null), e(this, "stops", []), e(this, "variant", "8-puzzle"), this.base = t, this.fetcher = n, this.loadButton = T("Show the benchmark", () => void this.load()), this.element = D("Benchmark", w("p", { class: "ag-muted" }, "Every solver ran on the same held-out boards, which none of them trained on, with the same budget of positions examined, and since each board's shortest solution is proven, the extra moves are exact."), this.loadButton, this.body);
 	}
 	show(e) {
 		this.variant = e, this.results && this.render();

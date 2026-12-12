@@ -1032,13 +1032,13 @@ var Ue = .6, M = {
 	{
 		id: "classical",
 		name: "Classical A*",
-		about: "A* with a lower bound: the target needs one move and every vehicle in its way needs one more. Its solution is always the shortest, however many positions that takes.",
+		about: "A* with a lower bound where the target needs one move and every vehicle in its way needs one more, so its solution is always the shortest, however many positions that takes.",
 		create: (e, t) => se(e.puzzle, t)
 	},
 	{
 		id: "learned",
 		name: "Learned heuristic",
-		about: "The same A*, with a small net's correction to the lower bound, trusted over the moves made so far. Far fewer positions, sometimes a move or two longer.",
+		about: "The same A* with a small net's correction to the lower bound, trusted over the moves made so far, which means far fewer positions for solutions that are sometimes a move or two longer.",
 		model: "heuristic",
 		create(e, t, n) {
 			if (!n.heuristic) throw Error("The learned heuristic needs its model loaded first.");
@@ -1048,7 +1048,7 @@ var Ue = .6, M = {
 	{
 		id: "policy",
 		name: "Policy, no search",
-		about: "No search: a net trained on shortest solutions picks one move at a time and never goes back. Fewest positions when it works, stuck when it does not.",
+		about: "There is no search here, since a net trained on shortest solutions picks one move at a time and never goes back, so it needs the fewest positions when it works and gets stuck when it does not.",
 		model: "policy",
 		create(e, t, n) {
 			if (!n.policy) throw Error("The policy needs its model loaded first.");
@@ -1301,7 +1301,7 @@ var rt = class {
 			replaying: !1
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = w("Race", b("p", { class: "ag-muted" }, "The four solvers on this level with the same budget of positions examined. Each lane shows the position its solver looked at last. The pink tint marks the cells of vehicles it has moved from the start, its latest positions counting most, so you can see which part of the jam it is working on. Searching more finds shorter solutions; knowing where to look needs fewer positions."), b("div", { class: "tj-race-controls" }, r.wrap, b("div", { class: "ag-row" }, this.startButton, this.stopButton)), b("div", { class: "tj-race" }, ...this.lanes.map((e) => b("div", { class: "tj-lane" }, b("span", { class: "tj-lane-name" }, e.entry.name), e.canvas, b("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table);
+		this.element = w("Race", b("p", { class: "ag-muted" }, "These are the four solvers on this level with the same budget of positions examined, and each lane shows the position its solver looked at last. The pink tint marks the cells of vehicles it has moved from the start, with its latest positions counting most, so you can see which part of the jam it is working on. Searching more finds shorter solutions, and knowing where to look needs fewer positions."), b("div", { class: "tj-race-controls" }, r.wrap, b("div", { class: "ag-row" }, this.startButton, this.stopButton)), b("div", { class: "tj-race" }, ...this.lanes.map((e) => b("div", { class: "tj-lane" }, b("span", { class: "tj-lane-name" }, e.entry.name), e.canvas, b("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table);
 	}
 	reset() {
 		this.generation += 1, this.cancel?.(), this.cancel = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.table.replaceChildren(), this.finished = null;
@@ -1552,7 +1552,7 @@ function ht(e) {
 }
 var gt = class {
 	constructor(t, n = (...e) => fetch(...e)) {
-		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", b("div", { class: "tj-scroll" })), e(this, "loadButton", void 0), e(this, "stops", []), this.base = t, this.fetcher = n, this.loadButton = x("Show the benchmark", () => void this.load()), this.element = w("Benchmark", b("p", { class: "ag-muted" }, "Every solver on the same held-out levels, never trained on, with the same budget of positions examined. Every level's shortest solution is proven by breadth-first search, so the extra moves are exact."), this.loadButton, this.body);
+		e(this, "base", void 0), e(this, "fetcher", void 0), e(this, "element", void 0), e(this, "body", b("div", { class: "tj-scroll" })), e(this, "loadButton", void 0), e(this, "stops", []), this.base = t, this.fetcher = n, this.loadButton = x("Show the benchmark", () => void this.load()), this.element = w("Benchmark", b("p", { class: "ag-muted" }, "Every solver ran on the same held-out levels, which none of them trained on, with the same budget of positions examined, and since every level's shortest solution is proven by breadth-first search, the extra moves are exact."), this.loadButton, this.body);
 	}
 	destroy() {
 		for (let e of this.stops) e();

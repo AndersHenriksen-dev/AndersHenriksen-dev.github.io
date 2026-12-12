@@ -855,7 +855,7 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 		id: "expert",
 		label: "Expert",
 		bot: "trained",
-		about: "Expert: the trained bot. It bluffs at the rates the solver found and reads your bids."
+		about: "Expert: the trained bot, which bluffs at the rates the solver found and reads your bids."
 	}
 ], G = [
 	"zero",
@@ -1201,14 +1201,14 @@ var Ae = class {
 	renderBelief() {
 		let t = this.round, n = this.opponent(), r = this.game;
 		if (!this.usesTrained) {
-			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "This opponent does not read your bids: it decides from its own dice and the odds alone. Pick Expert to play the trained bot, which works out what your bids say about your dice."));
+			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "This opponent does not read your bids and decides from its own dice and the odds alone, so pick Expert if you want to play the trained bot, which works out what your bids say about your dice."));
 			return;
 		}
 		if (!t || !n || !t.history.some((e, t) => t % 2 === this.humanSeat)) {
-			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would. Every bid you make is likelier from some dice than others, so it updates its guess at your dice after each one."));
+			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would, and since every bid you make is likelier from some dice than others, it updates its guess at your dice after each one."));
 			return;
 		}
-		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Se(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `Chance you hold at least one of each face${r.onesWild ? " (ones count for every face)" : ""}, from your bids so far:` : "You made a bid the bot itself never makes, so your bids tell it nothing. It falls back to the plain dice odds:"), $(o.map((e, t) => ({
+		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Se(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `Chance you hold at least one of each face${r.onesWild ? " (ones count for every face)" : ""}, from your bids so far:` : "You made a bid the bot itself never makes, so your bids tell it nothing and it falls back to the plain dice odds:"), $(o.map((e, t) => ({
 			label: Z(t + 1, !0),
 			value: e,
 			text: X(e)
@@ -1225,7 +1225,7 @@ var Ae = class {
 	renderOdds() {
 		let t = this.round, n = this.opponent(), r = this.game, i = t ? [...t.history.keys()].filter((e) => e % 2 === this.botSeat && t.history[e] !== E(r)) : [];
 		if (!t || !n || i.length === 0) {
-			this.oddsPanel.replaceChildren(e("p", { class: "ag-muted" }, "When the bot bids, this shows the chance its bid is true: from your dice and the odds alone, and once its way of bidding is taken into account."));
+			this.oddsPanel.replaceChildren(e("p", { class: "ag-muted" }, "When the bot bids, this shows the chance that its bid is true, first from your dice and the odds alone and then once its way of bidding is taken into account."));
 			return;
 		}
 		let a = t.history[i[i.length - 1]], o = t.hands[this.humanSeat], s = Float64Array.from(M(r, this.botSeat), (e) => P(r, e)), c = B(r, n, this.botSeat, t.history), l = V(r, a, o, this.botSeat, s), u = V(r, a, o, this.botSeat, c);
@@ -1264,7 +1264,7 @@ var Ae = class {
 				colour: De[e] ?? 1,
 				points: t
 			}));
-			n.push(e("p", { class: "ld-hint" }, "Exploitability (how far each solver was from perfect play, in points per round) as its budget grew. Lower is better; both scales are logarithmic."), le(r, "states touched", "exploitability"));
+			n.push(e("p", { class: "ld-hint" }, "Exploitability (how far each solver was from perfect play, in points per round) as its budget grew, where lower is better and both scales are logarithmic."), le(r, "states touched", "exploitability"));
 		}
 		if (t.ladder) {
 			let r = Math.max(...t.ladder.map((e) => Number(e[1]) - 1e3));
