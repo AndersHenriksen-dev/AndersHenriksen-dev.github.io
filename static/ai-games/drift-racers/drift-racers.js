@@ -1291,7 +1291,7 @@ function st(e) {
 	r.stage.append(j, M, R, m("div", { class: "ag-row" }, N, pe, m("label", {
 		for: P,
 		class: "ag-muted"
-	}, "Speed"), F, I), me);
+	}, "Speed"), F, I), me, m("p", { class: "ag-muted dr-version" }, "Version f7f3901"));
 	let z = m("p", {
 		class: "ag-status",
 		role: "status"
