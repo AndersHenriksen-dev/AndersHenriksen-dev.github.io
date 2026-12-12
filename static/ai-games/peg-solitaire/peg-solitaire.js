@@ -207,28 +207,28 @@ function T(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/compat.ts
-function re(e) {
+function E(e) {
 	if (e === void 0) return 0;
 	if (typeof e == "number") return e;
 	if (Symbol.iterator in Object(e)) {
-		for (let t of e) return re(t);
+		for (let t of e) return E(t);
 		return 0;
 	}
 	return e.x ?? 0;
 }
-function ie(e, t, n, r, i, a) {
-	let o = Math.max(0, Math.min(re(a), Math.abs(r) / 2, Math.abs(i) / 2));
+function re(e, t, n, r, i, a) {
+	let o = Math.max(0, Math.min(E(a), Math.abs(r) / 2, Math.abs(i) / 2));
 	e.moveTo(t + o, n), e.arcTo(t + r, n, t + r, n + i, o), e.arcTo(t + r, n + i, t, n + i, o), e.arcTo(t, n + i, t, n, o), e.arcTo(t, n, t + r, n, o), e.closePath();
 }
-function ae() {
+function ie() {
 	if (typeof CanvasRenderingContext2D > "u") return;
 	let e = CanvasRenderingContext2D.prototype;
 	typeof e.roundRect != "function" && (e.roundRect = function(e, t, n, r, i) {
-		ie(this, e, t, n, r, i);
+		re(this, e, t, n, r, i);
 	});
 }
 // src/shell/theme.ts
-var E = "#3b74b8", oe = {
+var D = "#3b74b8", ae = {
 	"--ag-bg": "#0d141d",
 	"--ag-frame": "#111b27",
 	"--ag-panel": "#16222f",
@@ -236,12 +236,12 @@ var E = "#3b74b8", oe = {
 	"--ag-ink": "#e4ebf3",
 	"--ag-muted": "#9aabbd",
 	"--ag-line": "#2a3b4f",
-	"--ag-accent": E,
+	"--ag-accent": D,
 	"--ag-accent-ink": "#8fb5e4",
 	"--ag-good": "#3fb59f",
 	"--ag-bad": "#e06a78",
 	"--ag-warn": "#e0a43a",
-	"--ag-series-1": E,
+	"--ag-series-1": D,
 	"--ag-series-2": "#e0a43a",
 	"--ag-series-3": "#3fb59f",
 	"--ag-series-4": "#c27bd6",
@@ -250,13 +250,13 @@ var E = "#3b74b8", oe = {
 	"--ag-gap": "12px",
 	"--ag-radius": "8px"
 };
-function se() {
-	return Object.entries(oe).map(([e, t]) => `${e}: ${t};`).join("\n  ");
+function oe() {
+	return Object.entries(ae).map(([e, t]) => `${e}: ${t};`).join("\n  ");
 }
 // src/shell/styles.ts
-var ce = `
+var se = `
 .ai-game {
-  ${se()}
+  ${oe()}
   container-type: inline-size;
   box-sizing: border-box;
   display: block;
@@ -337,6 +337,17 @@ var ce = `
 .ai-game .ag-chart-box { min-width: 0; }
 .ai-game .ag-chart text { fill: var(--ag-muted); font: 11px var(--ag-font); }
 .ai-game .ag-chart .ag-hit:hover { fill: var(--ag-ink); fill-opacity: 0.35; }
+.ai-game .ag-playback {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; grid-column: 1 / -1;
+  border: 1px solid var(--ag-line); border-radius: 6px; background: var(--ag-bg);
+}
+.ai-game .ag-playback[hidden] { display: none; }
+.ai-game .ag-playback-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.ai-game .ag-playback-title { font-weight: 600; }
+.ai-game .ag-playback-position { color: var(--ag-muted); }
+.ai-game .ag-playback-buttons { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.ai-game .ag-playback-play { min-width: 6.5em; }
+.ai-game .ag-playback-speed { min-width: 2.6em; text-align: center; font-size: 14px; }
 .ai-game .ag-touch-only { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .ai-game .ag-keys-only { display: none; }
@@ -350,31 +361,31 @@ var ce = `
   .ai-game .ag-main { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 }
 `;
-function D(e, t, n) {
+function O(e, t, n) {
 	if (e.head.querySelector(`style[data-ai-game-css="${t}"]`)) return;
 	let r = e.createElement("style");
 	r.setAttribute("data-ai-game-css", t), r.textContent = n, e.head.append(r);
 }
-function le(e) {
-	D(e, "base", ce);
+function ce(e) {
+	O(e, "base", se);
 }
 // src/shell/mount.ts
-var O = /* @__PURE__ */ new WeakMap();
-function ue(e, t) {
+var k = /* @__PURE__ */ new WeakMap();
+function le(e, t) {
 	let n = (e, n = {}) => {
-		let r = O.get(e);
+		let r = k.get(e);
 		if (r) return r;
-		ae(), le(e.ownerDocument);
+		ie(), ce(e.ownerDocument);
 		let i;
 		try {
 			i = t(e, n);
 		} catch (t) {
-			throw de(e, t), t;
+			throw ue(e, t), t;
 		}
 		let a = { destroy: () => {
-			i.destroy(), O.delete(e);
+			i.destroy(), k.delete(e);
 		} };
-		return O.set(e, a), a;
+		return k.set(e, a), a;
 	};
 	if (typeof document < "u") {
 		let t = () => {
@@ -384,22 +395,146 @@ function ue(e, t) {
 	}
 	return n;
 }
-function de(e, t) {
+function ue(e, t) {
 	let n = t instanceof Error ? t.message : String(t), r = e.ownerDocument.createElement("p");
 	r.className = "ag-start-error", r.setAttribute("role", "alert"), r.textContent = `The game could not start in this browser. ${n}`, e.replaceChildren(r);
 }
-function fe(e) {
+function de(e) {
 	let t = e.getBoundingClientRect(), n = e.ownerDocument.defaultView;
 	return n !== null && t.bottom > 0 && t.right > 0 && t.top < n.innerHeight && t.left < n.innerWidth;
 }
-function pe(e) {
+function fe(e) {
 	let t = e.ownerDocument, n = t.activeElement;
 	if (n !== null && n !== t.body && n !== t.documentElement) return !1;
-	for (let n of t.querySelectorAll(".ai-game")) if (O.has(n) && fe(n)) return n === e;
+	for (let n of t.querySelectorAll(".ai-game")) if (k.has(n) && de(n)) return n === e;
 	return !1;
 }
+// src/shell/replay.ts
+var pe = 8e3, me = 90, he = 30, A = [
+	.125,
+	.25,
+	.5,
+	1,
+	2,
+	4
+], ge = A.indexOf(1), _e = (e) => {
+	let t = requestAnimationFrame(e);
+	return () => cancelAnimationFrame(t);
+};
+function ve(e) {
+	return Math.min(me, Math.max(he, pe / Math.max(1, e)));
+}
+function ye(e) {
+	return `${e === .125 ? "⅛" : String(e)}×`;
+}
+var be = class {
+	constructor(e, t) {
+		s(this, "frames", void 0), s(this, "options", void 0), s(this, "current", 0), s(this, "shown", -1), s(this, "speedIndex", ge), s(this, "cancel", null), s(this, "anchor", {
+			index: 0,
+			time: null
+		}), s(this, "step", void 0), s(this, "schedule", void 0), s(this, "now", void 0), this.frames = e, this.options = t, this.step = t.step ?? ve(e - 1), this.schedule = t.schedule ?? _e, this.now = t.now ?? (() => performance.now());
+	}
+	get index() {
+		return this.current;
+	}
+	get playing() {
+		return this.cancel !== null;
+	}
+	get speed() {
+		return A[this.speedIndex];
+	}
+	get atStart() {
+		return this.current === 0;
+	}
+	get atEnd() {
+		return this.current >= this.frames - 1;
+	}
+	play() {
+		this.playing || (this.atEnd && this.shown >= 0 && this.show(0), this.anchor = {
+			index: this.current,
+			time: null
+		}, this.cancel = this.schedule(() => this.tick()), this.options.onChange?.());
+	}
+	pause() {
+		this.halt() && this.options.onChange?.();
+	}
+	toggle() {
+		this.playing ? this.pause() : this.play();
+	}
+	stepBy(e) {
+		this.halt(), this.show(Math.max(0, Math.min(this.frames - 1, this.current + e))), this.options.onChange?.();
+	}
+	faster() {
+		this.setSpeed(this.speedIndex + 1);
+	}
+	slower() {
+		this.setSpeed(this.speedIndex - 1);
+	}
+	get fastest() {
+		return this.speedIndex === A.length - 1;
+	}
+	get slowest() {
+		return this.speedIndex === 0;
+	}
+	stop() {
+		this.halt();
+	}
+	setSpeed(e) {
+		let t = Math.max(0, Math.min(A.length - 1, e));
+		t !== this.speedIndex && (this.speedIndex = t, this.playing && (this.anchor = {
+			index: this.current,
+			time: this.now()
+		}), this.options.onChange?.());
+	}
+	halt() {
+		return this.cancel ? (this.cancel(), this.cancel = null, !0) : !1;
+	}
+	show(e) {
+		this.current = e, e !== this.shown && (this.shown = e, this.options.show(e));
+	}
+	tick() {
+		this.cancel = null;
+		let e = this.now();
+		this.anchor.time ??= e;
+		let t = this.anchor.index + Math.floor((e - this.anchor.time) * this.speed / this.step);
+		this.show(Math.min(this.frames - 1, t)), this.atEnd ? (this.options.onChange?.(), this.options.onEnd?.()) : (this.cancel = this.schedule(() => this.tick()), this.options.onChange?.());
+	}
+}, j = class {
+	constructor() {
+		s(this, "element", void 0), s(this, "player", null), s(this, "onClose", null), s(this, "unit", "Move"), s(this, "title", v("span", { class: "ag-playback-title" })), s(this, "position", v("span", { class: "ag-playback-position ag-numbers" })), s(this, "back", y("‹ Back", () => this.player?.stepBy(-1), { "aria-label": "Back one move" })), s(this, "playButton", y("Pause", () => this.player?.toggle(), { class: "ag-button ag-primary ag-playback-play" })), s(this, "next", y("Next ›", () => this.player?.stepBy(1), { "aria-label": "Forward one move" })), s(this, "slower", y("Slower", () => this.player?.slower())), s(this, "speed", v("span", {
+			class: "ag-playback-speed ag-numbers",
+			"aria-live": "polite"
+		})), s(this, "faster", y("Faster", () => this.player?.faster())), s(this, "close", y("Stop replay", () => this.stop())), this.element = v("div", {
+			class: "ag-playback",
+			role: "group",
+			"aria-label": "Replay controls",
+			hidden: ""
+		}, v("div", { class: "ag-playback-head" }, this.title, this.position), v("div", { class: "ag-playback-buttons" }, v("div", { class: "ag-row" }, this.back, this.playButton, this.next), v("div", { class: "ag-row" }, this.slower, this.speed, this.faster), this.close));
+	}
+	get active() {
+		return this.player !== null;
+	}
+	start(e, t, n, r) {
+		this.stop(), this.title.textContent = e, this.unit = n.unit ?? "Move";
+		let i = new be(t, {
+			show: n.show,
+			onChange: () => this.refresh(),
+			...n.schedule ? { schedule: n.schedule } : {},
+			...n.step ? { step: n.step } : {}
+		});
+		this.player = i, this.onClose = () => r?.(i.atEnd), this.element.hidden = !1, i.play(), this.refresh();
+	}
+	stop() {
+		let e = this.player, t = this.onClose;
+		this.player = null, this.onClose = null, this.element.hidden = !0, e && (e.stop(), t?.());
+	}
+	refresh() {
+		let e = this.player;
+		e && (this.position.textContent = `${this.unit} ${e.index} of ${e.frames - 1}`, this.playButton.textContent = e.playing ? "Pause" : e.atEnd ? "Play again" : "Play", this.back.disabled = e.atStart, this.next.disabled = e.atEnd, this.slower.disabled = e.slowest, this.faster.disabled = e.fastest, this.speed.textContent = ye(e.speed));
+	}
+};
 // src/shell/page.ts
-function me(e, t) {
+function xe(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
 		top: v("div", { class: "ag-top" }),
@@ -414,11 +549,11 @@ function me(e, t) {
 	};
 	return e.replaceChildren(n.top, v("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function he(e, t) {
+function Se(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/page/catalog.ts
-var k = [
+var M = [
 	{
 		id: "classical",
 		name: "Classical search",
@@ -457,7 +592,7 @@ var k = [
 		}
 	}
 ];
-async function A(e, t) {
+async function N(e, t) {
 	if (e.model === null) return null;
 	let n = e.model, [r, i] = await Promise.all([import("./chunks/solvers-COiHCnZD.js"), import("./chunks/net-BYzwI1xH.js")]), a = {
 		value: i.parseValue,
@@ -472,13 +607,13 @@ async function A(e, t) {
 	};
 }
 // src/page/painter.ts
-function j(e, t, n) {
+function P(e, t, n) {
 	return [(t % e.cols + .5) * n, (Math.floor(t / e.cols) + .5) * n];
 }
-function M(e, t, n, r, i) {
+function F(e, t, n, r, i) {
 	e.fillStyle = i.pegShade, e.beginPath(), e.arc(t, n + r * .12, r, 0, Math.PI * 2), e.fill(), e.fillStyle = i.peg, e.beginPath(), e.arc(t, n, r, 0, Math.PI * 2), e.fill(), e.fillStyle = "rgba(255, 255, 255, 0.35)", e.beginPath(), e.arc(t - r * .3, n - r * .32, r * .28, 0, Math.PI * 2), e.fill();
 }
-function N(e, t, n, r, i, a = {}) {
+function I(e, t, n, r, i, a = {}) {
 	e.clearRect(0, 0, t.cols * r, t.rows * r);
 	let o = r * .08;
 	e.fillStyle = i.plate;
@@ -494,25 +629,25 @@ function N(e, t, n, r, i, a = {}) {
 	}), e.globalAlpha = 1);
 	let s = r * .2, c = r * .34;
 	for (let n of t.holeCells) {
-		let [a, o] = j(t, n, r);
+		let [a, o] = P(t, n, r);
 		e.fillStyle = i.hole, e.beginPath(), e.arc(a, o, s, 0, Math.PI * 2), e.fill(), n === t.target && (e.strokeStyle = i.target, e.lineWidth = Math.max(2, r * .06), e.beginPath(), e.arc(a, o, c + r * .04, 0, Math.PI * 2), e.stroke());
 	}
 	let l = a.jump;
 	for (let a of t.holeCells) {
 		if (!n[a] || l && a === l.jump.start) continue;
-		let [o, s] = j(t, a, r);
-		l && a === l.jump.over ? (e.globalAlpha = Math.max(0, 1 - l.progress * 1.4), M(e, o, s, c * (1 - .4 * l.progress), i), e.globalAlpha = 1) : M(e, o, s, c, i);
+		let [o, s] = P(t, a, r);
+		l && a === l.jump.over ? (e.globalAlpha = Math.max(0, 1 - l.progress * 1.4), F(e, o, s, c * (1 - .4 * l.progress), i), e.globalAlpha = 1) : F(e, o, s, c, i);
 	}
 	if (l) {
-		let [n, a] = j(t, l.jump.start, r), [o, s] = j(t, l.jump.land, r), u = l.progress, d = Math.sin(Math.PI * u);
-		M(e, n + (o - n) * u, a + (s - a) * u - d * r * .35, c * (1 + .15 * d), i);
+		let [n, a] = P(t, l.jump.start, r), [o, s] = P(t, l.jump.land, r), u = l.progress, d = Math.sin(Math.PI * u);
+		F(e, n + (o - n) * u, a + (s - a) * u - d * r * .35, c * (1 + .15 * d), i);
 	}
 	if (e.lineWidth = Math.max(2, r * .06), a.selected !== void 0 && a.selected >= 0) {
-		let [n, o] = j(t, a.selected, r);
+		let [n, o] = P(t, a.selected, r);
 		e.strokeStyle = i.mark, e.beginPath(), e.arc(n, o, c + r * .06, 0, Math.PI * 2), e.stroke();
 	}
 	for (let n of a.landings ?? []) {
-		let [a, o] = j(t, n, r);
+		let [a, o] = P(t, n, r);
 		e.fillStyle = i.mark, e.beginPath(), e.arc(a, o, r * .1, 0, Math.PI * 2), e.fill();
 	}
 	if (a.cursor !== void 0 && a.cursor >= 0) {
@@ -521,39 +656,39 @@ function N(e, t, n, r, i, a = {}) {
 	}
 }
 // src/shell/chart.ts
-var ge = "http://www.w3.org/2000/svg", P = {
+var Ce = "http://www.w3.org/2000/svg", L = {
 	left: 44,
 	right: 8,
 	top: 8,
 	bottom: 22
-}, _e = 6.2;
-function F(e) {
+}, we = 6.2;
+function R(e) {
 	return `var(--ag-series-${e % 4 + 1})`;
 }
-function I(e) {
-	return Math.ceil(e.length * _e);
+function z(e) {
+	return Math.ceil(e.length * we);
 }
-function L(e, t) {
-	let n = document.createElementNS(ge, e);
+function B(e, t) {
+	let n = document.createElementNS(Ce, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
-function R(e, t, n, r = "start") {
-	let i = L("text", {
+function V(e, t, n, r = "start") {
+	let i = B("text", {
 		x: e,
 		y: t,
 		"text-anchor": r
 	});
 	return i.textContent = n, i;
 }
-function z(e, t) {
-	let n = L("title", {});
+function H(e, t) {
+	let n = B("title", {});
 	return n.textContent = t, e.append(n), e;
 }
-function B(e, t, n) {
+function U(e, t, n) {
 	let r = t, i = 0;
 	return e.map((e) => {
-		let a = 14 + I(e) + 12;
+		let a = 14 + z(e) + 12;
 		r > t && r + a > n && (r = t, i += 1);
 		let o = {
 			x: r,
@@ -562,29 +697,29 @@ function B(e, t, n) {
 		return r += a, o;
 	});
 }
-function ve(e, t = {}) {
-	let { xLabel: n = "", yLabel: r = "", yUnit: i = "" } = t, a = t, o = a.width ?? 320, s = a.height ?? 160, c = B(e.map((e) => e.name), P.left, o - P.right), l = L("svg", {
+function Te(e, t = {}) {
+	let { xLabel: n = "", yLabel: r = "", yUnit: i = "" } = t, a = t, o = a.width ?? 320, s = a.height ?? 160, c = U(e.map((e) => e.name), L.left, o - L.right), l = B("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${o} ${s + 18 * Math.max(1, ...c.map((e) => e.row + 1))}`,
 		role: "img"
-	}), u = e.flatMap((e) => e.points.map(([e]) => e)), d = e.flatMap((e) => e.points.map(([, e]) => e)), f = Math.max(1, ...u), p = Math.max(1, ...d), m = o - P.left - P.right, h = s - P.top - P.bottom, g = (e) => P.left + e / f * m, _ = (e) => P.top + h - e / p * h;
-	return l.append(L("line", {
-		x1: P.left,
-		y1: P.top + h,
-		x2: o - P.right,
-		y2: P.top + h,
+	}), u = e.flatMap((e) => e.points.map(([e]) => e)), d = e.flatMap((e) => e.points.map(([, e]) => e)), f = Math.max(1, ...u), p = Math.max(1, ...d), m = o - L.left - L.right, h = s - L.top - L.bottom, g = (e) => L.left + e / f * m, _ = (e) => L.top + h - e / p * h;
+	return l.append(B("line", {
+		x1: L.left,
+		y1: L.top + h,
+		x2: o - L.right,
+		y2: L.top + h,
 		stroke: "var(--ag-line)"
-	}), L("line", {
-		x1: P.left,
-		y1: P.top,
-		x2: P.left,
-		y2: P.top + h,
+	}), B("line", {
+		x1: L.left,
+		y1: L.top,
+		x2: L.left,
+		y2: L.top + h,
 		stroke: "var(--ag-line)"
-	}), R(P.left - 4, P.top + 8, String(Math.round(p)), "end"), R(P.left - 4, P.top + h, "0", "end"), R(o - P.right, s - 6, `${Math.round(f)}${n ? ` ${n}` : ""}`, "end")), r && l.append(R(P.left + 4, P.top + 8, r)), e.forEach((e, t) => {
-		let r = e.colour ?? F(t);
+	}), V(L.left - 4, L.top + 8, String(Math.round(p)), "end"), V(L.left - 4, L.top + h, "0", "end"), V(o - L.right, s - 6, `${Math.round(f)}${n ? ` ${n}` : ""}`, "end")), r && l.append(V(L.left + 4, L.top + 8, r)), e.forEach((e, t) => {
+		let r = e.colour ?? R(t);
 		if (e.points.length) {
 			let t = e.points.map(([e, t], n) => `${n ? "L" : "M"}${g(e).toFixed(1)},${_(t).toFixed(1)}`).join("");
-			l.append(L("path", {
+			l.append(B("path", {
 				d: t,
 				fill: "none",
 				stroke: r,
@@ -592,29 +727,29 @@ function ve(e, t = {}) {
 				"stroke-linejoin": "round"
 			}));
 			for (let [t, r] of e.points) {
-				let a = L("circle", {
+				let a = B("circle", {
 					cx: g(t).toFixed(1),
 					cy: _(r).toFixed(1),
 					r: 6,
 					fill: "transparent",
 					class: "ag-hit"
 				});
-				l.append(z(a, `${e.name}, ${n || "x"} ${t}: ${r}${i}`));
+				l.append(H(a, `${e.name}, ${n || "x"} ${t}: ${r}${i}`));
 			}
 		}
 		let { x: a, row: o } = c[t], u = s + 6 + o * 18;
-		l.append(L("rect", {
+		l.append(B("rect", {
 			x: a,
 			y: u,
 			width: 10,
 			height: 10,
 			fill: r,
 			rx: 2
-		}), R(a + 14, u + 9, e.name));
+		}), V(a + 14, u + 9, e.name));
 	}), l.setAttribute("aria-label", e.map((e) => e.name).join(", ")), l;
 }
-function ye(e, t, n = 320) {
-	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => I(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => I(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
+function Ee(e, t, n = 320) {
+	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => z(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => z(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
 	return {
 		labelEnd: i,
 		barStart: a,
@@ -627,14 +762,14 @@ function ye(e, t, n = 320) {
 		})
 	};
 }
-function be(e, t, n = {}) {
-	let r = n.width ?? 320, i = L("svg", {
+function De(e, t, n = {}) {
+	let r = n.width ?? 320, i = B("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${r} ${e.length * 22 + 4}`,
 		role: "img"
-	}), a = ye(e, t, r);
+	}), a = Ee(e, t, r);
 	return e.forEach((e, t) => {
-		let n = 2 + t * 22, r = e.colour ?? F(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
+		let n = 2 + t * 22, r = e.colour ?? R(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
 			fill: "none",
 			stroke: r,
 			"stroke-width": 1.5,
@@ -649,13 +784,13 @@ function be(e, t, n = {}) {
 			width: o,
 			height: 14
 		}, l = e.note ?? String(e.value);
-		i.append(R(a.labelEnd, n + 14, e.label, "end"), z(L("rect", {
+		i.append(V(a.labelEnd, n + 14, e.label, "end"), H(B("rect", {
 			...c,
 			rx: 2
-		}), `${e.label}: ${l}`), R(s, n + 14, l));
+		}), `${e.label}: ${l}`), V(s, n + 14, l));
 	}), i.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), i;
 }
-function V(e, t) {
+function Oe(e, t) {
 	let n = 0, r = () => {
 		let r = Math.round(e.clientWidth) || 320;
 		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
@@ -666,99 +801,99 @@ function V(e, t) {
 	let a = new i.ResizeObserver(r);
 	return a.observe(e), () => a.disconnect();
 }
-function xe(e, t, n, r, i) {
+function ke(e, t, n, r, i) {
 	return n ? r + Math.log10(Math.min(Math.max(1, e), t)) / Math.log10(Math.max(10, t)) * i : r + Math.min(e, t) / Math.max(1, t) * i;
 }
-function Se(e) {
+function Ae(e) {
 	let t = [];
 	for (let n = 1; n <= e; n *= 10) t.push(n);
 	return t;
 }
-function Ce(e, t, n, r) {
+function je(e, t, n, r) {
 	let i = Math.max(e[e.length - 1][0], t ?? 0), a = `M${n(e[0][0]).toFixed(1)},${r(e[0][1]).toFixed(1)}`;
 	for (let [t, i] of e.slice(1)) a += `H${n(t).toFixed(1)}V${r(i).toFixed(1)}`;
 	return `${a}H${n(i).toFixed(1)}`;
 }
-function H(e) {
+function W(e) {
 	return e >= 1e3 && e % 1e3 == 0 ? `${e / 1e3}k` : String(Math.round(e * 10) / 10);
 }
-function we(e, t) {
-	let { xMax: n, logX: r = !1, xLabel: i = "", yLabel: a = "", yUnit: o = "", reference: s } = t, c = t.width ?? 320, l = t.height ?? 160, u = B(e.map((e) => e.name), P.left, c - P.right), d = L("svg", {
+function Me(e, t) {
+	let { xMax: n, logX: r = !1, xLabel: i = "", yLabel: a = "", yUnit: o = "", reference: s } = t, c = t.width ?? 320, l = t.height ?? 160, u = U(e.map((e) => e.name), L.left, c - L.right), d = B("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${c} ${l + 18 * Math.max(1, ...u.map((e) => e.row + 1))}`,
 		role: "img"
 	}), f = e.flatMap((e) => e.points.map(([, e]) => e));
 	s && f.push(s.y);
-	let p = t.yMin ?? (f.length ? Math.min(...f) : 0), m = Math.max(p + 1, ...f), h = (m - p) * .08, g = t.yMin ?? p - h, _ = m + h, ee = c - P.left - P.right, v = l - P.top - P.bottom, y = (e) => xe(e, n, r, P.left, ee), b = (e) => P.top + v - (e - g) / (_ - g) * v;
-	d.append(L("line", {
-		x1: P.left,
-		y1: P.top + v,
-		x2: c - P.right,
-		y2: P.top + v,
+	let p = t.yMin ?? (f.length ? Math.min(...f) : 0), m = Math.max(p + 1, ...f), h = (m - p) * .08, g = t.yMin ?? p - h, _ = m + h, ee = c - L.left - L.right, v = l - L.top - L.bottom, y = (e) => ke(e, n, r, L.left, ee), b = (e) => L.top + v - (e - g) / (_ - g) * v;
+	d.append(B("line", {
+		x1: L.left,
+		y1: L.top + v,
+		x2: c - L.right,
+		y2: L.top + v,
 		stroke: "var(--ag-line)"
-	}), L("line", {
-		x1: P.left,
-		y1: P.top,
-		x2: P.left,
-		y2: P.top + v,
+	}), B("line", {
+		x1: L.left,
+		y1: L.top,
+		x2: L.left,
+		y2: L.top + v,
 		stroke: "var(--ag-line)"
-	}), R(P.left - 4, b(m) + 4, `${H(m)}${o}`, "end"), R(P.left - 4, Math.min(P.top + v, b(p) + 4), `${H(p)}${o}`, "end"));
-	let x = `${H(n)}${i ? ` ${i}` : ""}`, S = c - P.right - I(x) - 6, C = r ? Se(n).filter((e) => e < n) : [0];
+	}), V(L.left - 4, b(m) + 4, `${W(m)}${o}`, "end"), V(L.left - 4, Math.min(L.top + v, b(p) + 4), `${W(p)}${o}`, "end"));
+	let x = `${W(n)}${i ? ` ${i}` : ""}`, S = c - L.right - z(x) - 6, C = r ? Ae(n).filter((e) => e < n) : [0];
 	for (let e of C) {
 		let t = y(e);
-		d.append(L("line", {
+		d.append(B("line", {
 			x1: t,
-			y1: P.top + v,
+			y1: L.top + v,
 			x2: t,
-			y2: P.top + v + 3,
+			y2: L.top + v + 3,
 			stroke: "var(--ag-line)"
 		}));
-		let n = H(e), i = t + I(n) / 2 < S;
-		(e > 1 || !r) && i && d.append(R(t, l - 6, n, "middle"));
+		let n = W(e), i = t + z(n) / 2 < S;
+		(e > 1 || !r) && i && d.append(V(t, l - 6, n, "middle"));
 	}
-	if (d.append(R(c - P.right, l - 6, x, "end")), a && d.append(R(P.left + 4, P.top + 8, a)), s) {
+	if (d.append(V(c - L.right, l - 6, x, "end")), a && d.append(V(L.left + 4, L.top + 8, a)), s) {
 		let e = b(s.y).toFixed(1);
-		d.append(L("line", {
-			x1: P.left,
+		d.append(B("line", {
+			x1: L.left,
 			y1: e,
-			x2: c - P.right,
+			x2: c - L.right,
 			y2: e,
 			stroke: "var(--ag-muted)",
 			"stroke-dasharray": "2 3"
 		}));
-		let t = R(P.left + 4, Number(e) - 3, s.label);
+		let t = V(L.left + 4, Number(e) - 3, s.label);
 		d.append(t);
 	}
 	return e.forEach((e, t) => {
-		let n = e.colour ?? F(t), r = [...e.points].sort((e, t) => e[0] - t[0]);
+		let n = e.colour ?? R(t), r = [...e.points].sort((e, t) => e[0] - t[0]);
 		if (r.length) {
 			let t = {
-				d: Ce(r, e.until, y, b),
+				d: je(r, e.until, y, b),
 				fill: "none",
 				stroke: n,
 				"stroke-width": 2,
 				"stroke-linejoin": "round"
 			};
-			e.dashed && (t["stroke-dasharray"] = "5 3"), d.append(L("path", t));
+			e.dashed && (t["stroke-dasharray"] = "5 3"), d.append(B("path", t));
 			let [a, s] = r[0];
-			d.append(L("circle", {
+			d.append(B("circle", {
 				cx: y(a).toFixed(1),
 				cy: b(s).toFixed(1),
 				r: 3,
 				fill: n
 			}));
 			for (let [t, n] of r) {
-				let r = L("circle", {
+				let r = B("circle", {
 					cx: y(t).toFixed(1),
 					cy: b(n).toFixed(1),
 					r: 6,
 					fill: "transparent",
 					class: "ag-hit"
 				});
-				d.append(z(r, `${e.name}, ${H(t)}${i ? ` ${i}` : ""}: ${H(n)}${o}`));
+				d.append(H(r, `${e.name}, ${W(t)}${i ? ` ${i}` : ""}: ${W(n)}${o}`));
 			}
 		}
-		let { x: a, row: s } = u[t], c = l + 6 + s * 18, f = e.dashed ? L("rect", {
+		let { x: a, row: s } = u[t], c = l + 6 + s * 18, f = e.dashed ? B("rect", {
 			x: a + .75,
 			y: c + .75,
 			width: 8.5,
@@ -767,7 +902,7 @@ function we(e, t) {
 			stroke: n,
 			"stroke-width": 1.5,
 			rx: 2
-		}) : L("rect", {
+		}) : B("rect", {
 			x: a,
 			y: c,
 			width: 10,
@@ -775,11 +910,11 @@ function we(e, t) {
 			fill: n,
 			rx: 2
 		});
-		d.append(f, R(a + 14, c + 9, e.name));
+		d.append(f, V(a + 14, c + 9, e.name));
 	}), d.setAttribute("aria-label", e.map((e) => e.name).join(", ")), d;
 }
 // src/shell/heat.ts
-var U = class {
+var Ne = class {
 	constructor(e, t) {
 		s(this, "values", void 0), s(this, "growth", void 0), s(this, "weight", 1), this.values = new Float64Array(e), this.growth = 2 ** (1 / t);
 	}
@@ -798,37 +933,17 @@ var U = class {
 		for (let t of this.values) e = Math.max(e, t);
 		return this.values.map((t) => e > 0 ? Math.sqrt(t / e) : 0);
 	}
-}, Te = 8e3, Ee = 90, De = 30, Oe = (e) => {
-	let t = requestAnimationFrame(e);
-	return () => cancelAnimationFrame(t);
-};
-function ke(e) {
-	return Math.min(Ee, Math.max(De, Te / Math.max(1, e)));
-}
-function Ae(e, t) {
-	let n = t.step ?? ke(e - 1), r = t.schedule ?? Oe, i = t.now ?? (() => performance.now()), a = null, o = null, s = -1, c = () => {
-		a = null;
-		let l = i();
-		o ??= l;
-		let u = Math.min(e - 1, Math.floor((l - o) / n));
-		u !== s && (t.show(u), s = u), u >= e - 1 ? t.onEnd?.() : a = r(c);
-	};
-	return a = r(c), () => {
-		a?.(), a = null;
-	};
-}
-// src/page/race.ts
-var W = 2e4, G = 2e5, K = 4, je = 14, q = 20;
-function J(e, t, n, r) {
+}, Pe = 2e4, Fe = 2e5, Ie = 4, Le = 14, G = 20;
+function K(e, t, n, r) {
 	let i = Number.parseInt(e, 10);
 	return Number.isFinite(i) ? Math.min(n, Math.max(t, i)) : r;
 }
-function Me(e) {
+function Re(e) {
 	let t = 0;
 	for (let n of e.start) t += n;
 	return t;
 }
-function Y(e, t, n) {
+function q(e, t, n) {
 	let r = e.positionsExamined.toLocaleString("en");
 	switch (e.status) {
 		case "solved": {
@@ -840,55 +955,55 @@ function Y(e, t, n) {
 		case "stuck": return `Stuck after ${r} positions with no jump left, since it never goes back.`;
 	}
 }
-function Ne(e, t) {
+function ze(e, t) {
 	for (let n of e) n.done === null && n.run && (n.done = n.run.run(t));
 	return e.every((e) => e.done !== null);
 }
-function Pe(e, t, n) {
+function Be(e, t, n) {
 	let r = [e.start.slice()];
 	for (let e of t) r.push(n(r[r.length - 1], e));
 	return r;
 }
-var Fe = class {
+var Ve = class {
 	constructor(e, t, n) {
-		s(this, "host", void 0), s(this, "loader", void 0), s(this, "apply", void 0), s(this, "element", void 0), s(this, "lanes", void 0), s(this, "budget", void 0), s(this, "startButton", void 0), s(this, "stopButton", void 0), s(this, "message", v("p", { class: "ag-muted pg-race-message" })), s(this, "table", v("div", { class: "pg-scroll" })), s(this, "cancel", null), s(this, "generation", 0), s(this, "chartStop", null), s(this, "finished", null), this.host = e, this.loader = t, this.apply = n;
-		let r = S("Budget for each (positions examined)", W, 1, G);
-		this.budget = r.input, this.startButton = y("Race all four", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = y("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = k.map((e) => ({
+		s(this, "host", void 0), s(this, "loader", void 0), s(this, "apply", void 0), s(this, "element", void 0), s(this, "lanes", void 0), s(this, "budget", void 0), s(this, "startButton", void 0), s(this, "stopButton", void 0), s(this, "message", v("p", { class: "ag-muted pg-race-message" })), s(this, "table", v("div", { class: "pg-scroll" })), s(this, "cancel", null), s(this, "generation", 0), s(this, "chartStop", null), s(this, "playback", new j()), s(this, "finished", null), this.host = e, this.loader = t, this.apply = n;
+		let r = S("Budget for each (positions examined)", Pe, 1, Fe);
+		this.budget = r.input, this.startButton = y("Race all four", () => void this.start(), { class: "ag-button ag-primary" }), this.stopButton = y("Stop", () => this.reset()), this.stopButton.disabled = !0, this.lanes = M.map((e) => ({
 			entry: e,
 			canvas: v("canvas", { "aria-hidden": "true" }),
 			meter: v("span"),
 			result: v("p", { class: "pg-lane-result" }),
 			run: null,
 			done: null,
-			heat: new U(0, 200),
+			heat: new Ne(0, 200),
 			replay: v("button", {
 				type: "button",
 				class: "ag-button pg-lane-replay",
 				hidden: ""
 			}, "Replay solution"),
-			stopReplay: null
+			replaying: !1
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = C("Race", v("p", { class: "ag-muted" }, "These are the four solvers on this board with the same budget of positions examined, and each lane shows the position its solver looked at last, while the pink tint shows where its recent positions have cleared pegs. Every solution has the same number of jumps, so the race is about how few positions a solver needs, given that a solver that never picks a losing jump needs one per peg."), v("div", { class: "pg-race-controls" }, r.wrap, v("div", { class: "ag-row" }, this.startButton, this.stopButton)), v("div", { class: "pg-race" }, ...this.lanes.map((e) => v("div", { class: "pg-lane" }, v("span", { class: "pg-lane-name" }, e.entry.name), e.canvas, v("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.message, this.table);
+		this.element = C("Race", v("p", { class: "ag-muted" }, "These are the four solvers on this board with the same budget of positions examined, and each lane shows the position its solver looked at last, while the pink tint shows where its recent positions have cleared pegs. Every solution has the same number of jumps, so the race is about how few positions a solver needs, given that a solver that never picks a losing jump needs one per peg."), v("div", { class: "pg-race-controls" }, r.wrap, v("div", { class: "ag-row" }, this.startButton, this.stopButton)), v("div", { class: "pg-race" }, ...this.lanes.map((e) => v("div", { class: "pg-lane" }, v("span", { class: "pg-lane-name" }, e.entry.name), e.canvas, v("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.table);
 	}
 	reset() {
 		this.generation += 1, this.cancel?.(), this.cancel = null, this.chartStop?.(), this.chartStop = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.table.replaceChildren(), this.finished = null;
 		let e = this.host.board();
-		for (let t of this.lanes) t.stopReplay?.(), t.stopReplay = null, t.replay.textContent = "Replay solution", t.replay.hidden = !0, t.heat = new U(e.rows * e.cols, 200), t.run = null, t.done = null, t.result.textContent = "", t.result.classList.remove("pg-won"), t.meter.style.width = "0", this.drawLane(t, e.start, !1);
+		for (let t of this.lanes) t.replay.hidden = !0, t.heat = new Ne(e.rows * e.cols, 200), t.run = null, t.done = null, t.result.textContent = "", t.result.classList.remove("pg-won"), t.meter.style.width = "0", this.drawLane(t, e.start, !1);
+		this.playback.stop();
 	}
 	destroy() {
-		this.generation += 1, this.cancel?.(), this.chartStop?.();
-		for (let e of this.lanes) e.stopReplay?.();
+		this.generation += 1, this.cancel?.(), this.chartStop?.(), this.playback.stop();
 	}
 	drawLane(e, t, n) {
-		let r = this.host.board(), i = e.canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, a = Math.round(r.cols * q * i), o = Math.round(r.rows * q * i);
-		e.canvas.width !== a && (e.canvas.width = a), e.canvas.height !== o && (e.canvas.height = o), e.canvas.style.width = `${r.cols * q}px`, e.canvas.style.height = `${r.rows * q}px`;
+		let r = this.host.board(), i = e.canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, a = Math.round(r.cols * G * i), o = Math.round(r.rows * G * i);
+		e.canvas.width !== a && (e.canvas.width = a), e.canvas.height !== o && (e.canvas.height = o), e.canvas.style.width = `${r.cols * G}px`, e.canvas.style.height = `${r.rows * G}px`;
 		let s = e.canvas.getContext("2d");
-		s !== null && (s.setTransform(i, 0, 0, i, 0, 0), N(s, r, t, q, this.host.colours(), n ? { heat: e.heat.shades() } : {}));
+		s !== null && (s.setTransform(i, 0, 0, i, 0, 0), I(s, r, t, G, this.host.colours(), n ? { heat: e.heat.shades() } : {}));
 	}
 	async start() {
 		this.reset();
-		let e = this.generation, t = J(this.budget.value, 1, G, W);
+		let e = this.generation, t = K(this.budget.value, 1, Fe, Pe);
 		this.budget.value = String(t), this.startButton.disabled = !0, this.stopButton.disabled = !1;
 		let n = this.host.board();
 		try {
@@ -898,7 +1013,7 @@ var Fe = class {
 					let e = T((await this.loader.entry(i)).bytes);
 					this.message.textContent = `Loading the ${r.entry.name.toLowerCase()} model (${e}).`;
 				}
-				let a = await A(r.entry, this.loader);
+				let a = await N(r.entry, this.loader);
 				if (e !== this.generation) return;
 				r.run = r.entry.create(n, t, a);
 				let o = r.heat;
@@ -915,8 +1030,8 @@ var Fe = class {
 		this.message.textContent = "Racing.";
 		let r = () => {
 			this.cancel = null;
-			let e = performance.now(), i = Ne(this.lanes, K);
-			for (; !i && performance.now() - e < je;) i = Ne(this.lanes, K);
+			let e = performance.now(), i = ze(this.lanes, Ie);
+			for (; !i && performance.now() - e < Le;) i = ze(this.lanes, Ie);
 			for (let e of this.lanes) this.update(e, t);
 			if (i) this.finish(n, t);
 			else {
@@ -932,8 +1047,8 @@ var Fe = class {
 	}
 	finish(e, t) {
 		this.startButton.disabled = !1, this.stopButton.disabled = !0;
-		let n = Me(e);
-		for (let e of this.lanes) e.result.textContent = Y(e.done, t, n), e.replay.hidden = e.done.status !== "solved";
+		let n = Re(e);
+		for (let e of this.lanes) e.result.textContent = q(e.done, t, n), e.replay.hidden = e.done.status !== "solved";
 		this.finished = {
 			budget: t,
 			minimum: n
@@ -957,25 +1072,25 @@ var Fe = class {
 				note: i,
 				colour: `var(--ag-series-${t + 1})`
 			};
-		})], i = (n) => be(r, Math.max(e, t), { width: n }), a = this.generation;
+		})], i = (n) => De(r, Math.max(e, t), { width: n }), a = this.generation;
 		return requestAnimationFrame(() => {
-			a === this.generation && (this.chartStop = V(n, i));
+			a === this.generation && (this.chartStop = Oe(n, i));
 		}), w("Positions examined, out of the budget", n);
 	}
 	toggleReplay(e) {
-		if (e.stopReplay) return this.endReplay(e, !1);
+		if (e.replaying) return this.playback.stop();
 		let t = e.done;
 		if (t?.status !== "solved") return;
-		let n = Pe(this.host.board(), t.moves, this.apply);
-		e.replay.textContent = "Stop replay", e.stopReplay = Ae(n.length, {
+		let n = Be(this.host.board(), t.moves, this.apply);
+		e.replaying = !0, e.replay.textContent = "Stop replay", e.canvas.parentElement?.after(this.playback.element), this.playback.start(`${e.entry.name}, ${t.moves.length} jumps`, n.length, {
 			show: (t) => {
 				this.drawLane(e, n[t], !1), e.result.textContent = `Jump ${t} of ${n.length - 1}.`;
 			},
-			onEnd: () => this.endReplay(e, !0)
-		});
+			unit: "Jump"
+		}, (t) => this.endReplay(e, t)), te(this.playback.element);
 	}
 	endReplay(e, t) {
-		e.stopReplay?.(), e.stopReplay = null, e.replay.textContent = "Replay solution", e.done && e.run && this.finished && (e.result.textContent = Y(e.done, this.finished.budget, this.finished.minimum), !t && e.run.lastExamined && this.drawLane(e, e.run.lastExamined, !0));
+		e.replaying = !1, e.replay.textContent = "Replay solution", e.done && e.run && this.finished && (e.result.textContent = q(e.done, this.finished.budget, this.finished.minimum), !t && e.run.lastExamined && this.drawLane(e, e.run.lastExamined, !0));
 	}
 	resultTable(e, t) {
 		let n = v("tr", {}, ...[
@@ -997,10 +1112,10 @@ var Fe = class {
 	}
 };
 // src/page/results.ts
-function Ie(e) {
+function He(e) {
 	return `${Math.round(e * 100)}%`;
 }
-function Le(e, t) {
+function Ue(e, t) {
 	let n = v("tr", {}, ...[
 		"Solver",
 		"Solved",
@@ -1011,11 +1126,11 @@ function Le(e, t) {
 		let r = e.cells[t];
 		if (!r) return v("tr", {}, v("th", { scope: "row" }, n));
 		let i = r.solved > 0;
-		return v("tr", {}, v("th", { scope: "row" }, n), v("td", {}, Ie(r.solved)), v("td", {}, i ? r.median_examined.toLocaleString("en") : ""), v("td", {}, i ? r.median_over.toLocaleString("en") : ""), v("td", {}, Ie(r.perfect)));
+		return v("tr", {}, v("th", { scope: "row" }, n), v("td", {}, He(r.solved)), v("td", {}, i ? r.median_examined.toLocaleString("en") : ""), v("td", {}, i ? r.median_over.toLocaleString("en") : ""), v("td", {}, He(r.perfect)));
 	});
 	return v("table", { class: "pg-table ag-numbers" }, v("caption", { class: "ag-muted" }, `${e.name}: ${e.count} held-out boards, ${e.mean_pegs.toFixed(1)} pegs on average.`), v("thead", {}, n), v("tbody", {}, ...r));
 }
-function Re(e) {
+function We(e) {
 	let { groups: t, solvers: n } = e.benchmark, r = t.reduce((e, t) => e + t.count, 0);
 	return Object.entries(n).map(([n, i], a) => {
 		let o = t.flatMap((e) => e.cells[n]?.examined ?? []).sort((e, t) => e - t), s = [[1, 0]];
@@ -1030,7 +1145,7 @@ function Re(e) {
 		};
 	});
 }
-var ze = class {
+var Ge = class {
 	constructor(e, t = (...e) => fetch(...e)) {
 		s(this, "base", void 0), s(this, "fetcher", void 0), s(this, "element", void 0), s(this, "body", v("div", { class: "pg-scroll" })), s(this, "loadButton", void 0), s(this, "stops", []), this.base = e, this.fetcher = t, this.loadButton = y("Show the benchmark", () => void this.load()), this.element = C("Benchmark", v("p", { class: "ag-muted" }, "Every solver ran on the same generated boards, which none of them trained on, with the same budget of positions examined. Every board can be solved, since the generator makes it by playing jumps backwards, and no solver can need fewer positions than the board has pegs."), this.loadButton, this.body);
 	}
@@ -1050,14 +1165,14 @@ var ze = class {
 	}
 	render(e) {
 		let { budget: t, solvers: n, groups: r } = e.benchmark;
-		this.body.replaceChildren(v("p", { class: "ag-muted" }, `Budget: ${t.toLocaleString("en")} positions examined per solver per board.`), ...r.map((e) => Le(e, n)), this.solvedChart(e), this.curve(e));
+		this.body.replaceChildren(v("p", { class: "ag-muted" }, `Budget: ${t.toLocaleString("en")} positions examined per solver per board.`), ...r.map((e) => Ue(e, n)), this.solvedChart(e), this.curve(e));
 	}
 	chartBox(e) {
 		let t = v("div", { class: "ag-chart-box" });
-		return requestAnimationFrame(() => this.stops.push(V(t, e))), t;
+		return requestAnimationFrame(() => this.stops.push(Oe(t, e))), t;
 	}
 	solvedChart(e) {
-		let t = Re(e), n = {
+		let t = We(e), n = {
 			xMax: e.benchmark.budget,
 			logX: !0,
 			xLabel: "positions",
@@ -1065,7 +1180,7 @@ var ze = class {
 			yUnit: "%",
 			yMin: 0
 		};
-		return w("Share of all boards solved, against the budget", this.chartBox((e) => we(t, {
+		return w("Share of all boards solved, against the budget", this.chartBox((e) => Me(t, {
 			...n,
 			width: e,
 			height: 220
@@ -1076,7 +1191,7 @@ var ze = class {
 			name: t,
 			points: e.selfPlay.map((e) => [e.round, Math.round((e.solved[t] ?? 0) * 100)])
 		}));
-		return w("Self-play: share of its own games solved, per round", this.chartBox((e) => ve(t, {
+		return w("Self-play: share of its own games solved, per round", this.chartBox((e) => Te(t, {
 			width: e,
 			height: 200,
 			xLabel: "round",
@@ -1084,12 +1199,12 @@ var ze = class {
 			yUnit: "%"
 		})));
 	}
-}, Be = "\n.ai-game--peg-solitaire {\n  --pg-plate: var(--ag-raised);\n  --pg-hole: #0a1016;\n  --pg-peg: #e0a43a;\n  --pg-peg-shade: #8a5a14;\n  --pg-target: var(--ag-good);\n  --pg-mark: #f4f7fb;\n  --pg-heat: #c2477d;\n}\n.ai-game--peg-solitaire .pg-title { font-weight: 600; margin: 0; }\n.ai-game--peg-solitaire .pg-about { margin: 0; font-size: 13px; color: var(--ag-muted); }\n.ai-game--peg-solitaire .pg-about:empty { display: none; }\n.ai-game--peg-solitaire .pg-board {\n  position: relative; display: flex; justify-content: center; min-width: 0; padding: 8px;\n  border-radius: var(--ag-radius); background: var(--ag-bg); outline: 3px solid transparent;\n  transition: outline-color 200ms ease;\n}\n.ai-game--peg-solitaire .pg-board.pg-solved { outline-color: var(--ag-good); }\n.ai-game--peg-solitaire canvas { display: block; max-width: 100%; touch-action: manipulation; cursor: pointer; }\n.ai-game--peg-solitaire .pg-badge {\n  display: none; position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;\n  background: var(--ag-good); color: #fff; font-weight: 600; font-size: 13px; pointer-events: none;\n}\n.ai-game--peg-solitaire .pg-board.pg-solved .pg-badge { display: block; }\n.ai-game--peg-solitaire .pg-stats {\n  display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ag-muted); font-variant-numeric: tabular-nums;\n}\n.ai-game--peg-solitaire .pg-hint { font-size: 13px; color: var(--ag-muted); margin: 0; }\n.ai-game--peg-solitaire .pg-progress { color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--peg-solitaire .pg-progress:empty { display: none; }\n.ai-game--peg-solitaire .pg-race-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }\n.ai-game--peg-solitaire .pg-race {\n  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;\n}\n.ai-game--peg-solitaire .pg-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }\n.ai-game--peg-solitaire .pg-lane canvas { cursor: default; align-self: flex-start; }\n.ai-game--peg-solitaire .pg-lane-name { font-weight: 600; }\n.ai-game--peg-solitaire .pg-lane-result { margin: 0; font-size: 13px; color: var(--ag-muted); }\n.ai-game--peg-solitaire .pg-lane-result.pg-won { color: var(--ag-good); font-weight: 600; }\n.ai-game--peg-solitaire .pg-lane-replay { align-self: start; }\n.ai-game--peg-solitaire .pg-race-message:empty { display: none; }\n.ai-game--peg-solitaire .pg-scroll { overflow-x: auto; }\n.ai-game--peg-solitaire .pg-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }\n.ai-game--peg-solitaire .pg-table caption { white-space: normal; text-align: left; caption-side: top; padding-bottom: 4px; font-size: 13px; }\n.ai-game--peg-solitaire .pg-table th, .ai-game--peg-solitaire .pg-table td {\n  padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--ag-line); white-space: nowrap;\n}\n.ai-game--peg-solitaire .pg-table th[scope=\"row\"], .ai-game--peg-solitaire .pg-table thead th:first-child {\n  text-align: left; font-weight: 600;\n}\n.ai-game--peg-solitaire .pg-table thead th { color: var(--ag-muted); font-weight: 400; white-space: normal; vertical-align: bottom; }\n.ai-game--peg-solitaire .pg-draw-tools { display: flex; flex-wrap: wrap; gap: 6px; }\n.ai-game--peg-solitaire .pg-draw-tools [aria-pressed=\"true\"] { outline: 2px solid var(--ag-accent-ink); }\n@media (max-width: 480px) {\n  .ai-game--peg-solitaire .pg-table { font-size: 13px; }\n  .ai-game--peg-solitaire .pg-table button { padding: 2px 6px; font-size: 12px; }\n  .ai-game--peg-solitaire .pg-table th, .ai-game--peg-solitaire .pg-table td { padding: 4px 3px; white-space: normal; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--peg-solitaire .pg-board { transition: none; }\n}\n";
-function Ve(e) {
-	D(e, "peg-solitaire", Be);
+}, Ke = "\n.ai-game--peg-solitaire {\n  --pg-plate: var(--ag-raised);\n  --pg-hole: #0a1016;\n  --pg-peg: #e0a43a;\n  --pg-peg-shade: #8a5a14;\n  --pg-target: var(--ag-good);\n  --pg-mark: #f4f7fb;\n  --pg-heat: #c2477d;\n}\n.ai-game--peg-solitaire .pg-title { font-weight: 600; margin: 0; }\n.ai-game--peg-solitaire .pg-about { margin: 0; font-size: 13px; color: var(--ag-muted); }\n.ai-game--peg-solitaire .pg-about:empty { display: none; }\n.ai-game--peg-solitaire .pg-board {\n  position: relative; display: flex; justify-content: center; min-width: 0; padding: 8px;\n  border-radius: var(--ag-radius); background: var(--ag-bg); outline: 3px solid transparent;\n  transition: outline-color 200ms ease;\n}\n.ai-game--peg-solitaire .pg-board.pg-solved { outline-color: var(--ag-good); }\n.ai-game--peg-solitaire canvas { display: block; max-width: 100%; touch-action: manipulation; cursor: pointer; }\n.ai-game--peg-solitaire .pg-badge {\n  display: none; position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;\n  background: var(--ag-good); color: #fff; font-weight: 600; font-size: 13px; pointer-events: none;\n}\n.ai-game--peg-solitaire .pg-board.pg-solved .pg-badge { display: block; }\n.ai-game--peg-solitaire .pg-stats {\n  display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ag-muted); font-variant-numeric: tabular-nums;\n}\n.ai-game--peg-solitaire .pg-hint { font-size: 13px; color: var(--ag-muted); margin: 0; }\n.ai-game--peg-solitaire .pg-progress { color: var(--ag-muted); font-variant-numeric: tabular-nums; }\n.ai-game--peg-solitaire .pg-progress:empty { display: none; }\n.ai-game--peg-solitaire .pg-race-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }\n.ai-game--peg-solitaire .pg-race {\n  display: grid; grid-auto-flow: row dense;\n  grid-template-columns: repeat(auto-fit, minmax(max(150px, (100% - 36px) / 4), 1fr)); gap: 12px;\n}\n.ai-game--peg-solitaire .pg-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }\n.ai-game--peg-solitaire .pg-lane canvas { cursor: default; align-self: flex-start; }\n.ai-game--peg-solitaire .pg-lane-name { font-weight: 600; }\n.ai-game--peg-solitaire .pg-lane-result { margin: 0; font-size: 13px; color: var(--ag-muted); }\n.ai-game--peg-solitaire .pg-lane-result.pg-won { color: var(--ag-good); font-weight: 600; }\n.ai-game--peg-solitaire .pg-lane-replay { align-self: start; }\n.ai-game--peg-solitaire .pg-race-message:empty { display: none; }\n.ai-game--peg-solitaire .pg-scroll { overflow-x: auto; }\n.ai-game--peg-solitaire .pg-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }\n.ai-game--peg-solitaire .pg-table caption { white-space: normal; text-align: left; caption-side: top; padding-bottom: 4px; font-size: 13px; }\n.ai-game--peg-solitaire .pg-table th, .ai-game--peg-solitaire .pg-table td {\n  padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--ag-line); white-space: nowrap;\n}\n.ai-game--peg-solitaire .pg-table th[scope=\"row\"], .ai-game--peg-solitaire .pg-table thead th:first-child {\n  text-align: left; font-weight: 600;\n}\n.ai-game--peg-solitaire .pg-table thead th { color: var(--ag-muted); font-weight: 400; white-space: normal; vertical-align: bottom; }\n.ai-game--peg-solitaire .pg-draw-tools { display: flex; flex-wrap: wrap; gap: 6px; }\n.ai-game--peg-solitaire .pg-draw-tools [aria-pressed=\"true\"] { outline: 2px solid var(--ag-accent-ink); }\n@media (max-width: 480px) {\n  .ai-game--peg-solitaire .pg-table { font-size: 13px; }\n  .ai-game--peg-solitaire .pg-table button { padding: 2px 6px; font-size: 12px; }\n  .ai-game--peg-solitaire .pg-table th, .ai-game--peg-solitaire .pg-table td { padding: 4px 3px; white-space: normal; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--peg-solitaire .pg-board { transition: none; }\n}\n";
+function qe(e) {
+	O(e, "peg-solitaire", Ke);
 }
 // src/page/page.ts
-var X = "peg-solitaire", He = 220, Ue = 260, We = 1e5, Ge = 1e6, Z = 2 ** 31 - 1, Ke = 12, qe = 200, Je = 64, Q = 3, $ = 9, Ye = {
+var J = "peg-solitaire", Je = 220, Y = 260, Ye = 1e5, Xe = 1e6, X = 2 ** 31 - 1, Ze = 12, Qe = 200, $e = 64, Z = 3, Q = 9, et = {
 	7: {
 		rows: 7,
 		cols: 7,
@@ -1104,13 +1219,13 @@ var X = "peg-solitaire", He = 220, Ue = 260, We = 1e5, Ge = 1e6, Z = 2 ** 31 - 1
 		maxHoles: 57,
 		rectangles: 6
 	}
-}, Xe = {
+}, tt = {
 	ArrowUp: [-1, 0],
 	ArrowDown: [1, 0],
 	ArrowLeft: [0, -1],
 	ArrowRight: [0, 1]
 };
-function Ze(e) {
+function nt(e) {
 	let t = null;
 	return () => {
 		if (t) return t;
@@ -1126,13 +1241,13 @@ function Ze(e) {
 		};
 	};
 }
-function Qe(e) {
+function $(e) {
 	let t = e.cells.map((e) => e !== 0);
 	if (!t.some(Boolean)) return null;
 	let n = Uint8Array.from(e.cells, (e) => +(e === 2)), r = e.target !== null && t[e.target] ? e.target : null;
 	return o(e.rows, e.cols, t, r, n, "Your board");
 }
-function $e(e) {
+function rt(e) {
 	return {
 		rows: e.rows,
 		cols: e.cols,
@@ -1140,9 +1255,9 @@ function $e(e) {
 		target: e.target
 	};
 }
-var et = class {
+var it = class {
 	constructor(e, t) {
-		s(this, "root", void 0), s(this, "showcase", void 0), s(this, "colours", void 0), s(this, "board", void 0), s(this, "game", void 0), s(this, "history", []), s(this, "index", 0), s(this, "selected", -1), s(this, "cursor", -1), s(this, "animation", null), s(this, "queue", []), s(this, "queueMs", He), s(this, "frame", 0), s(this, "solveFrame", 0), s(this, "solveRun", 0), s(this, "solution", []), s(this, "drawing", null), s(this, "extraBoard", null), s(this, "beforeDrawing", null), s(this, "drawTool", "cells"), s(this, "loader", void 0), s(this, "race", void 0), s(this, "results", void 0), s(this, "live", void 0), s(this, "picker", v("select", {
+		s(this, "root", void 0), s(this, "showcase", void 0), s(this, "colours", void 0), s(this, "board", void 0), s(this, "game", void 0), s(this, "history", []), s(this, "index", 0), s(this, "selected", -1), s(this, "cursor", -1), s(this, "animation", null), s(this, "playback", new j()), s(this, "frame", 0), s(this, "solveFrame", 0), s(this, "solveRun", 0), s(this, "solution", []), s(this, "drawing", null), s(this, "extraBoard", null), s(this, "beforeDrawing", null), s(this, "drawTool", "cells"), s(this, "loader", void 0), s(this, "race", void 0), s(this, "results", void 0), s(this, "live", void 0), s(this, "picker", v("select", {
 			class: "ag-select",
 			"aria-label": "Board"
 		})), s(this, "playMode", y("Play", () => this.setMode(!1), { "aria-pressed": "true" })), s(this, "drawMode", y("Draw", () => this.setMode(!0), { "aria-pressed": "false" })), s(this, "title", v("p", { class: "pg-title" })), s(this, "about", v("p", { class: "pg-about" })), s(this, "canvas", v("canvas", {
@@ -1154,18 +1269,18 @@ var et = class {
 		})), s(this, "hint", v("p", { class: "pg-hint" })), s(this, "undoButton", y("Undo", () => this.undo())), s(this, "redoButton", y("Redo", () => this.redo())), s(this, "restartButton", y("Restart", () => this.restart())), s(this, "playControls", v("div", { class: "ag-row" }, this.undoButton, this.redoButton, this.restartButton)), s(this, "sizeId", x("pg-size")), s(this, "size", v("select", {
 			class: "ag-select",
 			id: this.sizeId
-		}, v("option", { value: "7" }, "7 by 7"), v("option", { value: "9" }, "9 by 9"))), s(this, "empty", S("Empty holes at the start", 1, 1, 9)), s(this, "seed", S("Seed", 1, 0, Z)), s(this, "budget", S("Positions to examine", We, 1, Ge)), s(this, "solverPicker", v("select", {
+		}, v("option", { value: "7" }, "7 by 7"), v("option", { value: "9" }, "9 by 9"))), s(this, "empty", S("Empty holes at the start", 1, 1, 9)), s(this, "seed", S("Seed", 1, 0, X)), s(this, "budget", S("Positions to examine", Ye, 1, Xe)), s(this, "solverPicker", v("select", {
 			class: "ag-select",
 			"aria-label": "Solver"
-		}, ...k.map((e) => v("option", { value: e.id }, e.name)))), s(this, "solverAbout", v("p", { class: "pg-hint" })), s(this, "solveButton", y("Solve", () => void this.solve(), { class: "ag-button ag-primary" })), s(this, "playButton", y("Play solution", () => this.playSolution())), s(this, "progress", v("p", {
+		}, ...M.map((e) => v("option", { value: e.id }, e.name)))), s(this, "solverAbout", v("p", { class: "pg-hint" })), s(this, "solveButton", y("Solve", () => void this.solve(), { class: "ag-button ag-primary" })), s(this, "playButton", y("Play solution", () => this.playSolution())), s(this, "progress", v("p", {
 			class: "pg-progress",
 			"aria-live": "polite"
-		})), s(this, "rows", S("Rows", 7, Q, $)), s(this, "cols", S("Columns", 7, Q, $)), s(this, "cellsTool", y("Holes and pegs", () => this.setTool("cells"), { "aria-pressed": "true" })), s(this, "targetTool", y("Target hole", () => this.setTool("target"), { "aria-pressed": "false" })), s(this, "drawPanel", void 0), s(this, "sidePanels", void 0), s(this, "onKey", (e) => {
+		})), s(this, "rows", S("Rows", 7, Z, Q)), s(this, "cols", S("Columns", 7, Z, Q)), s(this, "cellsTool", y("Holes and pegs", () => this.setTool("cells"), { "aria-pressed": "true" })), s(this, "targetTool", y("Target hole", () => this.setTool("target"), { "aria-pressed": "false" })), s(this, "drawPanel", void 0), s(this, "sidePanels", void 0), s(this, "onKey", (e) => {
 			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
 			let t = e.target;
 			if (t instanceof Element && t.closest("input, textarea, select")) return;
 			let n = this.root.ownerDocument.activeElement;
-			if (!(n !== null && this.root.contains(n)) && !pe(this.root)) return;
+			if (!(n !== null && this.root.contains(n)) && !fe(this.root)) return;
 			let r = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 			if ((r === "z" || r === "Backspace") && this.drawing === null) {
 				e.preventDefault(), this.undo();
@@ -1176,7 +1291,7 @@ var et = class {
 				e.preventDefault(), this.press(this.cursor);
 				return;
 			}
-			let i = Xe[r];
+			let i = tt[r];
 			if (i === void 0) return;
 			e.preventDefault();
 			let { rows: a, cols: o } = this.board;
@@ -1191,7 +1306,7 @@ var et = class {
 			n < 0 || r < 0 || n >= this.board.cols || r >= this.board.rows || (this.cursor = -1, this.press(r * this.board.cols + n));
 		}), s(this, "onResize", () => {
 			this.resize(), this.drawCanvas(this.drawing !== null);
-		}), this.root = e, this.loader = new ne(t), this.showcase = ee(c), this.colours = Ze(e), this.picker.addEventListener("change", () => this.pick(this.picker.value));
+		}), this.root = e, this.loader = new ne(t), this.showcase = ee(c), this.colours = nt(e), this.picker.addEventListener("change", () => this.pick(this.picker.value));
 		let n = v("div", { class: "pg-stats" }, this.pegs, this.jumps);
 		this.solverPicker.addEventListener("change", () => this.pickSolver());
 		let r = C("Solve", this.solverPicker, this.solverAbout, this.budget.wrap, v("div", { class: "ag-row" }, this.solveButton, this.playButton), this.progress), i = C("New board", v("p", { class: "pg-hint" }, "A random shape, filled by playing jumps backwards from one peg, so it can always be solved."), v("div", { class: "ag-fields" }, v("div", { class: "ag-field" }, v("label", { for: this.sizeId }, "Grid"), this.size), this.empty.wrap, this.seed.wrap), y("Make board", () => this.makeBoard()));
@@ -1199,23 +1314,23 @@ var et = class {
 			class: "pg-draw-tools",
 			role: "group",
 			"aria-label": "Drawing tool"
-		}, this.cellsTool, this.targetTool), v("div", { class: "ag-fields" }, this.rows.wrap, this.cols.wrap), v("div", { class: "ag-row" }, y("Fill with pegs", () => this.fillDrawing(2)), y("Empty every hole", () => this.fillDrawing(1))), y("Play this board", () => this.playDrawing(), { class: "ag-button ag-primary" })), this.drawPanel.hidden = !0, this.race = new Fe({
+		}, this.cellsTool, this.targetTool), v("div", { class: "ag-fields" }, this.rows.wrap, this.cols.wrap), v("div", { class: "ag-row" }, y("Fill with pegs", () => this.fillDrawing(2)), y("Empty every hole", () => this.fillDrawing(1))), y("Play this board", () => this.playDrawing(), { class: "ag-button ag-primary" })), this.drawPanel.hidden = !0, this.race = new Ve({
 			board: () => this.board,
 			colours: this.colours,
 			play: (e) => this.playMoves(e),
 			announce: (e) => {
 				this.live.textContent = e;
 			}
-		}, this.loader, (e, t) => this.game.apply(e, t)), this.results = new ze(t);
-		let a = me(e, X);
+		}, this.loader, (e, t) => this.game.apply(e, t)), this.results = new Ge(t);
+		let a = xe(e, J);
 		this.live = a.live, a.top.append(this.picker, v("div", {
 			class: "ag-row",
 			role: "group",
 			"aria-label": "Mode"
-		}, this.playMode, this.drawMode)), a.stage.append(this.title, this.about, this.boardBox, n, this.status, this.playControls, this.hint), this.sidePanels = [r, i], a.side.append(r, i, this.drawPanel), a.wide.append(this.race.element, this.results.element), this.fillPicker(), this.pickSolver(), this.canvas.addEventListener("pointerdown", this.onPointerDown), e.ownerDocument.addEventListener("keydown", this.onKey), e.ownerDocument.defaultView?.addEventListener("resize", this.onResize), this.pick("0");
+		}, this.playMode, this.drawMode)), a.stage.append(this.title, this.about, this.boardBox, n, this.status, this.playback.element, this.playControls, this.hint), this.sidePanels = [r, i], a.side.append(r, i, this.drawPanel), a.wide.append(this.race.element, this.results.element), this.fillPicker(), this.pickSolver(), this.canvas.addEventListener("pointerdown", this.onPointerDown), e.ownerDocument.addEventListener("keydown", this.onKey), e.ownerDocument.defaultView?.addEventListener("resize", this.onResize), this.pick("0");
 	}
 	destroy() {
-		this.stopSolver(), this.race.destroy(), this.results.destroy(), cancelAnimationFrame(this.frame), this.root.ownerDocument.removeEventListener("keydown", this.onKey), this.root.ownerDocument.defaultView?.removeEventListener("resize", this.onResize), he(this.root, X);
+		this.stopSolver(), this.playback.stop(), this.race.destroy(), this.results.destroy(), cancelAnimationFrame(this.frame), this.root.ownerDocument.removeEventListener("keydown", this.onKey), this.root.ownerDocument.defaultView?.removeEventListener("resize", this.onResize), Se(this.root, J);
 	}
 	fillPicker(e = null) {
 		let t = this.showcase.map((e, t) => v("option", { value: String(t) }, `${t + 1}. ${e.title}`));
@@ -1226,7 +1341,7 @@ var et = class {
 		t && (this.picker.value = e, this.setMode(!1), this.load(t));
 	}
 	makeBoard() {
-		let e = Ye[this.size.value] ?? Ye[7], t = J(this.empty.input.value, 1, 9, 1), n = J(this.seed.input.value, 0, Z, 1);
+		let e = et[this.size.value] ?? et[7], t = K(this.empty.input.value, 1, 9, 1), n = K(this.seed.input.value, 0, X, 1);
 		this.empty.input.value = String(t);
 		let r;
 		try {
@@ -1242,10 +1357,10 @@ var et = class {
 		this.fillPicker(`New board, seed ${n}`), this.picker.value = "extra", this.extraBoard = {
 			...r,
 			title: `New board, seed ${n}`
-		}, this.load(this.extraBoard), this.seed.input.value = String(n === Z ? 0 : n + 1);
+		}, this.load(this.extraBoard), this.seed.input.value = String(n === X ? 0 : n + 1);
 	}
 	load(t) {
-		this.solution = [], this.stopSolver(), this.queue = [], this.animation = null, this.board = t, this.game = new a(t), this.history = [this.game.start()], this.index = 0, this.selected = -1, this.cursor = -1, this.solution = [], this.title.textContent = t.title || "Untitled board";
+		this.solution = [], this.stopSolver(), this.playback.stop(), this.animation = null, this.board = t, this.game = new a(t), this.history = [this.game.start()], this.index = 0, this.selected = -1, this.cursor = -1, this.solution = [], this.title.textContent = t.title || "Untitled board";
 		let n = t.target === null ? "Finish with one peg, anywhere." : "Finish with one peg, on the ringed hole.", r = e(t).length === 0 ? " Position classes prove this board can never be finished." : "";
 		this.about.textContent = n + r, this.hint.replaceChildren(v("span", { class: "ag-keys-only" }, "Click a peg and then where it should land, or move with the arrow keys and press Space. Z undoes."), v("span", { class: "ag-touch-only" }, "Tap a peg, then where it should land.")), this.progress.textContent = "", this.setStatus("", !1), this.resize(), this.update(), this.race.reset();
 	}
@@ -1253,11 +1368,11 @@ var et = class {
 		if (e !== (this.drawing !== null)) {
 			this.playMode.setAttribute("aria-pressed", String(!e)), this.drawMode.setAttribute("aria-pressed", String(e)), this.drawPanel.hidden = !e, this.playControls.hidden = e;
 			for (let t of this.sidePanels) t.hidden = e;
-			if (this.race.element.hidden = e, this.results.element.hidden = e, e) this.stopSolver(), this.race.reset(), this.queue = [], this.animation = null, this.beforeDrawing = {
+			if (this.race.element.hidden = e, this.results.element.hidden = e, e) this.stopSolver(), this.race.reset(), this.playback.stop(), this.animation = null, this.beforeDrawing = {
 				board: this.board,
 				history: this.history,
 				index: this.index
-			}, this.drawing = $e({
+			}, this.drawing = rt({
 				...this.board,
 				start: this.state
 			}), this.rows.input.value = String(this.drawing.rows), this.cols.input.value = String(this.drawing.cols), this.title.textContent = "Drawing a board", this.about.textContent = "", this.hint.textContent = "Click cells to draw. Press Play this board when it is ready.", this.renderDrawing();
@@ -1275,7 +1390,7 @@ var et = class {
 	resizeDrawing() {
 		let e = this.drawing;
 		if (e === null) return;
-		let t = J(this.rows.input.value, Q, $, e.rows), n = J(this.cols.input.value, Q, $, e.cols);
+		let t = K(this.rows.input.value, Z, Q, e.rows), n = K(this.cols.input.value, Z, Q, e.cols);
 		this.rows.input.value = String(t), this.cols.input.value = String(n);
 		let r = [];
 		for (let i = 0; i < t; i++) for (let t = 0; t < n; t++) r.push(i < e.rows && t < e.cols ? e.cells[i * e.cols + t] : 0);
@@ -1312,7 +1427,7 @@ var et = class {
 		}
 	}
 	renderDrawing() {
-		let t = this.drawing, n = Qe(t), r = n ?? o(t.rows, t.cols, t.cells.map(() => !1), null, new Uint8Array(t.cells.length));
+		let t = this.drawing, n = $(t), r = n ?? o(t.rows, t.cols, t.cells.map(() => !1), null, new Uint8Array(t.cells.length));
 		this.board = r, this.game = new a(r), this.history = [r.start.slice()], this.index = 0;
 		let i = t.cells.filter((e) => e === 2).length;
 		this.pegs.textContent = `Pegs: ${i}`, this.jumps.textContent = `Holes: ${t.cells.filter((e) => e !== 0).length}`;
@@ -1322,7 +1437,7 @@ var et = class {
 	playDrawing() {
 		let e = this.drawing;
 		if (e === null) return;
-		let t = Qe(e);
+		let t = $(e);
 		t === null || n(t.start) === 0 ? this.setStatus("Draw at least one hole with a peg first.", !0) : (this.setMode(!1), this.fillPicker("Your board"), this.picker.value = "extra", this.extraBoard = t, this.load(t));
 	}
 	get state() {
@@ -1331,16 +1446,10 @@ var et = class {
 	jumpByName(e) {
 		return this.game.byName.get(e);
 	}
-	apply(e, t = He) {
+	apply(e, t = Je) {
+		this.playback.stop();
 		let n = this.game.apply(this.state, e);
 		this.history = [...this.history.slice(0, this.index + 1), n], this.animate(this.jumpByName(e), t), this.index += 1, this.selected = -1, this.update();
-	}
-	enqueue(e, t) {
-		this.queue.push(...e), this.queueMs = t, this.animation === null && this.next();
-	}
-	next() {
-		let e = this.queue.shift();
-		e !== void 0 && this.apply(e, this.queueMs);
 	}
 	animate(e, t) {
 		let n = this.root.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -1356,31 +1465,31 @@ var et = class {
 			n < 1 ? (this.drawCanvas(!1, {
 				jump: t.jump,
 				progress: n
-			}, this.history[this.index - 1]), this.frame = requestAnimationFrame(r)) : (this.animation = null, this.drawCanvas(!1), this.next());
+			}, this.history[this.index - 1]), this.frame = requestAnimationFrame(r)) : (this.animation = null, this.drawCanvas(!1));
 		};
 		this.frame = requestAnimationFrame(r);
 	}
 	undo() {
-		this.index !== 0 && (this.queue = [], this.animation = null, --this.index, this.selected = -1, this.update());
+		this.index !== 0 && (this.playback.stop(), this.animation = null, --this.index, this.selected = -1, this.update());
 	}
 	redo() {
-		this.index >= this.history.length - 1 || (this.queue = [], this.animation = null, this.index += 1, this.selected = -1, this.update());
+		this.index >= this.history.length - 1 || (this.playback.stop(), this.animation = null, this.index += 1, this.selected = -1, this.update());
 	}
 	restart() {
-		this.queue = [], this.animation = null, cancelAnimationFrame(this.frame), this.history = [this.history[0]], this.index = 0, this.selected = -1, this.update();
+		this.playback.stop(), this.animation = null, cancelAnimationFrame(this.frame), this.history = [this.history[0]], this.index = 0, this.selected = -1, this.update();
 	}
 	press(e) {
 		if (this.drawing !== null) {
 			this.drawingCell(e);
 			return;
 		}
-		if (this.queue.length || this.animation) return;
+		if (this.animation) return;
 		let t = i(this.board, this.state), n = t.find((t) => t.start === this.selected && t.land === e);
 		n ? this.apply(n.name) : (this.selected = t.some((t) => t.start === e) && this.selected !== e ? e : -1, this.drawCanvas(!1));
 	}
 	cellSize() {
 		let { cols: e, rows: t } = this.board, n = Math.max(120, (this.boardBox.clientWidth || 360) - 16);
-		return Math.max(24, Math.min(Je, Math.floor(n / e), Math.floor(n * 1.2 / t)));
+		return Math.max(24, Math.min($e, Math.floor(n / e), Math.floor(n * 1.2 / t)));
 	}
 	resize() {
 		let { cols: e, rows: t } = this.board, n = this.cellSize(), r = this.root.ownerDocument.defaultView?.devicePixelRatio ?? 1;
@@ -1393,12 +1502,12 @@ var et = class {
 		r.setTransform(a, 0, 0, a, 0, 0);
 		let s = this.colours();
 		if (e) {
-			r.clearRect(0, 0, this.board.cols * o, this.board.rows * o), N(r, this.board, n, o, s, this.cursor >= 0 ? { cursor: this.cursor } : {}), r.strokeStyle = s.plate, r.lineWidth = 1;
+			r.clearRect(0, 0, this.board.cols * o, this.board.rows * o), I(r, this.board, n, o, s, this.cursor >= 0 ? { cursor: this.cursor } : {}), r.strokeStyle = s.plate, r.lineWidth = 1;
 			for (let e = 0; e < this.board.rows * this.board.cols; e++) this.board.holes[e] || r.strokeRect(e % this.board.cols * o + 2, Math.floor(e / this.board.cols) * o + 2, o - 4, o - 4);
 			return;
 		}
 		let c = this.selected >= 0 ? i(this.board, n).filter((e) => e.start === this.selected).map((e) => e.land) : [];
-		N(r, this.board, n, o, s, {
+		I(r, this.board, n, o, s, {
 			selected: this.selected,
 			landings: c,
 			cursor: this.cursor,
@@ -1415,12 +1524,12 @@ var et = class {
 		this.status.textContent = e, this.status.classList.toggle("ag-error", t);
 	}
 	pickSolver() {
-		let e = k.find((e) => e.id === this.solverPicker.value) ?? k[0];
+		let e = M.find((e) => e.id === this.solverPicker.value) ?? M[0];
 		this.solverAbout.textContent = e.about;
 	}
 	async solve() {
 		this.stopSolver();
-		let e = ++this.solveRun, t = k.find((e) => e.id === this.solverPicker.value) ?? k[0], n = J(this.budget.input.value, 1, Ge, We);
+		let e = ++this.solveRun, t = M.find((e) => e.id === this.solverPicker.value) ?? M[0], n = K(this.budget.input.value, 1, Xe, Ye);
 		this.budget.input.value = String(n), this.restart(), this.solution = [], this.playButton.disabled = !0, this.solveButton.disabled = !0;
 		let r;
 		try {
@@ -1429,7 +1538,7 @@ var et = class {
 				if (e !== this.solveRun) return;
 				this.progress.textContent = `Loading the model (${T(n)})...`;
 			}
-			r = await A(t, this.loader);
+			r = await N(t, this.loader);
 		} catch (t) {
 			if (e !== this.solveRun) return;
 			this.solveButton.disabled = !1, this.progress.textContent = t instanceof Error ? t.message : String(t);
@@ -1438,33 +1547,44 @@ var et = class {
 		if (e !== this.solveRun) return;
 		let i = t.create(this.board, n, r), a = () => {
 			let e = performance.now(), t = null;
-			for (; t === null && performance.now() - e < Ke;) t = i.run(qe);
+			for (; t === null && performance.now() - e < Ze;) t = i.run(Qe);
 			t === null ? (this.progress.textContent = `Examined ${i.positionsExamined.toLocaleString("en")} positions...`, this.solveFrame = requestAnimationFrame(a)) : this.finishSolve(t, n);
 		};
 		this.solveFrame = requestAnimationFrame(a);
 	}
 	finishSolve(e, t) {
-		this.solveButton.disabled = !1, e.status === "solved" && (this.solution = e.moves, this.playButton.disabled = !1), this.progress.textContent = Y(e, t, Me(this.board));
+		this.solveButton.disabled = !1, e.status === "solved" && (this.solution = e.moves, this.playButton.disabled = !1), this.progress.textContent = q(e, t, Re(this.board));
 	}
 	stopSolver() {
 		this.solveRun += 1, cancelAnimationFrame(this.solveFrame), this.solveButton.disabled = !1, this.playButton.disabled = this.solution.length === 0;
 	}
 	playMoves(e) {
-		this.restart(), this.enqueue([...e], Ue), te(this.boardBox);
+		this.restart();
+		let t = [this.state];
+		for (let n of e) t.push(this.game.apply(t[t.length - 1], n));
+		this.history = t, this.update(), this.playback.start(`Solution: ${e.length} jumps`, t.length, {
+			show: (t) => this.seek(t, e),
+			step: Y,
+			unit: "Jump"
+		}), te(this.boardBox);
+	}
+	seek(e, t) {
+		let n = e === this.index + 1;
+		this.animation = null, this.index = e, this.selected = -1, n && this.animate(this.jumpByName(t[e - 1]), Y), this.update();
 	}
 	playSolution() {
 		this.solution.length && this.playMoves(this.solution);
 	}
 };
-function tt(e, t) {
-	Ve(e.ownerDocument);
-	let n = new et(e, t);
+function at(e, t) {
+	qe(e.ownerDocument);
+	let n = new it(e, t);
 	return { destroy: () => n.destroy() };
 }
 // src/games/peg-solitaire.ts
-var nt = new URL(
+var ot = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), rt = ue(X, (e, t) => tt(e, t.modelBase ?? nt));
-export { rt as mount };
+), st = le(J, (e, t) => at(e, t.modelBase ?? ot));
+export { st as mount };
