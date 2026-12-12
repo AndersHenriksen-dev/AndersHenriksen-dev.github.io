@@ -1129,11 +1129,11 @@ function F(e, t, n, r = "start") {
 	});
 	return i.textContent = n, i;
 }
-function I(e, t) {
+function fe(e, t) {
 	let n = P("title", {});
 	return n.textContent = t, e.append(n), e;
 }
-function L(e, t, n = 320) {
+function I(e, t, n = 320) {
 	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => N(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => N(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
 	return {
 		labelEnd: i,
@@ -1147,12 +1147,12 @@ function L(e, t, n = 320) {
 		})
 	};
 }
-function fe(e, t, n = {}) {
+function pe(e, t, n = {}) {
 	let r = n.width ?? 320, i = P("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${r} ${e.length * 22 + 4}`,
 		role: "img"
-	}), a = L(e, t, r);
+	}), a = I(e, t, r);
 	return e.forEach((e, t) => {
 		let n = 2 + t * 22, r = e.colour ?? de(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
 			fill: "none",
@@ -1169,13 +1169,13 @@ function fe(e, t, n = {}) {
 			width: o,
 			height: 14
 		}, l = e.note ?? String(e.value);
-		i.append(F(a.labelEnd, n + 14, e.label, "end"), I(P("rect", {
+		i.append(F(a.labelEnd, n + 14, e.label, "end"), fe(P("rect", {
 			...c,
 			rx: 2
 		}), `${e.label}: ${l}`), F(s, n + 14, l));
 	}), i.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), i;
 }
-function pe(e, t) {
+function me(e, t) {
 	let n = 0, r = () => {
 		let r = Math.round(e.clientWidth) || 320;
 		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
@@ -1187,41 +1187,41 @@ function pe(e, t) {
 	return a.observe(e), () => a.disconnect();
 }
 // src/shell/dom.ts
-function R(e, t = {}, ...n) {
+function L(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function z(e, t, n = {}) {
-	let r = R("button", {
+function R(e, t, n = {}) {
+	let r = L("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-var B = 0;
-function V(e) {
-	return B += 1, `${e}-${B}`;
+var z = 0;
+function B(e) {
+	return z += 1, `${e}-${z}`;
 }
-function me(e, t) {
-	let n = V("ag-check"), r = R("input", {
+function he(e, t) {
+	let n = B("ag-check"), r = L("input", {
 		id: n,
 		type: "checkbox"
 	});
 	return r.checked = t, {
-		wrap: R("div", { class: "ag-check" }, r, R("label", { for: n }, e)),
+		wrap: L("div", { class: "ag-check" }, r, L("label", { for: n }, e)),
 		input: r
 	};
 }
-function he(e, ...t) {
-	return R("section", { class: "ag-panel" }, R("h3", { class: "ag-panel-title" }, e), ...t);
-}
 function ge(e, ...t) {
-	return R("figure", { class: "ag-figure" }, R("h4", { class: "ag-figure-title" }, e), ...t);
+	return L("section", { class: "ag-panel" }, L("h3", { class: "ag-panel-title" }, e), ...t);
+}
+function _e(e, ...t) {
+	return L("figure", { class: "ag-figure" }, L("h4", { class: "ag-figure-title" }, e), ...t);
 }
 // src/shell/models.ts
-var _e = class {
+var ve = class {
 	constructor(e, t = (...e) => fetch(...e)) {
 		A(this, "base", void 0), A(this, "fetcher", void 0), A(this, "manifestPromise", null), A(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
 	}
@@ -1263,51 +1263,55 @@ var _e = class {
 		return s.buffer;
 	}
 };
-function ve(e) {
+function ye(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/page.ts
-function ye(e, t) {
+function be(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: R("div", { class: "ag-top" }),
-		stage: R("div", { class: "ag-stage" }),
-		side: R("div", { class: "ag-side" }),
-		wide: R("div", { class: "ag-wide" }),
-		live: R("div", {
+		top: L("div", { class: "ag-top" }),
+		stage: L("div", { class: "ag-stage" }),
+		side: L("div", { class: "ag-side" }),
+		wide: L("div", { class: "ag-wide" }),
+		live: L("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, R("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
+	return e.replaceChildren(n.top, L("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function be(e, t) {
+function xe(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/pole/view.ts
-var H = "pole-balancer", U = m.physics, xe = {
+var V = "pole-balancer", H = m.physics, Se = {
 	1: .6,
 	2: .22,
 	3: .04
-}, W = [
+}, U = [
 	.25,
 	.5,
 	1,
 	2,
 	4,
 	8
-], G = 8, Se = 30, Ce = .3, we = 4, K = 190, Te = `
+], Ce = {
+	1: 8,
+	2: 5,
+	3: 3
+}, we = 30, Te = .3, Ee = 4, W = 190, De = `
 .ai-game--pole-balancer .pb-panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: var(--ag-gap); }
 .ai-game--pole-balancer .pb-panel { margin: 0; }
-.ai-game--pole-balancer .pb-panel canvas { display: block; width: 100%; height: ${K}px; border-radius: var(--ag-radius); background: var(--ag-surface-2, #111a24); cursor: crosshair; touch-action: manipulation; }
+.ai-game--pole-balancer .pb-panel canvas { display: block; width: 100%; height: ${W}px; border-radius: var(--ag-radius); background: var(--ag-surface-2, #111a24); cursor: crosshair; touch-action: manipulation; }
 .ai-game--pole-balancer .pb-name { margin: 6px 0 0; font-size: 14px; }
 .ai-game--pole-balancer .pb-status { margin: 2px 0 0; font-size: 13px; color: var(--ag-muted); min-height: 2.6em; }
 .ai-game--pole-balancer .pb-range { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ag-muted); }
 .ai-game--pole-balancer .pb-range input { width: 11em; }
 .ai-game--pole-balancer .pb-speed { min-width: 3.5em; text-align: center; }
 .ai-game--pole-balancer .pb-you-buttons button { flex: 1; user-select: none; -webkit-user-select: none; touch-action: none; }
-`, q = [
+`, G = [
 	{
 		name: "Do nothing",
 		key: "do nothing"
@@ -1334,55 +1338,55 @@ var H = "pole-balancer", U = m.physics, xe = {
 		key: "reinforcement learning",
 		model: "ppo"
 	}
-], J = "You";
-function Y(e, t) {
+], K = "You";
+function q(e, t) {
 	return m.seeds[`${e}-${t}`];
 }
-function Ee(e, t, n) {
-	let r = t ? Y(t, n) : void 0;
+function Oe(e, t, n) {
+	let r = t ? q(t, n) : void 0;
 	return p.results.find((t) => t.pilot === e && t.links === n && (t.seed ?? void 0) === r);
 }
-function De(e) {
+function ke(e) {
 	return e === 1 ? "1 link" : `${e} links`;
 }
-function Oe(e) {
-	return 120 / (e * U.link_length + .15);
+function Ae(e) {
+	return 120 / (e * H.link_length + .15);
 }
-function ke(e, t, n, r) {
+function je(e, t, n, r) {
 	let i = window.devicePixelRatio || 1, a = e.clientWidth || 260;
-	e.width !== Math.round(a * i) && (e.width = Math.round(a * i), e.height = Math.round(K * i));
+	e.width !== Math.round(a * i) && (e.width = Math.round(a * i), e.height = Math.round(W * i));
 	let o = e.getContext("2d");
 	if (!o) return;
-	o.setTransform(i, 0, 0, i, 0, 0), o.clearRect(0, 0, a, K);
-	let s = Oe(n), c = a / 2 / s, l = Math.max(-U.track_half_width - .3 + c, Math.min(U.track_half_width + .3 - c, t.state[0])), u = (e) => a / 2 + (e - l) * s, d = (e) => 156 - e * s, f = getComputedStyle(e), ee = f.getPropertyValue("--ag-ink").trim() || "#e6edf3", p = f.getPropertyValue("--ag-muted").trim() || "#8b98a5", m = f.getPropertyValue("--ag-accent").trim() || "#3b74b8", h = f.getPropertyValue("--ag-series-3").trim() || "#d9822b", g = t.downFor !== null;
-	o.strokeStyle = p, o.lineWidth = 1, o.beginPath(), o.moveTo(u(-U.track_half_width), 156), o.lineTo(u(U.track_half_width), 156);
-	for (let e = -U.track_half_width; e <= U.track_half_width + 1e-9; e += .5) {
-		let t = Math.abs(Math.abs(e) - U.track_half_width) < 1e-9;
+	o.setTransform(i, 0, 0, i, 0, 0), o.clearRect(0, 0, a, W);
+	let s = Ae(n), c = a / 2 / s, l = Math.max(-H.track_half_width - .3 + c, Math.min(H.track_half_width + .3 - c, t.state[0])), u = (e) => a / 2 + (e - l) * s, d = (e) => 156 - e * s, f = getComputedStyle(e), ee = f.getPropertyValue("--ag-ink").trim() || "#e6edf3", p = f.getPropertyValue("--ag-muted").trim() || "#8b98a5", m = f.getPropertyValue("--ag-accent").trim() || "#3b74b8", h = f.getPropertyValue("--ag-series-3").trim() || "#d9822b", g = t.downFor !== null;
+	o.strokeStyle = p, o.lineWidth = 1, o.beginPath(), o.moveTo(u(-H.track_half_width), 156), o.lineTo(u(H.track_half_width), 156);
+	for (let e = -H.track_half_width; e <= H.track_half_width + 1e-9; e += .5) {
+		let t = Math.abs(Math.abs(e) - H.track_half_width) < 1e-9;
 		o.moveTo(u(e), 156 - (t ? 10 : 0)), o.lineTo(u(e), 156 + (t ? 10 : 4));
 	}
 	o.stroke(), r !== 0 && (o.fillStyle = p, o.font = "12px system-ui, sans-serif", o.textAlign = r > 0 ? "left" : "right", o.fillText(r > 0 ? `wind ${r.toFixed(1)} N →` : `← wind ${(-r).toFixed(1)} N`, r > 0 ? 8 : a - 8, 16));
-	let _ = ne(n, U, t.state), v = u(_[0][0]);
+	let _ = ne(n, H, t.state), v = u(_[0][0]);
 	o.globalAlpha = g ? .45 : 1, o.fillStyle = p, o.fillRect(v - 20, 144, 40, 12), o.strokeStyle = g ? h : ee, o.lineWidth = 4, o.lineCap = "round", o.beginPath(), o.moveTo(v, 150);
 	for (let [e, t] of _.slice(1)) o.lineTo(u(e), d(t) - 6);
 	o.stroke(), o.fillStyle = m;
 	for (let [e, t] of _.slice(1)) o.beginPath(), o.arc(u(e), d(t) - 6, 5, 0, 2 * Math.PI), o.fill();
 	if (!g && t.lastForce !== 0) {
-		let e = t.lastForce / U.max_force * .8 * s;
+		let e = t.lastForce / H.max_force * .8 * s;
 		o.strokeStyle = m, o.lineWidth = 3, o.beginPath(), o.moveTo(v, 174), o.lineTo(v + e, 174), o.stroke();
 	}
 	o.globalAlpha = 1;
 }
-function Ae(e, t) {
+function Me(e, t) {
 	return t === null ? e.downFor === null ? `Up for ${Math.floor(e.upFor)} s ${e.knocksTaken === 0 ? "and has taken no knocks yet" : `and has survived ${e.knocksSurvived} of ${e.knocksTaken} knocks`}${e.falls === 0 ? "" : `, after ${e.falls} fall${e.falls > 1 ? "s" : ""}`}.` : "It fell, so it starts again upright in a moment." : t;
 }
-function X(e, t = {}) {
+function J(e, t = {}) {
 	let n = e.ownerDocument;
-	s(n, H, Te);
-	let r = ye(e, H), i = new _e(t.modelBase ?? new URL(
+	s(n, V, De);
+	let r = be(e, V), i = new ve(t.modelBase ?? new URL(
 		/* @vite-ignore */
 		"./models/",
 		import.meta.url
-	)), a = /* @__PURE__ */ new Map(), o = 2, c, l = 1, u = !1, d = xe[o], f = !1, p = !1, h = G, g = /* @__PURE__ */ new Map(), _ = 0, v = performance.now(), y = 0, b = R("div", {
+	)), a = /* @__PURE__ */ new Map(), o = 2, c, l = 1, u = !1, d = Se[o], f = !1, p = !1, h = Ce[o], g = /* @__PURE__ */ new Map(), _ = 0, v = performance.now(), y = 0, b = L("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Links on the pole"
@@ -1391,68 +1395,68 @@ function X(e, t = {}) {
 		2,
 		3
 	].map((e) => {
-		let t = z(De(e), () => Ie(e), {
+		let t = R(ke(e), () => Re(e), {
 			class: "ag-tab",
 			role: "tab"
 		});
 		return b.append(t), t;
-	}), x = R("input", {
+	}), x = L("input", {
 		type: "range",
 		min: "0",
 		step: "0.001",
 		"aria-label": "Knock size"
-	}), S = R("span", { class: "ag-numbers" }), C = R("input", {
+	}), S = L("span", { class: "ag-numbers" }), C = L("input", {
 		type: "range",
 		min: "-4",
-		max: String(we),
+		max: String(Ee),
 		step: "0.5",
 		value: "0",
 		"aria-label": "Wind"
-	}), w = R("span", { class: "ag-numbers" }, "No wind"), T = me("Shaky sensors", !1);
-	r.top.append(b, R("div", { class: "ag-row" }, z("Knock left", () => K(-1)), z("Knock right", () => K(1), { class: "ag-button ag-primary" }), R("label", { class: "pb-range" }, S, x), R("label", { class: "pb-range" }, w, C), T.wrap));
-	let E = z("Pause", () => X()), D = z("Step 0.05 s", () => Me(), { "aria-label": "Move on 0.05 seconds" }), O = R("span", {
+	}), w = L("span", { class: "ag-numbers" }, "No wind"), T = he("Shaky sensors", !1);
+	r.top.append(b, L("div", { class: "ag-row" }, R("Knock left", () => q(-1)), R("Knock right", () => q(1), { class: "ag-button ag-primary" }), L("label", { class: "pb-range" }, S, x), L("label", { class: "pb-range" }, w, C), T.wrap));
+	let E = R("Pause", () => Y()), D = R("Step 0.05 s", () => X(), { "aria-label": "Move on 0.05 seconds" }), O = L("span", {
 		class: "pb-speed ag-numbers",
 		"aria-live": "polite"
-	}, "1×"), k = z("Slower", () => Y(-1)), A = z("Faster", () => Y(1)), le = R("div", {
+	}, "1×"), k = R("Slower", () => J(-1)), A = R("Faster", () => J(1)), le = L("div", {
 		class: "ag-row",
 		role: "group",
 		"aria-label": "Clock"
-	}, E, D, k, O, A, z("Reset", () => c.reset())), j = R("div", { class: "pb-panels" }), M = [], de = R("div", { class: "ag-row pb-you-buttons ag-touch-only" }, V("Push left", (e) => f = e), V("Push right", (e) => p = e)), N = R("input", {
+	}, E, D, k, O, A, R("Reset", () => c.reset())), j = L("div", { class: "pb-panels" }), M = [], de = L("div", { class: "ag-row pb-you-buttons ag-touch-only" }, W("Push left", (e) => f = e), W("Push right", (e) => p = e)), N = L("input", {
 		type: "range",
-		min: "2",
-		max: String(Se),
-		step: "1",
-		value: String(G),
+		min: "0.5",
+		max: String(we),
+		step: "0.5",
 		"aria-label": "Your push"
-	}), P = R("span", { class: "ag-numbers" }, `Your push of ${G} N`);
-	N.addEventListener("input", () => {
-		h = Number(N.value), P.textContent = `Your push of ${h} N`;
-	});
-	let F = R("label", { class: "pb-range" }, P, N);
-	for (let e of [...q.map((e) => e.name), J]) {
-		let t = R("canvas", {
+	}), P = L("span", { class: "ag-numbers" });
+	function F(e) {
+		h = e, N.value = String(e), P.textContent = `Your push of ${e} N`;
+	}
+	N.addEventListener("input", () => F(Number(N.value)));
+	let fe = L("label", { class: "pb-range" }, P, N);
+	for (let e of [...G.map((e) => e.name), K]) {
+		let t = L("canvas", {
 			role: "img",
 			"aria-label": `${e} balancing the pole`
-		}), n = R("p", {
+		}), n = L("p", {
 			class: "pb-status",
 			"aria-live": "off"
-		}), r = R("figure", { class: "pb-panel" }, t, R("h4", { class: "pb-name" }, e), n);
-		e === J && r.append(F, de), t.addEventListener("pointerdown", (e) => {
+		}), r = L("figure", { class: "pb-panel" }, t, L("h4", { class: "pb-name" }, e), n);
+		e === K && r.append(fe, de), t.addEventListener("pointerdown", (e) => {
 			let n = c.panels[M.findIndex((e) => e.canvas === t)];
 			if (!n) return;
-			let [r] = ne(o, U, n.state).at(-1), i = t.getBoundingClientRect().left + t.clientWidth / 2 + (r - n.state[0]) * Oe(o);
-			K(e.clientX < i ? 1 : -1);
+			let [r] = ne(o, H, n.state).at(-1), i = t.getBoundingClientRect().left + t.clientWidth / 2 + (r - n.state[0]) * Ae(o);
+			q(e.clientX < i ? 1 : -1);
 		}), M.push({
 			canvas: t,
 			status: n
 		}), j.append(r);
 	}
-	r.stage.append(le, j), r.side.append(he("What you are seeing", R("p", {}, "Every panel is the same cart with the same 50 N motor, and every knock you give hits all of them at the same moment, so the only thing that differs is the pilot deciding how hard to push and which way."), R("p", {}, "The control law is worked out from the equations of motion, so it needed no training, and the two networks each trained for 5 million decisions, which is about 7 hours of simulated balancing."), R("p", { class: "ag-muted ag-keys-only" }, "Press A or D to knock the poles left or right and hold the arrow keys to push your own cart (the push builds up over 0.3 s, and the slider under your panel sets how hard), and space pauses the clock."), R("p", { class: "ag-muted ag-touch-only" }, "Tap a panel to knock every pole away from where you tapped, and hold the buttons under your panel to push your own cart.")));
-	let I = R("div", { class: "ag-chart-box" }), L = R("p", {});
-	r.wide.append(ge("Biggest knock each pilot survives, as a share of the control law's", I, L));
+	r.stage.append(le, j), r.side.append(ge("What you are seeing", L("p", {}, "Every panel is the same cart with the same 50 N motor, and every knock you give hits all of them at the same moment, so the only thing that differs is the pilot deciding how hard to push and which way."), L("p", {}, "The control law is worked out from the equations of motion, so it needed no training, and the two networks each trained for 5 million decisions, which is about 7 hours of simulated balancing."), L("p", { class: "ag-muted ag-keys-only" }, "Press A or D to knock the poles left or right and hold the arrow keys to push your own cart (the push builds up over 0.3 s, and the slider under your panel sets how hard), and space pauses the clock."), L("p", { class: "ag-muted ag-touch-only" }, "Tap a panel to knock every pole away from where you tapped, and hold the buttons under your panel to push your own cart.")));
+	let I = L("div", { class: "ag-chart-box" }), z = L("p", {});
+	r.wide.append(_e("Biggest knock each pilot survives, as a share of the control law's", I, z));
 	let B = () => {};
-	function V(e, t) {
-		let n = z(e, () => {});
+	function W(e, t) {
+		let n = R(e, () => {});
 		n.addEventListener("pointerdown", (e) => {
 			e.preventDefault(), t(!0);
 		});
@@ -1463,32 +1467,32 @@ function X(e, t = {}) {
 		]) n.addEventListener(e, () => t(!1));
 		return n;
 	}
-	function K(e) {
+	function q(e) {
 		c.knock(e * d);
 	}
-	function Y(e) {
-		let t = Math.max(0, Math.min(W.length - 1, W.indexOf(l) + e));
-		l = W[t], O.textContent = `${l}×`, k.disabled = t === 0, A.disabled = t === W.length - 1;
+	function J(e) {
+		let t = Math.max(0, Math.min(U.length - 1, U.indexOf(l) + e));
+		l = U[t], O.textContent = `${l}×`, k.disabled = t === 0, A.disabled = t === U.length - 1;
 	}
-	function X() {
+	function Y() {
 		u = !u, E.textContent = u ? "Play" : "Pause", D.disabled = !u;
 	}
-	function Me() {
-		for (let e = 0; e < Math.round(.05 / c.decisionTime); e++) Ne();
+	function X() {
+		for (let e = 0; e < Math.round(.05 / c.decisionTime); e++) Fe();
 	}
-	function Z() {
-		let e = 0, t = U.step * U.steps_per_decision / Ce;
+	function Pe() {
+		let e = 0, t = H.step * H.steps_per_decision / Te;
 		return () => {
 			let n = !!p - +!!f;
 			return e = n > e ? Math.min(n, e + t) : Math.max(n, e - t), e * h;
 		};
 	}
-	function Ne() {
+	function Fe() {
 		c.tick();
 	}
-	function Pe() {
-		let e = Ee("control law", void 0, o).median, t = q.map((t, n) => {
-			let r = Ee(t.key, "model" in t ? t.model : void 0, o), i = r ? Math.round(100 * r.median / e) : 0;
+	function Ie() {
+		let e = Oe("control law", void 0, o).median, t = G.map((t, n) => {
+			let r = Oe(t.key, "model" in t ? t.model : void 0, o), i = r ? Math.round(100 * r.median / e) : 0;
 			return {
 				label: t.name,
 				value: i,
@@ -1496,16 +1500,16 @@ function X(e, t = {}) {
 				colour: `var(--ag-series-${n % 4 + 1})`
 			};
 		});
-		B(), B = pe(I, (e) => fe(t, Math.max(100, ...t.map((e) => e.value)), { width: e })), L.textContent = je[o];
+		B(), B = me(I, (e) => pe(t, Math.max(100, ...t.map((e) => e.value)), { width: e })), z.textContent = Ne[o];
 	}
-	async function Fe() {
-		for (let e of q) {
+	async function Le() {
+		for (let e of G) {
 			if (!("model" in e)) continue;
 			let t = `${e.model}-${o}`, n = o, r = a.get(t);
 			if (r) c.setPilot(e.name, r);
 			else try {
 				let r = await i.entry(t);
-				g.set(e.name, `Loading the network (${ve(r.bytes)}).`);
+				g.set(e.name, `Loading the network (${ye(r.bytes)}).`);
 				let s = ce(await i.load(t, (e) => JSON.parse(new TextDecoder().decode(e))));
 				a.set(t, s), g.delete(e.name), n === o && c.setPilot(e.name, s);
 			} catch (t) {
@@ -1513,21 +1517,21 @@ function X(e, t = {}) {
 			}
 		}
 	}
-	function Ie(e) {
+	function Re(e) {
 		o = e, te.forEach((t, n) => t.setAttribute("aria-selected", String(n + 1 === e)));
 		let t = ie(e);
-		c = new ue(e, U, [
+		c = new ue(e, H, [
 			{
 				name: "Do nothing",
 				pilot: re
 			},
 			{
 				name: "Random pushes",
-				pilot: ae(U.max_force, t)
+				pilot: ae(H.max_force, t)
 			},
 			{
 				name: "Hand rule",
-				pilot: oe(e, U.link_length, m.handRule)
+				pilot: oe(e, H.link_length, m.handRule)
 			},
 			{
 				name: "Control law",
@@ -1542,55 +1546,55 @@ function X(e, t = {}) {
 				pilot: null
 			},
 			{
-				name: J,
-				pilot: Z()
+				name: K,
+				pilot: Pe()
 			}
 		]), c.wind = Number(C.value), c.noise = T.input.checked;
 		let n = m.upperBracket[e - 1];
-		x.max = String(n), d = xe[e], x.value = String(d), S.textContent = `Knock of ${d.toFixed(3)} N s`, g.clear(), Fe(), Pe();
+		x.max = String(n), d = Se[e], F(Ce[e]), x.value = String(d), S.textContent = `Knock of ${d.toFixed(3)} N s`, g.clear(), Le(), Ie();
 	}
 	x.addEventListener("input", () => {
 		d = Number(x.value), S.textContent = `Knock of ${d.toFixed(3)} N s`;
 	}), C.addEventListener("input", () => {
 		c.wind = Number(C.value), w.textContent = c.wind === 0 ? "No wind" : `Wind of ${Math.abs(c.wind).toFixed(1)} N ${c.wind > 0 ? "to the right" : "to the left"}`;
 	}), T.input.addEventListener("change", () => c.noise = T.input.checked);
-	let Q = /* @__PURE__ */ new Map(), $ = (t) => {
+	let Z = /* @__PURE__ */ new Map(), Q = (t) => {
 		let r = t.type === "keydown", i = n.activeElement;
 		if (i !== null && e.contains(i) || ee(e)) {
 			if (t.key === "ArrowLeft") f = r;
 			else if (t.key === "ArrowRight") p = r;
-			else if (r && !Q.get(t.key) && (t.key === "a" || t.key === "A")) K(-1);
-			else if (r && !Q.get(t.key) && (t.key === "d" || t.key === "D")) K(1);
-			else if (r && t.key === " " && !(i instanceof HTMLButtonElement)) X();
+			else if (r && !Z.get(t.key) && (t.key === "a" || t.key === "A")) q(-1);
+			else if (r && !Z.get(t.key) && (t.key === "d" || t.key === "D")) q(1);
+			else if (r && t.key === " " && !(i instanceof HTMLButtonElement)) Y();
 			else return;
-			Q.set(t.key, r), t.preventDefault();
+			Z.set(t.key, r), t.preventDefault();
 		}
 	};
-	n.addEventListener("keydown", $), n.addEventListener("keyup", $);
-	function Le(e) {
+	n.addEventListener("keydown", Q), n.addEventListener("keyup", Q);
+	function $(e) {
 		let t = Math.min(.1, (e - v) / 1e3);
-		if (v = e, !u) for (_ += t * l; _ >= c.decisionTime;) Ne(), _ -= c.decisionTime;
+		if (v = e, !u) for (_ += t * l; _ >= c.decisionTime;) Fe(), _ -= c.decisionTime;
 		c.panels.forEach((e, t) => {
 			let n = M[t];
-			ke(n.canvas, e, o, c.wind);
-			let r = Ae(e, g.get(e.name) ?? null);
+			je(n.canvas, e, o, c.wind);
+			let r = Me(e, g.get(e.name) ?? null);
 			n.status.textContent !== r && (n.status.textContent = r);
-		}), y = requestAnimationFrame(Le);
+		}), y = requestAnimationFrame($);
 	}
-	return Y(0), D.disabled = !0, Ie(2), y = requestAnimationFrame(Le), { destroy: () => {
-		cancelAnimationFrame(y), B(), n.removeEventListener("keydown", $), n.removeEventListener("keyup", $), be(e, H);
+	return J(0), D.disabled = !0, Re(2), y = requestAnimationFrame($), { destroy: () => {
+		cancelAnimationFrame(y), B(), n.removeEventListener("keydown", Q), n.removeEventListener("keyup", Q), xe(e, V);
 	} };
 }
-var je = {
+var Ne = {
 	1: "With 1 link the control law takes the biggest knock at 1.15 N s, and the network copying it matches it almost exactly, while the hand rule manages about 60% of it and reinforcement learning between 27 and 44% over my three training runs, since its pole sways a little and its cart drifts.",
 	2: "With 2 links reinforcement learning takes a bigger knock than the control law on all three of my training runs, between 45 and 76% more, and I think that is because a big knock pushes the pole into the motor's 50 N limit, where the control law's straight-line model no longer holds and the network has learned to do better. The hand rule cannot hold 2 links even without a knock.",
 	3: "With 3 links the control law takes the biggest knock again, though only 0.062 N s, and the network copying it gets to 94% of that while reinforcement learning reaches between 35 and 81% depending on the training run. Each extra link makes the pole fall faster when left alone, so every pilot's margin shrinks."
-}, Me = new URL(
+}, Y = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), Z = u(H, (e, t) => X(e, {
-	modelBase: Me,
+), X = u(V, (e, t) => J(e, {
+	modelBase: Y,
 	...t
 }));
-export { Z as mount };
+export { X as mount };
