@@ -368,7 +368,7 @@ function le(e, t, n, r = 180) {
 	}), i.setAttribute("aria-label", `${n} against ${t}, log scales: ${e.map((e) => e.name).join(", ")}`), i;
 }
 var S = {
-	commit: "e9c5a3b",
+	commit: "68d8db2",
 	bots: {
 		probabilist: {
 			callBelow: .5,
@@ -587,8 +587,26 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "none",
-			note: "The trained 5v5 bot is still training, so until it is ready you can play the hand-written levels.",
-			exploitability: null
+			note: "I have held the trained 5v5 bot back too, since after 316 million game states of training it wins 50.0% of rounds against Hard and 47.6% against Medium, which is no better than the hand-written bots, so you can play those levels here instead.",
+			exploitability: null,
+			matches: [
+				[
+					"random",
+					.9782,
+					.9564
+				],
+				[
+					"probabilist",
+					.4999,
+					-2e-4
+				],
+				[
+					"truthful",
+					.4764,
+					-.0472
+				]
+			],
+			networkStates: 316410242
 		}
 	}
 };
