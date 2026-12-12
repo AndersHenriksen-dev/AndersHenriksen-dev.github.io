@@ -980,7 +980,7 @@ var Fe = class {
 	}
 	changed() {
 		this.validation = this.grid.validate(this.title);
-		let e = this.validation.ok ? `Ready to play: ${this.validation.puzzle.start.boxes.length} boxes.` : `Not playable yet: ${this.validation.message}`;
+		let e = this.validation.ok ? `Ready to play with ${this.validation.puzzle.start.boxes.length} boxes.` : `Not playable yet: ${this.validation.message}`;
 		this.status.textContent !== e && (this.status.textContent = e), this.status.classList.toggle("ag-error", !this.validation.ok), this.playButton.disabled = !this.validation.ok, this.host.show(this.grid);
 	}
 	play() {
@@ -2626,8 +2626,8 @@ function tn(e, t) {
 			return a && a.length < r && (i += ` Then ${a.length} pushes after ${a.examined.toLocaleString("en")}.`), e.proven && (i += " Proven shortest."), i;
 		}
 		case "unsolvable": return `No solution exists (${n} positions).`;
-		case "budget": return `Out of budget: all ${t.toLocaleString("en")} positions used.`;
-		case "stuck": return `Stuck after ${n} positions: every push left leads back or is lost.`;
+		case "budget": return `Out of budget, with all ${t.toLocaleString("en")} positions used.`;
+		case "stuck": return `Stuck after ${n} positions, since every push left leads back or is lost.`;
 	}
 }
 function nn(e, t) {
@@ -2668,7 +2668,7 @@ var an = class {
 			replaying: !1
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = O("Race", w("p", { class: "ag-muted" }, "Every solver gets the same budget of positions examined on this board. The fewer positions a solver needs, the better it knows where to look. The policy does not search at all: it walks its favourite push each time. The pink tint shows where each solver has been moving boxes, with its latest positions counting most: it follows the search as it moves, and the wider it spreads, the more the solver wanders. A searched position is the boxes plus the area the player can walk to, so the small dots mark that area rather than one player."), w("div", { class: "sl-race-controls" }, i.wrap, a.wrap, w("div", { class: "ag-row" }, this.startButton, this.stopButton)), w("div", { class: "sl-race" }, ...this.lanes.map((e) => w("div", { class: "sl-lane" }, w("span", { class: "sl-lane-name" }, w("span", {
+		this.element = O("Race", w("p", { class: "ag-muted" }, "Every solver gets the same budget of positions examined on this board, so the fewer positions a solver needs, the better it knows where to look, and the policy does not search at all since it just walks its favourite push each time. The pink tint shows where each solver has been moving boxes, with its latest positions counting most, so it follows the search as it moves and the wider it spreads, the more the solver wanders. A searched position is the boxes plus the area the player can walk to, which is why the small dots mark that area and not one player."), w("div", { class: "sl-race-controls" }, i.wrap, a.wrap, w("div", { class: "ag-row" }, this.startButton, this.stopButton)), w("div", { class: "sl-race" }, ...this.lanes.map((e) => w("div", { class: "sl-lane" }, w("span", { class: "sl-lane-name" }, w("span", {
 			class: "sl-swatch",
 			style: `background: ${Y(e.entry.id).colour}`
 		}), e.entry.name), e.canvas, w("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.playback.element, this.message, this.chart, this.curve.element), this.curve.element.hidden = !0;
@@ -2738,7 +2738,7 @@ var an = class {
 		let n = this.lanes.filter((e) => e.solution?.status === "solved"), r = Math.min(...n.map((e) => e.solution.positionsExamined));
 		if (n.length === 1) n[0].result.classList.add("sl-won");
 		else for (let e of n) e.solution.positionsExamined === r && e.result.classList.add("sl-won");
-		let i = n.filter((e) => e.solution.positionsExamined === r), a = i.length === 0 ? "No solver found a solution within the budget." : i.length > 1 ? "A tie: the fastest needed the same number of positions." : `${i[0].entry.name} needed the fewest positions.`;
+		let i = n.filter((e) => e.solution.positionsExamined === r), a = i.length === 0 ? "No solver found a solution within the budget." : i.length > 1 ? "It is a tie, since the fastest needed the same number of positions." : `${i[0].entry.name} needed the fewest positions.`;
 		this.message.textContent = a, this.host.announce(a);
 		let o = this.lanes.map((e) => ({
 			label: e.entry.name,
@@ -2874,7 +2874,7 @@ var fn = {
 	r: "right"
 };
 function pn(e, t) {
-	if (e.matching === null) return "The matching proves this position lost: some box can never reach a goal.";
+	if (e.matching === null) return "The matching proves this position lost, since some box can never reach a goal.";
 	let n = [];
 	if (e.correction !== null) {
 		let t = Math.max(0, e.matching + e.correction), r = e.correction >= 0 ? "+" : "-";
@@ -2891,7 +2891,7 @@ var mn = class {
 		e(this, "host", void 0), e(this, "loader", void 0), e(this, "element", void 0), e(this, "toggle", void 0), e(this, "text", w("p", {
 			class: "sl-message ag-muted",
 			"aria-live": "polite"
-		})), e(this, "nets", null), e(this, "on", !1), e(this, "problem", null), e(this, "problemFor", null), this.host = t, this.loader = n, this.toggle = T("Show what the nets see", () => void this.flip(), { "aria-pressed": "false" }), this.element = O("Inside the nets", w("p", { class: "ag-muted" }, "Red cells add to the heuristic's estimate, blue cells take from it. Arrows are the pushes the policy would make, brighter for the ones it favours."), this.toggle, this.text);
+		})), e(this, "nets", null), e(this, "on", !1), e(this, "problem", null), e(this, "problemFor", null), this.host = t, this.loader = n, this.toggle = T("Show what the nets see", () => void this.flip(), { "aria-pressed": "false" }), this.element = O("Inside the nets", w("p", { class: "ag-muted" }, "Red cells add to the heuristic's estimate and blue cells take from it, and the arrows are the pushes the policy would make, drawn brighter for the ones it favours."), this.toggle, this.text);
 	}
 	reset() {
 		this.on = !1, this.toggle.setAttribute("aria-pressed", "false"), this.toggle.textContent = "Show what the nets see", this.text.textContent = "", this.host.setOverlay(null);
@@ -3014,11 +3014,11 @@ var Sn = class {
 	}
 	showBenchmark(e) {
 		let t = e.budget.toLocaleString("en");
-		this.body.append(w("p", { class: "ag-muted" }, `Every solver ran on the same held-out generated levels with the same budget: ${t} positions examined per level. None of these levels was used in training.`), w("div", { class: "ag-stats" }, ...gn(e).map(({ value: e, label: t }) => ie(e, t))), w("div", { class: "ag-grid sl-groups" }, ...Cn(e).map((n) => k(`${wn(n.name, t)}: share solved (${n.count} levels)`, this.chart((t) => St(_n(e, n), 100, { width: t })))))), e.curves && this.showQuality(e, e.curves);
+		this.body.append(w("p", { class: "ag-muted" }, `Every solver ran on the same held-out generated levels with the same budget of ${t} positions examined per level, and none of these levels was used in training.`), w("div", { class: "ag-stats" }, ...gn(e).map(({ value: e, label: t }) => ie(e, t))), w("div", { class: "ag-grid sl-groups" }, ...Cn(e).map((n) => k(`${wn(n.name, t)}: share solved (${n.count} levels)`, this.chart((t) => St(_n(e, n), 100, { width: t })))))), e.curves && this.showQuality(e, e.curves);
 	}
 	showQuality(e, t) {
 		let n = (e) => void this.stops.push(e), r = hn(e);
-		this.body.append(w("h4", { class: "sl-subhead" }, "How good are the solutions?"), w("p", { class: "ag-muted" }, `Here the searches keep going after their first solution until the budget runs out or they prove a solution shortest, and every shorter solution counts from the positions examined when it was found. Classical A* finds the shortest solution first. The policy stops at its first answer. Lengths are in pushes, against each level's ${t.reference} solution.`), w("p", { class: "ag-muted" }, jt(t)), w("h4", { class: "sl-subhead" }, `All ${e.groups.find((e) => e.name === "all")?.count ?? ""} levels`), w("div", { class: "ag-grid sl-groups" }, ...At(t, e.solvers, Y, n, "pushes"))), e.hard_curves && r && this.body.append(w("h4", { class: "sl-subhead" }, `The ${r.count} levels classical A* cannot finish in ${e.budget.toLocaleString("en")} positions`), w("div", { class: "ag-grid sl-groups" }, ...At(e.hard_curves, e.solvers, Y, n, "pushes")));
+		this.body.append(w("h4", { class: "sl-subhead" }, "How good are the solutions?"), w("p", { class: "ag-muted" }, `Here the searches keep going after their first solution until the budget runs out or they prove a solution shortest, and every shorter solution counts from the positions examined when it was found. Classical A* finds the shortest solution first, and the policy stops at its first answer. Lengths are in pushes, measured against each level's ${t.reference} solution.`), w("p", { class: "ag-muted" }, jt(t)), w("h4", { class: "sl-subhead" }, `All ${e.groups.find((e) => e.name === "all")?.count ?? ""} levels`), w("div", { class: "ag-grid sl-groups" }, ...At(t, e.solvers, Y, n, "pushes"))), e.hard_curves && r && this.body.append(w("h4", { class: "sl-subhead" }, `The ${r.count} levels classical A* cannot finish in ${e.budget.toLocaleString("en")} positions`), w("div", { class: "ag-grid sl-groups" }, ...At(e.hard_curves, e.solvers, Y, n, "pushes")));
 	}
 	showTraining(e) {
 		let t = bn(e), n = e.rounds.flatMap((e) => e.replays), r = w("select", {
@@ -3130,7 +3130,7 @@ var Nn = class {
 			},
 			announce: (e) => this.announce(e)
 		}), this.editor.element.hidden = !0;
-		let c = ze((e) => this.load(e, null), (e) => this.announce(e)), l = w("div", { class: "ag-row" }, this.picker.element, this.editButton), u = w("p", { class: "sl-stats" }, this.moves, this.pushes, w("span", { class: "sl-hint ag-keys-only" }, "Arrows or WASD to move, Z to undo, R to restart"), w("span", { class: "sl-hint ag-touch-only" }, "Tap a square to walk there, or use the arrows to push"));
+		let c = ze((e) => this.load(e, null), (e) => this.announce(e)), l = w("div", { class: "ag-row" }, this.picker.element, this.editButton), u = w("p", { class: "sl-stats" }, this.moves, this.pushes, w("span", { class: "sl-hint ag-keys-only" }, "Use the arrows or WASD to move, Z to undo and R to restart"), w("span", { class: "sl-hint ag-touch-only" }, "Tap a square to walk there, or use the arrows to push"));
 		this.board.append(this.badge);
 		let d = w("div", { class: "sl-controls" }, w("div", { class: "ag-row" }, this.undoButton, this.redoButton, T("Restart", () => this.act({ kind: "restart" }))), this.buildDpad());
 		this.playOnly = [

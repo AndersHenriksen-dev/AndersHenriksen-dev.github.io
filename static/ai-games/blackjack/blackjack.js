@@ -1299,17 +1299,17 @@ var W = [
 	{
 		id: "hints",
 		name: "Hints",
-		blurb: "Ask for a hint when you want one. Each move is checked as you make it."
+		blurb: "Ask for a hint when you want one, and each move is checked as you make it."
 	},
 	{
 		id: "check",
 		name: "Check",
-		blurb: "No hints. After each round, every move is listed with the right one, and the count is quizzed now and then."
+		blurb: "There are no hints here. After each round every move is listed with the right one, and the count is quizzed now and then."
 	},
 	{
 		id: "solo",
 		name: "Solo",
-		blurb: "No help at all until the shoe ends, then a full report."
+		blurb: "There is no help at all until the shoe ends, and then you get a full report."
 	}
 ];
 function se(e) {
@@ -1376,7 +1376,7 @@ function de(e, t) {
 }
 function fe(e) {
 	if (e.correct) return `Right: ${G[e.chosen]} on ${e.situation}.`;
-	let t = G[e.advice.action], n = e.cost === null ? "" : ` That costs about ${J(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one: the index is ${q(e.advice.index.index)}.`;
+	let t = G[e.advice.action], n = e.cost === null ? "" : ` That costs about ${J(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one, since the index is ${q(e.advice.index.index)}.`;
 	return `Not quite: ${e.situation} calls for a ${t}, not a ${G[e.chosen]}.${r}${n}`;
 }
 var pe = {
@@ -1409,7 +1409,7 @@ function he(e, t, n) {
 	};
 }
 function ge(e, t, n) {
-	let r = `Insurance: you ${e ? "took it" : "refused it"}.`;
+	let r = `You ${e ? "took" : "refused"} insurance.`;
 	return {
 		text: t ? `${r} Right.` : `${r} Right move: ${e ? "refuse" : "take"} it. ${n}`,
 		correct: t
@@ -1712,7 +1712,7 @@ function ke(e, t) {
 	let k = m("label", {
 		for: "bj-counting",
 		class: "bj-check"
-	}, O, " Practise counting too: bet by the count, use the index plays and take insurance only when it pays"), A = m("div", { class: "bj-coach" }), ee = m("dl", { class: "bj-stats ag-numbers" }), te = m("div", { class: "bj-side" }, g("Help", T, D, k), g("Coach", A), g("This visit", ee));
+	}, O, " Practise counting too, so you bet by the count, use the index plays and take insurance only when it pays"), A = m("div", { class: "bj-coach" }), ee = m("dl", { class: "bj-stats ag-numbers" }), te = m("div", { class: "bj-side" }, g("Help", T, D, k), g("Coach", A), g("This visit", ee));
 	for (let e of W) T.append(h(e.name, () => {
 		n.level = e.id, r = se(e.id), Ee(n), Z();
 	}));
@@ -1733,7 +1733,7 @@ function ke(e, t) {
 		let t = null;
 		if (n.counting) {
 			let n = e === I();
-			_.bets += 1, f.bets += 1, n ? (_.betsRight += 1, f.betsRight += 1) : (t = `You bet ${e} at true count ${q(F(), 1)}; the ramp says ${I()}.`, u.push(t)), d.push(he(e, I(), F()));
+			_.bets += 1, f.bets += 1, n ? (_.betsRight += 1, f.betsRight += 1) : (t = `You bet ${e} at true count ${q(F(), 1)}, and the ramp says ${I()}.`, u.push(t)), d.push(he(e, I(), F()));
 		}
 		if (o = new xe(a, i, e), s = "round", y = !1, o.phase === "done") V();
 		else {
@@ -1754,7 +1754,7 @@ function ke(e, t) {
 		if (o === null || o.phase !== "insurance") return;
 		let t = e === ae(L, F(), n.counting);
 		_.moves += 1, f.moves += 1, t && (_.movesRight += 1, f.movesRight += 1);
-		let i = n.counting ? `Insurance pays from true count ${q(L.insurance_index)} up; it is ${q(F(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
+		let i = n.counting ? `Insurance pays from true count ${q(L.insurance_index)} up, and the count is ${q(F(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
 		t || u.push(a), d.push(ge(e, t, i)), r.checkEachMove && N(a, t), o.answerInsurance(e), o.phase === "done" && V(), y = !1, Z();
 	}
 	function ie(e) {
@@ -1768,9 +1768,9 @@ function ke(e, t) {
 		let e = `${o.endedAtDeal && o.net > 0 && o.insurance === 0 ? "Blackjack! " : ""}${o.net > 0 ? "You win" : o.net < 0 ? "You lose" : "Push"}: ${q(o.net, o.net % 1 ? 1 : 0)} units.`, t = e, i = null;
 		if (r.checkAfterRound) {
 			let n = d.filter((e) => !e.correct).length;
-			t = `${e} ${d.length ? `${d.length - n} of ${d.length} decisions right; the right move for each is listed under Coach.` : "No decisions this round."}`, i = d.length ? n === 0 : null;
+			t = `${e} ${d.length ? `You got ${d.length - n} of ${d.length} decisions right, and the right move for each is listed under Coach.` : "No decisions this round."}`, i = d.length ? n === 0 : null;
 		} else r.checkEachMove && l === !1 && (t = `${c} ${e}`, i = !1);
-		v = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out. Before the report: what is the running count?` : `${t} ${ce()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Count check: what is the running count now?`) : s = "bet", N(t, i);
+		v = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out, so before the report, what is the running count?` : `${t} ${ce()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Time for a count check. What is the running count now?`) : s = "bet", N(t, i);
 	}
 	function U(e) {
 		let t = Number.parseInt(e.value, 10), n = t === a.runningCount;
@@ -1807,7 +1807,7 @@ function ke(e, t) {
 		}
 		x.append(m("div", { class: "bj-dealer" }, e, m("p", { class: "bj-total ag-numbers" }, t)));
 		let n = m("div", { class: "bj-hands" });
-		o === null ? n.append(m("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(le(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), x.append(n), x.append(m("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe; the cut card comes out with ${a.cards.length - a.cut} left`));
+		o === null ? n.append(m("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(le(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), x.append(n), x.append(m("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe, and the cut card comes out with ${a.cards.length - a.cut} left`));
 	}
 	function Y() {
 		return !r.showMoveBefore && !y ? null : s === "bet" ? I() : o === null ? null : o.phase === "insurance" ? ae(L, F(), n.counting) ? "insure" : "no-insure" : o.phase === "player" ? H(L, o.decision(), n.counting).action : null;
@@ -1873,7 +1873,7 @@ function ke(e, t) {
 				v = !0, ye();
 			}));
 		}
-		o !== null && o.phase === "player" && (r.showMoveBefore || y) ? e.push(m("p", {}, de(H(L, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || y) ? e.push(m("p", {}, `True count ${q(F(), 1)}: bet ${I()} unit${I() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || y) && e.push(m("p", {}, ae(L, F(), n.counting) ? "Take insurance: the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !y && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(h("Hint", () => {
+		o !== null && o.phase === "player" && (r.showMoveBefore || y) ? e.push(m("p", {}, de(H(L, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || y) ? e.push(m("p", {}, `True count ${q(F(), 1)}: bet ${I()} unit${I() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || y) && e.push(m("p", {}, ae(L, F(), n.counting) ? "Take insurance, since the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !y && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(h("Hint", () => {
 			y = !0, Z();
 		}));
 		let t = e.filter((e) => e instanceof HTMLButtonElement);
@@ -2235,7 +2235,7 @@ function Fe() {
 	o.append(m("tr", {}, m("td", {}, "Dealer ace"), m("td", {}, "insure"), m("td", {}, q(L.insurance_index)), m("td", {}, "+3")));
 	for (let e of L.indices) o.append(m("tr", {}, m("td", {}, `${Q(e.kind, e.row)} v ${Pe(e.upcard)}`), m("td", {}, G[e.at_or_above]), m("td", {}, q(e.index)), m("td", {}, q(e.published))));
 	a.append(o);
-	let s = m("div", { class: "bj-side" }, g("Square", e), g("Index plays", m("p", { class: "ag-muted" }, "With the count on, make the play when the true count is at or above the index, and the chart move below it. Ours are worked out from exact values; the books' are shown to compare."), a));
+	let s = m("div", { class: "bj-side" }, g("Square", e), g("Index plays", m("p", { class: "ag-muted" }, "With the count on, you make the play when the true count is at or above the index and the chart move below it. Ours are worked out from exact values, and the books' are shown next to them so you can compare."), a));
 	function c(t, n, r, i) {
 		let a = U(L, t, n, r), o = Math.max(...Object.values(a)), s = m("ul", { class: "bj-values ag-numbers" });
 		for (let [e, t] of Object.entries(a).sort((e, t) => t[1] - e[1])) {
@@ -2296,7 +2296,7 @@ function Re() {
 	let e = new Map(Ae.map((e) => [e.method, e])), t = e.get("basic_flat"), n = e.get("count_spread"), r = [];
 	if (t && n) {
 		let e = (t.hands / 1e6).toFixed(1);
-		r.push(m("p", {}, `Played by the chart with the same bet every hand, this table keeps ${J(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${J(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands). Counting, betting 1 to 8 units by the true count and using the index plays turns it around: ${q(n.units_per_100_hands, 2)} units per 100 hands, a ${J(n.edge, 2)} edge on all money bet.`));
+		r.push(m("p", {}, `Played by the chart with the same bet every hand, this table keeps ${J(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${J(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands), and counting, betting 1 to 8 units by the true count and using the index plays turns it around to ${q(n.units_per_100_hands, 2)} units per 100 hands, which is a ${J(n.edge, 2)} edge on all money bet.`));
 	}
 	r.push(m("h4", {}, "Result per 100 hands, same shoes for every method"), Le(Ae.map((e) => ({
 		label: je[e.method] ?? e.method,
@@ -2306,11 +2306,11 @@ function Re() {
 		label: `${e.true_count === -6 ? "≤ " : e.true_count === 8 ? "≥ " : ""}${q(e.true_count)} (${J(e.share_of_hands, 1)} of hands)`,
 		value: e.edge,
 		note: J(e.edge, 1)
-	})), "edge"), m("p", { class: "ag-muted" }, "This is why counting works: the player has the edge only when the count is high, so that is when the bet goes up."));
+	})), "edge"), m("p", { class: "ag-muted" }, "This is why counting works, given that the player has the edge only when the count is high, and so that is when the bet goes up."));
 	let i = L.indices.filter((e) => e.index === e.published).length;
 	return {
 		stage: m("div", { class: "bj-numbers" }, ...r),
-		side: m("div", { class: "bj-side" }, g("How these were made", m("p", {}, "The chart is worked out from exact expected values for these rules, not copied, and a test checks it against the chart printed in the counting books: every square agrees."), m("p", {}, `The index plays come from the same values at each true count. ${i} of ${L.indices.length} match the books exactly; the rest are within one or two.`), m("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
+		side: m("div", { class: "bj-side" }, g("How these were made", m("p", {}, "I worked the chart out from exact expected values for these rules instead of copying it, and a test checks it against the chart printed in the counting books, where every square agrees."), m("p", {}, `The index plays come from the same values at each true count, and ${i} of ${L.indices.length} match the books exactly while the rest are within one or two.`), m("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
 	};
 }
 // src/blackjack/view.ts

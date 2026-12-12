@@ -3441,7 +3441,7 @@ function gt(e, t) {
 		Y().then((e) => {
 			e && (f || J(), G());
 		});
-	}), fe = b("p", { class: "wc-note ag-muted" }, "Draw a body, then train its brain here in your browser with the same genetic algorithm the project uses. Your walker then joins every race as a fifth lane."), he = b("div", { class: "ag-row" }), I = x("Remove mode", () => {
+	}), fe = b("p", { class: "wc-note ag-muted" }, "Draw a body and then train its brain here in your browser with the same genetic algorithm I used for the project, and your walker then joins every race as a fifth lane."), he = b("div", { class: "ag-row" }), I = x("Remove mode", () => {
 		U = !U, I.setAttribute("aria-pressed", String(U)), H?.setRemoving(U);
 	}, { "aria-pressed": "false" }), ge = b("div", {}), L = b("p", {
 		class: "wc-note ag-numbers",
@@ -3451,7 +3451,7 @@ function gt(e, t) {
 	}), B = b("p", {
 		class: "wc-note ag-numbers",
 		"aria-live": "polite"
-	}), V = b("div", { class: "wc-train-curve" }), ve = b("div", { hidden: "" }, he, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring; tap the same two again to make it a muscle (thick), and a third time to remove it."), ge, L, b("div", { class: "ag-row" }, R, I, z), B, V);
+	}), V = b("div", { class: "wc-train-curve" }), ve = b("div", { hidden: "" }, he, b("p", { class: "wc-note ag-muted" }, "Tap empty space to add a node and drag a node to move it. Tap two nodes to join them with a spring, tap the same two again to make it a muscle (thick), and tap them a third time to remove it."), ge, L, b("div", { class: "ag-row" }, R, I, z), B, V);
 	n.stage.append(S("Build your own walker", fe, M, ve));
 	let H = null, U = !1, W = 0;
 	function G() {
@@ -3500,7 +3500,7 @@ function gt(e, t) {
 				name: "Best so far, m",
 				points: C.curve.map((e) => [e.steps / 1e6, Math.max(0, e.best)])
 			}], 140, "million steps"));
-		} else a ? (B.textContent = "Scoring the first 64 random brains.", V.replaceChildren()) : (B.textContent = y ? `Your saved walker walks ${y.tested.toFixed(2)} m from 5 starts it never trained on (${y.fitness.toFixed(2)} m in training, after ${(y.steps / 1e6).toFixed(1)} million steps). It races in the fifth lane above.` : `Each press of Train runs ${ut / 1e6} million physics steps, about 35 seconds on a fast computer and longer on a phone. The headline runs had 50 million each.`, V.replaceChildren());
+		} else a ? (B.textContent = "Scoring the first 64 random brains.", V.replaceChildren()) : (B.textContent = y ? `Your saved walker walks ${y.tested.toFixed(2)} m from 5 starts it never trained on (${y.fitness.toFixed(2)} m in training, after ${(y.steps / 1e6).toFixed(1)} million steps). It races in the fifth lane above.` : `Each press of Train runs ${ut / 1e6} million physics steps, which takes about 35 seconds on a fast computer and longer on a phone, while the headline runs had 50 million each.`, V.replaceChildren());
 	}
 	let Te = b("div", {}), Oe = b("div", { class: "wc-verdicts" }), ke = b("div", {}), Ae = b("div", {
 		class: "ag-tabs",
@@ -3519,7 +3519,7 @@ function gt(e, t) {
 			scored: e
 		};
 	}), q = b("div", {}), Me = b("p", { class: "wc-note ag-muted" });
-	n.side.append(S("Held-out distance in 10 seconds", Te, Oe), S("Learning curves", ke, b("p", { class: "wc-note ag-muted" }, "Median of 5 runs per method, with the middle half of runs shaded. Each run had the same budget of physics steps.")), ...F.levels.length ? [S("Every run on every level", Ae, q, Me)] : []);
+	n.side.append(S("Held-out distance in 10 seconds", Te, Oe), S("Learning curves", ke, b("p", { class: "wc-note ag-muted" }, "This is the median of 5 runs per method with the middle half of runs shaded, and each run had the same budget of physics steps.")), ...F.levels.length ? [S("Every run on every level", Ae, q, Me)] : []);
 	function Ne() {
 		return !i || o === "flat" ? se : Ee(i.levels, o, s);
 	}
@@ -3612,7 +3612,7 @@ function gt(e, t) {
 				j.textContent += ` Every evolved walker ended within ${mt(n)} of where the Python code that trained it put it.`;
 			}
 		} else !e && !j.textContent && (j.textContent = "The four walkers for each body load when you start the race.");
-		ue.textContent = o === "flat" ? "Flat ground with the first held-out start, the same episode the Python code ran. Each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${ht(o)} ground${Fe() ? `, number ${s}` : ""}. Every walker trained on flat ground only. Every lane shares one x axis, so the walker furthest right is ahead.`, y && (ue.textContent += " Yours is the walker you trained here; it starts without the test nudge.");
+		ue.textContent = o === "flat" ? "This is flat ground with the first held-out start, which is the same episode the Python code ran, and each walker is the best of its method's 5 runs. Every lane shares one x axis, so the walker furthest right is ahead." : `${ht(o)} ground${Fe() ? `, number ${s}` : ""}. Every walker trained on flat ground only, and every lane shares one x axis, so the walker furthest right is ahead.`, y && (ue.textContent += " Yours is the walker you trained here, and it starts without the test nudge.");
 	}
 	function Ve() {
 		T.forEach((e, t) => e.setAttribute("aria-selected", String(pe[t] === a)));
@@ -3636,7 +3636,7 @@ function gt(e, t) {
 		let t = Object.fromEntries(ft.map((e, t) => [e, `${t + 1} ${ht(e)}`]));
 		q.replaceChildren(xe(e.scored, a, t));
 		let n = new Set(e.scored.runs.filter((e) => e.body === a).map((e) => e.seed)).size;
-		Me.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start. Ticks mark the median. A broken episode counts -1 m.`;
+		Me.textContent = `Each dot is the best walker of one run (${n} runs per method), scored as its mean over ${e.scored.ground_seeds.length} grounds of the level, each with its own nudged start, and the ticks mark the median. A broken episode counts as -1 m.`;
 	}
 	function Q(t) {
 		!m(e) || t.altKey || t.ctrlKey || t.metaKey || (t.key === " " ? (t.preventDefault(), Le()) : (t.key === "r" || t.key === "R") && i && J());

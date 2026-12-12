@@ -422,14 +422,14 @@ var k = [
 	{
 		id: "classical",
 		name: "Classical search",
-		about: "Depth-first search that tries first the jump leaving the fewest lone pegs and the pegs closest together. It skips mirrored positions and positions a pagoda function proves hopeless.",
+		about: "Depth-first search that tries first the jump leaving the fewest lone pegs and the pegs closest together, and it skips mirrored positions and positions that a pagoda function proves hopeless.",
 		model: null,
 		create: (e, t) => r(e, t)
 	},
 	{
 		id: "learned",
 		name: "Learned search",
-		about: "The same depth-first search, but it tries first the jump whose position a small net thinks most likely to be solvable. The net learned from positions labelled by an exact solver.",
+		about: "The same depth-first search, except that it tries first the jump whose position a small net thinks most likely to be solvable, and the net learned from positions labelled by an exact solver.",
 		model: "value",
 		create: (e, t, n) => {
 			let r = n;
@@ -439,7 +439,7 @@ var k = [
 	{
 		id: "policy",
 		name: "Policy net",
-		about: "No search at all: a net picks one jump after another and never takes one back. One wrong jump strands it.",
+		about: "There is no search at all, since a net picks one jump after another and never takes one back, so one wrong jump strands it.",
 		model: "policy",
 		create: (e, t, n) => {
 			let r = n;
@@ -835,9 +835,9 @@ function Y(e, t, n) {
 			let t = e.positionsExamined - n;
 			return `Solved after ${r} positions${t === 0 ? ", the fewest possible" : `, ${t.toLocaleString("en")} over the fewest possible`}.`;
 		}
-		case "unsolvable": return e.positionsExamined === 0 ? "No solution exists: the position classes rule it out before any jump." : `No solution exists: proved after ${r} positions.`;
-		case "budget": return e.positionsExamined >= t ? `Out of budget: all ${t.toLocaleString("en")} positions used.` : `Out of budget after ${r} positions: its searches kept finding nothing new.`;
-		case "stuck": return `Stuck after ${r} positions: no jump left, and it never goes back.`;
+		case "unsolvable": return e.positionsExamined === 0 ? "No solution exists, since the position classes rule it out before any jump." : `No solution exists, which it proved after ${r} positions.`;
+		case "budget": return e.positionsExamined >= t ? `Out of budget, with all ${t.toLocaleString("en")} positions used.` : `Out of budget after ${r} positions, since its searches kept finding nothing new.`;
+		case "stuck": return `Stuck after ${r} positions with no jump left, since it never goes back.`;
 	}
 }
 function Ne(e, t) {
@@ -869,7 +869,7 @@ var Fe = class {
 			stopReplay: null
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = C("Race", v("p", { class: "ag-muted" }, "The four solvers on this board with the same budget of positions examined. Each lane shows the position its solver looked at last; the pink tint shows where its recent positions have cleared pegs. Every solution has the same number of jumps, so the race is about how few positions a solver needs: a solver that never picks a losing jump needs one per peg."), v("div", { class: "pg-race-controls" }, r.wrap, v("div", { class: "ag-row" }, this.startButton, this.stopButton)), v("div", { class: "pg-race" }, ...this.lanes.map((e) => v("div", { class: "pg-lane" }, v("span", { class: "pg-lane-name" }, e.entry.name), e.canvas, v("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.message, this.table);
+		this.element = C("Race", v("p", { class: "ag-muted" }, "These are the four solvers on this board with the same budget of positions examined, and each lane shows the position its solver looked at last, while the pink tint shows where its recent positions have cleared pegs. Every solution has the same number of jumps, so the race is about how few positions a solver needs, given that a solver that never picks a losing jump needs one per peg."), v("div", { class: "pg-race-controls" }, r.wrap, v("div", { class: "ag-row" }, this.startButton, this.stopButton)), v("div", { class: "pg-race" }, ...this.lanes.map((e) => v("div", { class: "pg-lane" }, v("span", { class: "pg-lane-name" }, e.entry.name), e.canvas, v("div", { class: "ag-meter" }, e.meter), e.result, e.replay))), this.message, this.table);
 	}
 	reset() {
 		this.generation += 1, this.cancel?.(), this.cancel = null, this.chartStop?.(), this.chartStop = null, this.startButton.disabled = !1, this.stopButton.disabled = !0, this.message.textContent = "", this.table.replaceChildren(), this.finished = null;
@@ -1032,7 +1032,7 @@ function Re(e) {
 }
 var ze = class {
 	constructor(e, t = (...e) => fetch(...e)) {
-		s(this, "base", void 0), s(this, "fetcher", void 0), s(this, "element", void 0), s(this, "body", v("div", { class: "pg-scroll" })), s(this, "loadButton", void 0), s(this, "stops", []), this.base = e, this.fetcher = t, this.loadButton = y("Show the benchmark", () => void this.load()), this.element = C("Benchmark", v("p", { class: "ag-muted" }, "Every solver on the same generated boards, never trained on, with the same budget of positions examined. Every board can be solved, because the generator makes it by playing jumps backwards, and no solver can need fewer positions than the board has pegs."), this.loadButton, this.body);
+		s(this, "base", void 0), s(this, "fetcher", void 0), s(this, "element", void 0), s(this, "body", v("div", { class: "pg-scroll" })), s(this, "loadButton", void 0), s(this, "stops", []), this.base = e, this.fetcher = t, this.loadButton = y("Show the benchmark", () => void this.load()), this.element = C("Benchmark", v("p", { class: "ag-muted" }, "Every solver ran on the same generated boards, which none of them trained on, with the same budget of positions examined. Every board can be solved, since the generator makes it by playing jumps backwards, and no solver can need fewer positions than the board has pegs."), this.loadButton, this.body);
 	}
 	destroy() {
 		for (let e of this.stops) e();
@@ -1195,7 +1195,7 @@ var et = class {
 		let n = v("div", { class: "pg-stats" }, this.pegs, this.jumps);
 		this.solverPicker.addEventListener("change", () => this.pickSolver());
 		let r = C("Solve", this.solverPicker, this.solverAbout, this.budget.wrap, v("div", { class: "ag-row" }, this.solveButton, this.playButton), this.progress), i = C("New board", v("p", { class: "pg-hint" }, "A random shape, filled by playing jumps backwards from one peg, so it can always be solved."), v("div", { class: "ag-fields" }, v("div", { class: "ag-field" }, v("label", { for: this.sizeId }, "Grid"), this.size), this.empty.wrap, this.seed.wrap), y("Make board", () => this.makeBoard()));
-		this.rows.input.addEventListener("change", () => this.resizeDrawing()), this.cols.input.addEventListener("change", () => this.resizeDrawing()), this.drawPanel = C("Draw", v("p", { class: "pg-hint" }, "Click a cell to cycle it: peg, empty hole, no hole. With the target tool, click a hole to make it the one the last peg must finish on; click it again for no target."), v("div", {
+		this.rows.input.addEventListener("change", () => this.resizeDrawing()), this.cols.input.addEventListener("change", () => this.resizeDrawing()), this.drawPanel = C("Draw", v("p", { class: "pg-hint" }, "Click a cell to cycle it through peg, empty hole and no hole. With the target tool, click a hole to make it the one the last peg must finish on, and click it again for no target."), v("div", {
 			class: "pg-draw-tools",
 			role: "group",
 			"aria-label": "Drawing tool"
@@ -1247,7 +1247,7 @@ var et = class {
 	load(t) {
 		this.solution = [], this.stopSolver(), this.queue = [], this.animation = null, this.board = t, this.game = new a(t), this.history = [this.game.start()], this.index = 0, this.selected = -1, this.cursor = -1, this.solution = [], this.title.textContent = t.title || "Untitled board";
 		let n = t.target === null ? "Finish with one peg, anywhere." : "Finish with one peg, on the ringed hole.", r = e(t).length === 0 ? " Position classes prove this board can never be finished." : "";
-		this.about.textContent = n + r, this.hint.replaceChildren(v("span", { class: "ag-keys-only" }, "Click a peg, then where it should land. Or move with the arrow keys and press Space; Z undoes."), v("span", { class: "ag-touch-only" }, "Tap a peg, then where it should land.")), this.progress.textContent = "", this.setStatus("", !1), this.resize(), this.update(), this.race.reset();
+		this.about.textContent = n + r, this.hint.replaceChildren(v("span", { class: "ag-keys-only" }, "Click a peg and then where it should land, or move with the arrow keys and press Space. Z undoes."), v("span", { class: "ag-touch-only" }, "Tap a peg, then where it should land.")), this.progress.textContent = "", this.setStatus("", !1), this.resize(), this.update(), this.race.reset();
 	}
 	setMode(e) {
 		if (e !== (this.drawing !== null)) {

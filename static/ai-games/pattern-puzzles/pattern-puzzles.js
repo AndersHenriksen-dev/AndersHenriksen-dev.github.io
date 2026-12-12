@@ -1067,7 +1067,7 @@ function De(r) {
 		try {
 			let t = await i.manifest(), n = h(e).map((e) => t.models.find((t) => t.name === e));
 			if (n.some((e) => e === void 0)) {
-				u.textContent = "The networks for this set are still training. The New pairings tab has them now.";
+				u.textContent = "The networks for this set are still training, but the New pairings tab has them now.";
 				return;
 			}
 			let r = n.reduce((e, t) => e + (t?.bytes ?? 0), 0);
@@ -1105,7 +1105,7 @@ function De(r) {
 	function v() {
 		if (s === null) return;
 		let { regime: t, puzzle: n, open: r } = s, i = a.get(t);
-		p.hidden = i !== void 0, p.disabled = c, i === void 0 ? l.replaceChildren(e("p", {}, "Two small networks of about 87,000 numbers each learned these puzzles from a million examples. They answer here in your browser.")) : l.replaceChildren(...i.map((t) => {
+		p.hidden = i !== void 0, p.disabled = c, i === void 0 ? l.replaceChildren(e("p", {}, "Two small networks of about 87,000 numbers each learned these puzzles from a million examples, and they answer here in your browser.")) : l.replaceChildren(...i.map((t) => {
 			let i = q.find((e) => e.kind === t.kind)?.about ?? "", a = e("p", { class: "pp-pick" }, r ? "Thinking..." : "Answer first to see its pick.");
 			r && window.setTimeout(() => {
 				_(t, n).then((e) => {
@@ -1232,12 +1232,12 @@ var Q = "pattern-puzzles", $ = [
 	{
 		regime: "novel_pairs",
 		label: "New pairings",
-		about: "Each puzzle uses a rule on a part it was never paired with in training: a moving dot, spread bars, corner marks that combine, or ticks that turn."
+		about: "Each puzzle uses a rule on a part it was never paired with in training, such as a moving dot, spread bars, corner marks that combine, or ticks that turn."
 	},
 	{
 		regime: "more_rules",
 		label: "Three rules",
-		about: "Three parts change at once. The models in this regime trained on puzzles with one or two."
+		about: "Three parts change at once, and the models in this regime only trained on puzzles with one or two."
 	}
 ], Ie = `
 .ai-game--${Q} .pp-board { display: flex; flex-direction: column; gap: 14px; align-items: center; }
@@ -1335,7 +1335,7 @@ function Re(r, i) {
 		let t = $.find((e) => e.regime === s) ?? $[0];
 		p.forEach((e, t) => e.setAttribute("aria-selected", String($[t]?.regime === s))), b.textContent = t?.about ?? "";
 		let n = d !== null;
-		if (x.setAttribute("aria-label", "A three by three grid of line drawings; the last tile is missing."), x.replaceChildren(...l.context.map((t) => e("div", { class: "pp-cell" }, Z(t))), e("div", { class: "pp-cell pp-gap" }, Z(n ? l.choices[l.answer] ?? null : null))), C.replaceChildren(...l.choices.map((t, r) => {
+		if (x.setAttribute("aria-label", "A three by three grid of line drawings with the last tile missing."), x.replaceChildren(...l.context.map((t) => e("div", { class: "pp-cell" }, Z(t))), e("div", { class: "pp-cell pp-gap" }, Z(n ? l.choices[l.answer] ?? null : null))), C.replaceChildren(...l.choices.map((t, r) => {
 			let i = ["pp-choice"];
 			n && r === l.answer ? i.push("pp-right") : n && r === d ? i.push("pp-wrong") : n && i.push("pp-faded");
 			let a = e("button", {

@@ -807,7 +807,7 @@ var Oe = class {
 	{
 		id: "classical",
 		name: "Classical A*",
-		about: "A* with the one bound the rules give: a press flips at most 5 lanterns. Finds a shortest solution, if the budget lasts.",
+		about: "A* with the one bound the rules give, which is that a press flips at most 5 lanterns, so it finds a shortest solution if the budget lasts.",
 		model: null,
 		create: (e, t) => we(e, t)
 	},
@@ -821,7 +821,7 @@ var Oe = class {
 	{
 		id: "policy",
 		name: "Policy net",
-		about: "No search: presses the lantern a net trained on exact answers likes best, never going back.",
+		about: "There is no search here, since it presses the lantern that a net trained on exact answers likes best and never goes back.",
 		model: "policy",
 		create: (e, t, { net: n }) => new Oe(e, n, t)
 	},
@@ -1412,7 +1412,7 @@ function st(e) {
 }
 var ct = class {
 	constructor(n, r = (...e) => fetch(...e)) {
-		p(this, "base", void 0), p(this, "fetcher", void 0), p(this, "element", void 0), p(this, "body", e("div", { class: "lo-results" })), p(this, "loadButton", void 0), p(this, "stops", []), p(this, "qualityBox", e("div", { class: "ag-grid" })), this.base = n, this.fetcher = r, this.loadButton = t("Show the benchmark", () => void this.load()), this.element = o("Benchmark", e("p", { class: "ag-muted" }, "Every solver on the same held-out boards, never trained on, with the same budget of positions examined. Each board's shortest solution is proven by the exact solver, so the extra presses are exact."), this.loadButton, this.body);
+		p(this, "base", void 0), p(this, "fetcher", void 0), p(this, "element", void 0), p(this, "body", e("div", { class: "lo-results" })), p(this, "loadButton", void 0), p(this, "stops", []), p(this, "qualityBox", e("div", { class: "ag-grid" })), this.base = n, this.fetcher = r, this.loadButton = t("Show the benchmark", () => void this.load()), this.element = o("Benchmark", e("p", { class: "ag-muted" }, "Every solver ran on the same held-out boards, which none of them trained on, with the same budget of positions examined, and since each board's shortest solution is proven by the exact solver, the extra presses are exact."), this.loadButton, this.body);
 	}
 	destroy() {
 		for (let e of this.stops) e();
@@ -1515,7 +1515,7 @@ function Z(e, t, n) {
 		}
 		case "unsolvable": return `No solution exists (${r} positions).`;
 		case "budget": return `Out of budget after ${r} positions (budget ${I(t)}).`;
-		case "stuck": return `Stuck after ${r} positions: every press left leads back.`;
+		case "stuck": return `Stuck after ${r} positions, since every press left leads back.`;
 	}
 }
 function yt(e, t) {
@@ -1541,7 +1541,7 @@ var bt = class {
 			stopReplay: null
 		}));
 		for (let e of this.lanes) e.replay.addEventListener("click", () => this.toggleReplay(e));
-		this.element = o("Race", e("p", { class: "ag-muted" }, "The four solvers on this board with the same budget of positions examined. Each lane shows the position its solver looked at last; the pink tint marks the lanterns still lit in the positions it has been looking at, its latest ones counting most. The exact solver's answer is the finish line: the table says how far over the shortest each solution went."), e("div", { class: "lo-race-controls" }, a.wrap, e("div", { class: "ag-row" }, this.startButton, this.stopButton)), e("div", { class: "lo-race" }, ...this.lanes.map((t) => e("div", { class: "lo-lane" }, e("span", { class: "lo-lane-name" }, t.entry.name), t.canvas, e("div", { class: "ag-meter" }, t.meter), t.result, t.replay))), this.live.element, this.message, this.table);
+		this.element = o("Race", e("p", { class: "ag-muted" }, "These are the four solvers on this board with the same budget of positions examined, and each lane shows the position its solver looked at last, while the pink tint marks the lanterns still lit in the positions it has been looking at, with its latest ones counting most. The exact solver's answer is the finish line, and the table says how far over the shortest each solution went."), e("div", { class: "lo-race-controls" }, a.wrap, e("div", { class: "ag-row" }, this.startButton, this.stopButton)), e("div", { class: "lo-race" }, ...this.lanes.map((t) => e("div", { class: "lo-lane" }, e("span", { class: "lo-lane-name" }, t.entry.name), t.canvas, e("div", { class: "ag-meter" }, t.meter), t.result, t.replay))), this.live.element, this.message, this.table);
 	}
 	drawLive(e, t = !1) {
 		let n = this.host.shortest();
@@ -1655,7 +1655,7 @@ var bt = class {
 			}[i.status], s = a && r !== null ? String(i.moves.length - r) : "", c = a ? t("Play", () => this.host.play(i.moves), { "aria-label": `Play ${n.entry.name}'s solution` }) : "";
 			return e("tr", {}, e("th", { scope: "row" }, n.entry.name), e("td", {}, a ? String(i.moves.length) : o), e("td", {}, s), e("td", {}, I(i.positionsExamined)), e("td", {}, c));
 		});
-		return e("table", { class: "lo-table ag-numbers" }, e("caption", { class: "ag-muted" }, r === null ? `Budget ${I(n)} positions each. This board has no solution: the exact solver proves it.` : `Budget ${I(n)} positions each. The proven shortest solution is ${L(r, "press", "presses")}.`), e("thead", {}, i), e("tbody", {}, ...a));
+		return e("table", { class: "lo-table ag-numbers" }, e("caption", { class: "ag-muted" }, r === null ? `Budget ${I(n)} positions each. This board has no solution, and the exact solver proves it.` : `Budget ${I(n)} positions each. The proven shortest solution is ${L(r, "press", "presses")}.`), e("thead", {}, i), e("tbody", {}, ...a));
 	}
 };
 function xt(e) {
@@ -1813,7 +1813,7 @@ var Ft = class {
 	}
 	update() {
 		let t = N(this.level.board, this.lights), n = this.lights === 0n;
-		if (this.title.textContent = this.editing ? "Editing: tap a cell to make it dark, lit or a gap." : this.level.title || "Your board", this.pressCount.textContent = `Presses: ${this.index}`, this.shortest.textContent = t.presses === null ? "No set of presses darkens this board." : `Shortest from here: ${t.presses.length} (proven, no search)`, this.board.classList.toggle("lo-solved", n && !this.editing), this.board.classList.toggle("lo-editing", this.editing), this.undoButton.disabled = this.editing || this.index === 0, this.redoButton.disabled = this.editing || this.index >= this.presses.length, n && this.index > 0 && !this.editing) {
+		if (this.title.textContent = this.editing ? "You are editing, so tap a cell to make it dark, lit or a gap." : this.level.title || "Your board", this.pressCount.textContent = `Presses: ${this.index}`, this.shortest.textContent = t.presses === null ? "No set of presses darkens this board." : `Shortest from here: ${t.presses.length} (proven, no search)`, this.board.classList.toggle("lo-solved", n && !this.editing), this.board.classList.toggle("lo-editing", this.editing), this.undoButton.disabled = this.editing || this.index === 0, this.redoButton.disabled = this.editing || this.index >= this.presses.length, n && this.index > 0 && !this.editing) {
 			let e = N(this.level.board, this.level.lights).presses?.length, t = e === this.index ? ", the shortest possible." : `. The shortest is ${e}.`;
 			this.setStatus(`All dark in ${L(this.index, "press", "presses")}${t} Random start gives a new board of this shape.`);
 		} else this.setStatus("");
