@@ -369,7 +369,7 @@ function E(e) {
 	}, E(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
-function te(e, t) {
+function D(e, t) {
 	if (E(e) != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -380,13 +380,13 @@ function te(e, t) {
 	return (t === "string" ? String : Number)(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
-function D(e) {
-	var t = te(e, "string");
+function te(e) {
+	var t = D(e, "string");
 	return E(t) == "symbol" ? t : t + "";
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
 function O(e, t, n) {
-	return (t = D(t)) in e ? Object.defineProperty(e, t, {
+	return (t = te(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -430,13 +430,13 @@ function k(e) {
 function A(e) {
 	return e === 1 || e === 10 ? -1 : +(e <= 6);
 }
-function j(e, t) {
+function re(e, t) {
 	return e * 52 / Math.max(t, 1);
 }
-function re(e, t) {
+function ie(e, t) {
 	return new ne(t).shuffle(Array.from({ length: e * 52 }, (e, t) => t));
 }
-var ie = class {
+var ae = class {
 	constructor(e, t) {
 		O(this, "cards", void 0), O(this, "cut", void 0), O(this, "position", 0), O(this, "runningCount", 0), this.cards = e, this.cut = Math.trunc(e.length * t);
 	}
@@ -452,12 +452,12 @@ var ie = class {
 		return this.cards.length - this.position;
 	}
 	trueCount() {
-		return j(this.runningCount, this.cardsLeft());
+		return re(this.runningCount, this.cardsLeft());
 	}
 	needsShuffle() {
 		return this.position >= this.cut;
 	}
-}, M = {
+}, j = {
 	rules: {
 		decks: 6,
 		dealer_hits_soft_17: !1,
@@ -1164,7 +1164,7 @@ var ie = class {
 	]
 };
 // src/blackjack/hand.ts
-function N(e) {
+function M(e) {
 	let t = e.reduce((e, t) => e + t, 0);
 	return e.includes(1) && t + 10 <= 21 ? {
 		total: t + 10,
@@ -1174,16 +1174,16 @@ function N(e) {
 		soft: !1
 	};
 }
-function P(e) {
+function N(e) {
 	return e.length === 2 && e.includes(1) && e.includes(10);
 }
-function F(e, t) {
-	let { total: n, soft: r } = N(e);
+function P(e, t) {
+	let { total: n, soft: r } = M(e);
 	return n > 17 || n === 17 && !(r && t);
 }
 // src/blackjack/strategy.ts
-var I = M;
-function ae(e, t, n, r) {
+var F = j;
+function I(e, t, n, r) {
 	let i = e[t][String(n)]?.[e.upcards.indexOf(r)];
 	if (i === void 0) throw RangeError(`no chart square for ${t} ${n} against ${r}`);
 	return i;
@@ -1198,12 +1198,12 @@ function L(e, t, n, r, i) {
 function R(e, t) {
 	return e === "D" || e === "Ds" ? t.canDouble ? "double" : e === "D" ? "hit" : "stand" : e === "R" || e === "Rs" ? t.canSurrender ? "surrender" : e === "R" ? "hit" : "stand" : e === "H" ? "hit" : "stand";
 }
-function z(e, t) {
+function oe(e, t) {
 	return e === "double" ? t.canDouble : e === "split" ? t.canSplit : e !== "surrender" || t.canSurrender;
 }
-function oe(e, t) {
+function z(e, t) {
 	let n = t.trueCount >= e.index ? e.at_or_above : e.below;
-	return z(n, t) ? n : n === "double" ? "hit" : null;
+	return oe(n, t) ? n : n === "double" ? "hit" : null;
 }
 function B(e, t, n) {
 	let { ranks: r, upcard: i } = t;
@@ -1215,7 +1215,7 @@ function B(e, t, n) {
 			row: a,
 			index: o
 		};
-		let s = ae(e, "pair", a, i);
+		let s = I(e, "pair", a, i);
 		if (s === "P" && o === null) return {
 			action: "split",
 			kind: "pair",
@@ -1229,14 +1229,14 @@ function B(e, t, n) {
 			index: null
 		};
 	}
-	let { total: a, soft: o } = N(r), s = o ? "soft" : "hard";
+	let { total: a, soft: o } = M(r), s = o ? "soft" : "hard";
 	if (a >= 21) return {
 		action: "stand",
 		kind: s,
 		row: a,
 		index: null
 	};
-	let c = Math.max(a, 4), l = ae(e, s, c, i);
+	let c = Math.max(a, 4), l = I(e, s, c, i);
 	if (t.canSurrender) {
 		let r = n ? L(e, s, c, i, !0) : null;
 		if (r !== null) return t.trueCount >= r.index ? {
@@ -1258,7 +1258,7 @@ function B(e, t, n) {
 	if (n) {
 		let n = L(e, s, c, i, !1);
 		if (n !== null) {
-			let e = oe(n, t);
+			let e = z(n, t);
 			if (e !== null) return {
 				action: e,
 				kind: s,
@@ -1304,7 +1304,7 @@ var U = [
 	{
 		id: "check",
 		name: "Check",
-		blurb: "No hints. Your moves are checked after each round, and the count is quizzed now and then."
+		blurb: "No hints. After each round, every move is listed with the right one, and the count is quizzed now and then."
 	},
 	{
 		id: "solo",
@@ -1342,17 +1342,17 @@ var W = {
 	"a 9",
 	"a 10"
 ];
-function G(e, t) {
+function ue(e, t) {
 	return e.kind === "pair" ? t[0] === 1 ? "a pair of aces" : `a pair of ${t[0]}s` : `${e.kind} ${e.row}`;
 }
-function K(e) {
+function G(e) {
 	return le[e] ?? String(e);
 }
-function q(e, t = 0) {
+function K(e, t = 0) {
 	let n = e.toFixed(t);
 	return e > 0 ? `+${n}` : n === "-0" || n === "-0.0" ? n.slice(1) : n;
 }
-function ue(e, t, n, r) {
+function de(e, t, n, r) {
 	let i = B(e, t, r), a = n === i.action, o = null;
 	if (!a && i.index === null) {
 		let r = H(e, i.kind, i.row, t.upcard), a = r[i.action], s = r[n];
@@ -1363,33 +1363,69 @@ function ue(e, t, n, r) {
 		advice: i,
 		correct: a,
 		cost: o,
-		situation: `${G(i, t.ranks)} against ${K(t.upcard)}`
+		situation: `${ue(i, t.ranks)} against ${G(t.upcard)}`
 	};
 }
-function de(e, t) {
-	let n = `${G(e, t.ranks)} against ${K(t.upcard)}`, r = W[e.action];
+function fe(e, t) {
+	let n = `${ue(e, t.ranks)} against ${G(t.upcard)}`, r = W[e.action];
 	if (e.index !== null) {
-		let i = e.index, a = t.trueCount >= i.index, o = `the index play says ${W[i.at_or_above]} from true count ${q(i.index)} up, ${W[i.below]} below it`;
-		return `${pe(n)}: ${r}. The true count is ${q(t.trueCount, 1)} and ${o}${a ? "" : ", so the chart move stands"}.`;
+		let i = e.index, a = t.trueCount >= i.index, o = `the index play says ${W[i.at_or_above]} from true count ${K(i.index)} up, ${W[i.below]} below it`;
+		return `${J(n)}: ${r}. The true count is ${K(t.trueCount, 1)} and ${o}${a ? "" : ", so the chart move stands"}.`;
 	}
-	return `${pe(n)}: ${r}, as the chart says.`;
-}
-function fe(e) {
-	if (e.correct) return `Right: ${W[e.chosen]} on ${e.situation}.`;
-	let t = W[e.advice.action], n = e.cost === null ? "" : ` That costs about ${J(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one: the index is ${q(e.advice.index.index)}.`;
-	return `Not quite: ${e.situation} calls for a ${t}, not a ${W[e.chosen]}.${r}${n}`;
-}
-function J(e, t = 1) {
-	return `${(e * 100).toFixed(t)}%`;
+	return `${J(n)}: ${r}, as the chart says.`;
 }
 function pe(e) {
+	if (e.correct) return `Right: ${W[e.chosen]} on ${e.situation}.`;
+	let t = W[e.advice.action], n = e.cost === null ? "" : ` That costs about ${q(e.cost)} of the bet on average.`, r = e.advice.index === null ? "" : ` The count switched this one: the index is ${K(e.advice.index.index)}.`;
+	return `Not quite: ${e.situation} calls for a ${t}, not a ${W[e.chosen]}.${r}${n}`;
+}
+var me = {
+	hit: "hit",
+	stand: "stood",
+	double: "doubled",
+	split: "split",
+	surrender: "surrendered"
+};
+function he(e) {
+	let t = `${J(e.situation)}: you ${me[e.chosen]}.`;
+	if (e.correct) return {
+		text: `${t} Right.`,
+		correct: !0
+	};
+	let n = e.cost === null ? "" : ` (yours costs ${q(e.cost)} of the bet)`, r = e.advice.index === null ? "" : `, by the index play at true count ${K(e.advice.index.index)}`;
+	return {
+		text: `${t} Right move: ${W[e.advice.action]}${r}${n}.`,
+		correct: !1
+	};
+}
+function ge(e, t, n) {
+	let r = `Bet at true count ${K(n, 1)}: you bet ${e}.`;
+	return e === t ? {
+		text: `${r} Right.`,
+		correct: !0
+	} : {
+		text: `${r} Right bet: ${t}.`,
+		correct: !1
+	};
+}
+function _e(e, t, n) {
+	let r = `Insurance: you ${e ? "took it" : "refused it"}.`;
+	return {
+		text: t ? `${r} Right.` : `${r} Right move: ${e ? "refuse" : "take"} it. ${n}`,
+		correct: t
+	};
+}
+function q(e, t = 1) {
+	return `${(e * 100).toFixed(t)}%`;
+}
+function J(e) {
 	return e.charAt(0).toUpperCase() + e.slice(1);
 }
-function me(e) {
+function ve(e) {
 	return Math.max(.5, Math.round(e / 52 * 2) / 2);
 }
 // src/blackjack/drill.ts
-var he = [
+var ye = [
 	{
 		cards: 13,
 		name: "Quarter deck"
@@ -1402,7 +1438,7 @@ var he = [
 		cards: 52,
 		name: "Whole deck"
 	}
-], ge = [
+], be = [
 	{
 		ms: 2e3,
 		name: "Slow (2 s)"
@@ -1420,7 +1456,7 @@ var he = [
 		name: "Casino (0.35 s)"
 	}
 ];
-function _e(e) {
+function xe(e) {
 	let t = 52, n = 1e3, r = !0, i = null, a = [], o = 0, s = [], c = p("div", { class: "bj-drill-card" }), l = p("p", { class: "ag-muted ag-numbers" }, "Press start. Count +1 for 2 to 6, 0 for 7 to 9, -1 for tens, faces and aces."), u = p("div", { class: "ag-row" }), d = p("p", {
 		class: "bj-feedback",
 		role: "status"
@@ -1444,12 +1480,12 @@ function _e(e) {
 		class: "bj-check"
 	}, v, " Show each card's tag (turn off once you know them)")), h("Your drills", y));
 	function x() {
-		g.replaceChildren(...he.map((e) => {
+		g.replaceChildren(...ye.map((e) => {
 			let n = m(e.name, () => {
 				t = e.cards, x();
 			});
 			return n.setAttribute("aria-pressed", String(e.cards === t)), n;
-		})), _.replaceChildren(...ge.map((e) => {
+		})), _.replaceChildren(...be.map((e) => {
 			let t = m(e.name, () => {
 				n = e.ms, x();
 			});
@@ -1460,7 +1496,7 @@ function _e(e) {
 		i !== null && clearTimeout(i), i = null;
 	}
 	function C() {
-		S(), a = re(1, crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0]).slice(0, t), o = 0, d.textContent = "", d.className = "bj-feedback", u.replaceChildren(), f.disabled = !0, w();
+		S(), a = ie(1, crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0]).slice(0, t), o = 0, d.textContent = "", d.className = "bj-feedback", u.replaceChildren(), f.disabled = !0, w();
 	}
 	function w() {
 		if (o >= a.length) {
@@ -1468,7 +1504,7 @@ function _e(e) {
 			return;
 		}
 		let e = a[o];
-		o += 1, c.replaceChildren(T(e, r ? q(A(k(e))) : void 0)), l.textContent = `Card ${o} of ${a.length}`, i = setTimeout(w, n);
+		o += 1, c.replaceChildren(T(e, r ? K(A(k(e))) : void 0)), l.textContent = `Card ${o} of ${a.length}`, i = setTimeout(w, n);
 	}
 	function E() {
 		i = null, c.replaceChildren(T(null)), l.textContent = `${a.length} cards shown. What is the running count?`, e.textContent = l.textContent;
@@ -1483,7 +1519,7 @@ function _e(e) {
 				cards: a.length,
 				pace: n,
 				right: o
-			}), d.textContent = o ? `Right: ${q(i)}.${a.length === 52 ? " A whole deck always counts back to 0." : ""}` : `The count was ${q(i)}, you said ${Number.isNaN(r) ? "nothing" : q(r)}.`, d.className = `bj-feedback ${o ? "bj-good" : "bj-bad"}`, e.textContent = d.textContent, u.replaceChildren(), f.disabled = !1, f.textContent = "Again", y.replaceChildren(...s.slice(0, 8).map((e) => p("li", {}, `${e.right ? "✓" : "✗"} ${e.cards} cards at ${(e.pace / 1e3).toFixed(2)} s`)));
+			}), d.textContent = o ? `Right: ${K(i)}.${a.length === 52 ? " A whole deck always counts back to 0." : ""}` : `The count was ${K(i)}, you said ${Number.isNaN(r) ? "nothing" : K(r)}.`, d.className = `bj-feedback ${o ? "bj-good" : "bj-bad"}`, e.textContent = d.textContent, u.replaceChildren(), f.disabled = !1, f.textContent = "Again", y.replaceChildren(...s.slice(0, 8).map((e) => p("li", {}, `${e.right ? "✓" : "✗"} ${e.cards} cards at ${(e.pace / 1e3).toFixed(2)} s`)));
 		};
 		t.addEventListener("keydown", (e) => {
 			e.key === "Enter" && r();
@@ -1499,7 +1535,7 @@ function _e(e) {
 function Y(e) {
 	return e.map(k);
 }
-var ve = class {
+var Se = class {
 	constructor(e, t, n) {
 		O(this, "shoe", void 0), O(this, "rules", void 0), O(this, "bet", void 0), O(this, "phase", void 0), O(this, "hands", void 0), O(this, "dealer", void 0), O(this, "moves", []), O(this, "index", 0), O(this, "insurance", 0), O(this, "net", 0), O(this, "wagered", 0), O(this, "endedAtDeal", !1), this.shoe = e, this.rules = t, this.bet = n;
 		let r = e.draw(), i = e.draw(), a = e.draw(), o = e.draw(!1);
@@ -1524,10 +1560,10 @@ var ve = class {
 	}
 	afterInsurance() {
 		let e = Y(this.dealer), t = Y(this.hands[0].cards);
-		if (P(e) || P(t)) {
+		if (N(e) || N(t)) {
 			this.shoe.turnOver(this.dealer[1]);
-			let n = P(e) ? 2 * this.insurance : -this.insurance, r;
-			r = P(e) ? P(t) ? 0 : -this.bet : this.bet * this.rules.blackjack_pays, this.hands[0].net = r, this.hands[0].done = !0, this.net = r + n, this.wagered = this.bet + this.insurance, this.endedAtDeal = !0, this.phase = "done";
+			let n = N(e) ? 2 * this.insurance : -this.insurance, r;
+			r = N(e) ? N(t) ? 0 : -this.bet : this.bet * this.rules.blackjack_pays, this.hands[0].net = r, this.hands[0].done = !0, this.net = r + n, this.wagered = this.bet + this.insurance, this.endedAtDeal = !0, this.phase = "done";
 		} else this.advance();
 	}
 	legal() {
@@ -1569,27 +1605,27 @@ var ve = class {
 	advance() {
 		for (; this.index < this.hands.length;) {
 			let e = this.hand;
-			if (e.cards.length === 1 && (e.cards.push(this.shoe.draw()), k(e.cards[0]) === 1 && this.rules.split_aces_once && (e.done = !0)), !e.done && N(Y(e.cards)).total < 21) return;
+			if (e.cards.length === 1 && (e.cards.push(this.shoe.draw()), k(e.cards[0]) === 1 && this.rules.split_aces_once && (e.done = !0)), !e.done && M(Y(e.cards)).total < 21) return;
 			this.index += 1;
 		}
 		this.finish();
 	}
 	finish() {
 		this.index = this.hands.length - 1, this.shoe.turnOver(this.dealer[1]);
-		let e = this.hands.some((e) => !e.surrendered && N(Y(e.cards)).total <= 21);
-		for (; e && !F(Y(this.dealer), this.rules.dealer_hits_soft_17);) this.dealer.push(this.shoe.draw());
-		let t = N(Y(this.dealer)).total, n = 0;
+		let e = this.hands.some((e) => !e.surrendered && M(Y(e.cards)).total <= 21);
+		for (; e && !P(Y(this.dealer), this.rules.dealer_hits_soft_17);) this.dealer.push(this.shoe.draw());
+		let t = M(Y(this.dealer)).total, n = 0;
 		for (let e of this.hands) e.net = X(e, t), n += e.net;
 		this.net = n - this.insurance, this.wagered = this.hands.reduce((e, t) => e + t.bet, 0) + this.insurance, this.phase = "done";
 	}
 };
 function X(e, t) {
 	if (e.surrendered) return -e.bet / 2;
-	let n = N(Y(e.cards)).total;
+	let n = M(Y(e.cards)).total;
 	return n > 21 ? -e.bet : t > 21 || n > t ? e.bet : n === t ? 0 : -e.bet;
 }
 // src/blackjack/play.ts
-var ye = [
+var Ce = [
 	{
 		action: "hit",
 		key: "h",
@@ -1615,10 +1651,10 @@ var ye = [
 		key: "r",
 		label: "Surrender"
 	}
-], be = [...new Set(I.bet_ramp.map((e) => e.units))], xe = "blackjack-trainer-settings";
-function Se() {
+], we = [...new Set(F.bet_ramp.map((e) => e.units))], Te = "blackjack-trainer-settings";
+function Ee() {
 	try {
-		let e = JSON.parse(localStorage.getItem(xe) ?? "{}");
+		let e = JSON.parse(localStorage.getItem(Te) ?? "{}");
 		return {
 			level: U.some((t) => t.id === e.level) ? e.level : "coach",
 			counting: e.counting === !0
@@ -1630,16 +1666,16 @@ function Se() {
 		};
 	}
 }
-function Ce(e) {
+function De(e) {
 	try {
-		localStorage.setItem(xe, JSON.stringify(e));
+		localStorage.setItem(Te, JSON.stringify(e));
 	} catch {}
 }
-function we() {
+function Oe() {
 	let e = /* @__PURE__ */ new Uint32Array(1);
 	return crypto.getRandomValues(e), e[0];
 }
-function Te() {
+function ke() {
 	return {
 		hands: 0,
 		moves: 0,
@@ -1652,121 +1688,125 @@ function Te() {
 		net: 0
 	};
 }
-function Ee(e, t) {
-	let n = Se(), r = ce(n.level), i = I.rules, a = new ie(re(i.decks, we()), i.penetration), o = null, s = "bet", c = "Choose your bet and deal.", l = null, u = [], d = Te(), f = Te(), g = !1, _ = !1, v = 1, y = p("div", { class: "bj-table" }), b = p("div", { class: "bj-controls ag-row" }), x = p("p", {
+function Ae(e, t) {
+	let n = Ee(), r = ce(n.level), i = F.rules, a = new ae(ie(i.decks, Oe()), i.penetration), o = null, s = "bet", c = "Choose your bet and deal.", l = null, u = [], d = [], f = ke(), g = ke(), _ = !1, v = !1, y = 1, b = p("div", { class: "bj-table" }), x = p("div", { class: "bj-controls ag-row" }), S = p("p", {
 		class: "bj-feedback",
 		role: "status"
-	}), S = p("div", { class: "bj-play" }, y, x, b), C = p("div", {
+	}), C = p("div", { class: "bj-play" }, b, S, x), w = p("div", {
 		class: "ag-row bj-levels",
 		role: "group",
 		"aria-label": "Help level"
-	}), w = p("p", { class: "ag-muted" }), E = p("input", {
+	}), E = p("p", { class: "ag-muted" }), D = p("input", {
 		type: "checkbox",
 		id: "bj-counting"
 	});
-	E.checked = n.counting;
+	D.checked = n.counting;
 	let te = p("label", {
 		for: "bj-counting",
 		class: "bj-check"
-	}, E, " Practise counting too: bet by the count, use the index plays and take insurance only when it pays"), D = p("div", { class: "bj-coach" }), O = p("dl", { class: "bj-stats ag-numbers" }), ne = p("div", { class: "bj-side" }, h("Help", C, w, te), h("Coach", D), h("This visit", O));
-	for (let e of U) C.append(m(e.name, () => {
-		n.level = e.id, r = ce(e.id), Ce(n), X();
+	}, D, " Practise counting too: bet by the count, use the index plays and take insurance only when it pays"), O = p("div", { class: "bj-coach" }), ne = p("dl", { class: "bj-stats ag-numbers" }), re = p("div", { class: "bj-side" }, h("Help", w, E, te), h("Coach", O), h("This visit", ne));
+	for (let e of U) w.append(m(e.name, () => {
+		n.level = e.id, r = ce(e.id), De(n), X();
 	}));
-	E.addEventListener("change", () => {
-		n.counting = E.checked, Ce(n), X();
+	D.addEventListener("change", () => {
+		n.counting = D.checked, De(n), X();
 	});
 	function j(e, n = null) {
 		c = e, l = n, t.textContent = e;
 	}
-	function M() {
+	function N() {
 		return a.trueCount();
 	}
 	function P() {
-		return n.counting ? se(I, M()) : 1;
+		return n.counting ? se(F, N()) : 1;
 	}
-	function F(e) {
-		v = e, u = [];
+	function I(e) {
+		y = e, u = [], d = [];
 		let t = null;
 		if (n.counting) {
 			let n = e === P();
-			f.bets += 1, d.bets += 1, n ? (f.betsRight += 1, d.betsRight += 1) : (t = `You bet ${e} at true count ${q(M(), 1)}; the ramp says ${P()}.`, u.push(t));
+			g.bets += 1, f.bets += 1, n ? (g.betsRight += 1, f.betsRight += 1) : (t = `You bet ${e} at true count ${K(N(), 1)}; the ramp says ${P()}.`, u.push(t)), d.push(ge(e, P(), N()));
 		}
-		if (o = new ve(a, i, e), s = "round", _ = !1, o.phase === "done") z();
+		if (o = new Se(a, i, e), s = "round", v = !1, o.phase === "done") z();
 		else {
 			let e = o.phase === "insurance" ? "The dealer shows an ace. Insurance?" : "Your move.";
 			r.checkEachMove && t !== null ? j(`${t} ${e}`, !1) : j(e);
 		}
 		X();
 	}
-	function ae(e) {
-		if (f.moves += 1, d.moves += 1, e.correct) f.movesRight += 1, d.movesRight += 1;
+	function L(e) {
+		if (d.push(he(e)), g.moves += 1, f.moves += 1, e.correct) g.movesRight += 1, f.movesRight += 1;
 		else {
 			let t = (e.cost ?? 0) * (o?.bet ?? 1);
-			f.cost += t, d.cost += t, u.push(fe(e));
+			g.cost += t, f.cost += t, u.push(pe(e));
 		}
-		r.checkEachMove && j(fe(e), e.correct);
-	}
-	function L(e) {
-		if (o === null || o.phase !== "insurance") return;
-		let t = e === V(I, M(), n.counting);
-		f.moves += 1, d.moves += 1, t && (f.movesRight += 1, d.movesRight += 1);
-		let i = n.counting ? `Insurance pays from true count ${q(I.insurance_index)} up; it is ${q(M(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
-		t || u.push(a), r.checkEachMove && j(a, t), o.answerInsurance(e), o.phase === "done" && z(), _ = !1, X();
+		r.checkEachMove && j(pe(e), e.correct);
 	}
 	function R(e) {
+		if (o === null || o.phase !== "insurance") return;
+		let t = e === V(F, N(), n.counting);
+		g.moves += 1, f.moves += 1, t && (g.movesRight += 1, f.movesRight += 1);
+		let i = n.counting ? `Insurance pays from true count ${K(F.insurance_index)} up; it is ${K(N(), 1)}.` : "Without a count, insurance always loses money in the long run.", a = t ? `Right. ${i}` : `Not quite. ${i}`;
+		t || u.push(a), d.push(_e(e, t, i)), r.checkEachMove && j(a, t), o.answerInsurance(e), o.phase === "done" && z(), v = !1, X();
+	}
+	function oe(e) {
 		if (o === null || o.phase !== "player") return;
 		let t = o.decision();
-		(e === "hit" || e === "stand" || e === "double" && t.canDouble || e === "split" && t.canSplit || e === "surrender" && t.canSurrender) && (ae(ue(I, t, e, n.counting)), o.act(e), _ = !1, o.phase === "done" && z(), X());
+		(e === "hit" || e === "stand" || e === "double" && t.canDouble || e === "split" && t.canSplit || e === "surrender" && t.canSurrender) && (L(de(F, t, e, n.counting)), o.act(e), v = !1, o.phase === "done" && z(), X());
 	}
 	function z() {
 		if (o === null) return;
-		f.hands += 1, d.hands += 1, f.net += o.net, d.net += o.net;
-		let e = `${o.endedAtDeal && o.net > 0 && o.insurance === 0 ? "Blackjack! " : ""}${o.net > 0 ? "You win" : o.net < 0 ? "You lose" : "Push"}: ${q(o.net, o.net % 1 ? 1 : 0)} units.`, t = e, i = null;
-		r.checkAfterRound ? (t = `${e} ${u.length ? u.join(" ") : "Every decision was right."}`, i = u.length === 0) : r.checkEachMove && l === !1 && (t = `${c} ${e}`, i = !1), g = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out. Before the report: what is the running count?` : `${t} ${W()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Count check: what is the running count now?`) : s = "bet", j(t, i);
+		g.hands += 1, f.hands += 1, g.net += o.net, f.net += o.net;
+		let e = `${o.endedAtDeal && o.net > 0 && o.insurance === 0 ? "Blackjack! " : ""}${o.net > 0 ? "You win" : o.net < 0 ? "You lose" : "Push"}: ${K(o.net, o.net % 1 ? 1 : 0)} units.`, t = e, i = null;
+		if (r.checkAfterRound) {
+			let n = d.filter((e) => !e.correct).length;
+			t = `${e} ${d.length ? `${d.length - n} of ${d.length} decisions right; the right move for each is listed under Coach.` : "No decisions this round."}`, i = d.length ? n === 0 : null;
+		} else r.checkEachMove && l === !1 && (t = `${c} ${e}`, i = !1);
+		_ = !1, a.needsShuffle() ? (s = "shoe-end", n.level === "solo" ? (t = n.counting ? `${t} The cut card is out. Before the report: what is the running count?` : `${t} ${le()}`, n.counting || (s = "report")) : t = `${t} That was the cut card, so a new shoe comes next.`) : n.counting && r.countQuizChance > 0 && Math.random() < r.countQuizChance ? (s = "quiz", t = `${t} Count check: what is the running count now?`) : s = "bet", j(t, i);
 	}
-	function oe(e) {
+	function H(e) {
 		let t = Number.parseInt(e.value, 10), n = t === a.runningCount;
-		f.quizzes += 1, d.quizzes += 1, n && (f.quizzesRight += 1, d.quizzesRight += 1);
-		let r = `true count ${q(M(), 1)} with ${me(a.cardsLeft())} decks left`;
-		j(n ? `Right, the running count is ${q(a.runningCount)} (${r}).` : `The running count is ${q(a.runningCount)}, not ${Number.isNaN(t) ? "blank" : q(t)} (${r}).`, n);
-	}
-	function H() {
-		a = new ie(re(i.decks, we()), i.penetration), d = Te(), o = null, s = "bet", j("New shoe shuffled. The count starts again at 0."), X();
+		g.quizzes += 1, f.quizzes += 1, n && (g.quizzesRight += 1, f.quizzesRight += 1);
+		let r = `true count ${K(N(), 1)} with ${ve(a.cardsLeft())} decks left`;
+		j(n ? `Right, the running count is ${K(a.runningCount)} (${r}).` : `The running count is ${K(a.runningCount)}, not ${Number.isNaN(t) ? "blank" : K(t)} (${r}).`, n);
 	}
 	function W() {
-		let e = d.moves ? `${d.movesRight} of ${d.moves} decisions right` : "no decisions", t = d.cost > 0 ? `, mistakes cost about ${d.cost.toFixed(2)} units on average` : "", r = n.counting && d.bets ? `, ${d.betsRight} of ${d.bets} bets matched the count` : "";
-		return `Shoe over after ${d.hands} rounds: ${e}${t}${r}, result ${q(d.net, 1)} units.`;
+		a = new ae(ie(i.decks, Oe()), i.penetration), f = ke(), o = null, s = "bet", j("New shoe shuffled. The count starts again at 0."), X();
 	}
-	function le(e, t, n, r = !1) {
+	function le() {
+		let e = f.moves ? `${f.movesRight} of ${f.moves} decisions right` : "no decisions", t = f.cost > 0 ? `, mistakes cost about ${f.cost.toFixed(2)} units on average` : "", r = n.counting && f.bets ? `, ${f.betsRight} of ${f.bets} bets matched the count` : "";
+		return `Shoe over after ${f.hands} rounds: ${e}${t}${r}, result ${K(f.net, 1)} units.`;
+	}
+	function ue(e, t, n, r = !1) {
 		let i = p("div", { class: "bj-cards" });
 		e.cards.forEach((e) => i.append(T(e, G(e))));
-		let { total: a, soft: o } = N(Y(e.cards)), s = a > 21 ? `Bust (${a})` : `${o ? "Soft " : ""}${a}`;
+		let { total: a, soft: o } = M(Y(e.cards)), s = a > 21 ? `Bust (${a})` : `${o ? "Soft " : ""}${a}`;
 		n && !r && (e.surrendered && (s = "Surrendered"), s += ` · ${e.net > 0 ? "won" : e.net < 0 ? "lost" : "push"} ${Math.abs(e.net)}`);
 		let c = r ? "" : ` · bet ${e.bet}`;
 		return p("div", { class: `bj-hand${t ? " bj-active" : ""}` }, i, p("p", { class: "bj-total ag-numbers" }, s + c));
 	}
 	function G(e) {
-		if (n.counting && r.countAlwaysShown) return q(A(k(e)));
+		if (n.counting && r.countAlwaysShown) return K(A(k(e)));
 	}
-	function K() {
-		y.replaceChildren();
+	function me() {
+		b.replaceChildren();
 		let e = p("div", { class: "bj-cards" }), t = "Dealer";
 		if (o !== null) {
 			let n = o.phase === "done";
 			o.dealer.forEach((t, r) => e.append(r === 1 && !n ? T(null) : T(t, G(t))));
-			let { total: r, soft: i } = N(n ? Y(o.dealer) : [o.upcard]);
+			let { total: r, soft: i } = M(n ? Y(o.dealer) : [o.upcard]);
 			t = n ? `Dealer ${r > 21 ? `busts (${r})` : `${i ? "soft " : ""}${r}`}` : `Dealer shows ${r}`;
 		}
-		y.append(p("div", { class: "bj-dealer" }, e, p("p", { class: "bj-total ag-numbers" }, t)));
+		b.append(p("div", { class: "bj-dealer" }, e, p("p", { class: "bj-total ag-numbers" }, t)));
 		let n = p("div", { class: "bj-hands" });
-		o === null ? n.append(p("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(le(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), y.append(n), y.append(p("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe; the cut card comes out with ${a.cards.length - a.cut} left`));
+		o === null ? n.append(p("p", { class: "ag-muted" }, "Cards appear here once you deal.")) : o.hands.forEach((e, t) => n.append(ue(e, o.phase === "player" && t === o.index && o.hands.length > 1, o.phase === "done"))), b.append(n), b.append(p("p", { class: "bj-shoe ag-muted ag-numbers" }, `${a.cardsLeft()} cards left in the shoe; the cut card comes out with ${a.cards.length - a.cut} left`));
 	}
-	function pe() {
-		return !r.showMoveBefore && !_ ? null : s === "bet" ? P() : o === null ? null : o.phase === "insurance" ? V(I, M(), n.counting) ? "insure" : "no-insure" : o.phase === "player" ? B(I, o.decision(), n.counting).action : null;
+	function J() {
+		return !r.showMoveBefore && !v ? null : s === "bet" ? P() : o === null ? null : o.phase === "insurance" ? V(F, N(), n.counting) ? "insure" : "no-insure" : o.phase === "player" ? B(F, o.decision(), n.counting).action : null;
 	}
-	function he() {
-		b.replaceChildren();
-		let e = pe(), t = (e, t) => (t && e.classList.add("bj-suggest"), e);
+	function ye() {
+		x.replaceChildren();
+		let e = J(), t = (e, t) => (t && e.classList.add("bj-suggest"), e);
 		if (s === "shoe-end" && n.counting && n.level === "solo") {
 			let e = p("input", {
 				type: "number",
@@ -1774,13 +1814,13 @@ function Ee(e, t) {
 				"aria-label": "Running count",
 				class: "bj-count-input"
 			});
-			b.append(e, m("Check my count", () => {
-				oe(e), j(`${c} ${W()}`, null), s = "report", X();
+			x.append(e, m("Check my count", () => {
+				H(e), j(`${c} ${le()}`, null), s = "report", X();
 			}, { class: "ag-button ag-primary" })), setTimeout(() => e.focus(), 0);
 			return;
 		}
 		if (s === "shoe-end" || s === "report") {
-			b.append(m("New shoe", H, { class: "ag-button ag-primary" }));
+			x.append(m("New shoe", W, { class: "ag-button ag-primary" }));
 			return;
 		}
 		if (s === "quiz") {
@@ -1790,82 +1830,82 @@ function Ee(e, t) {
 				"aria-label": "Running count",
 				class: "bj-count-input"
 			});
-			b.append(e, m("Check my count", () => {
-				oe(e), s = "bet", X();
+			x.append(e, m("Check my count", () => {
+				H(e), s = "bet", X();
 			}, { class: "ag-button ag-primary" })), setTimeout(() => e.focus(), 0);
 			return;
 		}
 		if (s === "bet" || o?.phase === "done") {
 			if (n.counting) {
-				b.append(p("span", { class: "ag-muted" }, "Bet:"));
-				for (let n of be) b.append(t(m(`${n}`, () => F(n), {
+				x.append(p("span", { class: "ag-muted" }, "Bet:"));
+				for (let n of we) x.append(t(m(`${n}`, () => I(n), {
 					class: "ag-button",
 					"aria-label": `Bet ${n} units and deal`
 				}), e === n));
-			} else b.append(m("Deal", () => F(1), { class: "ag-button ag-primary" }));
+			} else x.append(m("Deal", () => I(1), { class: "ag-button ag-primary" }));
 			return;
 		}
 		if (o === null) return;
 		if (o.phase === "insurance") {
-			b.append(t(m("Insure", () => L(!0)), e === "insure"), t(m("No insurance", () => L(!1)), e === "no-insure"));
+			x.append(t(m("Insure", () => R(!0)), e === "insure"), t(m("No insurance", () => R(!1)), e === "no-insure"));
 			return;
 		}
 		let r = o.legal();
-		for (let { action: n, label: i, key: a } of ye) {
-			let o = n === "hit" || n === "stand" || n === "double" && r.canDouble || n === "split" && r.canSplit || n === "surrender" && r.canSurrender, s = t(m(i, () => R(n), { "aria-keyshortcuts": a }), e === n);
-			s.disabled = !o, b.append(s);
+		for (let { action: n, label: i, key: a } of Ce) {
+			let o = n === "hit" || n === "stand" || n === "double" && r.canDouble || n === "split" && r.canSplit || n === "surrender" && r.canSurrender, s = t(m(i, () => oe(n), { "aria-keyshortcuts": a }), e === n);
+			s.disabled = !o, x.append(s);
 		}
 	}
-	function ge() {
-		D.replaceChildren();
+	function be() {
+		O.replaceChildren();
 		let e = [];
-		if (n.counting) {
-			let t = me(a.cardsLeft());
-			r.countAlwaysShown || g ? (e.push(p("p", { class: "ag-numbers" }, `Running count ${q(a.runningCount)} · about ${t} decks left · true count ${q(M(), 1)}`)), r.countAlwaysShown && e.push(p("p", { class: "ag-muted" }, "Count +1 for every 2 to 6, -1 for every 10, face card and ace. Divide by the decks left for the true count. The hole card counts once it is turned over."))) : r.countOnRequest && e.push(m("Show the count", () => {
-				g = !0, ge();
+		if (r.checkAfterRound && o !== null && s !== "round" && d.length && e.push(p("p", { class: "bj-review-title" }, "This round"), p("ol", { class: "bj-review" }, ...d.map((e) => p("li", { class: e.correct ? "bj-good" : "bj-bad" }, `${e.correct ? "✓" : "✗"} ${e.text}`)))), n.counting) {
+			let t = ve(a.cardsLeft());
+			r.countAlwaysShown || _ ? (e.push(p("p", { class: "ag-numbers" }, `Running count ${K(a.runningCount)} · about ${t} decks left · true count ${K(N(), 1)}`)), r.countAlwaysShown && e.push(p("p", { class: "ag-muted" }, "Count +1 for every 2 to 6, -1 for every 10, face card and ace. Divide by the decks left for the true count. The hole card counts once it is turned over."))) : r.countOnRequest && e.push(m("Show the count", () => {
+				_ = !0, be();
 			}));
 		}
-		o !== null && o.phase === "player" && (r.showMoveBefore || _) ? e.push(p("p", {}, de(B(I, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || _) ? e.push(p("p", {}, `True count ${q(M(), 1)}: bet ${P()} unit${P() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || _) && e.push(p("p", {}, V(I, M(), n.counting) ? "Take insurance: the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !_ && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(m("Hint", () => {
-			_ = !0, X();
+		o !== null && o.phase === "player" && (r.showMoveBefore || v) ? e.push(p("p", {}, fe(B(F, o.decision(), n.counting), o.decision()))) : s === "bet" && n.counting && (r.showMoveBefore || v) ? e.push(p("p", {}, `True count ${K(N(), 1)}: bet ${P()} unit${P() > 1 ? "s" : ""}. The ramp goes up from true count +2.`)) : o !== null && o.phase === "insurance" && (r.showMoveBefore || v) && e.push(p("p", {}, V(F, N(), n.counting) ? "Take insurance: the count is high enough that the hole card is a ten more than a third of the time." : "Refuse insurance.")), r.hintButton && !v && (s === "bet" ? n.counting : o?.phase === "player" || o?.phase === "insurance") && e.push(m("Hint", () => {
+			v = !0, X();
 		}));
 		let t = e.filter((e) => e instanceof HTMLButtonElement);
 		if (t.length > 1) {
 			let n = p("div", { class: "ag-row" }, ...t);
 			e.splice(e.indexOf(t[0]), t.length, n);
 		}
-		e.length || e.push(p("p", { class: "ag-muted" }, n.level === "solo" ? "You are on your own until the shoe ends." : n.level === "check" ? "Your moves are checked when the round ends." : "Make a move.")), D.append(...e);
+		e.length || e.push(p("p", { class: "ag-muted" }, n.level === "solo" ? "You are on your own until the shoe ends." : n.level === "check" ? "Your moves are checked when the round ends." : "Make a move.")), O.append(...e);
 	}
-	function _e() {
+	function xe() {
 		let e = [
-			["Rounds", String(f.hands)],
-			["Decisions right", f.moves ? `${f.movesRight} of ${f.moves} (${J(f.movesRight / f.moves, 0)})` : "none yet"],
-			["Cost of mistakes", `${f.cost.toFixed(2)} units`],
-			["Result", `${q(f.net, 1)} units`]
+			["Rounds", String(g.hands)],
+			["Decisions right", g.moves ? `${g.movesRight} of ${g.moves} (${q(g.movesRight / g.moves, 0)})` : "none yet"],
+			["Cost of mistakes", `${g.cost.toFixed(2)} units`],
+			["Result", `${K(g.net, 1)} units`]
 		];
-		n.counting && (e.push(["Bets by the count", f.bets ? `${f.betsRight} of ${f.bets}` : "none yet"]), f.quizzes && e.push(["Count checks right", `${f.quizzesRight} of ${f.quizzes}`])), O.replaceChildren(...e.flatMap(([e, t]) => [p("dt", {}, e), p("dd", {}, t)]));
+		n.counting && (e.push(["Bets by the count", g.bets ? `${g.betsRight} of ${g.bets}` : "none yet"]), g.quizzes && e.push(["Count checks right", `${g.quizzesRight} of ${g.quizzes}`])), ne.replaceChildren(...e.flatMap(([e, t]) => [p("dt", {}, e), p("dd", {}, t)]));
 	}
 	function X() {
-		for (let [e, t] of [...C.children].entries()) t.setAttribute("aria-pressed", String(U[e].id === n.level));
-		w.textContent = U.find((e) => e.id === n.level).blurb, K(), he(), ge(), _e(), x.textContent = c, x.className = `bj-feedback${l === !0 ? " bj-good" : l === !1 ? " bj-bad" : ""}`;
+		for (let [e, t] of [...w.children].entries()) t.setAttribute("aria-pressed", String(U[e].id === n.level));
+		E.textContent = U.find((e) => e.id === n.level).blurb, me(), ye(), be(), xe(), S.textContent = c, S.className = `bj-feedback${l === !0 ? " bj-good" : l === !1 ? " bj-bad" : ""}`;
 	}
-	function xe(t) {
+	function Te(t) {
 		if (t.ctrlKey || t.metaKey || t.altKey) return;
 		let r = t.key.toLowerCase(), i = e.ownerDocument.activeElement, a = i instanceof HTMLButtonElement && e.contains(i), c = r.length === 1 && r !== " ";
 		if (ee(e) || a && c) {
 			if (o !== null && o.phase === "player") {
-				let e = ye.find((e) => e.key === r);
-				e && (t.preventDefault(), R(e.action));
-			} else o !== null && o.phase === "insurance" && (r === "i" || r === "n") ? (t.preventDefault(), L(r === "i")) : (r === "enter" || r === " ") && s === "bet" ? (t.preventDefault(), F(n.counting ? v : 1)) : r !== "enter" && r !== " " || s !== "report" && (s !== "shoe-end" || n.counting && n.level === "solo") || (t.preventDefault(), H());
+				let e = Ce.find((e) => e.key === r);
+				e && (t.preventDefault(), oe(e.action));
+			} else o !== null && o.phase === "insurance" && (r === "i" || r === "n") ? (t.preventDefault(), R(r === "i")) : (r === "enter" || r === " ") && s === "bet" ? (t.preventDefault(), I(n.counting ? y : 1)) : r !== "enter" && r !== " " || s !== "report" && (s !== "shoe-end" || n.counting && n.level === "solo") || (t.preventDefault(), W());
 		}
 	}
 	return X(), {
-		stage: S,
-		side: ne,
-		onKey: xe
+		stage: C,
+		side: re,
+		onKey: Te
 	};
 }
 // src/blackjack/reference.ts
-var De = { results: [
+var je = { results: [
 	{
 		method: "basic_flat",
 		shoes: 1e6,
@@ -2130,11 +2170,11 @@ var De = { results: [
 			}
 		]
 	}
-] }.results, Oe = {
+] }.results, Me = {
 	basic_flat: "Chart, flat bet",
 	basic_spread: "Chart, bet by the count",
 	count_spread: "Count: bets and index plays"
-}, ke = {
+}, Ne = {
 	H: "Hit",
 	S: "Stand",
 	D: "Double, or hit if you cannot",
@@ -2144,7 +2184,7 @@ var De = { results: [
 	R: "Surrender, or hit if you cannot",
 	Rs: "Surrender, or stand if you cannot",
 	Rp: "Surrender, or split if you cannot"
-}, Ae = {
+}, Pe = {
 	hard: "Hard totals",
 	soft: "Soft totals (an ace counted as 11)",
 	pair: "Pairs"
@@ -2152,10 +2192,10 @@ var De = { results: [
 function Z(e, t) {
 	return e === "pair" ? t === 1 ? "A,A" : `${t},${t}` : e === "soft" ? t === 12 ? "A,A" : `A,${t - 11}` : String(t);
 }
-function je(e) {
+function Fe(e) {
 	return e === 1 ? "A" : String(e);
 }
-function Me() {
+function Ie() {
 	let e = p("div", { class: "bj-detail" }, p("p", { class: "ag-muted" }, "Pick a square to see what every move is worth there.")), t = p("div", { class: "bj-charts" });
 	for (let e of [
 		"hard",
@@ -2163,52 +2203,52 @@ function Me() {
 		"pair"
 	]) {
 		let n = p("table", { class: "bj-chart ag-numbers" }), r = p("tr", {}, p("th", { scope: "col" }, ""));
-		for (let e of I.upcards) r.append(p("th", { scope: "col" }, je(e)));
-		n.append(p("caption", {}, Ae[e]), p("thead", {}, r));
+		for (let e of F.upcards) r.append(p("th", { scope: "col" }, Fe(e)));
+		n.append(p("caption", {}, Pe[e]), p("thead", {}, r));
 		let i = p("tbody");
-		for (let [t, n] of Object.entries(I[e])) {
+		for (let [t, n] of Object.entries(F[e])) {
 			let r = Number(t);
 			if (e === "soft" && r === 12) continue;
 			let a = p("tr", {}, p("th", { scope: "row" }, Z(e, r)));
 			n.forEach((t, n) => {
-				let i = I.upcards[n], o = I.indices.some((t) => t.kind === e && t.row === r && t.upcard === i), s = p("button", {
+				let i = F.upcards[n], o = F.indices.some((t) => t.kind === e && t.row === r && t.upcard === i), s = p("button", {
 					type: "button",
 					class: `bj-code bj-code-${t}${o ? " bj-has-index" : ""}`,
-					"aria-label": `${Z(e, r)} against ${je(i)}: ${ke[t] ?? t}${o ? ", with an index play" : ""}`
+					"aria-label": `${Z(e, r)} against ${Fe(i)}: ${Ne[t] ?? t}${o ? ", with an index play" : ""}`
 				}, t);
 				s.addEventListener("click", () => c(e, r, i, t)), a.append(p("td", {}, s));
 			}), i.append(a);
 		}
 		n.append(i), t.append(n);
 	}
-	let n = p("ul", { class: "bj-legend" }, ...Object.entries(ke).map(([e, t]) => p("li", {}, p("span", { class: `bj-code bj-code-${e}` }, e), ` ${t}`)), p("li", {}, p("span", { class: "bj-code bj-has-index" }, ""), " A dot marks a square with an index play")), r = I.rules, i = p("div", { class: "bj-reference" }, p("p", { class: "ag-muted" }, `Rules: ${r.decks} decks, dealer ${r.dealer_hits_soft_17 ? "hits" : "stands on"} soft 17, blackjack pays 3 to 2, double any two cards${r.double_after_split ? " and after splitting" : ""}, split to ${r.max_hands} hands, aces split once, ${r.late_surrender ? "late surrender" : "no surrender"}, dealer checks for blackjack.`), t, n), a = p("table", { class: "bj-index-table ag-numbers" });
+	let n = p("ul", { class: "bj-legend" }, ...Object.entries(Ne).map(([e, t]) => p("li", {}, p("span", { class: `bj-code bj-code-${e}` }, e), ` ${t}`)), p("li", {}, p("span", { class: "bj-code bj-has-index" }, ""), " A dot marks a square with an index play")), r = F.rules, i = p("div", { class: "bj-reference" }, p("p", { class: "ag-muted" }, `Rules: ${r.decks} decks, dealer ${r.dealer_hits_soft_17 ? "hits" : "stands on"} soft 17, blackjack pays 3 to 2, double any two cards${r.double_after_split ? " and after splitting" : ""}, split to ${r.max_hands} hands, aces split once, ${r.late_surrender ? "late surrender" : "no surrender"}, dealer checks for blackjack.`), t, n), a = p("table", { class: "bj-index-table ag-numbers" });
 	a.append(p("thead", {}, p("tr", {}, p("th", {}, "Hand"), p("th", {}, "Play"), p("th", {}, "Ours"), p("th", {}, "Books"))));
 	let o = p("tbody");
-	o.append(p("tr", {}, p("td", {}, "Dealer ace"), p("td", {}, "insure"), p("td", {}, q(I.insurance_index)), p("td", {}, "+3")));
-	for (let e of I.indices) o.append(p("tr", {}, p("td", {}, `${Z(e.kind, e.row)} v ${je(e.upcard)}`), p("td", {}, W[e.at_or_above]), p("td", {}, q(e.index)), p("td", {}, q(e.published))));
+	o.append(p("tr", {}, p("td", {}, "Dealer ace"), p("td", {}, "insure"), p("td", {}, K(F.insurance_index)), p("td", {}, "+3")));
+	for (let e of F.indices) o.append(p("tr", {}, p("td", {}, `${Z(e.kind, e.row)} v ${Fe(e.upcard)}`), p("td", {}, W[e.at_or_above]), p("td", {}, K(e.index)), p("td", {}, K(e.published))));
 	a.append(o);
 	let s = p("div", { class: "bj-side" }, h("Square", e), h("Index plays", p("p", { class: "ag-muted" }, "With the count on, make the play when the true count is at or above the index, and the chart move below it. Ours are worked out from exact values; the books' are shown to compare."), a));
 	function c(t, n, r, i) {
-		let a = H(I, t, n, r), o = Math.max(...Object.values(a)), s = p("ul", { class: "bj-values ag-numbers" });
+		let a = H(F, t, n, r), o = Math.max(...Object.values(a)), s = p("ul", { class: "bj-values ag-numbers" });
 		for (let [e, t] of Object.entries(a).sort((e, t) => t[1] - e[1])) {
 			let n = o - t;
-			s.append(p("li", {}, `${e.charAt(0).toUpperCase()}${e.slice(1)}: ${q(t * 100, 1)}%${n > 0 ? ` (costs ${J(n)})` : " (best)"}`));
+			s.append(p("li", {}, `${e.charAt(0).toUpperCase()}${e.slice(1)}: ${K(t * 100, 1)}%${n > 0 ? ` (costs ${q(n)})` : " (best)"}`));
 		}
-		let c = I.indices.find((e) => e.kind === t && e.row === n && e.upcard === r);
-		e.replaceChildren(p("p", {}, `${Z(t, n)} against ${K(r)}: ${ke[i] ?? i}.`), s, p("p", { class: "ag-muted" }, "Average result per unit bet, for a fresh shoe."), ...c ? [p("p", {}, `Index play: ${W[c.at_or_above]} at true count ${q(c.index)} or higher (break-even ${q(c.break_even, 1)}).`)] : []);
+		let c = F.indices.find((e) => e.kind === t && e.row === n && e.upcard === r);
+		e.replaceChildren(p("p", {}, `${Z(t, n)} against ${G(r)}: ${Ne[i] ?? i}.`), s, p("p", { class: "ag-muted" }, "Average result per unit bet, for a fresh shoe."), ...c ? [p("p", {}, `Index play: ${W[c.at_or_above]} at true count ${K(c.index)} or higher (break-even ${K(c.break_even, 1)}).`)] : []);
 	}
 	return {
 		stage: i,
 		side: s
 	};
 }
-var Ne = "http://www.w3.org/2000/svg";
+var Le = "http://www.w3.org/2000/svg";
 function Q(e, t, n) {
-	let r = document.createElementNS(Ne, e);
+	let r = document.createElementNS(Le, e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, String(n));
 	return n !== void 0 && (r.textContent = n), r;
 }
-function Pe(e, t) {
+function Re(e, t) {
 	let n = e.length * 22 + 18, r = Q("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 340 ${n}`,
@@ -2244,29 +2284,29 @@ function Pe(e, t) {
 		"text-anchor": "middle"
 	}, `0 ${t}`)), r.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note}`).join(", ")), r;
 }
-function Fe() {
-	let e = new Map(De.map((e) => [e.method, e])), t = e.get("basic_flat"), n = e.get("count_spread"), r = [];
+function ze() {
+	let e = new Map(je.map((e) => [e.method, e])), t = e.get("basic_flat"), n = e.get("count_spread"), r = [];
 	if (t && n) {
 		let e = (t.hands / 1e6).toFixed(1);
-		r.push(p("p", {}, `Played by the chart with the same bet every hand, this table keeps ${J(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${J(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands). Counting, betting 1 to 8 units by the true count and using the index plays turns it around: ${q(n.units_per_100_hands, 2)} units per 100 hands, a ${J(n.edge, 2)} edge on all money bet.`));
+		r.push(p("p", {}, `Played by the chart with the same bet every hand, this table keeps ${q(-t.units_per_100_hands / 100, 2)} of each starting bet (plus or minus ${q(2 * t.units_per_100_hands_se / 100, 2)}, ${e} million hands). Counting, betting 1 to 8 units by the true count and using the index plays turns it around: ${K(n.units_per_100_hands, 2)} units per 100 hands, a ${q(n.edge, 2)} edge on all money bet.`));
 	}
-	r.push(p("h4", {}, "Result per 100 hands, same shoes for every method"), Pe(De.map((e) => ({
-		label: Oe[e.method] ?? e.method,
+	r.push(p("h4", {}, "Result per 100 hands, same shoes for every method"), Re(je.map((e) => ({
+		label: Me[e.method] ?? e.method,
 		value: e.units_per_100_hands,
-		note: `${q(e.units_per_100_hands, 2)} u`
-	})), "units")), t && r.push(p("h4", {}, "Edge of a flat bet by the true count at the deal"), Pe(t.by_true_count.filter((e) => e.share_of_hands >= .002).map((e) => ({
-		label: `${e.true_count === -6 ? "≤ " : e.true_count === 8 ? "≥ " : ""}${q(e.true_count)} (${J(e.share_of_hands, 1)} of hands)`,
+		note: `${K(e.units_per_100_hands, 2)} u`
+	})), "units")), t && r.push(p("h4", {}, "Edge of a flat bet by the true count at the deal"), Re(t.by_true_count.filter((e) => e.share_of_hands >= .002).map((e) => ({
+		label: `${e.true_count === -6 ? "≤ " : e.true_count === 8 ? "≥ " : ""}${K(e.true_count)} (${q(e.share_of_hands, 1)} of hands)`,
 		value: e.edge,
-		note: J(e.edge, 1)
+		note: q(e.edge, 1)
 	})), "edge"), p("p", { class: "ag-muted" }, "This is why counting works: the player has the edge only when the count is high, so that is when the bet goes up."));
-	let i = I.indices.filter((e) => e.index === e.published).length;
+	let i = F.indices.filter((e) => e.index === e.published).length;
 	return {
 		stage: p("div", { class: "bj-numbers" }, ...r),
-		side: p("div", { class: "bj-side" }, h("How these were made", p("p", {}, "The chart is worked out from exact expected values for these rules, not copied, and a test checks it against the chart printed in the counting books: every square agrees."), p("p", {}, `The index plays come from the same values at each true count. ${i} of ${I.indices.length} match the books exactly; the rest are within one or two.`), p("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
+		side: p("div", { class: "bj-side" }, h("How these were made", p("p", {}, "The chart is worked out from exact expected values for these rules, not copied, and a test checks it against the chart printed in the counting books: every square agrees."), p("p", {}, `The index plays come from the same values at each true count. ${i} of ${F.indices.length} match the books exactly; the rest are within one or two.`), p("p", {}, `The simulation plays ${t ? (t.shoes / 1e6).toFixed(1) : "?"} million shoes per method to the cut card, the same shoes for each, so the methods are compared on the same cards.`)))
 	};
 }
 // src/blackjack/view.ts
-var $ = "blackjack", Ie = "\n.ai-game--blackjack .bj-table {\n  display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: var(--ag-radius);\n  background: radial-gradient(ellipse at 50% 0%, #1d5a48 0%, #123c31 70%); border: 1px solid #0d2b23; min-height: 300px;\n}\n.ai-game--blackjack .bj-cards { display: flex; flex-wrap: wrap; gap: 6px; }\n.ai-game--blackjack .bj-card { width: 60px; height: 84px; flex: none; filter: drop-shadow(0 2px 2px #0006); }\n.ai-game--blackjack .bj-hands { display: flex; flex-wrap: wrap; gap: 16px; }\n.ai-game--blackjack .bj-hand { padding: 6px; border-radius: var(--ag-radius); border: 2px solid transparent; }\n.ai-game--blackjack .bj-hand.bj-active { border-color: var(--ag-warn); }\n.ai-game--blackjack .bj-total { margin-top: 4px; color: #e9f3ee; font-weight: 600; }\n.ai-game--blackjack .bj-shoe { color: #b7d3c7; font-size: 13px; }\n.ai-game--blackjack .bj-feedback { min-height: 1.4em; }\n.ai-game--blackjack .bj-good { color: var(--ag-good); }\n.ai-game--blackjack .bj-bad { color: var(--ag-bad); }\n.ai-game--blackjack .bj-controls { min-height: 40px; }\n.ai-game--blackjack .ag-button.bj-suggest { outline: 3px solid var(--ag-warn); outline-offset: 1px; }\n.ai-game--blackjack .bj-count-input { width: 6em; }\n.ai-game--blackjack .bj-check { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; }\n.ai-game--blackjack .bj-side { display: flex; flex-direction: column; gap: var(--ag-gap); }\n.ai-game--blackjack .bj-stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }\n.ai-game--blackjack .bj-stats dt { color: var(--ag-muted); }\n.ai-game--blackjack .bj-stats dd { margin: 0; text-align: right; }\n.ai-game--blackjack .bj-drill { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }\n.ai-game--blackjack .bj-drill-card .bj-card { width: 120px; height: 168px; }\n.ai-game--blackjack .bj-history { margin: 0; padding-left: 1.4em; }\n.ai-game--blackjack .bj-charts { display: flex; flex-wrap: wrap; gap: 14px; }\n.ai-game--blackjack .bj-chart { border-collapse: collapse; font-size: 12px; }\n.ai-game--blackjack .bj-chart caption { text-align: left; font-weight: 600; padding-bottom: 4px; }\n.ai-game--blackjack .bj-chart th { padding: 1px 4px; color: var(--ag-muted); font-weight: 400; }\n.ai-game--blackjack .bj-chart td { padding: 1px; }\n.ai-game--blackjack .bj-code {\n  display: inline-block; position: relative; width: 26px; height: 20px; padding: 0; border: 0; border-radius: 3px;\n  font: 600 11px/20px var(--ag-font); text-align: center; color: #0d141d; background: var(--ag-raised); cursor: pointer;\n}\n.ai-game--blackjack .bj-code-H { background: #e8e2d4; }\n.ai-game--blackjack .bj-code-S { background: #e0a43a; }\n.ai-game--blackjack .bj-code-D, .ai-game--blackjack .bj-code-Ds { background: #3fb59f; }\n.ai-game--blackjack .bj-code-P { background: #8fb5e4; }\n.ai-game--blackjack .bj-code-N { background: #4a5d72; color: #e4ebf3; }\n.ai-game--blackjack .bj-code-R, .ai-game--blackjack .bj-code-Rs, .ai-game--blackjack .bj-code-Rp { background: #c27bd6; }\n.ai-game--blackjack .bj-has-index::after {\n  content: \"\"; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #c23a4b;\n}\n.ai-game--blackjack .bj-legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }\n.ai-game--blackjack .bj-legend .bj-code { cursor: default; }\n.ai-game--blackjack .bj-values { margin: 0; padding-left: 1.2em; }\n.ai-game--blackjack .bj-index-table { border-collapse: collapse; font-size: 13px; }\n.ai-game--blackjack .bj-index-table th, .ai-game--blackjack .bj-index-table td { padding: 2px 6px; text-align: left; }\n.ai-game--blackjack .bj-numbers { display: flex; flex-direction: column; gap: 10px; }\n.ai-game--blackjack .bj-numbers h4 { margin: 6px 0 0; font-size: 14px; }\n.ai-game--blackjack .bj-numbers .ag-chart { max-width: 520px; }\n@container (max-width: 420px) {\n  .ai-game--blackjack .bj-card { width: 48px; height: 67px; }\n}\n", Le = [
+var $ = "blackjack", Be = "\n.ai-game--blackjack .bj-table {\n  display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: var(--ag-radius);\n  background: radial-gradient(ellipse at 50% 0%, #1d5a48 0%, #123c31 70%); border: 1px solid #0d2b23; min-height: 300px;\n}\n.ai-game--blackjack .bj-cards { display: flex; flex-wrap: wrap; gap: 6px; }\n.ai-game--blackjack .bj-card { width: 60px; height: 84px; flex: none; filter: drop-shadow(0 2px 2px #0006); }\n.ai-game--blackjack .bj-hands { display: flex; flex-wrap: wrap; gap: 16px; }\n.ai-game--blackjack .bj-hand { padding: 6px; border-radius: var(--ag-radius); border: 2px solid transparent; }\n.ai-game--blackjack .bj-hand.bj-active { border-color: var(--ag-warn); }\n.ai-game--blackjack .bj-total { margin-top: 4px; color: #e9f3ee; font-weight: 600; }\n.ai-game--blackjack .bj-shoe { color: #b7d3c7; font-size: 13px; }\n.ai-game--blackjack .bj-feedback { min-height: 1.4em; }\n.ai-game--blackjack .bj-review-title { font-weight: 600; }\n.ai-game--blackjack .bj-review { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }\n.ai-game--blackjack .bj-good { color: var(--ag-good); }\n.ai-game--blackjack .bj-bad { color: var(--ag-bad); }\n.ai-game--blackjack .bj-controls { min-height: 40px; }\n.ai-game--blackjack .ag-button.bj-suggest { outline: 3px solid var(--ag-warn); outline-offset: 1px; }\n.ai-game--blackjack .bj-count-input { width: 6em; }\n.ai-game--blackjack .bj-check { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; }\n.ai-game--blackjack .bj-side { display: flex; flex-direction: column; gap: var(--ag-gap); }\n.ai-game--blackjack .bj-stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }\n.ai-game--blackjack .bj-stats dt { color: var(--ag-muted); }\n.ai-game--blackjack .bj-stats dd { margin: 0; text-align: right; }\n.ai-game--blackjack .bj-drill { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }\n.ai-game--blackjack .bj-drill-card .bj-card { width: 120px; height: 168px; }\n.ai-game--blackjack .bj-history { margin: 0; padding-left: 1.4em; }\n.ai-game--blackjack .bj-charts { display: flex; flex-wrap: wrap; gap: 14px; }\n.ai-game--blackjack .bj-chart { border-collapse: collapse; font-size: 12px; }\n.ai-game--blackjack .bj-chart caption { text-align: left; font-weight: 600; padding-bottom: 4px; }\n.ai-game--blackjack .bj-chart th { padding: 1px 4px; color: var(--ag-muted); font-weight: 400; }\n.ai-game--blackjack .bj-chart td { padding: 1px; }\n.ai-game--blackjack .bj-code {\n  display: inline-block; position: relative; width: 26px; height: 20px; padding: 0; border: 0; border-radius: 3px;\n  font: 600 11px/20px var(--ag-font); text-align: center; color: #0d141d; background: var(--ag-raised); cursor: pointer;\n}\n.ai-game--blackjack .bj-code-H { background: #e8e2d4; }\n.ai-game--blackjack .bj-code-S { background: #e0a43a; }\n.ai-game--blackjack .bj-code-D, .ai-game--blackjack .bj-code-Ds { background: #3fb59f; }\n.ai-game--blackjack .bj-code-P { background: #8fb5e4; }\n.ai-game--blackjack .bj-code-N { background: #4a5d72; color: #e4ebf3; }\n.ai-game--blackjack .bj-code-R, .ai-game--blackjack .bj-code-Rs, .ai-game--blackjack .bj-code-Rp { background: #c27bd6; }\n.ai-game--blackjack .bj-has-index::after {\n  content: \"\"; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #c23a4b;\n}\n.ai-game--blackjack .bj-legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }\n.ai-game--blackjack .bj-legend .bj-code { cursor: default; }\n.ai-game--blackjack .bj-values { margin: 0; padding-left: 1.2em; }\n.ai-game--blackjack .bj-index-table { border-collapse: collapse; font-size: 13px; }\n.ai-game--blackjack .bj-index-table th, .ai-game--blackjack .bj-index-table td { padding: 2px 6px; text-align: left; }\n.ai-game--blackjack .bj-numbers { display: flex; flex-direction: column; gap: 10px; }\n.ai-game--blackjack .bj-numbers h4 { margin: 6px 0 0; font-size: 14px; }\n.ai-game--blackjack .bj-numbers .ag-chart { max-width: 520px; }\n@container (max-width: 420px) {\n  .ai-game--blackjack .bj-card { width: 48px; height: 67px; }\n}\n", Ve = [
 	{
 		id: "play",
 		name: "Play"
@@ -2284,9 +2324,9 @@ var $ = "blackjack", Ie = "\n.ai-game--blackjack .bj-table {\n  display: flex; f
 		name: "Numbers"
 	}
 ];
-function Re(e) {
-	s(e.ownerDocument, $, Ie);
-	let t = g(e, $), n = Ee(e, t.live), r = _e(t.live), i = null, a = null, o = "play", c = p("div", {
+function He(e) {
+	s(e.ownerDocument, $, Be);
+	let t = g(e, $), n = Ae(e, t.live), r = xe(t.live), i = null, a = null, o = "play", c = p("div", {
 		class: "ag-tabs",
 		role: "tablist"
 	}), l = p("p", { class: "ag-muted" }, "Learn the best way to play, then learn to count.");
@@ -2294,7 +2334,7 @@ function Re(e) {
 	function u(e) {
 		o = e, r.stop();
 		let s;
-		s = e === "play" ? n : e === "drill" ? r : e === "chart" ? i ??= Me() : a ??= Fe(), t.stage.replaceChildren(s.stage), t.side.replaceChildren(s.side), c.replaceChildren(...Le.map((e) => {
+		s = e === "play" ? n : e === "drill" ? r : e === "chart" ? i ??= Ie() : a ??= ze(), t.stage.replaceChildren(s.stage), t.side.replaceChildren(s.side), c.replaceChildren(...Ve.map((e) => {
 			let t = p("button", {
 				type: "button",
 				class: "ag-tab",
@@ -2312,5 +2352,5 @@ function Re(e) {
 	} };
 }
 // src/games/blackjack.ts
-var ze = u($, (e) => Re(e));
-export { ze as mount };
+var Ue = u($, (e) => He(e));
+export { Ue as mount };
