@@ -3,8 +3,8 @@ title: "AI Games"
 summary: "Small games where you play against, or alongside, AI models that learned the same game."
 ---
 
-Each game here runs in your browser. Play it yourself, then see how a trained model or solver handles the same thing:
-race search algorithms on a puzzle, bluff against a bot, read a language two networks made up, or watch creatures
-that learned to walk. Models load only when you ask for them, and every comparison between methods is measured in work
-done (positions examined, physics steps, training samples), not seconds, so it comes out the same on a phone and on a
-fast desktop.
+Every game here runs in your browser, and the idea is that you play it yourself first and then see how a trained
+model or a solver handles the same thing. That could mean racing search algorithms on a puzzle, bluffing against a
+bot, reading a language that two networks made up or watching creatures that learned to walk. The models only load
+when you ask for them, and I measure every comparison between methods in work done, such as positions examined,
+physics steps or training samples, so that it comes out the same on a phone as on a fast desktop.
