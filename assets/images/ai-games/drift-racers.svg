@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="A winding race track seen from above, with one car sliding sideways through a bend and a faint ghost car behind it">
+  <!-- A closed loop with one dirt stretch, the visitor's car mid-slide with its tyre marks, and the ghost a car length back. -->
+  <rect width="480" height="270" fill="{{ .page }}"/>
+  <path id="loop" d="M120 70 C190 30 300 60 360 52 C430 44 440 120 400 150 C360 180 380 225 300 222 C220 219 210 170 150 196 C80 226 40 170 60 130 C76 98 80 92 120 70 Z" fill="none" stroke="{{ .border }}" stroke-width="40" stroke-linejoin="round"/>
+  <path d="M120 70 C190 30 300 60 360 52 C430 44 440 120 400 150 C360 180 380 225 300 222 C220 219 210 170 150 196 C80 226 40 170 60 130 C76 98 80 92 120 70 Z" fill="none" stroke="{{ .card }}" stroke-width="34" stroke-linejoin="round"/>
+  <path d="M300 222 C220 219 210 170 150 196" fill="none" stroke="{{ .secondary }}" stroke-opacity="0.45" stroke-width="34"/>
+  <line x1="236" y1="35" x2="232" y2="69" stroke="{{ .text }}" stroke-width="4"/>
+  <path d="M352 62 C380 58 402 72 408 92" fill="none" stroke="{{ .text }}" stroke-opacity="0.25" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(414 108) rotate(55)">
+    <rect x="-13" y="-7" width="26" height="14" rx="3" fill="{{ .secondary }}"/>
+    <rect x="2" y="-5" width="6" height="10" fill="{{ .page }}" fill-opacity="0.6"/>
+  </g>
+  <g transform="translate(372 56) rotate(-5)" opacity="0.55">
+    <rect x="-13" y="-7" width="26" height="14" rx="3" fill="{{ .text }}"/>
+    <rect x="2" y="-5" width="6" height="10" fill="{{ .page }}" fill-opacity="0.6"/>
+  </g>
+</svg>
