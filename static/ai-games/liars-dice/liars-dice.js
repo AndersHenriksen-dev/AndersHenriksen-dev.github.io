@@ -560,7 +560,7 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "none",
-			note: "The trained 4v4 bot is held back: after 221 million states of training it wins only 48.8% of rounds against Hard and 46.6% against Medium, so it is weaker than the hand-written bots. It needs a longer run.",
+			note: "I have held the trained 4v4 bot back, since after 221 million game states of training it wins only 48.8% of rounds against Hard and 46.6% against Medium, which makes it weaker than the hand-written bots, and it needs a longer run before it can be the Expert here.",
 			exploitability: null,
 			matches: [
 				[
@@ -587,7 +587,7 @@ var S = {
 			faces: 6,
 			onesWild: !1,
 			kind: "none",
-			note: "The trained 5v5 bot is still training. Until it is ready, play the hand-written levels.",
+			note: "The trained 5v5 bot is still training, so until it is ready you can play the hand-written levels.",
 			exploitability: null
 		}
 	}
@@ -837,25 +837,25 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 		id: "easy",
 		label: "Easy",
 		bot: "random",
-		about: "Easy: bids and calls at random."
+		about: "Easy bids and calls liar at random, so it is a good opponent for learning the rules."
 	},
 	{
 		id: "medium",
 		label: "Medium",
 		bot: "truthful",
-		about: "Medium: bids what its own dice and the odds support, and never bluffs."
+		about: "Medium only bids what its own dice and the odds support and it never bluffs, so its bids tell you a lot about the dice it holds."
 	},
 	{
 		id: "hard",
 		label: "Hard",
 		bot: "probabilist",
-		about: "Hard: plays the odds like Medium, but bluffs one time in five."
+		about: "Hard plays the odds in the same way as Medium, but it bluffs one time in five, so you can no longer trust every bid it makes."
 	},
 	{
 		id: "expert",
 		label: "Expert",
 		bot: "trained",
-		about: "Expert: the trained bot, which bluffs at the rates the solver found and reads your bids."
+		about: "Expert is the trained bot, which bluffs as often as the training found it should and works out what your bids say about your dice."
 	}
 ], G = [
 	"zero",
@@ -1042,7 +1042,7 @@ var Ae = class {
 		}
 		this.frame.top.append(a, this.scoreText);
 		let l = e("div", { class: "ld-table" }, this.botHand, this.log, this.yourHand);
-		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Bids only go up. Call liar when you think the last bid is false, and whoever was wrong loses the round. Press L to call liar and N to deal.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
+		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Each bid has to be higher than the last one, either more dice or the same number of a higher face. Call liar when you think the last bid is false, and whoever was wrong loses the round. You can also press L to call liar and N to deal.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
 	}
 	destroy() {
 		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, H);
@@ -1067,7 +1067,7 @@ var Ae = class {
 		this.level = e;
 		for (let [t, n] of this.levelButtons) n.setAttribute("aria-pressed", String(t === e));
 		let t = W.find((t) => t.id === e).about;
-		this.levelText.textContent = this.hasTrained ? t : `${t} No Expert here yet: ${this.results.note}`, this.restart();
+		this.levelText.textContent = this.hasTrained ? t : `${t} There is no Expert bot for this game yet. ${this.results.note}`, this.restart();
 	}
 	get hasTrained() {
 		return this.results.kind !== "none";
@@ -1201,14 +1201,14 @@ var Ae = class {
 	renderBelief() {
 		let t = this.round, n = this.opponent(), r = this.game;
 		if (!this.usesTrained) {
-			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "This opponent does not read your bids and decides from its own dice and the odds alone, so pick Expert if you want to play the trained bot, which works out what your bids say about your dice."));
+			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "This opponent decides from its own dice and the odds alone and does not read your bids, so this panel only has something to show against Expert, the trained bot that works out what your bids say about your dice."));
 			return;
 		}
 		if (!t || !n || !t.history.some((e, t) => t % 2 === this.humanSeat)) {
-			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would, and since every bid you make is likelier from some dice than others, it updates its guess at your dice after each one."));
+			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would, and since some dice make a bid more likely than others, it updates its guess at your dice after every bid you make."));
 			return;
 		}
-		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Se(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `Chance you hold at least one of each face${r.onesWild ? " (ones count for every face)" : ""}, from your bids so far:` : "You made a bid the bot itself never makes, so your bids tell it nothing and it falls back to the plain dice odds:"), $(o.map((e, t) => ({
+		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Se(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `How likely the bot thinks it is that you hold at least one of each face${r.onesWild ? ", counting ones as every face" : ""}, judging from your bids so far.` : "You made a bid that the bot itself would never make, so it cannot learn anything from your bids and goes back to the plain odds of the roll."), $(o.map((e, t) => ({
 			label: Z(t + 1, !0),
 			value: e,
 			text: X(e)
@@ -1217,7 +1217,7 @@ var Ae = class {
 			let i = [...t.history.keys()].filter((e) => e % 2 === this.humanSeat && t.history[e] !== E(r)).pop();
 			if (i !== void 0) {
 				let a = t.history[i], o = B(r, n, this.humanSeat, t.history.slice(0, i + 1)), c = V(r, a, t.hands[this.botSeat], this.humanSeat, o);
-				s.push(e("p", {}, `Holding ${t.hands[this.botSeat].join(" and ")}, the bot put the chance that your bid of ${Y(r, a)} was a bluff at `, e("strong", {}, X(1 - c)), "."));
+				s.push(e("p", {}, `Holding ${t.hands[this.botSeat].join(" and ")}, the bot thought there was a ${X(1 - c)} chance that your bid of ${Y(r, a)} was a bluff.`));
 			}
 		}
 		this.beliefPanel.replaceChildren(...s);
@@ -1225,38 +1225,38 @@ var Ae = class {
 	renderOdds() {
 		let t = this.round, n = this.opponent(), r = this.game, i = t ? [...t.history.keys()].filter((e) => e % 2 === this.botSeat && t.history[e] !== E(r)) : [];
 		if (!t || !n || i.length === 0) {
-			this.oddsPanel.replaceChildren(e("p", { class: "ag-muted" }, "When the bot bids, this shows the chance that its bid is true, first from your dice and the odds alone and then once its way of bidding is taken into account."));
+			this.oddsPanel.replaceChildren(e("p", { class: "ag-muted" }, "When the bot bids, this shows how likely its bid is to be true, first from your own dice and the odds of the roll alone, and then once you also take into account how the bot tends to bid."));
 			return;
 		}
 		let a = t.history[i[i.length - 1]], o = t.hands[this.humanSeat], s = Float64Array.from(M(r, this.botSeat), (e) => P(r, e)), c = B(r, n, this.botSeat, t.history), l = V(r, a, o, this.botSeat, s), u = V(r, a, o, this.botSeat, c);
-		this.oddsPanel.replaceChildren(e("p", {}, `The bot's last bid: ${Y(r, a)}. Chance it is true:`), $([{
-			label: "Dice",
+		this.oddsPanel.replaceChildren(e("p", {}, `The bot's last bid was ${Y(r, a)}, and this is the chance that it is true.`), $([{
+			label: "Odds only",
 			value: l,
 			text: X(l)
 		}, {
-			label: "Read",
+			label: "With habits",
 			value: u,
 			text: X(u)
-		}], 1, !0), e("p", { class: "ld-hint" }, "Dice: from your dice and the odds of the roll alone. Read: also weighing how likely the bot was to bid this way with each hand it could hold."));
+		}], 1, !0), e("p", { class: "ld-hint" }, "Odds only uses your dice and the odds of the roll. With habits also weighs how likely the bot was to make this bid with each hand it could be holding, which is why the two numbers can be far apart."));
 	}
 	renderLearned() {
 		let t = this.results, n = [];
 		if (!this.hasTrained) {
-			n.push(e("p", {}, t.note)), t.matches && n.push(e("p", { class: "ld-hint" }, "Share of rounds the held-back network won against each hand-written bot (Random is Easy, Truthful is Medium, Probabilist is Hard):"), $(t.matches.map(([e, t]) => ({
+			n.push(e("p", {}, t.note)), t.matches && n.push(e("p", { class: "ld-hint" }, "This is the share of rounds the held-back network won against each hand-written bot, where Random is Easy, Truthful is Medium and Probabilist is Hard."), $(t.matches.map(([e, t]) => ({
 				label: J[String(e)] ?? String(e),
 				value: Number(t),
 				text: X(Number(t))
 			})), 1, !0)), this.learnedPanel.replaceChildren(...n);
 			return;
 		}
-		let r = t.exploitability, i = t.kind === "table" ? "the CFR+ solution, stored at one byte per probability" : "a Deep CFR policy network, stored as 16-bit weights";
+		let r = t.exploitability, i = t.kind === "table" ? "the exact solution for this game, which I found with CFR+, an algorithm that plays the game against itself many times and keeps shifting towards the moves it regrets not having made" : "a small neural network that I trained with Deep CFR, which is the same idea as CFR+ but with a network learning the strategy, since this game is too big to keep every decision in a table";
 		if (r !== null) {
 			let t = r < 1e-4 ? "less than 0.0001" : r.toFixed(3);
-			n.push(e("p", {}, `The Expert bot plays ${i}. A perfect counter-strategy would gain ${t} points per round against it, on top of the game's value.`));
-		} else n.push(e("p", {}, `The Expert bot plays ${i}. The game is too big to measure exactly how far it is from perfect play, so it is judged by its results against fixed opponents.`));
+			n.push(e("p", {}, `The Expert bot plays ${i}. A round is worth one point to the winner, and an opponent who knew this strategy exactly and played the best possible reply to it would gain ${t} points per round more than perfect play gets.`));
+		} else n.push(e("p", {}, `The Expert bot plays ${i}. This game is too big for me to measure exactly how far the bot is from perfect play, so I judge it by how it does against fixed opponents instead.`));
 		if (t.value !== void 0) {
 			let r = t.value < 0 ? "loses" : "wins";
-			n.push(e("p", { class: "ag-muted" }, `With perfect play on both sides, the player who opens ${r} ${Math.abs(t.value).toFixed(3)} points per round.`));
+			n.push(e("p", { class: "ag-muted" }, `If both players play perfectly, the player who opens ${r} ${Math.abs(t.value).toFixed(3)} points per round on average.`));
 		}
 		if (t.curves) {
 			let r = Object.entries(t.curves).map(([e, t]) => ({
@@ -1264,17 +1264,17 @@ var Ae = class {
 				colour: De[e] ?? 1,
 				points: t
 			}));
-			n.push(e("p", { class: "ld-hint" }, "Exploitability (how far each solver was from perfect play, in points per round) as its budget grew, where lower is better and both scales are logarithmic."), le(r, "states touched", "exploitability"));
+			n.push(e("p", { class: "ld-hint" }, "Exploitability is how many points per round the best possible counter-strategy would win against a solver, so lower is better and zero cannot be beaten. The chart shows how it fell for each solver as it visited more game states, and both axes are logarithmic so that the whole fall fits on one chart."), le(r, "game states visited", "exploitability"));
 		}
 		if (t.ladder) {
 			let r = Math.max(...t.ladder.map((e) => Number(e[1]) - 1e3));
-			n.push(e("p", { class: "ld-hint" }, "Elo ladder from head-to-head matches, with the random bot (Easy) fixed at 1000. Truthful is Medium, Probabilist is Hard:"), $(t.ladder.map(([e, t]) => ({
+			n.push(e("p", { class: "ld-hint" }, "These are Elo ratings from head-to-head matches, the same kind of rating chess uses, with the random bot (Easy) fixed at 1000, so a higher number is a stronger bot. Truthful is Medium and Probabilist is Hard."), $(t.ladder.map(([e, t]) => ({
 				label: J[String(e)] ?? String(e),
 				value: Number(t) - 1e3,
 				text: String(Math.round(Number(t)))
 			})), r, !0));
 		}
-		t.matches && !t.ladder && n.push(e("p", { class: "ld-hint" }, "Share of rounds the network wins against each fixed bot:"), $(t.matches.map(([e, t]) => ({
+		t.matches && !t.ladder && n.push(e("p", { class: "ld-hint" }, "This is the share of rounds the network wins against each fixed bot."), $(t.matches.map(([e, t]) => ({
 			label: J[String(e)] ?? String(e),
 			value: Number(t),
 			text: X(Number(t))

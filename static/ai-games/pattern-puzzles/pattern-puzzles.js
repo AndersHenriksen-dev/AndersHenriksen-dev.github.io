@@ -1043,11 +1043,11 @@ function Ee(e) {
 var q = [{
 	kind: "flat_cnn",
 	label: "Whole-grid network",
-	about: "sees all nine tiles at once"
+	about: "looks at all nine tiles at once"
 }, {
 	kind: "row_relation",
 	label: "Row-by-row network",
-	about: "reads each row with the same weights"
+	about: "reads each row in the same way and compares the rows"
 }];
 function De(r) {
 	let i = new ge(r), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = null, c = !1, l = e("div", { class: "pp-models" }), u = e("p", {
@@ -1067,7 +1067,7 @@ function De(r) {
 		try {
 			let t = await i.manifest(), n = h(e).map((e) => t.models.find((t) => t.name === e));
 			if (n.some((e) => e === void 0)) {
-				u.textContent = "The networks for this set are still training, but the New pairings tab has them now.";
+				u.textContent = "The networks for this set are still training, but you can try them on the New pairings tab now.";
 				return;
 			}
 			let r = n.reduce((e, t) => e + (t?.bytes ?? 0), 0);
@@ -1105,16 +1105,16 @@ function De(r) {
 	function v() {
 		if (s === null) return;
 		let { regime: t, puzzle: n, open: r } = s, i = a.get(t);
-		p.hidden = i !== void 0, p.disabled = c, i === void 0 ? l.replaceChildren(e("p", {}, "Two small networks of about 87,000 numbers each learned these puzzles from a million examples, and they answer here in your browser.")) : l.replaceChildren(...i.map((t) => {
-			let i = q.find((e) => e.kind === t.kind)?.about ?? "", a = e("p", { class: "pp-pick" }, r ? "Thinking..." : "Answer first to see its pick.");
+		p.hidden = i !== void 0, p.disabled = c, i === void 0 ? l.replaceChildren(e("p", {}, "Two small networks, each made of about 87,000 numbers, learned these puzzles from a million examples, and they answer here in your browser once you have picked your own answer.")) : l.replaceChildren(...i.map((t) => {
+			let i = q.find((e) => e.kind === t.kind)?.about ?? "", a = e("p", { class: "pp-pick" }, r ? "Thinking..." : "Answer first to see what it picks.");
 			r && window.setTimeout(() => {
 				_(t, n).then((e) => {
 					if (s?.puzzle !== n) return;
 					let t = e === n.answer;
-					a.textContent = `Picks choice ${e + 1}: ${t ? "right" : "wrong"}.`, a.className = `pp-pick ${t ? "pp-good" : "pp-bad"}`;
+					a.textContent = `It picks choice ${e + 1}, which is ${t ? "right" : "wrong"}.`, a.className = `pp-pick ${t ? "pp-good" : "pp-bad"}`;
 				});
 			}, 30);
-			let o = `${Math.round(t.accuracy * 100)}% right on this set's test puzzles after ${t.budget.toLocaleString("en")} training puzzles.`;
+			let o = `It got ${Math.round(t.accuracy * 100)}% of this set's test puzzles right after training on ${t.budget.toLocaleString("en")} puzzles.`;
 			return e("div", { class: "pp-model" }, e("p", {}, e("strong", {}, t.label), ` (${i})`), a, e("p", { class: "ag-muted" }, o));
 		}));
 	}
@@ -1227,17 +1227,17 @@ var Q = "pattern-puzzles", $ = [
 	{
 		regime: "same",
 		label: "Familiar",
-		about: "Any mix of one to three rules, drawn the same way as the puzzles the models trained on."
+		about: "These puzzles use any mix of one to three rules and are drawn in the same way as the puzzles the networks trained on."
 	},
 	{
 		regime: "novel_pairs",
 		label: "New pairings",
-		about: "Each puzzle uses a rule on a part it was never paired with in training, such as a moving dot, spread bars, corner marks that combine, or ticks that turn."
+		about: "Each puzzle puts a rule on a part of the drawing that the networks never saw it on in training, such as a dot that moves, bars spread over a row, corner marks that combine or edge ticks that turn, so it tests whether they learned the rule itself or only the pairs they were shown."
 	},
 	{
 		regime: "more_rules",
 		label: "Three rules",
-		about: "Three parts change at once, and the models in this regime only trained on puzzles with one or two."
+		about: "Three parts of the drawing change at once here, while the networks for this set only ever trained on puzzles where one or two parts change."
 	}
 ], Ie = `
 .ai-game--${Q} .pp-board { display: flex; flex-direction: column; gap: 14px; align-items: center; }
@@ -1310,7 +1310,7 @@ function Re(r, i) {
 	});
 	a.stage.append(b, e("div", { class: "pp-board" }, x, S, C));
 	let w = e("div"), T = e("p", { class: "ag-numbers" }), E = e("p", { class: "ag-muted ag-numbers" }), D = De(i);
-	a.side.append(n("The rules", w), D.element, n("This visit", T, E), n("How to play", e("p", {}, "Each row follows the same rules. Work out the missing tile and pick it from the eight below, or press 1 to 8.")));
+	a.side.append(n("The rules", w), D.element, n("This visit", T, E), n("How to play", e("p", {}, "Every row of the grid follows the same rules, so work out what the missing tile must look like and pick it from the eight choices below, by clicking it or by pressing 1 to 8. Press N for a new puzzle.")));
 	function O(e) {
 		if (d !== null) return;
 		d = e;
@@ -1349,14 +1349,14 @@ function Re(r, i) {
 			return a.disabled = n, a.addEventListener("click", () => O(r)), a;
 		})), S.className = "pp-verdict", n ? d === l.answer ? (S.textContent = "Right.", S.classList.add("pp-good")) : (S.textContent = `Not this one. The answer is choice ${l.answer + 1}.`, S.classList.add("pp-bad")) : S.textContent = "", y.disabled = n || f, n || f) {
 			let t = Pe(Ne(l.context, l.choices));
-			w.replaceChildren(e("ul", { class: "pp-rules" }, ...ee(l).map((t) => e("li", {}, t))), e("p", { class: "ag-muted" }, t === null ? "The rule search finds no single answer here." : `A search that tries every rule on every part finds choice ${t + 1}, and no other.`));
-		} else w.replaceChildren(e("p", { class: "ag-muted" }, "Pick an answer, or press Show the rules."));
+			w.replaceChildren(e("ul", { class: "pp-rules" }, ...ee(l).map((t) => e("li", {}, t))), e("p", { class: "ag-muted" }, t === null ? "A search that tries every rule on every part of the drawing does not find a single answer here." : `A search that tries every rule on every part of the drawing finds choice ${t + 1} and no other, which is how I check that each puzzle has exactly one answer.`));
+		} else w.replaceChildren(e("p", { class: "ag-muted" }, "Pick an answer, or press Show the rules to see them before you answer."));
 		D.show(s, l, n || f);
 		let r = o.get(s) ?? {
 			right: 0,
 			tried: 0
 		};
-		T.textContent = `${t?.label ?? ""}: ${r.right} right out of ${r.tried}.`, E.textContent = `Puzzle ${(c + 1).toLocaleString("en")} of ${Y[s].testSize.toLocaleString("en")} in this set.`;
+		T.textContent = `You have ${r.right} right out of ${r.tried} in the ${t?.label ?? ""} set.`, E.textContent = `This is puzzle ${(c + 1).toLocaleString("en")} of the ${Y[s].testSize.toLocaleString("en")} test puzzles in this set.`;
 	}
 	function M(e) {
 		if (e.altKey || e.ctrlKey || e.metaKey || !r.contains(r.ownerDocument.activeElement) && !g(r)) return;
