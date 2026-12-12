@@ -1,11 +1,34 @@
 {
  "models": [
   {
+   "name": "same-flat_cnn",
+   "file": "same-flat_cnn.bin",
+   "bytes": 171682,
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
+   "settings": {
+    "seed": 0,
+    "budget": 1000000,
+    "test_accuracy": 0.8778
+   }
+  },
+  {
+   "name": "same-row_relation",
+   "file": "same-row_relation.bin",
+   "bytes": 176786,
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
+   "settings": {
+    "seed": 0,
+    "budget": 1000000,
+    "test_accuracy": 0.8065
+   }
+  },
+  {
    "name": "novel_pairs-flat_cnn",
    "file": "novel_pairs-flat_cnn.bin",
    "bytes": 171682,
-   "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af",
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
    "settings": {
+    "seed": 0,
     "budget": 1000000,
     "test_accuracy": 0.6483
    }
@@ -14,10 +37,33 @@
    "name": "novel_pairs-row_relation",
    "file": "novel_pairs-row_relation.bin",
    "bytes": 176786,
-   "commit": "e0be0627f6488fe2b984a7547ef4d8d3b7a5e0af",
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
    "settings": {
+    "seed": 0,
     "budget": 1000000,
     "test_accuracy": 0.5307
+   }
+  },
+  {
+   "name": "more_rules-flat_cnn",
+   "file": "more_rules-flat_cnn.bin",
+   "bytes": 171682,
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
+   "settings": {
+    "seed": 0,
+    "budget": 1000000,
+    "test_accuracy": 0.8158
+   }
+  },
+  {
+   "name": "more_rules-row_relation",
+   "file": "more_rules-row_relation.bin",
+   "bytes": 176786,
+   "commit": "a33acf51827db85c010ca0423288835d2c5f011a",
+   "settings": {
+    "seed": 0,
+    "budget": 1000000,
+    "test_accuracy": 0.7138
    }
   }
  ]
