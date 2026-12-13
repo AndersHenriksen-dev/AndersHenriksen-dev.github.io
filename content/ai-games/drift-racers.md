@@ -18,11 +18,12 @@ Drift mode scores a lap differently: every second of drifting takes time off you
 the more each second is worth, so the best score comes from holding one drift for the whole lap.
 
 You pick the ghost you race. The self-taught ghost is a small network that learned by racing on its own and was
-rewarded for fast laps, so it drifts hard and laps 3 to 6 seconds faster than the others. It still goes off on many
-tracks, and then the next easier ghost races instead. In drift mode a second self-taught network races in its place,
-trained on the drift score instead of the lap time. The copycat ghost learned by copying the rule driver and finishes
+rewarded for fast laps, so it drifts hard and laps 3 to 6 seconds faster than the others. Its fastest network goes
+off on many hard tracks, and then a second network races instead, since that one trained on every level and in the
+wet and finishes them all. In drift mode a network trained on the drift score races in its place, and if it goes
+off the next easier ghost races instead. The copycat ghost learned by copying the rule driver and finishes
 almost every track, and the rule driver aims at a point on the middle of the track ahead and brakes early enough for
-each bend to keep its grip. Both networks run in your browser.
+each bend to keep its grip. Every network runs in your browser.
 
 There are four levels of tracks made from a seed and 12 tracks drawn by hand, and each shows how much of the lap is
 road and how much is dirt. Three cone lots are built for drifting, where the whole lot is asphalt and a lane of cones

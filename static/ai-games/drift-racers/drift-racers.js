@@ -1567,18 +1567,20 @@ var Nt = [!1, !0].flatMap((e) => At.map((t) => ({
 	label: e ? `${jt[t]}, drift mode` : jt[t]
 })));
 function Pt(e, t) {
-	if (e !== "rule") return e === "ppo" && t ? "ppo-drift" : e;
+	return e === "rule" ? [] : e === "ppo" ? t ? ["ppo-drift"] : ["ppo", "ppo-all"] : [e];
 }
 function Ft(e, t, n, r, i, a = 1, o = void 0) {
 	for (let s of At.slice(At.indexOf(r))) {
-		let r = Pt(s, n), c = r === void 0 ? nt : i[r];
-		if (c === void 0) continue;
-		let l = Tt(e, t, n, c, a, o);
-		if (l !== void 0 || s === "rule") return {
-			name: s,
-			driver: c,
-			lap: l
-		};
+		let r = Pt(s, n), c = r.length === 0 ? [nt] : r.map((e) => i[e]);
+		for (let r of c) {
+			if (r === void 0) continue;
+			let i = Tt(e, t, n, r, a, o);
+			if (i !== void 0 || s === "rule") return {
+				name: s,
+				driver: r,
+				lap: i
+			};
+		}
 	}
 	throw Error("The rule driver is always last, so a ghost is always picked.");
 }
@@ -1846,7 +1848,7 @@ function vn(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
 	s(n, $, mn);
 	let i = re(e, $);
-	e.dataset.version = "ca0e907";
+	e.dataset.version = "2c5dab6";
 	let a = hn(), o = [
 		...a.generated,
 		...a.handmade,
@@ -1958,7 +1960,7 @@ function vn(e, t) {
 		you: y("tr"),
 		ghost: y("tr")
 	}, Ne = y("tr"), Pe = y("table", { class: "dr-table" }, y("thead", {}, Ne), y("tbody", {}, V.you, V.ghost)), H = y("p", { class: "ag-muted ag-numbers" }), Fe = y("p", { class: "ag-muted ag-numbers" }), Ie = y("p", { class: "ag-muted" });
-	i.side.append(ne("Race", Pe, Me, O, H, Fe), ne("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. In drift mode a second network races in its place, trained on the drift score instead of the lap time. Both still go off on many tracks, and then the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), Ie, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you, and on a cone lot the ghost has its own set of cones and pays for every one it knocks over too.")), me.element);
+	i.side.append(ne("Race", Pe, Me, O, H, Fe), ne("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. Its fastest network goes off on many hard tracks, and then a second one races instead, since that one trained on every level and in the wet and finishes them all. In drift mode a network trained on the drift score races in its place, and if it goes off the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), Ie, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you, and on a cone lot the ghost has its own set of cones and pays for every one it knocks over too.")), me.element);
 	function Le() {
 		return `${c.id}:${l}:${u ? "wet" : "dry"}${d ? ":drift" : ""}${f > 1 ? `:laps${f}` : ""}`;
 	}
@@ -1986,20 +1988,17 @@ function vn(e, t) {
 	function Be(e) {
 		if (e === m) return "";
 		let t = `so the ${fn[e]} races instead`;
-		return g ? `The learned ghosts could not be loaded, ${t}.` : h[Pt(m, d) ?? ""] === void 0 ? `The ${fn[m]} is still loading, ${t} for now.` : `The ${fn[m]} goes off on this track, ${t}.`;
+		return g ? `The learned ghosts could not be loaded, ${t}.` : Pt(m, d).every((e) => h[e] === void 0) ? `The ${fn[m]} is still loading, ${t} for now.` : `The ${fn[m]} goes off on this track, ${t}.`;
 	}
 	function Ve() {
-		for (let e of At.slice(At.indexOf(m))) {
-			let n = Pt(e, d);
-			n !== void 0 && h[n] === void 0 && t.entry(n).then((e) => {
-				let r = e.settings ?? {}, i = Array.from({ length: r.depth ?? 0 }, () => r.width ?? 0);
-				return t.load(n, (e) => Ue(ze(e, i), r.hold ?? 1));
-			}).then((e) => {
-				h[n] = e, S.started || U(!1, !1);
-			}).catch(() => {
-				g = !0, S.started || U(!1, !1);
-			});
-		}
+		for (let e of At.slice(At.indexOf(m)).flatMap((e) => Pt(e, d))) h[e] === void 0 && t.entry(e).then((n) => {
+			let r = n.settings ?? {}, i = Array.from({ length: r.depth ?? 0 }, () => r.width ?? 0);
+			return t.load(e, (e) => Ue(ze(e, i), r.hold ?? 1));
+		}).then((t) => {
+			h[e] = t, S.started || U(!1, !1);
+		}).catch(() => {
+			g = !0, S.started || U(!1, !1);
+		});
 	}
 	function He() {
 		S = ct(S.track, S.grip, S.ghostDriver, S.laps, S.lot), D = !1, de = "", O.textContent = "", Re();
