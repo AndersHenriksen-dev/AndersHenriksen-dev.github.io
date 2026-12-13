@@ -32,7 +32,8 @@ your result. They run from long flowing bends to quick left-right swaps and tigh
 inside the drift to keep it off the cones. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
 a later version.
 
-Every track has a cup for each ghost in the dry, in the wet, in drift mode and in drift mode in the wet, and you win
-one by finishing ahead of that ghost on that track, or by finishing when it goes off. Beating every ghost in one of
-those four wins the track's silver trophy for it, and all four silvers win the track's gold trophy. Your trophies and
-best laps are kept in your own browser and nowhere else, so they stay on the device you raced on.
+Every hand-made track and cone lot has a cup for each ghost in the dry, in the wet, in drift mode and in drift mode
+in the wet, and you win one by finishing ahead of that ghost on that track, or by finishing when it goes off.
+Beating every ghost in one of those four wins the track's silver trophy for it, and all four silvers win the track's
+gold trophy. Tracks made from a seed have no trophies, since the same seed rarely comes round again. Your trophies
+and best laps are kept in your own browser and nowhere else, so they stay on the device you raced on.
