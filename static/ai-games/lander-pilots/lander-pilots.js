@@ -2099,7 +2099,7 @@ function ee(e, t = {}) {
 		}), x(a + 14, u + 9, e.name));
 	}), l.setAttribute("aria-label", e.map((e) => e.name).join(", ")), l;
 }
-function w(e, t, n = 320) {
+function te(e, t, n = 320) {
 	let r = Math.max(1, t ?? Math.max(...e.map((e) => e.value))), i = 2 + Math.max(0, ...e.map((e) => y(e.label))), a = i + 6, o = 10 + Math.max(0, ...e.map((e) => y(e.note ?? String(e.value)))), s = Math.max(40, n - a - o);
 	return {
 		labelEnd: i,
@@ -2113,12 +2113,12 @@ function w(e, t, n = 320) {
 		})
 	};
 }
-function te(e, t, n = {}) {
+function ne(e, t, n = {}) {
 	let r = n.width ?? 320, i = b("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${r} ${e.length * 22 + 4}`,
 		role: "img"
-	}), a = w(e, t, r);
+	}), a = te(e, t, r);
 	return e.forEach((e, t) => {
 		let n = 2 + t * 22, r = e.colour ?? v(t), { length: o, noteX: s } = a.bars[t], c = e.outline ? {
 			fill: "none",
@@ -2141,7 +2141,7 @@ function te(e, t, n = {}) {
 		}), `${e.label}: ${l}`), x(s, n + 14, l));
 	}), i.setAttribute("aria-label", e.map((e) => `${e.label}: ${e.note ?? e.value}`).join(", ")), i;
 }
-function ne(e, t) {
+function re(e, t) {
 	let n = 0, r = () => {
 		let r = Math.round(e.clientWidth) || 320;
 		Math.abs(r - n) < 8 || (n = r, e.replaceChildren(t(r)));
@@ -2153,53 +2153,53 @@ function ne(e, t) {
 	return a.observe(e), () => a.disconnect();
 }
 // src/shell/dom.ts
-function T(e, t = {}, ...n) {
+function w(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.append(...n), r;
 }
-function E(e, t, n = {}) {
-	let r = T("button", {
+function T(e, t, n = {}) {
+	let r = w("button", {
 		type: "button",
 		class: "ag-button",
 		...n
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-function re(e, ...t) {
-	return T("section", { class: "ag-panel" }, T("h3", { class: "ag-panel-title" }, e), ...t);
-}
 function ie(e, ...t) {
-	return T("figure", { class: "ag-figure" }, T("h4", { class: "ag-figure-title" }, e), ...t);
+	return w("section", { class: "ag-panel" }, w("h3", { class: "ag-panel-title" }, e), ...t);
+}
+function ae(e, ...t) {
+	return w("figure", { class: "ag-figure" }, w("h4", { class: "ag-figure-title" }, e), ...t);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
-function D(e) {
+function E(e) {
 	"@babel/helpers - typeof";
-	return D = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+	return E = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
 		return typeof e;
 	} : function(e) {
 		return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
-	}, D(e);
+	}, E(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
-function ae(e, t) {
-	if (D(e) != "object" || !e) return e;
+function oe(e, t) {
+	if (E(e) != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
 		var r = n.call(e, t || "default");
-		if (D(r) != "object") return r;
+		if (E(r) != "object") return r;
 		throw TypeError("@@toPrimitive must return a primitive value.");
 	}
 	return (t === "string" ? String : Number)(e);
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
-function oe(e) {
-	var t = ae(e, "string");
-	return D(t) == "symbol" ? t : t + "";
+function se(e) {
+	var t = oe(e, "string");
+	return E(t) == "symbol" ? t : t + "";
 }
 // \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
-function O(e, t, n) {
-	return (t = oe(t)) in e ? Object.defineProperty(e, t, {
+function D(e, t, n) {
+	return (t = se(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -2207,9 +2207,9 @@ function O(e, t, n) {
 	}) : e[t] = n, e;
 }
 // src/shell/models.ts
-var se = class {
+var ce = class {
 	constructor(e, t = (...e) => fetch(...e)) {
-		O(this, "base", void 0), O(this, "fetcher", void 0), O(this, "manifestPromise", null), O(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
+		D(this, "base", void 0), D(this, "fetcher", void 0), D(this, "manifestPromise", null), D(this, "loaded", /* @__PURE__ */ new Map()), this.base = e, this.fetcher = t;
 	}
 	manifest() {
 		return this.manifestPromise ??= this.fetcher(new URL("manifest.json", this.base)).then(async (e) => {
@@ -2249,30 +2249,103 @@ var se = class {
 		return s.buffer;
 	}
 };
-function ce(e) {
+function le(e) {
 	return e < 1048576 ? `${Math.max(1, Math.round(e / 1024))} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
 // src/shell/page.ts
-function le(e, t) {
+function ue(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
-		top: T("div", { class: "ag-top" }),
-		stage: T("div", { class: "ag-stage" }),
-		side: T("div", { class: "ag-side" }),
-		wide: T("div", { class: "ag-wide" }),
-		live: T("div", {
+		top: w("div", { class: "ag-top" }),
+		stage: w("div", { class: "ag-stage" }),
+		side: w("div", { class: "ag-side" }),
+		wide: w("div", { class: "ag-wide" }),
+		live: w("div", {
 			class: "ag-sr-only",
 			role: "status",
 			"aria-live": "polite"
 		})
 	};
-	return e.replaceChildren(n.top, T("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
+	return e.replaceChildren(n.top, w("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function ue(e, t) {
+function de(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
+// src/shell/trophies.ts
+var fe = 200;
+function O(e) {
+	if (e === null) return /* @__PURE__ */ new Set();
+	try {
+		let t = JSON.parse(e);
+		return Array.isArray(t) ? new Set(t.filter((e) => typeof e == "string").slice(0, fe)) : /* @__PURE__ */ new Set();
+	} catch {
+		return /* @__PURE__ */ new Set();
+	}
+}
+function pe(e) {
+	try {
+		return e.localStorage;
+	} catch {
+		return;
+	}
+}
+var me = class {
+	constructor(e, t) {
+		D(this, "storage", void 0), D(this, "key", void 0), D(this, "won", void 0), this.storage = t, this.key = `${e}:trophies`;
+		let n = null;
+		try {
+			n = t?.getItem(this.key) ?? null;
+		} catch {}
+		this.won = O(n);
+	}
+	has(e) {
+		return this.won.has(e);
+	}
+	count(e) {
+		return e.filter((e) => this.won.has(e.id)).length;
+	}
+	award(e) {
+		if (this.won.has(e)) return !1;
+		this.won.add(e);
+		try {
+			this.storage?.setItem(this.key, JSON.stringify([...this.won]));
+		} catch {}
+		return !0;
+	}
+}, k = "http://www.w3.org/2000/svg", he = "M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z";
+function ge(e) {
+	let t = e.createElementNS(k, "svg");
+	t.setAttribute("viewBox", "0 0 24 24"), t.setAttribute("class", "ag-trophy-cup"), t.setAttribute("aria-hidden", "true");
+	let n = e.createElementNS(k, "path");
+	return n.setAttribute("d", he), t.append(n), t;
+}
+var _e = "\n.ai-game .ag-trophies { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }\n.ai-game .ag-trophy { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ag-muted); }\n.ai-game .ag-trophy-cup { width: 20px; height: 20px; flex: none; fill: var(--ag-raised); stroke: var(--ag-line); stroke-width: 1; }\n.ai-game .ag-trophy.ag-won { color: var(--ag-ink); }\n.ai-game .ag-trophy.ag-won .ag-trophy-cup { fill: var(--ag-warn); stroke: var(--ag-warn); }\n";
+function ve(e) {
+	e.getElementById("ag-trophy-css") || e.head.append(w("style", { id: "ag-trophy-css" }, _e));
+}
+function ye(e, t, n, r) {
+	ve(e);
+	let i = w("p", { class: "ag-muted" }), a = w("ul", { class: "ag-trophies" }), o = n.map((t) => {
+		let n = w("span", { class: "ag-sr-only" }), r = w("li", { class: "ag-trophy" }, ge(e), w("span", {}, t.label), n);
+		return a.append(r), {
+			o: t,
+			item: r,
+			state: n
+		};
+	}), s = () => {
+		for (let { o: e, item: n, state: r } of o) {
+			let i = t.has(e.id);
+			n.classList.toggle("ag-won", i), n.title = i ? "Beaten" : "Not beaten yet", r.textContent = i ? ", beaten" : ", not beaten yet";
+		}
+		i.textContent = `${t.count(n)} of ${n.length} beaten`;
+	};
+	return s(), {
+		element: ie("Trophies", i, a, w("p", { class: "ag-muted" }, `${r} Your trophies are kept in this browser only, so they stay on this device and nothing is sent anywhere.`)),
+		refresh: s
+	};
+}
 // src/lander/setup.ts
-var k = {
+var A = {
 	terrain: {
 		width: 200,
 		points: 41,
@@ -2981,8 +3054,8 @@ var k = {
 			}
 		]
 	}
-}, A = k.physics, j = k.terrain.width;
-function de(e) {
+}, j = A.physics, M = A.terrain.width;
+function be(e) {
 	return {
 		x: e.x,
 		y: e.y,
@@ -2990,35 +3063,35 @@ function de(e) {
 		vy: 0,
 		angle: 0,
 		spin: 0,
-		fuel: A.fuel,
+		fuel: j.fuel,
 		steps: 0,
 		status: 0
 	};
 }
-function M(e) {
-	return j / (e.heights.length - 1);
+function N(e) {
+	return M / (e.heights.length - 1);
 }
-function N(e, t) {
-	let n = e.heights.length - 1, r = Math.min(Math.max(t, 0), j) / M(e), i = Math.min(Math.floor(r), n - 1), a = r - i;
+function P(e, t) {
+	let n = e.heights.length - 1, r = Math.min(Math.max(t, 0), M) / N(e), i = Math.min(Math.floor(r), n - 1), a = r - i;
 	return e.heights[i] * (1 - a) + e.heights[i + 1] * a;
 }
-function P(e, [t, n]) {
+function F(e, [t, n]) {
 	let r = Math.cos(e.angle), i = Math.sin(e.angle);
 	return [e.x + t * r - n * i, e.y + t * i + n * r];
 }
-function F(e, [t, n]) {
-	return t >= 0 && t <= j && n <= N(e, t);
+function I(e, [t, n]) {
+	return t >= 0 && t <= M && n <= P(e, t);
 }
-function fe(e) {
-	return .5 * M(e) * (e.padStart + e.padEnd);
+function L(e) {
+	return .5 * N(e) * (e.padStart + e.padEnd);
 }
-function pe(e, t) {
-	let n = A.feet.map((e) => P(t, e)), r = A.hull.map((e) => P(t, e)), i = n.some((t) => F(e, t)), a = r.some((t) => F(e, t)), o = i || a, s = M(e), c = e.padStart * s, l = e.padEnd * s, u = n.every(([e]) => e >= c && e <= l), d = A.landing, f = t.vy >= -d.down_speed && Math.abs(t.vx) <= d.side_speed && Math.abs(t.angle) <= d.tilt;
-	return o && u && f && !a ? 1 : o ? 2 : t.x < 0 || t.x > j || t.y > A.ceiling ? 3 : t.steps >= A.max_steps ? 4 : 0;
+function xe(e, t) {
+	let n = j.feet.map((e) => F(t, e)), r = j.hull.map((e) => F(t, e)), i = n.some((t) => I(e, t)), a = r.some((t) => I(e, t)), o = i || a, s = N(e), c = e.padStart * s, l = e.padEnd * s, u = n.every(([e]) => e >= c && e <= l), d = j.landing, f = t.vy >= -d.down_speed && Math.abs(t.vx) <= d.side_speed && Math.abs(t.angle) <= d.tilt;
+	return o && u && f && !a ? 1 : o ? 2 : t.x < 0 || t.x > M || t.y > j.ceiling ? 3 : t.steps >= j.max_steps ? 4 : 0;
 }
-function me(e, t, n, r) {
+function Se(e, t, n, r) {
 	if (t.status !== 0) return t;
-	let i = A.dt, a = t.fuel > 0, o = a ? Math.min(Math.max(n, 0), 1) : 0, s = a ? Math.min(Math.max(r, -1), 1) : 0, c = t.spin + s * A.turn * i, l = t.angle + c * i, u = o * A.thrust, d = t.vx - Math.sin(l) * u * i, f = t.vy + (Math.cos(l) * u - e.gravity) * i, p = (o * A.main_burn + Math.abs(s) * A.turn_burn) * i, m = {
+	let i = j.dt, a = t.fuel > 0, o = a ? Math.min(Math.max(n, 0), 1) : 0, s = a ? Math.min(Math.max(r, -1), 1) : 0, c = t.spin + s * j.turn * i, l = t.angle + c * i, u = o * j.thrust, d = t.vx - Math.sin(l) * u * i, f = t.vy + (Math.cos(l) * u - e.gravity) * i, p = (o * j.main_burn + Math.abs(s) * j.turn_burn) * i, m = {
 		x: t.x + d * i,
 		y: t.y + f * i,
 		vx: d,
@@ -3029,39 +3102,43 @@ function me(e, t, n, r) {
 		steps: t.steps + 1,
 		status: 0
 	};
-	return m.status = pe(e, m), m;
+	return m.status = xe(e, m), m;
+}
+// src/lander/beat.ts
+function Ce(e, t) {
+	return e.status !== 1 || t.status === 0 ? !1 : t.status !== 1 || e.steps < t.steps;
 }
 // src/lander/observe.ts
-var I = k.observe, L = -k.physics.feet[0][1], R = k.terrain.width;
-function he(e, t) {
-	return I.rays.map((n) => {
+var R = A.observe, we = -A.physics.feet[0][1], Te = A.terrain.width;
+function Ee(e, t) {
+	return R.rays.map((n) => {
 		let r = Math.sin(n), i = Math.cos(n);
-		for (let n = 1; n <= I.ray_samples; n++) {
-			let a = I.ray_step * n, o = t.x + r * a, s = t.y - i * a;
-			if (o >= 0 && o <= R && s <= N(e, o)) return n * I.ray_step;
+		for (let n = 1; n <= R.ray_samples; n++) {
+			let a = R.ray_step * n, o = t.x + r * a, s = t.y - i * a;
+			if (o >= 0 && o <= Te && s <= P(e, o)) return n * R.ray_step;
 		}
-		return I.ray_samples * I.ray_step;
+		return R.ray_samples * R.ray_step;
 	});
 }
-function ge(e, t) {
-	let n = I.distance_scale, r = I.speed_scale, i = e.heights[e.padStart];
+function De(e, t) {
+	let n = R.distance_scale, r = R.speed_scale, i = e.heights[e.padStart];
 	return [
-		(fe(e) - t.x) / n,
-		(t.y - L - i) / n,
+		(L(e) - t.x) / n,
+		(t.y - we - i) / n,
 		t.vx / r,
 		t.vy / r,
 		Math.sin(t.angle),
 		Math.cos(t.angle),
-		t.spin / I.spin_scale,
-		t.fuel / k.physics.fuel,
-		e.gravity / I.gravity_scale,
-		...he(e, t).map((e) => e / n)
+		t.spin / R.spin_scale,
+		t.fuel / A.physics.fuel,
+		e.gravity / R.gravity_scale,
+		...Ee(e, t).map((e) => e / n)
 	];
 }
 // src/lander/terrain.ts
-var z = k.terrain, B = class {
+var z = A.terrain, B = class {
 	constructor(e) {
-		O(this, "state", void 0), this.state = e >>> 0;
+		D(this, "state", void 0), this.state = e >>> 0;
 	}
 	nextFloat() {
 		this.state = this.state + 0x6d2b79f5 >>> 0;
@@ -3075,54 +3152,54 @@ var z = k.terrain, B = class {
 function V(e, [t, n]) {
 	return t + (n - t) * e.nextFloat();
 }
-function _e(e, [t, n]) {
+function Oe(e, [t, n]) {
 	return t + e.below(n - t + 1);
 }
-function ve() {
+function ke() {
 	return z.width / (z.points - 1);
 }
-function ye(e) {
-	let t = z.hills, n = ve(), r = Array(z.points).fill(V(e, t.base));
+function Ae(e) {
+	let t = z.hills, n = ke(), r = Array(z.points).fill(V(e, t.base));
 	for (let i = 0; i < t.waves; i++) {
 		let i = V(e, t.amplitude), a = V(e, t.wavelength), o = 2 * Math.PI * e.nextFloat();
 		r = r.map((e, t) => e + i * Math.sin(2 * Math.PI * t * n / a + o));
 	}
 	return r;
 }
-function be(e) {
-	let t = _e(e, z.pad_segments), n = z.pad_margin, r = z.points - 1 - z.pad_margin - t, i = n + e.below(r - n + 1);
+function je(e) {
+	let t = Oe(e, z.pad_segments), n = z.pad_margin, r = z.points - 1 - z.pad_margin - t, i = n + e.below(r - n + 1);
 	return [i, i + t];
 }
-function xe(e, t, n) {
+function Me(e, t, n) {
 	let r = 0;
 	for (let i = t; i <= n; i++) r += e[i];
 	let i = r / (n - t + 1);
 	return e.map((e, r) => r >= t && r <= n ? i : e);
 }
-function Se(e, t, n) {
+function H(e, t, n) {
 	let r = z.canyon, i = V(e, r.plateau), a = [];
 	for (let t = 0; t < z.points; t++) a.push(i + r.roughness * (2 * e.nextFloat() - 1));
 	let o = i - V(e, r.depth), s = r.wall_segments;
 	for (let e = 0; e < z.points; e++) e >= t && e <= n ? a[e] = o : (e >= t - s && e < t || e > n && e <= n + s) && (a[e] = o + (a[e] - o) * .5);
 	return a;
 }
-function Ce(e, t, n, r) {
-	let i = z.spires, a = [...t], o = _e(e, i.count);
+function U(e, t, n, r) {
+	let i = z.spires, a = [...t], o = Oe(e, i.count);
 	for (let t = 0; t < o; t++) {
 		let t = e.below(z.points);
 		t >= n - 1 && t <= r + 1 || (a[t] = Math.min(i.ceiling, a[t] + V(e, i.height)));
 	}
 	return a;
 }
-function we(e, t) {
-	let n = new B(t), [r, i] = be(n), a;
-	return e === "canyon" ? a = Se(n, r, i) : (a = xe(ye(n), r, i), e === "spires" && (a = Ce(n, a, r, i))), {
+function Ne(e, t) {
+	let n = new B(t), [r, i] = je(n), a;
+	return e === "canyon" ? a = H(n, r, i) : (a = Me(Ae(n), r, i), e === "spires" && (a = U(n, a, r, i))), {
 		heights: a,
 		padStart: r,
 		padEnd: i
 	};
 }
-function Te(e) {
+function Pe(e) {
 	let t = new B(e), n = z.start;
 	return {
 		x: V(t, [n.side_margin, z.width - n.side_margin]),
@@ -3130,47 +3207,47 @@ function Te(e) {
 		vx: V(t, [-n.side_speed, n.side_speed])
 	};
 }
-var Ee = k.scenario.handmade.map((e) => ({
+var Fe = A.scenario.handmade.map((e) => ({
 	name: e.name,
 	heights: e.heights,
 	padStart: e.pad_start,
 	padEnd: e.pad_end
 }));
-function De(e) {
-	return Te(e + k.scenario.start_offset);
+function Ie(e) {
+	return Pe(e + A.scenario.start_offset);
 }
-function Oe([e, t], n) {
-	return e + (t - e) * new B(n + 2 * k.scenario.start_offset).nextFloat();
+function Le([e, t], n) {
+	return e + (t - e) * new B(n + 2 * A.scenario.start_offset).nextFloat();
 }
 // src/lander/pilots.ts
-var H = k.control, U = k.observe;
-function W(e, t, n) {
+var W = A.control, G = A.observe;
+function K(e, t, n) {
 	return Math.min(Math.max(e, t), n);
 }
-var ke = () => [0, 0], Ae = () => [1, 0];
-function je(e) {
+var Re = () => [0, 0], ze = () => [1, 0];
+function Be(e) {
 	let t = new B(e);
 	return () => [t.nextFloat(), 2 * t.nextFloat() - 1];
 }
-var Me = (e) => {
-	let t = U.distance_scale, n = U.speed_scale, r = e[0] * t, i = e[1] * t, a = e[2] * n, o = e[3] * n, s = Math.atan2(e[4], e[5]), c = e[6] * U.spin_scale, l = e[8] * U.gravity_scale, u = Math.min(...e.slice(9)) * t, d = W(H.side_gain * r, -H.side_speed, H.side_speed), f = H.side_accel_gain * (d - a), p = i < H.low_height ? H.low_tilt : H.max_tilt, m = W(-Math.atan2(f, l), -p, p), h = W(H.angle_gain * (m - s) - H.spin_gain * c, -1, 1), g = Math.min(H.sink_max, H.sink_base + H.sink_gain * Math.sqrt(Math.max(i, 0))), _ = W(1 - Math.abs(r) / H.approach_width, H.approach_floor, 1), v = u < H.clearance && Math.abs(r) > H.clear_offset ? H.climb_speed : -g * _;
-	return [W((l + H.vertical_gain * (v - o)) / (k.physics.thrust * Math.max(Math.cos(s), .5)), 0, 1), h];
+var Ve = (e) => {
+	let t = G.distance_scale, n = G.speed_scale, r = e[0] * t, i = e[1] * t, a = e[2] * n, o = e[3] * n, s = Math.atan2(e[4], e[5]), c = e[6] * G.spin_scale, l = e[8] * G.gravity_scale, u = Math.min(...e.slice(9)) * t, d = K(W.side_gain * r, -W.side_speed, W.side_speed), f = W.side_accel_gain * (d - a), p = i < W.low_height ? W.low_tilt : W.max_tilt, m = K(-Math.atan2(f, l), -p, p), h = K(W.angle_gain * (m - s) - W.spin_gain * c, -1, 1), g = Math.min(W.sink_max, W.sink_base + W.sink_gain * Math.sqrt(Math.max(i, 0))), _ = K(1 - Math.abs(r) / W.approach_width, W.approach_floor, 1), v = u < W.clearance && Math.abs(r) > W.clear_offset ? W.climb_speed : -g * _;
+	return [K((l + W.vertical_gain * (v - o)) / (A.physics.thrust * Math.max(Math.cos(s), .5)), 0, 1), h];
 };
-function Ne(e) {
+function He(e) {
 	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
 	return n === 0 ? t * 2 ** -14 * (r / 1024) : n === 31 ? r ? NaN : t * 1e400 : t * 2 ** (n - 15) * (1 + r / 1024);
 }
-function G(e) {
+function Ue(e) {
 	let t = Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), n = [];
-	for (let e = 0; e < t.length; e += 2) n.push(Ne(t[e] | t[e + 1] << 8));
+	for (let e = 0; e < t.length; e += 2) n.push(He(t[e] | t[e + 1] << 8));
 	return n;
 }
-function K(e) {
+function We(e) {
 	let t = e.layers.map((e) => ({
 		rows: e.rows,
 		cols: e.cols,
-		w: G(e.weight),
-		b: G(e.bias)
+		w: Ue(e.weight),
+		b: Ue(e.bias)
 	}));
 	return (e) => {
 		let n = e;
@@ -3185,25 +3262,25 @@ function K(e) {
 		}), n;
 	};
 }
-function Pe(e) {
-	let t = K(e);
+function Ge(e) {
+	let t = We(e);
 	return (e) => {
 		let [n, r] = t(e);
 		return [n, r];
 	};
 }
 // src/lander/view.ts
-var q = "lander-pilots", J = k.physics, Y = k.terrain.width, Fe = -10, Ie = J.ceiling, Le = [
+var q = "lander-pilots", J = A.physics, Ke = A.terrain.width, Y = -10, qe = J.ceiling, Je = [
 	.25,
 	.5,
 	1,
 	2,
 	4,
 	8
-], Re = .3, ze = .4, Be = .3, Ve = {
+], Ye = .3, Xe = .4, Ze = .3, Qe = {
 	low: -5,
 	high: 90
-}, He = 4, Ue = "\n.ai-game--lander-pilots .lp-map { display: block; width: 100%; border-radius: var(--ag-radius); background: #0b1118; touch-action: none; cursor: ns-resize; }\n.ai-game--lander-pilots .lp-pilots { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; }\n.ai-game--lander-pilots .lp-pilot { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: start; font-size: 13px; }\n.ai-game--lander-pilots .lp-pilot input { margin: 3px 0 0; }\n.ai-game--lander-pilots .lp-pilot label { font-size: 14px; display: flex; align-items: center; gap: 6px; }\n.ai-game--lander-pilots .lp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }\n.ai-game--lander-pilots .lp-status { grid-column: 2; color: var(--ag-muted); min-height: 2.6em; }\n.ai-game--lander-pilots .lp-range { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--lander-pilots .lp-range input { width: 11em; }\n.ai-game--lander-pilots .lp-speed { min-width: 3.5em; text-align: center; }\n.ai-game--lander-pilots .lp-hold { width: 100%; }\n.ai-game--lander-pilots .lp-hold button { flex: 1; min-height: 44px; user-select: none; -webkit-user-select: none; touch-action: none; }\n", X = [
+}, $e = 4, et = "\n.ai-game--lander-pilots .lp-map { display: block; width: 100%; border-radius: var(--ag-radius); background: #0b1118; touch-action: none; cursor: ns-resize; }\n.ai-game--lander-pilots .lp-pilots { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; }\n.ai-game--lander-pilots .lp-pilot { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: start; font-size: 13px; }\n.ai-game--lander-pilots .lp-pilot input { margin: 3px 0 0; }\n.ai-game--lander-pilots .lp-pilot label { font-size: 14px; display: flex; align-items: center; gap: 6px; }\n.ai-game--lander-pilots .lp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }\n.ai-game--lander-pilots .lp-status { grid-column: 2; color: var(--ag-muted); min-height: 2.6em; }\n.ai-game--lander-pilots .lp-range { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--lander-pilots .lp-range input { width: 11em; }\n.ai-game--lander-pilots .lp-speed { min-width: 3.5em; text-align: center; }\n.ai-game--lander-pilots .lp-hold { width: 100%; }\n.ai-game--lander-pilots .lp-trophy { color: var(--ag-warn); font-weight: 600; }\n.ai-game--lander-pilots .lp-trophy:empty { display: none; }\n.ai-game--lander-pilots .lp-hold button { flex: 1; min-height: 44px; user-select: none; -webkit-user-select: none; touch-action: none; }\n", X = [
 	{
 		name: "Free fall",
 		key: "free fall",
@@ -3268,14 +3345,14 @@ var q = "lander-pilots", J = k.physics, Y = k.terrain.width, Fe = -10, Ie = J.ce
 		test: "hand-made"
 	}
 ];
-function We(e, t) {
-	let n = M(e);
-	return J.feet.map((e) => P(t, e)).every(([t]) => t >= e.padStart * n && t <= e.padEnd * n) ? Math.abs(t.angle) > J.landing.tilt ? `tilted ${Math.round(Math.abs(t.angle) * 180 / Math.PI)}°` : Math.abs(t.vx) > J.landing.side_speed ? `sliding sideways at ${Math.abs(t.vx).toFixed(1)} m/s` : `coming down at ${(-t.vy).toFixed(1)} m/s` : "off the pad";
+function tt(e, t) {
+	let n = N(e);
+	return J.feet.map((e) => F(t, e)).every(([t]) => t >= e.padStart * n && t <= e.padEnd * n) ? Math.abs(t.angle) > J.landing.tilt ? `tilted ${Math.round(Math.abs(t.angle) * 180 / Math.PI)}°` : Math.abs(t.vx) > J.landing.side_speed ? `sliding sideways at ${Math.abs(t.vx).toFixed(1)} m/s` : `coming down at ${(-t.vy).toFixed(1)} m/s` : "off the pad";
 }
-function Ge(e, t) {
+function nt(e, t) {
 	let { craft: n } = t, r = (n.steps * J.dt).toFixed(1);
 	if (n.status === 1) return `Landed softly after ${r} s at ${(-n.vy).toFixed(1)} m/s.`;
-	if (n.status === 2) return `Crashed after ${r} s, ${We(e, n)}.`;
+	if (n.status === 2) return `Crashed after ${r} s, ${tt(e, n)}.`;
 	if (n.status === 3) return `Flew off the map after ${r} s.`;
 	if (n.status === 4) return `Still in the air after ${r} s, so it ran out of time.`;
 	let i = Math.round(100 * n.fuel / J.fuel);
@@ -3283,33 +3360,33 @@ function Ge(e, t) {
 	let a = Math.round(Math.abs(n.angle) * 180 / Math.PI);
 	return `Coming down at ${(-n.vy).toFixed(1)} m/s and moving ${Math.abs(n.vx).toFixed(1)} m/s sideways, tilted ${a}° with ${i}% fuel left.`;
 }
-function Ke(e, t, n, r) {
+function rt(e, t, n, r) {
 	if (n) return n;
-	let i = Ge(e, t);
+	let i = nt(e, t);
 	if (r.flown === 0) return i;
 	let a = r.flown === 1 ? "the 1 flight" : `the ${r.flown} flights`;
 	return `${i} It has landed ${r.landed} of ${a} you watched.`;
 }
-function qe(e, t, n) {
+function it(e, t, n) {
 	return getComputedStyle(e).getPropertyValue(t).trim() || n;
 }
-function Je(e, t, n, r) {
-	let i = window.devicePixelRatio || 1, a = e.clientWidth || 640, o = Math.round(a * (Ie - Fe) / Y);
+function at(e, t, n, r) {
+	let i = window.devicePixelRatio || 1, a = e.clientWidth || 640, o = Math.round(a * (qe - Y) / Ke);
 	(e.width !== Math.round(a * i) || e.height !== Math.round(o * i)) && (e.width = Math.round(a * i), e.height = Math.round(o * i), e.style.height = `${o}px`);
 	let s = e.getContext("2d");
 	if (!s) return;
 	s.setTransform(i, 0, 0, i, 0, 0), s.clearRect(0, 0, a, o);
-	let c = a / Y, l = (e) => e * c, u = (e) => (Ie - e) * c, d = M(t), f = qe(e, "--ag-muted", "#8b98a5"), p = qe(e, "--ag-good", "#4cc38a");
-	s.fillStyle = "#1c2733", s.strokeStyle = f, s.lineWidth = 1.5, s.beginPath(), s.moveTo(0, u(Fe)), t.heights.forEach((e, t) => s.lineTo(l(t * d), u(e))), s.lineTo(a, u(Fe)), s.closePath(), s.fill(), s.beginPath(), t.heights.forEach((e, t) => t === 0 ? s.moveTo(l(0), u(e)) : s.lineTo(l(t * d), u(e))), s.stroke(), s.strokeStyle = p, s.lineWidth = 4, s.beginPath(), s.moveTo(l(t.padStart * d), u(t.heights[t.padStart])), s.lineTo(l(t.padEnd * d), u(t.heights[t.padEnd])), s.stroke(), s.strokeStyle = f, s.lineWidth = 1, s.setLineDash([2, 3]), s.beginPath(), s.arc(l(n.x), u(n.y), 8, 0, 2 * Math.PI), s.stroke(), s.setLineDash([]);
+	let c = a / Ke, l = (e) => e * c, u = (e) => (qe - e) * c, d = N(t), f = it(e, "--ag-muted", "#8b98a5"), p = it(e, "--ag-good", "#4cc38a");
+	s.fillStyle = "#1c2733", s.strokeStyle = f, s.lineWidth = 1.5, s.beginPath(), s.moveTo(0, u(Y)), t.heights.forEach((e, t) => s.lineTo(l(t * d), u(e))), s.lineTo(a, u(Y)), s.closePath(), s.fill(), s.beginPath(), t.heights.forEach((e, t) => t === 0 ? s.moveTo(l(0), u(e)) : s.lineTo(l(t * d), u(e))), s.stroke(), s.strokeStyle = p, s.lineWidth = 4, s.beginPath(), s.moveTo(l(t.padStart * d), u(t.heights[t.padStart])), s.lineTo(l(t.padEnd * d), u(t.heights[t.padEnd])), s.stroke(), s.strokeStyle = f, s.lineWidth = 1, s.setLineDash([2, 3]), s.beginPath(), s.arc(l(n.x), u(n.y), 8, 0, 2 * Math.PI), s.stroke(), s.setLineDash([]);
 	for (let e of r) {
 		if (!e.shown) continue;
 		let { craft: t, info: n } = e;
-		s.globalAlpha = .35, s.strokeStyle = n.colour, s.lineWidth = 1, s.beginPath(), e.trail.forEach(([e, t], n) => n === 0 ? s.moveTo(l(e), u(t)) : s.lineTo(l(e), u(t))), s.lineTo(l(t.x), u(t.y)), s.stroke(), s.globalAlpha = t.status === 2 || t.status === 3 ? .5 : 1, Ye(s, e, l, u, c), s.globalAlpha = 1;
+		s.globalAlpha = .35, s.strokeStyle = n.colour, s.lineWidth = 1, s.beginPath(), e.trail.forEach(([e, t], n) => n === 0 ? s.moveTo(l(e), u(t)) : s.lineTo(l(e), u(t))), s.lineTo(l(t.x), u(t.y)), s.stroke(), s.globalAlpha = t.status === 2 || t.status === 3 ? .5 : 1, ot(s, e, l, u, c), s.globalAlpha = 1;
 	}
 }
-function Ye(e, t, n, r, i) {
+function ot(e, t, n, r, i) {
 	let { craft: a, info: o } = t, s = a.status === 0 && a.fuel > 0, [c] = t.action, l = (e) => {
-		let [t, i] = P(a, e);
+		let [t, i] = F(a, e);
 		return [n(t), r(i)];
 	};
 	if (s && c > .02) {
@@ -3329,14 +3406,14 @@ function Ye(e, t, n, r, i) {
 	}
 	e.stroke();
 }
-function Xe(e) {
+function st(e) {
 	return `${(100 * e).toFixed(1)}%`;
 }
-var Ze = m.cells;
-function Qe(e, t) {
-	return Ze.find((n) => n.pilot === e && n.test_set === t);
+var ct = m.cells;
+function lt(e, t) {
+	return ct.find((n) => n.pilot === e && n.test_set === t);
 }
-var $e = [
+var ut = [
 	...X.slice(0, 6).map((e) => ({
 		label: e.name,
 		key: e.key,
@@ -3353,7 +3430,7 @@ var $e = [
 		key: X[6].key,
 		colour: X[6].colour
 	}
-], et = [
+], dt = [
 	{
 		name: "held-out hills",
 		label: "Hills"
@@ -3378,7 +3455,7 @@ var $e = [
 		name: "hand-made",
 		label: "Hand-made"
 	}
-], tt = {
+], ft = {
 	"held-out hills": "These are hills like the training ones but on seeds none of the pilots saw, and the control rule and the network copying it both land about 95% of flights, while reinforcement learning on the same 20 million steps lands 18% and 11% on my two seeds and only catches up (95.3%) when I give it 5 times the budget.",
 	"gravity 4 to 8": "Gravity here is up to twice the heaviest the pilots trained on, and the control rule lands every flight because it reads gravity and sets its throttle from it, so the network that copied it keeps 95.5%, while reinforcement learning falls to 27.6% even with 5 times the budget, which I think means trial and error on gravity 1 to 4 never taught it what the gravity reading is for.",
 	"gravity 0.5 to 1": "In very light gravity every pilot struggles, since the control rule sets its tilt from gravity and so drifts across to the pad too slowly, and about a fifth of its flights fly off the map or run out of time, and the network copying it inherits that same weakness almost exactly (51.5% against 50.8%).",
@@ -3386,94 +3463,100 @@ var $e = [
 	spires: "Spires are tall thin peaks added to hills, up to 45 m high, so a pilot has to climb over them on the way across, and the control rule, imitation and reinforcement learning with 5 times the budget land 94%, 94% and 91%.",
 	"hand-made": "These are 12 terrains I drew by hand, such as a bowl, a ramp, stairs and two peaks either side of the pad, and the learned pilots hold up here too, with imitation at 92.7% next to the control rule's 92.1% and reinforcement learning with 5 times the budget at 87.8%."
 };
-function nt(e, t = {}) {
+function pt(e, t = {}) {
 	let n = e.ownerDocument;
-	s(n, q, Ue);
-	let r = le(e, q);
-	e.dataset.version = "c39db9d";
-	let i = new se(t.modelBase ?? new URL(
+	s(n, q, et);
+	let r = ue(e, q);
+	e.dataset.version = "4fc6de1";
+	let i = new ce(t.modelBase ?? new URL(
 		/* @vite-ignore */
 		"./models/",
 		import.meta.url
-	)), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), c = 0, l = 0, u, d, f, h = [], g = 1, _ = !1, v = 0, y = performance.now(), b = 0, x = ze, S = Be, C = {
+	)), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), c = 0, l = 0, u, d, f, h = [], g = 1, _ = !1, v = 0, y = performance.now(), b = 0, x = Xe, S = Ze, C = {
 		engine: !1,
 		left: !1,
 		right: !1
-	}, w = /* @__PURE__ */ new Map(), D = new Map([...X, Z].map((e) => [e.name, {
+	}, te = /* @__PURE__ */ new Map(), E = new Map([...X, Z].map((e) => [e.name, {
 		landed: 0,
 		flown: 0
-	}])), ae = T("div", {
+	}])), oe = new me(q, pe(n.defaultView ?? window)), se = ye(n, oe, X.map((e) => ({
+		id: e.key,
+		label: e.name
+	})), "You win a pilot's trophy by landing softly on a flight where it does not land, or by landing before it does."), D = w("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Terrain"
-	}), oe = Q.map((e, t) => {
-		let n = E(e.label, () => Ye(t), {
+	}), fe = Q.map((e, t) => {
+		let n = T(e.label, () => Y(t), {
 			class: "ag-tab",
 			role: "tab"
 		});
-		return ae.append(n), n;
-	}), O = T("input", {
+		return D.append(n), n;
+	}), O = w("input", {
 		type: "range",
 		min: "0.5",
 		max: "10",
 		step: "0.1",
 		"aria-label": "Gravity"
-	}), A = T("span", { class: "ag-numbers" });
-	r.top.append(ae, T("div", { class: "ag-row" }, E("New terrain", () => Ze()), E("Undo my changes", () => We(!0)), T("label", { class: "lp-range" }, A, O)));
-	let j = E("Pause", () => rt()), N = E("Step 0.05 s", () => it(), { "aria-label": "Move on 0.05 seconds" }), P = T("span", {
+	}), k = w("span", { class: "ag-numbers" });
+	r.top.append(D, w("div", { class: "ag-row" }, T("New terrain", () => tt()), T("Undo my changes", () => He(!0)), w("label", { class: "lp-range" }, k, O)));
+	let he = T("Pause", () => it()), ge = T("Step 0.05 s", () => ot(), { "aria-label": "Move on 0.05 seconds" }), _e = w("span", {
 		class: "lp-speed ag-numbers",
 		"aria-live": "polite"
-	}, "1×"), F = E("Slower", () => nt(-1)), fe = E("Faster", () => nt(1)), pe = T("div", {
+	}, "1×"), ve = T("Slower", () => nt(-1)), j = T("Faster", () => nt(1)), M = w("div", {
 		class: "ag-row",
 		role: "group",
 		"aria-label": "Clock"
-	}, E("Fly again", () => K(), { class: "ag-button ag-primary" }), j, N, F, P, fe), I = T("canvas", {
+	}, T("Fly again", () => G(), { class: "ag-button ag-primary" }), he, ge, ve, _e, j), P = w("canvas", {
 		class: "lp-map",
 		role: "img",
 		"aria-label": "The terrain with every craft on it"
-	}), L = T("p", { class: "ag-muted" }), R = T("input", {
+	}), F = w("p", { class: "ag-muted" }), I = w("p", {
+		class: "lp-trophy",
+		"aria-live": "polite"
+	}), L = w("input", {
 		type: "range",
 		min: "0.1",
 		max: "1",
 		step: "0.05",
 		"aria-label": "Your engine power"
-	}), he = T("span", { class: "ag-numbers" }), z = T("input", {
+	}), xe = w("span", { class: "ag-numbers" }), R = w("input", {
 		type: "range",
 		min: "0.1",
 		max: "1",
 		step: "0.05",
 		"aria-label": "Your turn power"
-	}), B = T("span", { class: "ag-numbers" }), V = T("div", { class: "ag-row lp-hold ag-touch-only" }, W("Turn left", (e) => C.left = e), W("Engine", (e) => C.engine = e), W("Turn right", (e) => C.right = e)), _e = T("div", { class: "ag-row" }, T("label", { class: "lp-range" }, he, R), T("label", { class: "lp-range" }, B, z)), ve = T("ul", { class: "lp-pilots" }), ye = [...X, Z].map((e) => {
-		let t = T("input", {
+	}), we = w("span", { class: "ag-numbers" }), Te = w("div", { class: "ag-row lp-hold ag-touch-only" }, U("Turn left", (e) => C.left = e), U("Engine", (e) => C.engine = e), U("Turn right", (e) => C.right = e)), Ee = w("div", { class: "ag-row" }, w("label", { class: "lp-range" }, xe, L), w("label", { class: "lp-range" }, we, R)), z = w("ul", { class: "lp-pilots" }), B = [...X, Z].map((e) => {
+		let t = w("input", {
 			type: "checkbox",
 			"aria-label": `Show ${e.name}`
 		});
-		t.checked = !0, w.set(e.name, !0), t.addEventListener("change", () => {
-			w.set(e.name, t.checked);
+		t.checked = !0, te.set(e.name, !0), t.addEventListener("change", () => {
+			te.set(e.name, t.checked);
 			for (let n of h) n.info === e && (n.shown = t.checked);
 		});
-		let n = T("span", { class: "lp-status" }), r = T("span", {
+		let n = w("span", { class: "lp-status" }), r = w("span", {
 			class: "lp-swatch",
 			style: `background:${e.colour}`
 		});
-		return ve.append(T("li", { class: "lp-pilot" }, t, T("label", {}, r, e.name), n)), n;
+		return z.append(w("li", { class: "lp-pilot" }, t, w("label", {}, r, e.name), n)), n;
 	});
-	r.stage.append(pe, I, V, _e, L, ve), r.side.append(re("What you are seeing", T("p", {}, "Every craft on the map is the same Wren with the same engine, fuel and start, on the same ground and in the same gravity, so the only thing that differs is the pilot deciding when to fire the engine and which way to turn, and a landing only counts if both feet touch the green pad at under 2 m/s down, 1 m/s sideways and 10° of tilt."), T("p", {}, "Free fall, full burn and random never look at what they see, the control rule is three feedback loops I wrote by hand, imitation is a network that learned by copying the control rule, and the two reinforcement learning pilots learned by trial and error, one on the same 20 million simulation steps as imitation and one on 100 million."), T("p", {}, "The learned pilots only trained on rolling hills with gravity between 1 and 4 m/s², so canyons, spires, the hand-made shapes, anything you drag the ground into and any gravity outside that range are all new to them."), T("p", { class: "ag-muted ag-keys-only" }, "Hold the up arrow or W to fire your engine and the left and right arrows or A and D to turn, and press space to pause or R to fly again. Drag the ground up or down to reshape it."), T("p", { class: "ag-muted ag-touch-only" }, "Hold the buttons under the map to fire your engine and turn, and drag the ground up or down to reshape it.")));
-	let be = T("div", {
+	r.stage.append(M, P, I, Te, Ee, F, z), r.side.append(ie("What you are seeing", w("p", {}, "Every craft on the map is the same Wren with the same engine, fuel and start, on the same ground and in the same gravity, so the only thing that differs is the pilot deciding when to fire the engine and which way to turn, and a landing only counts if both feet touch the green pad at under 2 m/s down, 1 m/s sideways and 10° of tilt."), w("p", {}, "Free fall, full burn and random never look at what they see, the control rule is three feedback loops I wrote by hand, imitation is a network that learned by copying the control rule, and the two reinforcement learning pilots learned by trial and error, one on the same 20 million simulation steps as imitation and one on 100 million."), w("p", {}, "The learned pilots only trained on rolling hills with gravity between 1 and 4 m/s², so canyons, spires, the hand-made shapes, anything you drag the ground into and any gravity outside that range are all new to them."), w("p", { class: "ag-muted ag-keys-only" }, "Hold the up arrow or W to fire your engine and the left and right arrows or A and D to turn, and press space to pause or R to fly again. Drag the ground up or down to reshape it."), w("p", { class: "ag-muted ag-touch-only" }, "Hold the buttons under the map to fire your engine and turn, and drag the ground up or down to reshape it.")), se.element);
+	let V = w("div", {
 		class: "ag-tabs",
 		role: "tablist",
 		"aria-label": "Test set"
-	}), xe = et.map((e, t) => {
-		let n = E(e.label, () => ut(t), {
+	}), Oe = dt.map((e, t) => {
+		let n = T(e.label, () => vt(t), {
 			class: "ag-tab",
 			role: "tab"
 		});
-		return be.append(n), n;
-	}), Se = T("div", { class: "ag-chart-box" }), Ce = T("p", {}), Te = T("div", { class: "ag-chart-box" }), H = T("div", { class: "ag-chart-box" });
-	r.wide.append(ie(`Share of ${m.flights.toLocaleString("en")} test flights each pilot lands softly`, be, Se, Ce), ie("Soft landings on 500 check flights while learning, on the same 20 million steps", Te, T("p", {}, "Imitation is landing over 90% of its check flights after 2.5 million steps, since every step it flies comes with the control rule's answer to copy, while reinforcement learning has to find out by trial and error which actions end in a landing, and it never gets above 25% and ends at 17% when the budget runs out.")), ie("Reinforcement learning with 5 times the budget", H, T("p", {}, "With 100 million steps it gets there in the end, passing 90% of its check flights at about 60 million and ending at 96%, though that is a single training run, so I would not lean too hard on the exact shape of the curve.")));
-	let U = [];
-	function W(e, t) {
-		let n = E(e, () => {});
+		return V.append(n), n;
+	}), ke = w("div", { class: "ag-chart-box" }), Ae = w("p", {}), je = w("div", { class: "ag-chart-box" }), Me = w("div", { class: "ag-chart-box" });
+	r.wide.append(ae(`Share of ${m.flights.toLocaleString("en")} test flights each pilot lands softly`, V, ke, Ae), ae("Soft landings on 500 check flights while learning, on the same 20 million steps", je, w("p", {}, "Imitation is landing over 90% of its check flights after 2.5 million steps, since every step it flies comes with the control rule's answer to copy, while reinforcement learning has to find out by trial and error which actions end in a landing, and it never gets above 25% and ends at 17% when the budget runs out.")), ae("Reinforcement learning with 5 times the budget", Me, w("p", {}, "With 100 million steps it gets there in the end, passing 90% of its check flights at about 60 million and ending at 96%, though that is a single training run, so I would not lean too hard on the exact shape of the curve.")));
+	let H = [];
+	function U(e, t) {
+		let n = T(e, () => {});
 		n.addEventListener("pointerdown", (e) => {
 			e.preventDefault(), t(!0);
 		});
@@ -3484,96 +3567,107 @@ function nt(e, t = {}) {
 		]) n.addEventListener(e, () => t(!1));
 		return n;
 	}
-	function Ne() {
-		let e = 0, t = 0, n = J.dt / Re, r = (e, t, n) => t > e ? Math.min(t, e + n) : Math.max(t, e - n);
+	function Pe() {
+		let e = 0, t = 0, n = J.dt / Ye, r = (e, t, n) => t > e ? Math.min(t, e + n) : Math.max(t, e - n);
 		return () => (e = r(e, C.engine ? x : 0, n * x), t = r(t, (+!!C.left - !!C.right) * S, n * S), [e, t]);
 	}
-	function G(e) {
-		return e === Z ? Ne() : e.model ? a.get(e.model) ?? null : e.key === "free fall" ? ke : e.key === "full burn" ? Ae : e.key === "random" ? je(l) : Me;
+	function W(e) {
+		return e === Z ? Pe() : e.model ? a.get(e.model) ?? null : e.key === "free fall" ? Re : e.key === "full burn" ? ze : e.key === "random" ? Be(l) : Ve;
 	}
-	function K() {
+	function G() {
 		h = [...X, Z].map((e) => ({
 			info: e,
-			pilot: G(e),
-			craft: de(f),
+			pilot: W(e),
+			craft: be(f),
 			action: [0, 0],
 			trail: [[f.x, f.y]],
-			shown: w.get(e.name) ?? !0
-		})), v = 0;
+			shown: te.get(e.name) ?? !0,
+			stood: !1
+		})), v = 0, I.textContent = "";
 	}
-	function Fe() {
+	function K() {
 		let e = Q[c].test;
-		return k.scenario.tests.find((t) => t.name === e).first_seed;
+		return A.scenario.tests.find((t) => t.name === e).first_seed;
 	}
-	function We(e) {
-		let t = Q[c].style, n = Fe() + l;
+	function He(e) {
+		let t = Q[c].style, n = K() + l;
 		if (e || !u) {
-			let e = t === "handmade" ? Ee[n % Ee.length] : we(t, n);
+			let e = t === "handmade" ? Fe[n % Fe.length] : Ne(t, n);
 			u = {
 				heights: [...e.heights],
 				padStart: e.padStart,
 				padEnd: e.padEnd
-			}, Ge(Oe(k.scenario.tests.find((e) => e.name === Q[c].test).gravity, n));
+			}, Ue(Le(A.scenario.tests.find((e) => e.name === Q[c].test).gravity, n));
 		}
-		f = De(n), d = {
+		f = Ie(n), d = {
 			...u,
 			gravity: Number(O.value)
 		};
-		let r = t === "handmade" ? ` (${Ee[n % Ee.length].name})` : "";
-		L.textContent = `This is flight ${l + 1} of the ${Q[c].test} test set${r}, the same one the results below count.`, K();
+		let r = t === "handmade" ? ` (${Fe[n % Fe.length].name})` : "";
+		F.textContent = `This is flight ${l + 1} of the ${Q[c].test} test set${r}, the same one the results below count.`, G();
 	}
-	function Ge(e) {
-		O.value = e.toFixed(1), qe();
+	function Ue(e) {
+		O.value = e.toFixed(1), We();
 	}
-	function qe() {
+	function We() {
 		let e = Number(O.value), t = e >= 1 && e <= 4 ? "inside" : "outside";
-		A.textContent = `Gravity ${e.toFixed(1)} m/s², ${t} the training range`;
+		k.textContent = `Gravity ${e.toFixed(1)} m/s², ${t} the training range`;
 	}
-	function Ye(e) {
-		c = e, l = 0, oe.forEach((t, n) => t.setAttribute("aria-selected", String(n === e))), We(!0);
+	function Y(e) {
+		c = e, l = 0, fe.forEach((t, n) => t.setAttribute("aria-selected", String(n === e))), He(!0);
 	}
-	function Ze() {
-		l += 1, We(!0);
+	function tt() {
+		l += 1, He(!0);
 	}
 	function nt(e) {
-		let t = Math.max(0, Math.min(Le.length - 1, Le.indexOf(g) + e));
-		g = Le[t], P.textContent = `${g}×`, F.disabled = t === 0, fe.disabled = t === Le.length - 1;
-	}
-	function rt() {
-		_ = !_, j.textContent = _ ? "Play" : "Pause", N.disabled = !_;
+		let t = Math.max(0, Math.min(Je.length - 1, Je.indexOf(g) + e));
+		g = Je[t], _e.textContent = `${g}×`, ve.disabled = t === 0, j.disabled = t === Je.length - 1;
 	}
 	function it() {
+		_ = !_, he.textContent = _ ? "Play" : "Pause", ge.disabled = !_;
+	}
+	function ot() {
 		for (let e of h) if (e.craft.status === 0) {
-			if (e.pilot ??= G(e.info), e.action = e.pilot ? e.pilot(ge(d, e.craft)) : [0, 0], e.craft = me(d, e.craft, e.action[0], e.action[1]), e.craft.status !== 0) {
-				let t = D.get(e.info.name);
+			if (e.pilot ??= W(e.info), e.pilot === null && (e.stood = !0), e.action = e.pilot ? e.pilot(De(d, e.craft)) : [0, 0], e.craft = Se(d, e.craft, e.action[0], e.action[1]), e.craft.status !== 0) {
+				let t = E.get(e.info.name);
 				t.flown += 1, e.craft.status === 1 && (t.landed += 1);
 			}
-			e.craft.steps % He === 0 && e.trail.push([e.craft.x, e.craft.y]);
+			e.craft.steps % $e === 0 && e.trail.push([e.craft.x, e.craft.y]);
 		}
+		ct();
 	}
-	function at(e) {
-		x = e, R.value = String(e), he.textContent = `Engine at ${Math.round(100 * e)}% of full`;
+	function ct() {
+		let e = h.find((e) => e.info === Z);
+		if (e === void 0 || e.craft.status !== 1) return;
+		let t = h.filter((t) => t.info !== Z && !t.stood && Ce(e.craft, t.craft) && oe.award(t.info.key)).map((e) => e.info.name.toLowerCase());
+		if (t.length === 0) return;
+		se.refresh();
+		let n = t.length === 1 ? t[0] : `${t.slice(0, -1).join(", ")} and ${t.at(-1)}`;
+		I.textContent = `New ${t.length === 1 ? "trophy" : "trophies"} for beating ${n}.`;
 	}
-	function ot(e) {
-		S = e, z.value = String(e), B.textContent = `Turning at ${Math.round(100 * e)}% of full`;
+	function pt(e) {
+		x = e, L.value = String(e), xe.textContent = `Engine at ${Math.round(100 * e)}% of full`;
 	}
-	R.addEventListener("input", () => at(Number(R.value))), z.addEventListener("input", () => ot(Number(z.value))), O.addEventListener("input", () => {
-		qe(), d = {
+	function mt(e) {
+		S = e, R.value = String(e), we.textContent = `Turning at ${Math.round(100 * e)}% of full`;
+	}
+	L.addEventListener("input", () => pt(Number(L.value))), R.addEventListener("input", () => mt(Number(R.value))), O.addEventListener("input", () => {
+		We(), d = {
 			...u,
 			gravity: Number(O.value)
 		};
-	}), O.addEventListener("change", () => K());
+	}), O.addEventListener("change", () => G());
 	let $ = null;
-	function st(e) {
-		let t = I.getBoundingClientRect(), n = t.width / Y, r = (e.clientX - t.left) / n, i = Ie - (e.clientY - t.top) / n;
+	function ht(e) {
+		let t = P.getBoundingClientRect(), n = t.width / Ke, r = (e.clientX - t.left) / n, i = qe - (e.clientY - t.top) / n;
 		return {
-			index: Math.round(Math.min(Math.max(r, 0), Y) / M(u)),
-			height: Math.min(Ve.high, Math.max(Ve.low, i))
+			index: Math.round(Math.min(Math.max(r, 0), Ke) / N(u)),
+			height: Math.min(Qe.high, Math.max(Qe.low, i))
 		};
 	}
-	function ct(e) {
+	function gt(e) {
 		if ($ === null) return;
-		let { height: t } = st(e), n = [...u.heights];
+		let { height: t } = ht(e), n = [...u.heights];
 		if ($ >= u.padStart && $ <= u.padEnd) for (let e = u.padStart; e <= u.padEnd; e++) n[e] = t;
 		else n[$] = t;
 		u = {
@@ -3584,30 +3678,30 @@ function nt(e, t = {}) {
 			gravity: d.gravity
 		};
 	}
-	I.addEventListener("pointerdown", (e) => {
-		$ = st(e).index, I.setPointerCapture(e.pointerId), ct(e);
-	}), I.addEventListener("pointermove", ct);
-	for (let e of ["pointerup", "pointercancel"]) I.addEventListener(e, () => {
-		$ !== null && ($ = null, L.textContent = "This is your own terrain now, so no test set counts it.", K());
+	P.addEventListener("pointerdown", (e) => {
+		$ = ht(e).index, P.setPointerCapture(e.pointerId), gt(e);
+	}), P.addEventListener("pointermove", gt);
+	for (let e of ["pointerup", "pointercancel"]) P.addEventListener(e, () => {
+		$ !== null && ($ = null, F.textContent = "This is your own terrain now, so no test set counts it.", G());
 	});
-	let lt = (t) => {
+	let _t = (t) => {
 		let r = t.type === "keydown", i = n.activeElement;
 		if (!(i !== null && e.contains(i)) && !p(e)) return;
 		let a = t.key.length === 1 ? t.key.toLowerCase() : t.key;
 		if (a === "ArrowUp" || a === "w") C.engine = r;
 		else if (a === "ArrowLeft" || a === "a") C.left = r;
 		else if (a === "ArrowRight" || a === "d") C.right = r;
-		else if (r && a === "r") K();
-		else if (r && a === " " && !(i instanceof HTMLButtonElement)) rt();
+		else if (r && a === "r") G();
+		else if (r && a === " " && !(i instanceof HTMLButtonElement)) it();
 		else return;
 		t.preventDefault();
 	};
-	n.addEventListener("keydown", lt), n.addEventListener("keyup", lt);
-	function ut(e) {
-		let t = et[e];
-		xe.forEach((t, n) => t.setAttribute("aria-selected", String(n === e)));
-		let n = $e.map((e) => {
-			let n = Qe(e.key, t.name), r = n ? 100 * n.landed / n.flights : 0, i = n ? `${Xe(n.landed / n.flights)} (${Xe(n.low)} to ${Xe(n.high)})` : "not measured";
+	n.addEventListener("keydown", _t), n.addEventListener("keyup", _t);
+	function vt(e) {
+		let t = dt[e];
+		Oe.forEach((t, n) => t.setAttribute("aria-selected", String(n === e)));
+		let n = ut.map((e) => {
+			let n = lt(e.key, t.name), r = n ? 100 * n.landed / n.flights : 0, i = n ? `${st(n.landed / n.flights)} (${st(n.low)} to ${st(n.high)})` : "not measured";
 			return {
 				label: e.label,
 				value: r,
@@ -3616,9 +3710,9 @@ function nt(e, t = {}) {
 				outline: e.outline
 			};
 		});
-		U[0]?.(), U[0] = ne(Se, (e) => te(n, 100, { width: e })), Ce.textContent = tt[t.name] ?? "";
+		H[0]?.(), H[0] = re(ke, (e) => ne(n, 100, { width: e })), Ae.textContent = ft[t.name] ?? "";
 	}
-	function dt() {
+	function yt() {
 		let e = m.curves, t = (t, n, r) => ({
 			name: t,
 			colour: r,
@@ -3628,48 +3722,48 @@ function nt(e, t = {}) {
 			yLabel: "% landed",
 			yUnit: "%"
 		};
-		U[1] = ne(Te, (e) => ee(n, {
+		H[1] = re(je, (e) => ee(n, {
 			...i,
 			width: e
-		})), U[2] = ne(H, (e) => ee(r, {
+		})), H[2] = re(Me, (e) => ee(r, {
 			...i,
 			width: e
 		}));
 	}
-	async function ft() {
+	async function bt() {
 		for (let e of X) {
 			let t = e.model;
 			if (t) try {
 				let n = await i.entry(t);
-				o.set(e.name, `Loading its network (${ce(n.bytes)}), so it waits on the start for now.`);
+				o.set(e.name, `Loading its network (${le(n.bytes)}), so it waits on the start for now.`);
 				let r = await i.load(t, (e) => JSON.parse(new TextDecoder().decode(e)));
-				a.set(t, Pe(r)), o.delete(e.name), K();
+				a.set(t, Ge(r)), o.delete(e.name), G();
 			} catch (t) {
 				o.set(e.name, `Its network could not load, so it stays on the start. ${t instanceof Error ? t.message : ""}`);
 			}
 		}
 	}
-	function pt(e) {
+	function xt(e) {
 		let t = Math.min(.1, (e - y) / 1e3);
-		if (y = e, !_) for (v += t * g; v >= J.dt;) it(), v -= J.dt;
-		Je(I, d, f, h), h.forEach((e, t) => {
-			let n = Ke(d, e, o.get(e.info.name), D.get(e.info.name));
-			ye[t].textContent !== n && (ye[t].textContent = n);
-		}), b = requestAnimationFrame(pt);
+		if (y = e, !_) for (v += t * g; v >= J.dt;) ot(), v -= J.dt;
+		at(P, d, f, h), h.forEach((e, t) => {
+			let n = rt(d, e, o.get(e.info.name), E.get(e.info.name));
+			B[t].textContent !== n && (B[t].textContent = n);
+		}), b = requestAnimationFrame(xt);
 	}
-	return nt(0), at(ze), ot(Be), N.disabled = !0, Ye(0), ut(0), dt(), ft(), b = requestAnimationFrame(pt), { destroy: () => {
+	return nt(0), pt(Xe), mt(Ze), ge.disabled = !0, Y(0), vt(0), yt(), bt(), b = requestAnimationFrame(xt), { destroy: () => {
 		cancelAnimationFrame(b);
-		for (let e of U) e();
-		U = [], n.removeEventListener("keydown", lt), n.removeEventListener("keyup", lt), ue(e, q);
+		for (let e of H) e();
+		H = [], n.removeEventListener("keydown", _t), n.removeEventListener("keyup", _t), de(e, q);
 	} };
 }
 // src/games/lander-pilots.ts
-var rt = new URL(
+var mt = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), it = u(q, (e, t) => nt(e, {
-	modelBase: rt,
+), $ = u(q, (e, t) => pt(e, {
+	modelBase: mt,
 	...t
 }));
-export { it as mount };
+export { $ as mount };

@@ -27,3 +27,7 @@ each bend to keep its grip. Both networks run in your browser.
 There are four levels of tracks made from a seed and 12 tracks drawn by hand, and each shows how much of the lap is
 road and how much is dirt. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
 a later version.
+
+Each ghost has a trophy you win by finishing ahead of it, or by finishing when it goes off the track, and drift mode
+has its own set of trophies scored on the drift score. Your trophies and best laps are kept in your own browser and
+nowhere else, so they stay on the device you raced on.

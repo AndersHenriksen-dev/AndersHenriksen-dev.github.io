@@ -27,3 +27,7 @@ there with 5 times the budget, where it lands 88% to 95%. Heavier gravity is whe
 sets its throttle from the gravity it reads, so at 4 to 8 m/s² it lands every flight and the network copying it 95.5%,
 while reinforcement learning with 5 times the budget lands 27.6%, which I think means trial and error on light
 gravity never taught it what the gravity reading is for.
+
+Each computer pilot has a trophy you win by landing softly on a flight where it does not land, or by landing before
+it does, so free fall is the easy one and the learned pilots take some practice. Your trophies are kept in your own
+browser and nowhere else, so they stay on the device you flew on.
