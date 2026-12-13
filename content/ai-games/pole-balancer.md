@@ -24,7 +24,3 @@ The second test starts the cart up to 2 m from the middle and moving at up to 1 
 back. The control law and the network copying it bring back every cart on 1 to 3 links in 2.5 to 3.5 s and 96% on
 4 links. Reinforcement learning, whose reward only weighs where the cart is a little, brings back few carts or none
 on every link count except 2, where it ranges from none to all of them depending on the training run.
-
-Each computer pilot has a trophy you win when your pole survives a knock that its pole falls on, or when you bring
-your cart back to the middle and it does not, or gets there later. Your trophies are kept in your own browser and
-nowhere else, so they stay on the device you played on.

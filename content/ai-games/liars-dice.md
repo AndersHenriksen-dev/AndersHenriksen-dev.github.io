@@ -18,7 +18,3 @@ not having made. The games with more dice are too big to solve that way, so ther
 trained with Deep CFR, which is the same idea with a network learning the strategy. While you play, the panel on the
 right shows what the bot believes about your dice and how likely its own last bid is to be true once you take its way of
 bidding into account.
-
-Each level has a trophy in each game, and you win it once you have won 5 rounds against that bot and are ahead on
-the score, so one lucky round against Expert is not enough. Your trophies are kept in your own browser and nowhere
-else, so they stay on the device you played on.
