@@ -25,21 +25,21 @@ off the next easier ghost races instead. The copycat ghost learned by copying th
 almost every track, and the rule driver aims at a point on the middle of the track ahead and brakes early enough for
 each bend to keep its grip. Every network runs in your browser.
 
-There are four levels of tracks made from a seed and 12 tracks drawn by hand, and each shows how much of the lap is
-road and how much is dirt. Nine cone lots are built for drifting, where the whole lot is asphalt and a lane of cones
+This page is a short demo of a bigger game I am building for the desktop, so it has the first three tracks of each
+kind: roads, race circuits, dirt tracks, cone lots, ice, sand, polished concrete and tracks made from a seed, and each
+shows how much of the lap is road and how much is dirt. On a cone lot the whole lot is asphalt and a lane of cones
 marks the course, so you can swing wide and keep a drift going, and every cone you knock over adds half a second to
-your result. They run from long flowing bends to quick left-right swaps and tight hairpins where you have to slow down
-inside the drift to keep it off the cones, and three have no long straights at all, so every bend runs into the next. None of the lots are symmetric, so no two sides of one drive alike, and every bend is a full corner you can hold a slide through. Random lot makes you a new one every time you press New track, all bends and no long straights, but it has no cups to win. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser.
+your result. Random lot makes you a new one every time you press New track, all bends and no long straights, but it
+has no medals to win. A race can be 1, 2, 3 or 5 laps, in the dry or the wet, and the sound switch turns on the engine
+and the tyres.
 
-Build a track opens the level builder. You place points on a grid or anywhere, make a loop or a course from A to B
-on road, ice, sand, concrete or a cone lot, paint dirt onto a road and test drive it straight away. Tight bends and
-crossings are allowed. A level travels as a link or a file, and anyone who opens the link races it. The gallery holds
-levels picked by hand.
+Every track you can keep coming back to has a medal for each ghost in the dry, in the wet, in drift mode and in drift
+mode in the wet, and you win one by finishing ahead of that ghost on that track. A win gives only the medal of the
+ghost that raced. When a ghost cannot finish a track and an easier one races in its place, that ghost has no medal
+there and the silver does not need it. Beating every ghost that can finish in one of those four wins the track's
+silver, and all four silvers win its gold. Medals opens the trophy room, which counts what you hold against all the
+medals in the demo, by kind of track. Your medals and best laps are kept in your own browser and nowhere else, so they
+stay on the device you raced on.
 
-Every hand-made track and cone lot has a cup for each ghost in the dry, in the wet, in drift mode and in drift mode
-in the wet, and you win one by finishing ahead of that ghost on that track. A win gives only the cup of the ghost
-that raced. When a ghost cannot finish a track and an easier one races in its place, that ghost has no cup there,
-its square shows a dash and the silver does not need it. Beating every ghost that can finish in one of those four
-wins the track's silver trophy for it, and all four silvers win the track's gold trophy. Tracks made from a seed
-have no trophies, since the same seed rarely comes round again. Your trophies and best laps are kept in your own
-browser and nowhere else, so they stay on the device you raced on.
+Your best lap on a track becomes a ghost you can race, and you can send it to a friend as a link, so they race your
+line on the same track and can send theirs back, and the friends board lists every ghost you have been sent there.

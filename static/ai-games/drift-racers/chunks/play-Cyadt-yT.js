@@ -563,6 +563,7 @@ var g = {
 	}
 }, _ = {
 	rain: .55,
+	drizzle: .4,
 	fade: .8,
 	delay: [.3, 2.2],
 	crack: .7,
@@ -601,7 +602,7 @@ function v() {
 			let f = .5 + .3 * Math.sin(2 * Math.PI * u.rate * l + t[0]) + .2 * Math.sin(2 * Math.PI * u.rate * 1.7 * l + t[1]), p = u.level * (1 - u.wander / 2 + u.wander * f) * (1 + r), m = i?.place === s.place ? .1 : .4;
 			c.bedFilter.type = u.filter, c.bedFilter.Q.setTargetAtTime(u.q, l, m), c.bedFilter.frequency.setTargetAtTime(u.freq * (1 + u.sweep * (f - .5)) * (1 + r * .5), l, m);
 			let h = +!s.menu;
-			c.bedGain.gain.setTargetAtTime(p * h, l, m), c.humGain.gain.setTargetAtTime(u.hum * h, l, .4), c.rainGain.gain.setTargetAtTime(s.wet ? _.rain * h : 0, l, _.fade / 3), i?.place === s.place ? u.calls !== void 0 && l >= n && (s.menu || b(o, s.place), n = l + S(u.calls)) : n = l + S(u.calls ?? [1, 1]), i !== void 0 && s.strikes > i.strikes && x(o), i = {
+			c.bedGain.gain.setTargetAtTime(p * h, l, m), c.humGain.gain.setTargetAtTime(u.hum * h, l, .4), c.rainGain.gain.setTargetAtTime(s.wet ? _.rain * h * (s.drizzle ? _.drizzle : 1) : 0, l, _.fade / 3), i?.place === s.place ? u.calls !== void 0 && l >= n && (s.menu || b(o, s.place), n = l + S(u.calls)) : n = l + S(u.calls ?? [1, 1]), i !== void 0 && s.strikes > i.strikes && x(o), i = {
 				place: s.place,
 				strikes: s.strikes,
 				level: s.level,
