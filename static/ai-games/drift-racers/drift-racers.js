@@ -368,7 +368,7 @@ var re = {
 		ice_boost: 6,
 		ice_slip_speed: 1,
 		ice_scrub: .2,
-		ice_glide: .4,
+		ice_glide: .8,
 		ice_steer_rate: 8,
 		ice_swing: 2.5,
 		ice_turn_in: .3,
@@ -6413,7 +6413,7 @@ function as(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
 	s(n, Ho, Zo);
 	let i = ne(e, Ho);
-	e.dataset.version = "720d1fa";
+	e.dataset.version = "be05a02";
 	let a = ts(), o = [
 		...a.generated,
 		...a.handmade,
