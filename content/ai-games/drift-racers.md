@@ -29,8 +29,12 @@ There are four levels of tracks made from a seed and 12 tracks drawn by hand, an
 road and how much is dirt. Nine cone lots are built for drifting, where the whole lot is asphalt and a lane of cones
 marks the course, so you can swing wide and keep a drift going, and every cone you knock over adds half a second to
 your result. They run from long flowing bends to quick left-right swaps and tight hairpins where you have to slow down
-inside the drift to keep it off the cones, and three have no long straights at all, so every bend runs into the next. None of the lots are symmetric, so no two sides of one drive alike, and every bend is a full corner you can hold a slide through. Random lot makes you a new one every time you press New track, all bends and no long straights, but it has no cups to win. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
-a later version.
+inside the drift to keep it off the cones, and three have no long straights at all, so every bend runs into the next. None of the lots are symmetric, so no two sides of one drive alike, and every bend is a full corner you can hold a slide through. Random lot makes you a new one every time you press New track, all bends and no long straights, but it has no cups to win. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser.
+
+Build a track opens the level builder. You place points on a grid or anywhere, make a loop or a course from A to B
+on road, ice, sand, concrete or a cone lot, paint dirt onto a road and test drive it straight away. Tight bends and
+crossings are allowed. A level travels as a link or a file, and anyone who opens the link races it. The gallery holds
+levels picked by hand.
 
 Every hand-made track and cone lot has a cup for each ghost in the dry, in the wet, in drift mode and in drift mode
 in the wet, and you win one by finishing ahead of that ghost on that track. A win gives only the cup of the ghost
