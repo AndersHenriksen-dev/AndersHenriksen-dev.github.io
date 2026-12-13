@@ -496,279 +496,8 @@ function h(e, t) {
 			return;
 	}
 }
-// src/drift/audio/music.ts
-var g = [
-	"pad",
-	"bass",
-	"arp",
-	"kick",
-	"hats",
-	"clap",
-	"lead"
-], _ = {
-	bpm: 124,
-	steps: 16,
-	bars: 8,
-	ahead: .2,
-	chords: [
-		[
-			0,
-			3,
-			7
-		],
-		[
-			-4,
-			0,
-			3
-		],
-		[
-			3,
-			7,
-			10
-		],
-		[
-			-2,
-			2,
-			5
-		],
-		[
-			0,
-			3,
-			7
-		],
-		[
-			-4,
-			0,
-			3
-		],
-		[
-			-2,
-			2,
-			5
-		],
-		[
-			-5,
-			-1,
-			2
-		]
-	],
-	riff: [
-		12,
-		null,
-		10,
-		12,
-		null,
-		15,
-		14,
-		null,
-		12,
-		null,
-		10,
-		7,
-		null,
-		8,
-		7,
-		null
-	]
-};
-function v(e, t) {
-	let n = (e) => ({
-		pad: e,
-		bass: e,
-		arp: e,
-		kick: e,
-		hats: e,
-		clap: e,
-		lead: e
-	});
-	if (e === "off") return {
-		gain: 0,
-		layers: n(0)
-	};
-	if (t.menu) return {
-		gain: 1,
-		layers: n(1)
-	};
-	if (e === "loop") return {
-		gain: .45,
-		layers: {
-			...n(1),
-			clap: 0,
-			lead: 0
-		}
-	};
-	let r = t.level, i = (e) => +(r >= e);
-	return {
-		gain: .35 + .13 * Math.min(r, 5),
-		layers: {
-			pad: 1,
-			bass: i(1),
-			arp: i(2),
-			kick: i(1),
-			hats: i(2),
-			clap: i(3),
-			lead: i(4)
-		}
-	};
-}
-function y(e) {
-	let t = e % (_.steps * _.bars), n = Math.floor(t / _.steps), r = t % _.steps, i = _.chords[n], a = i[0], o = [];
-	if (r === 0) for (let e of i) o.push({
-		layer: "pad",
-		pitch: e,
-		length: _.steps
-	});
-	[
-		0,
-		3,
-		6,
-		8,
-		10,
-		11,
-		14
-	].includes(r) && o.push({
-		layer: "bass",
-		pitch: a - 12 + (r === 6 || r === 14 ? 12 : 0),
-		length: 2
-	});
-	let s = [
-		0,
-		1,
-		2,
-		1,
-		2,
-		0,
-		1,
-		2
-	];
-	if (o.push({
-		layer: "arp",
-		pitch: i[s[r % s.length]] + 12 + (r >= 8 ? 12 : 0),
-		length: 1
-	}), r % 4 == 0 && o.push({
-		layer: "kick",
-		pitch: 0,
-		length: 1
-	}), r % 4 == 2 && o.push({
-		layer: "hats",
-		pitch: 0,
-		length: 1
-	}), (r === 4 || r === 12) && o.push({
-		layer: "clap",
-		pitch: 0,
-		length: 1
-	}), r % 2 == 0) {
-		let e = _.riff[n % 2 * 8 + r / 2];
-		e != null && o.push({
-			layer: "lead",
-			pitch: e + 12,
-			length: 2
-		});
-	}
-	return o;
-}
-var b = {
-	pad: .16,
-	bass: .32,
-	arp: .1,
-	kick: .6,
-	hats: .12,
-	clap: .22,
-	lead: .12
-};
-function x() {
-	let e, t = 0, n = 0, r = 60 / _.bpm / 4, i = () => {
-		e !== void 0 && (e.out.disconnect(), e = void 0);
-	};
-	return {
-		play: (a, o, s) => {
-			if (a === void 0 || s === "off") {
-				i();
-				return;
-			}
-			let { ctx: c } = a;
-			if (e?.graph !== a) {
-				i();
-				let r = c.createGain();
-				r.gain.value = 0, r.connect(a.buses.music);
-				let o = () => {
-					let e = c.createGain();
-					return e.gain.value = 0, e.connect(r), e;
-				};
-				e = {
-					graph: a,
-					out: r,
-					layers: {
-						pad: o(),
-						bass: o(),
-						arp: o(),
-						kick: o(),
-						hats: o(),
-						clap: o(),
-						lead: o()
-					}
-				}, t = 0, n = c.currentTime + .05;
-			}
-			let l = e, u = c.currentTime, { gain: d, layers: f } = v(s, o);
-			l.out.gain.setTargetAtTime(d, u, .3);
-			for (let e of g) l.layers[e].gain.setTargetAtTime(f[e], u, .15);
-			for (n < u && (n = u + .05); n < u + _.ahead;) {
-				for (let e of y(t)) f[e.layer] > 0 && C(a, l.layers[e.layer], e, n, r);
-				t += 1, n += r;
-			}
-		},
-		stop: i
-	};
-}
-function S(e) {
-	return 220 * 2 ** (e / 12);
-}
-function C(e, t, n, r, i) {
-	let { ctx: a } = e, o = b[n.layer], s = n.length * i, c = (e, n, i) => {
-		let s = a.createGain();
-		return s.gain.setValueAtTime(0, r), s.gain.linearRampToValueAtTime(o, r + e), s.gain.setValueAtTime(o, r + e + n), s.gain.exponentialRampToValueAtTime(1e-4, r + e + n + i), s.connect(t), s;
-	}, l = (e, t, n, i = 0, o = r + s + .4) => {
-		let c = a.createOscillator();
-		return c.type = e, c.frequency.setValueAtTime(t, r), c.detune.value = i, c.connect(n), c.start(r), c.stop(o), c;
-	}, u = (e, t) => {
-		let n = a.createBiquadFilter();
-		return n.type = "lowpass", n.frequency.value = e, n.connect(t), n;
-	}, d = (t, n, i, o) => {
-		let s = a.createBufferSource();
-		s.buffer = e.noise;
-		let c = a.createBiquadFilter();
-		c.type = t, c.frequency.value = n, s.connect(c).connect(i), s.start(r, Math.random() * 1.5), s.stop(o);
-	};
-	switch (n.layer) {
-		case "pad": {
-			let e = u(1100, c(.3, s - .5, .5));
-			l("sawtooth", S(n.pitch), e, -8, r + s + .6), l("sawtooth", S(n.pitch), e, 8, r + s + .6);
-			return;
-		}
-		case "bass":
-			l("square", S(n.pitch), u(500, c(.005, s * .6, .08)));
-			return;
-		case "arp":
-			l("square", S(n.pitch), u(2600, c(.003, 0, .12)));
-			return;
-		case "lead": {
-			let e = u(3e3, c(.01, s * .7, .15));
-			l("square", S(n.pitch), e, -5), l("sawtooth", S(n.pitch), e, 5);
-			return;
-		}
-		case "kick":
-			l("sine", 150, c(.002, .02, .25), 0, r + .35).frequency.exponentialRampToValueAtTime(42, r + .12);
-			return;
-		case "hats":
-			d("highpass", 7500, c(.001, 0, .05), r + .1);
-			return;
-		case "clap":
-			d("bandpass", 1500, c(.002, .01, .16), r + .25);
-			return;
-	}
-}
 // src/drift/audio/places.ts
-var w = {
+var g = {
 	crowd: {
 		filter: "bandpass",
 		freq: 650,
@@ -832,7 +561,7 @@ var w = {
 		hum: 0,
 		calls: [2, 7]
 	}
-}, T = {
+}, _ = {
 	rain: .55,
 	fade: .8,
 	delay: [.3, 2.2],
@@ -841,7 +570,7 @@ var w = {
 	cheer: .9,
 	cheerDecay: .6
 };
-function E() {
+function v() {
 	let e, t = [Math.random() * 6.3, Math.random() * 6.3], n = 0, r = 0, i, a = () => {
 		let t = e;
 		if (t !== void 0) {
@@ -866,13 +595,13 @@ function E() {
 				a();
 				return;
 			}
-			e?.graph !== o && (a(), e = D(o));
-			let c = e, l = o.ctx.currentTime, u = w[s.place], d = i === void 0 ? 0 : Math.min(l - i.time, .25);
-			s.place === "crowd" && i !== void 0 && s.level > i.level && s.level > 1 && (r = T.cheer), r *= Math.exp(-T.cheerDecay * d);
+			e?.graph !== o && (a(), e = y(o));
+			let c = e, l = o.ctx.currentTime, u = g[s.place], d = i === void 0 ? 0 : Math.min(l - i.time, .25);
+			s.place === "crowd" && i !== void 0 && s.level > i.level && s.level > 1 && (r = _.cheer), r *= Math.exp(-_.cheerDecay * d);
 			let f = .5 + .3 * Math.sin(2 * Math.PI * u.rate * l + t[0]) + .2 * Math.sin(2 * Math.PI * u.rate * 1.7 * l + t[1]), p = u.level * (1 - u.wander / 2 + u.wander * f) * (1 + r), m = i?.place === s.place ? .1 : .4;
 			c.bedFilter.type = u.filter, c.bedFilter.Q.setTargetAtTime(u.q, l, m), c.bedFilter.frequency.setTargetAtTime(u.freq * (1 + u.sweep * (f - .5)) * (1 + r * .5), l, m);
 			let h = +!s.menu;
-			c.bedGain.gain.setTargetAtTime(p * h, l, m), c.humGain.gain.setTargetAtTime(u.hum * h, l, .4), c.rainGain.gain.setTargetAtTime(s.wet ? T.rain * h : 0, l, T.fade / 3), i?.place === s.place ? u.calls !== void 0 && l >= n && (s.menu || O(o, s.place), n = l + A(u.calls)) : n = l + A(u.calls ?? [1, 1]), i !== void 0 && s.strikes > i.strikes && k(o), i = {
+			c.bedGain.gain.setTargetAtTime(p * h, l, m), c.humGain.gain.setTargetAtTime(u.hum * h, l, .4), c.rainGain.gain.setTargetAtTime(s.wet ? _.rain * h : 0, l, _.fade / 3), i?.place === s.place ? u.calls !== void 0 && l >= n && (s.menu || b(o, s.place), n = l + S(u.calls)) : n = l + S(u.calls ?? [1, 1]), i !== void 0 && s.strikes > i.strikes && x(o), i = {
 				place: s.place,
 				strikes: s.strikes,
 				level: s.level,
@@ -882,7 +611,7 @@ function E() {
 		stop: a
 	};
 }
-function D(e) {
+function y(e) {
 	let { ctx: t, buses: n } = e, r = () => {
 		let n = t.createBufferSource();
 		return n.buffer = e.noise, n.loop = !0, n;
@@ -909,7 +638,7 @@ function D(e) {
 		rainGain: u
 	};
 }
-function O(e, t) {
+function b(e, t) {
 	let n = "place";
 	if (t === "harbour") {
 		let t = 2 + Math.floor(Math.random() * 2), r = 1150 + Math.random() * 300;
@@ -968,9 +697,9 @@ function O(e, t) {
 		});
 	}
 }
-function k(e) {
-	let t = "place", n = A(T.delay);
-	n < T.crack && p(e, {
+function x(e) {
+	let t = "place", n = S(_.delay);
+	n < _.crack && p(e, {
 		filter: "highpass",
 		from: 1800,
 		to: 400,
@@ -984,7 +713,7 @@ function k(e) {
 		to: 70,
 		at: n,
 		attack: .25,
-		length: T.roll,
+		length: _.roll,
 		level: 1,
 		bus: t
 	}), p(e, {
@@ -993,30 +722,30 @@ function k(e) {
 		to: 60,
 		at: n + .6 + Math.random() * .8,
 		attack: .4,
-		length: T.roll * .7,
+		length: _.roll * .7,
 		level: .7,
 		bus: t
 	});
 }
-function A([e, t]) {
+function S([e, t]) {
 	return e + Math.random() * (t - e);
 }
 // src/drift/audio/play.ts
-function j() {
-	let t = e(), n = E(), i = x(), a;
+function C() {
+	let t = e(), n = v(), i;
 	return {
-		play(e, s) {
-			if (e !== void 0) for (let t of l(a, s)) h(e, t);
-			a = e === void 0 ? void 0 : s;
-			let c = o(s.ground, s.speed, s.slip, s.wet);
-			t.play(e, r(s.speed, s.throttle, c.slide), c, s.paused || s.menu), n.play(e, s), i.play(e, s, s.music);
+		play(e, a) {
+			if (e !== void 0) for (let t of l(i, a)) h(e, t);
+			i = e === void 0 ? void 0 : a;
+			let s = o(a.ground, a.speed, a.slip, a.wet);
+			t.play(e, r(a.speed, a.throttle, s.slide), s, a.paused || a.menu), n.play(e, a);
 		},
 		cue(e, t) {
 			h(e, t);
 		},
 		stop() {
-			t.stop(), n.stop(), i.stop();
+			t.stop(), n.stop();
 		}
 	};
 }
-export { j as createPlayer };
+export { C as createPlayer };

@@ -1,118 +1,5 @@
-// src/drift/ui/focus.ts
-function e(e, n, r) {
-	let i = (e.left + e.right) / 2, a = (e.top + e.bottom) / 2, o, s = 1e400;
-	return n.forEach((n, c) => {
-		if (n === e) return;
-		let l = (n.left + n.right) / 2, u = (n.top + n.bottom) / 2, d, f;
-		if (r === "right" ? [d, f] = [n.left - i, t(u, n.top, n.bottom, e.top, e.bottom)] : r === "left" ? [d, f] = [i - n.right, t(u, n.top, n.bottom, e.top, e.bottom)] : r === "down" ? [d, f] = [n.top - a, t(l, n.left, n.right, e.left, e.right)] : [d, f] = [a - n.bottom, t(l, n.left, n.right, e.left, e.right)], d < 0) return;
-		let p = d + 4 * f;
-		p < s && ([o, s] = [c, p]);
-	}), o;
-}
-function t(e, t, n, r, i) {
-	return n >= r && t <= i ? 0 : e < r ? r - e : e - i;
-}
-var n = {
-	first: .32,
-	then: .11
-}, r = .5, i = {
-	a: 0,
-	b: 1,
-	y: 3,
-	leftBumper: 4,
-	rightBumper: 5,
-	up: 12,
-	down: 13,
-	left: 14,
-	right: 15
-}, a = {
-	ArrowUp: "up",
-	ArrowDown: "down",
-	ArrowLeft: "left",
-	ArrowRight: "right"
-}, o = {
-	Escape: "back",
-	Backspace: "back",
-	KeyQ: "previous",
-	KeyE: "next"
-};
-function s(e) {
-	let t = (t) => e.buttons[t]?.pressed ?? !1, [n, a] = [e.axes[0] ?? 0, e.axes[1] ?? 0];
-	if (t(i.up) || a < -.5) return "up";
-	if (t(i.down) || a > r) return "down";
-	if (t(i.left) || n < -.5) return "left";
-	if (t(i.right) || n > r) return "right";
-}
-function c(t, r, c = {}) {
-	let l = t.ownerDocument.defaultView, u, d = 0, f = {
-		direction: void 0,
-		wait: 0
-	}, p = /* @__PURE__ */ new Set(), m, h = "keys", g = () => [...t.querySelectorAll("[data-focus]")].filter((e) => !e.hidden), _ = (e) => {
-		let n = e && t.contains(e) ? e : g()[0];
-		n !== u && (u?.classList.remove("ui-focused"), u = n, n !== void 0 && (n.classList.add("ui-focused"), n.focus({ preventScroll: !0 }), n.scrollIntoView?.({
-			block: "nearest",
-			inline: "nearest"
-		})));
-	}, v = (n) => {
-		let r = g();
-		if (u === void 0 || !t.contains(u)) return _(r[0]);
-		let i = r.map((e) => e.getBoundingClientRect()), a = e(i[r.indexOf(u)], i, n);
-		a !== void 0 && _(r[a]);
-	}, y = () => {
-		u?.click();
-	}, b = (e) => {
-		e !== h && (h = e, c.onDevice?.(e));
-	}, x = (e) => {
-		if (e.ctrlKey || e.metaKey || e.altKey || !t.isConnected) return;
-		let n = a[e.code], r = o[e.code];
-		(n !== void 0 || r !== void 0 || e.code === "Enter" || e.code === "Space") && (e.preventDefault(), b("keys"), n === void 0 ? r === void 0 ? e.repeat || y() : c.onAction?.(r) : v(n));
-	}, S = (e) => {
-		if (e.pointerType === "touch") return;
-		let n = e.target.closest("[data-focus]");
-		b("pointer"), n && t.contains(n) && _(n);
-	}, C = (e) => {
-		b(e.pointerType === "touch" ? "touch" : "pointer");
-		let n = e.target.closest("[data-focus]");
-		n && t.contains(n) && _(n);
-	}, w = (e) => {
-		d = l.requestAnimationFrame(w);
-		let t = m === void 0 ? 0 : (e - m) / 1e3;
-		m = e;
-		let a = r(l);
-		if (a === void 0) return;
-		let o = s(a);
-		o === void 0 ? f = {
-			direction: void 0,
-			wait: 0
-		} : (b("pad"), o === f.direction ? (f.wait -= t) <= 0 && (f.wait = n.then, v(o)) : (f = {
-			direction: o,
-			wait: n.first
-		}, v(o)));
-		let u = new Set(a.buttons.flatMap((e, t) => e.pressed ? [t] : [])), h = (e) => u.has(e) && !p.has(e);
-		p = u;
-		let g = [
-			[i.b, "back"],
-			[i.y, "secondary"],
-			[i.leftBumper, "previous"],
-			[i.rightBumper, "next"]
-		];
-		h(i.a) && (b("pad"), y());
-		for (let [e, t] of g) h(e) && (b("pad"), c.onAction?.(t));
-	};
-	return l.addEventListener("keydown", x), t.addEventListener("pointermove", S), t.addEventListener("pointerdown", C), d = l.requestAnimationFrame(w), _(g()[0]), {
-		device: () => h,
-		items: g,
-		current: () => u,
-		focus: _,
-		move: v,
-		press: y,
-		destroy: () => {
-			l.removeEventListener("keydown", x), t.removeEventListener("pointermove", S), t.removeEventListener("pointerdown", C), l.cancelAnimationFrame(d), u?.classList.remove("ui-focused");
-		}
-	};
-}
-// src/drift/ui/theme.ts
-var l = {
+var e = `
+.dr-ui { ${Object.entries({
 	bg: "#10141c",
 	surface: "#1a2030",
 	raised: "#232c3f",
@@ -129,8 +16,7 @@ var l = {
 	p1: "#ffcc00",
 	p2: "#00a3e0",
 	live: "#e10600"
-}, u = "'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, sans-serif", d = `
-.dr-ui { ${Object.entries(l).map(([e, t]) => `--ui-${e.replace(/[A-Z0-9]/g, (e) => `-${e.toLowerCase()}`)}: ${t};`).join(" ")} font-family: ${u}; color: var(--ui-text); background: var(--ui-bg); -webkit-font-smoothing: antialiased; }
+}).map(([e, t]) => `--ui-${e.replace(/[A-Z0-9]/g, (e) => `-${e.toLowerCase()}`)}: ${t};`).join(" ")} font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, sans-serif; color: var(--ui-text); background: var(--ui-bg); -webkit-font-smoothing: antialiased; }
 .dr-ui *, .dr-ui *::before, .dr-ui *::after { box-sizing: border-box; }
 .dr-ui :focus { outline: none; }
 .dr-ui [data-focus] { cursor: pointer; }
@@ -193,9 +79,9 @@ var l = {
 @keyframes ui-enter { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .dr-ui .ui-enter, .dr-ui .ui-focused { animation: none; } }
 `;
-function f(e) {
-	if (e.getElementById("dr-ui-css")) return;
-	let t = e.createElement("style");
-	t.id = "dr-ui-css", t.textContent = d, e.head.append(t);
+function t(t) {
+	if (t.getElementById("dr-ui-css")) return;
+	let n = t.createElement("style");
+	n.id = "dr-ui-css", n.textContent = e, t.head.append(n);
 }
-export { c as i, l as n, f as r, u as t };
+export { t };
