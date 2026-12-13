@@ -1,6 +1,7 @@
 {
   "models": [
     {"name": "imitation", "file": "imitation.bin", "bytes": 24844, "commit": "39f47b8"},
-    {"name": "ppo", "file": "ppo.bin", "bytes": 24844, "commit": "39f47b8"}
+    {"name": "ppo", "file": "ppo.bin", "bytes": 24844, "commit": "39f47b8"},
+    {"name": "ppo-drift", "file": "ppo-drift.bin", "bytes": 24844, "commit": "41f5f92"}
   ]
 }

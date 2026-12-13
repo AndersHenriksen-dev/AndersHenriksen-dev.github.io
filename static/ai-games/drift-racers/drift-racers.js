@@ -1300,15 +1300,18 @@ var rt = [
 	imitation: "Copycat",
 	rule: "Rule driver"
 };
-function at(e, t, n, r, i) {
+function at(e, t) {
+	if (e !== "rule") return e === "ppo" && t ? "ppo-drift" : e;
+}
+function ot(e, t, n, r, i) {
 	for (let a of rt.slice(rt.indexOf(r))) {
-		let r = a === "rule" ? G : i[a];
-		if (r === void 0) continue;
-		let o = Qe(e, t, n, r);
-		if (o !== void 0 || a === "rule") return {
+		let r = at(a, n), o = r === void 0 ? G : i[r];
+		if (o === void 0) continue;
+		let s = Qe(e, t, n, o);
+		if (s !== void 0 || a === "rule") return {
 			name: a,
-			driver: r,
-			lap: o
+			driver: o,
+			lap: s
 		};
 	}
 	throw Error("The rule driver is always last, so a ghost is always picked.");
@@ -1328,30 +1331,30 @@ var Q = {
 	out: "#6b7480",
 	label: "#e4ebf3",
 	shade: "rgba(11, 17, 24, 0.78)"
-}, ot = 110, st = 5, ct = .5, lt = 20, ut = {
+}, st = 110, ct = 5, lt = .5, ut = 20, dt = {
 	dash: 3,
 	gap: 3,
 	width: .25,
 	clear: 2
-}, dt = 8;
-function ft(e, t, n) {
+}, ft = 8;
+function pt(e, t, n) {
 	let r = e.centreX.length, i = new Path2D();
 	i.moveTo(e.centreX[t % r], e.centreY[t % r]);
 	for (let a = t + 1; a <= n; a++) i.lineTo(e.centreX[a % r], e.centreY[a % r]);
 	return i;
 }
-function pt(e) {
-	let t = e.centreX.length, n = ft(e, 0, t - 1);
+function mt(e) {
+	let t = e.centreX.length, n = pt(e, 0, t - 1);
 	n.closePath();
 	let r = e.distance[1], i = e.dirt.map(([n, i]) => {
 		let a = Math.floor(n * e.length / r), o = Math.ceil(i * e.length / r);
-		return o < a && (o += t), ft(e, a, o);
+		return o < a && (o += t), pt(e, a, o);
 	}), a = new Path2D(), o = !1;
 	for (let n = 0; n <= t; n++) {
 		let r = e.distance[n % t], i = ![
-			-ut.clear,
+			-dt.clear,
 			0,
-			ut.clear
+			dt.clear
 		].some((t) => V(e, (r + t + e.length) % e.length));
 		i && o ? a.lineTo(e.centreX[n % t], e.centreY[n % t]) : i && a.moveTo(e.centreX[n % t], e.centreY[n % t]), o = i;
 	}
@@ -1376,15 +1379,15 @@ function pt(e) {
 		}
 	};
 }
-function mt(e, t) {
-	let n = e.car, r = Math.cos(n.heading), i = Math.sin(n.heading), a = (e) => Math.max(-20, Math.min(lt, e));
+function ht(e, t) {
+	let n = e.car, r = Math.cos(n.heading), i = Math.sin(n.heading), a = (e) => Math.max(-20, Math.min(ut, e));
 	return {
-		x: n.x + a(ct * (n.vx * r - n.vy * i)),
-		y: n.y + a(ct * (n.vx * i + n.vy * r)),
-		scale: Math.max(t / ot, st)
+		x: n.x + a(lt * (n.vx * r - n.vy * i)),
+		y: n.y + a(lt * (n.vx * i + n.vy * r)),
+		scale: Math.max(t / st, ct)
 	};
 }
-function ht(e, t, n) {
+function gt(e, t, n) {
 	let { minX: r, maxX: i, minY: a, maxY: o } = e.bounds;
 	return {
 		x: (r + i) / 2,
@@ -1392,68 +1395,68 @@ function ht(e, t, n) {
 		scale: Math.min(t / (i - r), n / (o - a))
 	};
 }
-function gt(e, t, n, r, i) {
+function _t(e, t, n, r, i) {
 	let a = t.scale * n;
 	e.setTransform(a, 0, 0, -a, n * (r[0] + i[0] / 2) - t.x * a, n * (r[1] + i[1] / 2) + t.y * a);
 }
-function _t(e, t, n, r) {
+function vt(e, t, n, r) {
 	e.lineJoin = "round", e.lineCap = "butt", e.strokeStyle = Q.edge, e.lineWidth = t.width + Math.max(.5, 2 * r), e.stroke(n.road), e.strokeStyle = Q.asphalt, e.lineWidth = t.width, e.stroke(n.road), e.strokeStyle = Q.dirt;
 	for (let t of n.dirt) e.stroke(t);
-	e.strokeStyle = Q.line, e.lineWidth = Math.max(ut.width, r), e.setLineDash([ut.dash, ut.gap]), e.stroke(n.line), e.setLineDash([]), vt(e, n.start);
+	e.strokeStyle = Q.line, e.lineWidth = Math.max(dt.width, r), e.setLineDash([dt.dash, dt.gap]), e.stroke(n.line), e.setLineDash([]), yt(e, n.start);
 }
-function vt(e, [t, n, r, i]) {
-	let a = Math.hypot(r - t, i - n) / dt;
+function yt(e, [t, n, r, i]) {
+	let a = Math.hypot(r - t, i - n) / ft;
 	e.save(), e.translate(t, n), e.rotate(Math.atan2(i - n, r - t));
-	for (let t = 0; t < 2; t++) for (let n = 0; n < dt; n++) e.fillStyle = (t + n) % 2 == 0 ? Q.start : Q.check, e.fillRect(n * a, (t - 1) * a, a, a);
+	for (let t = 0; t < 2; t++) for (let n = 0; n < ft; n++) e.fillStyle = (t + n) % 2 == 0 ? Q.start : Q.check, e.fillRect(n * a, (t - 1) * a, a, a);
 	e.restore();
 }
-function yt(e, t) {
+function bt(e, t) {
 	if (t.length < 2) return;
 	e.strokeStyle = Q.marks, e.lineWidth = M.carWidth * .8, e.lineCap = "round", e.beginPath();
 	let n = !1;
 	for (let r of t) r.gap ? n = !1 : (n ? e.lineTo(r.x, r.y) : e.moveTo(r.x, r.y), n = !0);
 	e.stroke();
 }
-function bt(e, t, n, r, i) {
+function xt(e, t, n, r, i) {
 	let a = t.car;
 	e.save(), e.globalAlpha = r, e.translate(a.x, a.y), e.rotate(a.heading), e.fillStyle = t.disqualified ? Q.out : n;
 	let o = M.carLength, s = M.carWidth;
 	e.fillRect(-o / 2, -s / 2, o, s), e.strokeStyle = "#0b1118", e.lineWidth = 1.5 * i, e.strokeRect(-o / 2, -s / 2, o, s), e.fillStyle = "rgba(11, 17, 24, 0.6)", e.fillRect(o * .08, -s * .38, o * .2, s * .76), e.restore();
 }
-function xt(e, t, n, r) {
+function St(e, t, n, r) {
 	let i = Math.min(r[0] * .26, 150), a = [r[0] - i - 8, 8];
 	e.setTransform(n, 0, 0, n, 0, 0), e.fillStyle = Q.shade, e.fillRect(a[0], a[1], i, i);
-	let o = ht(t.paths, i - 8, i - 8);
-	gt(e, o, n, a, [i, i]);
+	let o = gt(t.paths, i - 8, i - 8);
+	_t(e, o, n, a, [i, i]);
 	let s = 1 / o.scale;
 	e.strokeStyle = Q.edge, e.lineWidth = Math.max(t.track.width, 3 * s), e.stroke(t.paths.road);
 	for (let [n, r] of [[t.ghost, Q.ghost], [t.you, Q.you]]) e.fillStyle = n.disqualified ? Q.out : r, e.beginPath(), e.arc(n.car.x, n.car.y, 4 * s, 0, 2 * Math.PI), e.fill();
 }
-function St(e, t, n, r) {
+function Ct(e, t, n, r) {
 	e.setTransform(r, 0, 0, r, 0, 0), e.fillStyle = Q.grass, e.fillRect(0, 0, n[0], n[1]);
-	let i = t.whole ? ht(t.paths, n[0], n[1]) : mt(t.you, n[0]);
-	if (gt(e, i, r, [0, 0], n), _t(e, t.track, t.paths, 1 / i.scale), yt(e, t.marks), bt(e, t.ghost, Q.ghost, .6, 1 / i.scale), t.glow > 0 && (e.save(), e.globalAlpha = t.glow, e.shadowColor = "#ffffff", e.shadowBlur = 14 * r, e.strokeStyle = "#ffffff", e.lineWidth = 2 / i.scale, e.translate(t.you.car.x, t.you.car.y), e.rotate(t.you.car.heading), e.strokeRect(-M.carLength / 2, -M.carWidth / 2, M.carLength, M.carWidth), e.restore()), bt(e, t.you, Q.you, 1, 1 / i.scale), e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", e.textAlign = "left", e.textBaseline = "top", t.readout.forEach((t, n) => {
+	let i = t.whole ? gt(t.paths, n[0], n[1]) : ht(t.you, n[0]);
+	if (_t(e, i, r, [0, 0], n), vt(e, t.track, t.paths, 1 / i.scale), bt(e, t.marks), xt(e, t.ghost, Q.ghost, .6, 1 / i.scale), t.glow > 0 && (e.save(), e.globalAlpha = t.glow, e.shadowColor = "#ffffff", e.shadowBlur = 14 * r, e.strokeStyle = "#ffffff", e.lineWidth = 2 / i.scale, e.translate(t.you.car.x, t.you.car.y), e.rotate(t.you.car.heading), e.strokeRect(-M.carLength / 2, -M.carWidth / 2, M.carLength, M.carWidth), e.restore()), xt(e, t.you, Q.you, 1, 1 / i.scale), e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", e.textAlign = "left", e.textBaseline = "top", t.readout.forEach((t, n) => {
 		let r = 8 + n * 20;
 		e.fillStyle = Q.shade, e.fillRect(8, r, e.measureText(t).width + 12, 19), e.fillStyle = Q.label, e.fillText(t, 14, r + 2);
-	}), t.whole || xt(e, t, r, n), t.banner !== "") {
+	}), t.whole || St(e, t, r, n), t.banner !== "") {
 		e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 16px system-ui, -apple-system, sans-serif", e.textAlign = "center", e.textBaseline = "middle";
 		let i = Math.min(e.measureText(t.banner).width + 28, n[0] - 16);
 		e.fillStyle = Q.shade, e.fillRect((n[0] - i) / 2, n[1] - 52, i, 36), e.fillStyle = Q.label, e.fillText(t.banner, n[0] / 2, n[1] - 34, n[0] - 28);
 	}
 }
 // src/drift/view.ts
-var $ = "drift-racers", Ct = [
+var $ = "drift-racers", wt = [
 	.25,
 	.5,
 	1,
 	2,
 	4
-], wt = 40, Tt = 560, Et = 3, Dt = 4, Ot = {
+], Tt = 40, Et = 560, Dt = 3, Ot = 4, kt = {
 	ppo: "self-taught ghost",
 	imitation: "copycat ghost",
 	rule: "rule driver"
-}, kt = "\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
-function At() {
+}, At = "\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
+function jt() {
 	let e = {
 		easy: "Easy",
 		medium: "Medium",
@@ -1473,10 +1476,10 @@ function At() {
 		}))
 	};
 }
-function jt() {
+function Mt() {
 	return 1 + Math.floor(Math.random() * 99999);
 }
-function Mt(e, t) {
+function Nt(e, t) {
 	for (let n = 0; n < 20; n++) try {
 		return {
 			track: be(t + n, e),
@@ -1485,12 +1488,12 @@ function Mt(e, t) {
 	} catch {}
 	throw Error(`No ${e} track near seed ${t}`);
 }
-function Nt(e, t) {
+function Pt(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
-	s(n, $, kt);
+	s(n, $, At);
 	let i = ne(e, $);
-	e.dataset.version = "5949254";
-	let a = At(), o = [...a.generated, ...a.handmade], c = a.handmade[0], l = 0, u = !1, d = !1, f = "ppo", m = {}, h = !1, g, _ = !1, v = 1, x = et(), S = He(c.track, 1), C = pt(S.track), w = (() => {
+	e.dataset.version = "7bc0668";
+	let a = jt(), o = [...a.generated, ...a.handmade], c = a.handmade[0], l = 0, u = !1, d = !1, f = "ppo", m = {}, h = !1, g, _ = !1, v = 1, x = et(), S = He(c.track, 1), C = mt(S.track), w = (() => {
 		try {
 			return r.localStorage;
 		} catch {
@@ -1510,7 +1513,7 @@ function Nt(e, t) {
 				w?.setItem(`${$}:runs`, String(D + 1));
 			} catch {}
 		}
-	}, se = () => D >= Et ? 0 : Math.min(Math.max(Dt - Je(S), 0), 1), k = !1, ce = "", le = ee("dr-track"), A = y("select", {
+	}, se = () => D >= Dt ? 0 : Math.min(Math.max(Ot - Je(S), 0), 1), k = !1, ce = "", le = ee("dr-track"), A = y("select", {
 		id: le,
 		class: "ag-select"
 	});
@@ -1521,11 +1524,11 @@ function Nt(e, t) {
 	}
 	A.value = c.id;
 	let ue = b("New track", () => {
-		l = jt(), U();
+		l = Mt(), U();
 	}), j = y("span", { class: "ag-muted ag-numbers" }), de = y("span", { class: "ag-muted ag-numbers" }), M = b("Wet track", () => {
 		u = !u, U(!1);
 	}, { "aria-pressed": "false" }), fe = b("Drift mode", () => {
-		d = !d, U(!1);
+		d = !d, Ae(), U(!1);
 	}, { "aria-pressed": "false" }), pe = b("Reset", () => je(), { class: "ag-button ag-primary" }), me = ee("dr-ghost"), N = y("select", {
 		id: me,
 		class: "ag-select"
@@ -1550,7 +1553,7 @@ function Nt(e, t) {
 		id: xe,
 		class: "ag-select"
 	});
-	for (let e of Ct) L.append(y("option", { value: String(e) }, `${e}x`));
+	for (let e of wt) L.append(y("option", { value: String(e) }, `${e}x`));
 	L.value = "1";
 	let R = b("Follow car", () => {
 		g = !(g ?? Ke()), R.setAttribute("aria-pressed", String(!g)), H();
@@ -1584,7 +1587,7 @@ function Nt(e, t) {
 		you: y("tr"),
 		ghost: y("tr")
 	}, Ee = y("table", { class: "dr-table" }, y("thead", {}, y("tr", {}, y("th", {}, "Car"), y("th", {}, "Lap"), y("th", {}, "Time"))), y("tbody", {}, B.you, B.ghost)), V = y("p", { class: "ag-muted ag-numbers" }), De = y("p", { class: "ag-muted" });
-	i.side.append(te("Race", Ee, Te, V), te("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. It still goes off on many tracks, and then the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), De, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you.")));
+	i.side.append(te("Race", Ee, Te, V), te("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. In drift mode a second network races in its place, trained on the drift score instead of the lap time. Both still go off on many tracks, and then the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), De, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you.")));
 	function Oe() {
 		return `${c.id}:${l}:${u ? "wet" : "dry"}${d ? ":drift" : ""}`;
 	}
@@ -1596,28 +1599,31 @@ function Nt(e, t) {
 		let n;
 		if (c.level !== void 0) {
 			if (e || l === 0) {
-				let e = Mt(c.level, l === 0 ? jt() : l);
+				let e = Nt(c.level, l === 0 ? Mt() : l);
 				l = e.seed, n = e.track;
 			} else n = S.track;
 			j.textContent = `Track ${l}`;
 		} else l = 0, n = c.track, j.textContent = "";
 		ue.disabled = c.level === void 0, M.setAttribute("aria-pressed", String(u)), fe.setAttribute("aria-pressed", String(d)), he.textContent = d ? "Your best drift score" : "Your best on this track", ge.textContent = d ? "The ghost's drift score" : "The ghost's lap";
-		let r = u ? Ve : 1, i = at(n, r, d, f, m);
-		S = He(n, r, i.driver), C = pt(n);
+		let r = u ? Ve : 1, i = ot(n, r, d, f, m);
+		S = He(n, r, i.driver), C = mt(n);
 		let a = $e(n);
 		de.textContent = a.dirt === 0 ? "100% road" : `${a.road}% road, ${a.dirt}% dirt`, F.textContent = i.lap === void 0 ? "Does not finish" : Z(i.lap), De.textContent = ke(i.name), k = !1, ce = "", t && H();
 	}
 	function ke(e) {
 		if (e === f) return "";
-		let t = `so the ${Ot[e]} races instead`;
-		return h ? `The learned ghosts could not be loaded, ${t}.` : m[f] === void 0 ? `The ${Ot[f]} is still loading, ${t} for now.` : `The ${Ot[f]} goes off on this track, ${t}.`;
+		let t = `so the ${kt[e]} races instead`;
+		return h ? `The learned ghosts could not be loaded, ${t}.` : m[at(f, d) ?? ""] === void 0 ? `The ${kt[f]} is still loading, ${t} for now.` : `The ${kt[f]} goes off on this track, ${t}.`;
 	}
 	function Ae() {
-		for (let e of rt.slice(rt.indexOf(f))) e !== "rule" && m[e] === void 0 && t.load(e, (e) => Ne(e)).then((t) => {
-			m[e] = (e, n, r) => Ie(t, e, n, r), S.started || U(!1, !1);
-		}).catch(() => {
-			h = !0, S.started || U(!1, !1);
-		});
+		for (let e of rt.slice(rt.indexOf(f))) {
+			let n = at(e, d);
+			n !== void 0 && m[n] === void 0 && t.load(n, (e) => Ne(e)).then((e) => {
+				m[n] = (t, n, r) => Ie(e, t, n, r), S.started || U(!1, !1);
+			}).catch(() => {
+				h = !0, S.started || U(!1, !1);
+			});
+		}
 	}
 	function je() {
 		S = He(S.track, S.grip, S.ghostDriver), k = !1, ce = "", H();
@@ -1694,19 +1700,19 @@ function Nt(e, t) {
 		if (J = e, oe(), !_ && S.started) {
 			q += t * v;
 			let e = 0;
-			for (; q >= O.dt && e < wt;) qe(S, tt(x)), q -= O.dt, e += 1;
-			e === wt && (q = 0);
+			for (; q >= O.dt && e < Tt;) qe(S, tt(x)), q -= O.dt, e += 1;
+			e === Tt && (q = 0);
 		} else q = 0;
 		Ye(), We += 1, We % 4 == 0 && W(), Y = r.requestAnimationFrame(Ge);
 	};
 	function Ke() {
-		return I.getBoundingClientRect().width >= Tt;
+		return I.getBoundingClientRect().width >= Et;
 	}
 	function Ye() {
 		let e = I.getBoundingClientRect(), t = Math.min(r.devicePixelRatio || 1, 2), n = Math.max(1, Math.round(e.width)), i = Math.max(1, Math.round(e.height));
 		(I.width !== Math.round(n * t) || I.height !== Math.round(i * t)) && (I.width = Math.round(n * t), I.height = Math.round(i * t));
 		let a = Math.round(Math.hypot(S.you.car.vx, S.you.car.vy) * 3.6);
-		St(ve, {
+		Ct(ve, {
 			track: S.track,
 			paths: C,
 			you: S.you,
@@ -1727,9 +1733,9 @@ function Nt(e, t) {
 	} };
 }
 // src/games/drift-racers.ts
-var Pt = new v(new URL(
+var Ft = new v(new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-)), Ft = u($, (e) => Nt(e, Pt));
-export { Ft as mount };
+)), It = u($, (e) => Pt(e, Ft));
+export { It as mount };
