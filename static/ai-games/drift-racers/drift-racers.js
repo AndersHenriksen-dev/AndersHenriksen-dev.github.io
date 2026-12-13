@@ -278,15 +278,15 @@ function b(e, t, n = {}) {
 	}, e);
 	return r.addEventListener("click", t), r;
 }
-var ee = 0;
-function te(e) {
-	return ee += 1, `${e}-${ee}`;
+var x = 0;
+function S(e) {
+	return x += 1, `${e}-${x}`;
 }
-function ne(e, ...t) {
+function ee(e, ...t) {
 	return y("section", { class: "ag-panel" }, y("h3", { class: "ag-panel-title" }, e), ...t);
 }
 // src/shell/page.ts
-function re(e, t) {
+function te(e, t) {
 	e.classList.add("ai-game", `ai-game--${t}`);
 	let n = {
 		top: y("div", { class: "ag-top" }),
@@ -301,25 +301,25 @@ function re(e, t) {
 	};
 	return e.replaceChildren(n.top, y("div", { class: "ag-main" }, n.stage, n.side), n.wide, n.live), n;
 }
-function ie(e, t) {
+function ne(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
 // src/race/maths.ts
-function x(e, t) {
+function C(e, t) {
 	let n = e % t;
 	return n !== 0 && n < 0 != t < 0 ? n + t : n;
 }
-function S(e, t, n) {
+function w(e, t, n) {
 	return Math.min(Math.max(e, t), n);
 }
-function C(e) {
+function T(e) {
 	let t = Math.floor(e), n = e - t;
 	return n < .5 ? t : n > .5 ? t + 1 : t % 2 == 0 ? t : t + 1;
 }
-function w(e, t) {
+function E(e, t) {
 	return Math.sqrt(e * e + t * t);
 }
-var ae = {
+var re = {
 	car: {
 		dt: .016666666666666666,
 		mass: 1100,
@@ -797,11 +797,11 @@ var ae = {
 	}
 };
 // src/race/params.ts
-function oe(e) {
-	return Array.isArray(e) ? e.map(oe) : typeof e != "object" || !e ? e : Object.fromEntries(Object.entries(e).map(([e, t]) => [e.replace(/_([a-z])/g, (e, t) => t.toUpperCase()), oe(t)]));
+function ie(e) {
+	return Array.isArray(e) ? e.map(ie) : typeof e != "object" || !e ? e : Object.fromEntries(Object.entries(e).map(([e, t]) => [e.replace(/_([a-z])/g, (e, t) => t.toUpperCase()), ie(t)]));
 }
-var T = oe(ae), E = T.car;
-function se(e, t, n) {
+var D = ie(re), O = D.car;
+function ae(e, t, n) {
 	return {
 		x: e,
 		y: t,
@@ -812,34 +812,34 @@ function se(e, t, n) {
 		steer: 0
 	};
 }
-function ce(e) {
-	let t = Math.max(Math.abs(e.vx), E.minSlipSpeed), n = Math.abs(Math.atan2(e.vy - E.cgToRear * e.yawRate, t));
-	return S((n - E.driftStart) / (E.driftFull - E.driftStart), 0, 1) * S((E.driftSpin - n) / (E.driftSpin - E.driftHold), 0, 1);
+function oe(e) {
+	let t = Math.max(Math.abs(e.vx), O.minSlipSpeed), n = Math.abs(Math.atan2(e.vy - O.cgToRear * e.yawRate, t));
+	return w((n - O.driftStart) / (O.driftFull - O.driftStart), 0, 1) * w((O.driftSpin - n) / (O.driftSpin - O.driftHold), 0, 1);
 }
-function le(e, t) {
-	return -t * Math.sin(E.tyreShape * Math.atan(E.tyreStiffness * e));
+function se(e, t) {
+	return -t * Math.sin(O.tyreShape * Math.atan(O.tyreStiffness * e));
 }
-function ue(e, t, n) {
+function ce(e, t, n) {
 	let r = Math.sqrt(Math.max(n * n - t * t, 0));
-	return S(e, -r, r);
+	return w(e, -r, r);
 }
-function D(e, t) {
-	let n = Math.atan2(e.vy, Math.max(Math.abs(e.vx), E.minSlipSpeed)), r = S(t.steer, -1, 1), i = S(Math.abs(r) / E.releaseBand, 0, 1), a = E.releaseCountersteer + (E.countersteer - E.releaseCountersteer) * i, o = S(r * E.maxSteer / (1 + (e.vx / E.steerSpeed) ** 2) + a * ce(e) * n, -2 * E.maxSteer, 2 * E.maxSteer), s = E.steerRate * E.dt;
-	return e.steer + S(o - e.steer, -s, s);
+function k(e, t) {
+	let n = Math.atan2(e.vy, Math.max(Math.abs(e.vx), O.minSlipSpeed)), r = w(t.steer, -1, 1), i = w(Math.abs(r) / O.releaseBand, 0, 1), a = O.releaseCountersteer + (O.countersteer - O.releaseCountersteer) * i, o = w(r * O.maxSteer / (1 + (e.vx / O.steerSpeed) ** 2) + a * oe(e) * n, -2 * O.maxSteer, 2 * O.maxSteer), s = O.steerRate * O.dt;
+	return e.steer + w(o - e.steer, -s, s);
 }
-function de(e, t, n, r) {
-	let i = E.cgToFront + E.cgToRear, a = E.mass * E.gravity, o = ce(e), s = 1 + E.driftGrip * o, c = S(n.throttle, -1, 1), l = Math.max(-c, 0), u = E.liftShift * (1 - Math.max(c, 0)) + E.brakeShift * l, d = (1 + u) * s * r.frontGrip * E.grip * a * E.cgToRear / i, f = (1 - u) * s * r.rearGrip * E.grip * E.rearGrip * a * E.cgToFront / i, p = Math.max(Math.abs(e.vx), E.minSlipSpeed), m = Math.atan2(e.vy + E.cgToFront * e.yawRate, p) - t * Math.sign(e.vx + 1e-9), h = Math.atan2(e.vy - E.cgToRear * e.yawRate, p), g = S(e.vx / E.stopSpeed, -1, 1), _ = S(n.handbrake, 0, 1), v = S(e.vx / E.stopSpeed, 0, 1), y = l * E.brakeForce * v, b = l * E.reverseForce * (1 - v) * S(1 + e.vx / E.reverseSpeed, 0, 1), ee = -y * (E.cgToRear / i), te = Math.max(c, 0) * E.driveForce, ne = -y * (E.cgToFront / i) - b - _ * E.handbrakeForce * g, re = S(te + ne, -f, f), ie = S(E.driftCoupling + E.driftHoldGain * (E.driftAngle - Math.abs(h)), 0, 1), x = E.gripCoupling + (ie - E.gripCoupling) * o, C = Math.min(x * te + Math.abs(ne), f);
+function le(e, t, n, r) {
+	let i = O.cgToFront + O.cgToRear, a = O.mass * O.gravity, o = oe(e), s = 1 + O.driftGrip * o, c = w(n.throttle, -1, 1), l = Math.max(-c, 0), u = O.liftShift * (1 - Math.max(c, 0)) + O.brakeShift * l, d = (1 + u) * s * r.frontGrip * O.grip * a * O.cgToRear / i, f = (1 - u) * s * r.rearGrip * O.grip * O.rearGrip * a * O.cgToFront / i, p = Math.max(Math.abs(e.vx), O.minSlipSpeed), m = Math.atan2(e.vy + O.cgToFront * e.yawRate, p) - t * Math.sign(e.vx + 1e-9), h = Math.atan2(e.vy - O.cgToRear * e.yawRate, p), g = w(e.vx / O.stopSpeed, -1, 1), _ = w(n.handbrake, 0, 1), v = w(e.vx / O.stopSpeed, 0, 1), y = l * O.brakeForce * v, b = l * O.reverseForce * (1 - v) * w(1 + e.vx / O.reverseSpeed, 0, 1), x = -y * (O.cgToRear / i), S = Math.max(c, 0) * O.driveForce, ee = -y * (O.cgToFront / i) - b - _ * O.handbrakeForce * g, te = w(S + ee, -f, f), ne = w(O.driftCoupling + O.driftHoldGain * (O.driftAngle - Math.abs(h)), 0, 1), C = O.gripCoupling + (ne - O.gripCoupling) * o, T = Math.min(C * S + Math.abs(ee), f);
 	return [
-		ue(le(m, d), ee, d),
-		ue(le(h, f), C, f),
-		re + ee * Math.cos(t)
+		ce(se(m, d), x, d),
+		ce(se(h, f), T, f),
+		te + x * Math.cos(t)
 	];
 }
-function fe(e, t, n) {
-	let r = D(e, t), [i, a, o] = de(e, r, t, n), s = E.drag * e.vx * Math.abs(e.vx) + (E.rolling + n.rolling) * e.vx, c = o - i * Math.sin(r) - s, l = i * Math.cos(r) + a, u = E.cgToFront * i * Math.cos(r) - E.cgToRear * a, d = e.vx + E.dt * (c / E.mass + e.vy * e.yawRate), f = e.vy + E.dt * (l / E.mass - e.vx * e.yawRate), p = e.yawRate + E.dt * u / E.yawInertia, m = e.heading + E.dt * p, h = Math.cos(m), g = Math.sin(m);
+function ue(e, t, n) {
+	let r = k(e, t), [i, a, o] = le(e, r, t, n), s = O.drag * e.vx * Math.abs(e.vx) + (O.rolling + n.rolling) * e.vx, c = o - i * Math.sin(r) - s, l = i * Math.cos(r) + a, u = O.cgToFront * i * Math.cos(r) - O.cgToRear * a, d = e.vx + O.dt * (c / O.mass + e.vy * e.yawRate), f = e.vy + O.dt * (l / O.mass - e.vx * e.yawRate), p = e.yawRate + O.dt * u / O.yawInertia, m = e.heading + O.dt * p, h = Math.cos(m), g = Math.sin(m);
 	return {
-		x: e.x + E.dt * (d * h - f * g),
-		y: e.y + E.dt * (d * g + f * h),
+		x: e.x + O.dt * (d * h - f * g),
+		y: e.y + O.dt * (d * g + f * h),
 		heading: m,
 		vx: d,
 		vy: f,
@@ -847,20 +847,20 @@ function fe(e, t, n) {
 		steer: r
 	};
 }
-function pe(e) {
+function de(e) {
 	let t = Math.cos(e.heading), n = Math.sin(e.heading);
 	return [
-		e.x + E.cgToFront * t,
-		e.y + E.cgToFront * n,
-		e.x - E.cgToRear * t,
-		e.y - E.cgToRear * n
+		e.x + O.cgToFront * t,
+		e.y + O.cgToFront * n,
+		e.x - O.cgToRear * t,
+		e.y - O.cgToRear * n
 	];
 }
-function me(e) {
+function A(e) {
 	return Math.atan2(e.vy, Math.max(Math.abs(e.vx), 1e-9));
 }
 // src/race/rng.ts
-var O = class {
+var fe = class {
 	constructor(e) {
 		_(this, "state", void 0), this.state = e >>> 0;
 	}
@@ -875,9 +875,9 @@ var O = class {
 	below(e) {
 		return Math.floor(this.nextFloat() * e);
 	}
-}, k = T.layout;
-function A(e, t) {
-	let n = e.length, r = new Float64Array(n * t), i = new Float64Array(n * t), a = (t) => e[x(t, n)];
+}, j = D.layout;
+function pe(e, t) {
+	let n = e.length, r = new Float64Array(n * t), i = new Float64Array(n * t), a = (t) => e[C(t, n)];
 	for (let e = 0; e < n; e++) {
 		let n = a(e - 1), o = a(e), s = a(e + 1), c = a(e + 2);
 		for (let a = 0; a < 2; a++) {
@@ -890,7 +890,7 @@ function A(e, t) {
 	}
 	return [r, i];
 }
-function j(e, t, n) {
+function M(e, t, n) {
 	let r = new Float64Array(e.length), i = 0;
 	for (let a = 0; a < e.length; a++) {
 		let o = e[a];
@@ -903,28 +903,28 @@ function j(e, t, n) {
 	}
 	return r;
 }
-function he(e, t, n) {
+function me(e, t, n) {
 	let r = e.length, i = new Float64Array(r + 1), a = new Float64Array(r + 1);
 	i.set(e), a.set(t), i[r] = e[0], a[r] = t[0];
 	let o = new Float64Array(r + 1);
-	for (let e = 1; e <= r; e++) o[e] = o[e - 1] + w(i[e] - i[e - 1], a[e] - a[e - 1]);
-	let s = o[r], c = Math.max(C(s / n), 8), l = s / c, u = new Float64Array(c);
+	for (let e = 1; e <= r; e++) o[e] = o[e - 1] + E(i[e] - i[e - 1], a[e] - a[e - 1]);
+	let s = o[r], c = Math.max(T(s / n), 8), l = s / c, u = new Float64Array(c);
 	for (let e = 0; e < c; e++) u[e] = e * l;
-	return [j(u, o, i), j(u, o, a)];
+	return [M(u, o, i), M(u, o, a)];
 }
-function ge(e, t, n) {
+function he(e, t, n) {
 	let r = e.length, i = new Float64Array(r);
 	for (let a = 0; a < r; a++) {
-		let o = x(a - n, r), s = x(a + n, r), c = e[a] - e[o], l = t[a] - t[o], u = e[s] - e[a], d = t[s] - t[a], f = e[o] - e[s], p = t[o] - t[s], m = c * d - l * u, h = w(c, l) * w(u, d) * w(f, p);
+		let o = C(a - n, r), s = C(a + n, r), c = e[a] - e[o], l = t[a] - t[o], u = e[s] - e[a], d = t[s] - t[a], f = e[o] - e[s], p = t[o] - t[s], m = c * d - l * u, h = E(c, l) * E(u, d) * E(f, p);
 		i[a] = 2 * m / Math.max(h, 1e-12);
 	}
 	return i;
 }
-function M(e, t, n = [], r = 0) {
-	let [i, a] = he(...A(e, k.splineSamples), k.spacing), o = i.length, s = new Float64Array(o), c = new Float64Array(o), l = new Float64Array(o), u = new Float64Array(o), d = new Float64Array(o);
+function ge(e, t, n = [], r = 0) {
+	let [i, a] = me(...pe(e, j.splineSamples), j.spacing), o = i.length, s = new Float64Array(o), c = new Float64Array(o), l = new Float64Array(o), u = new Float64Array(o), d = new Float64Array(o);
 	for (let e = 0; e < o; e++) {
-		let t = i[x(e + 1, o)] - i[x(e - 1, o)], n = a[x(e + 1, o)] - a[x(e - 1, o)], r = w(t, n);
-		s[e] = t / r, c[e] = n / r, l[e] = -c[e], u[e] = s[e], e > 0 && (d[e] = d[e - 1] + w(i[e] - i[e - 1], a[e] - a[e - 1]));
+		let t = i[C(e + 1, o)] - i[C(e - 1, o)], n = a[C(e + 1, o)] - a[C(e - 1, o)], r = E(t, n);
+		s[e] = t / r, c[e] = n / r, l[e] = -c[e], u[e] = s[e], e > 0 && (d[e] = d[e - 1] + E(i[e] - i[e - 1], a[e] - a[e - 1]));
 	}
 	return {
 		control: e.map(([e, t]) => [e, t]),
@@ -938,8 +938,8 @@ function M(e, t, n = [], r = 0) {
 		normalX: l,
 		normalY: u,
 		distance: d,
-		curvature: ge(i, a, k.bendWindow),
-		length: d[o - 1] + w(i[0] - i[o - 1], a[0] - a[o - 1])
+		curvature: he(i, a, j.bendWindow),
+		length: d[o - 1] + E(i[0] - i[o - 1], a[0] - a[o - 1])
 	};
 }
 function _e(e, t) {
@@ -948,10 +948,10 @@ function _e(e, t) {
 		kind: "bend too tight",
 		sample: i
 	});
-	let i = k.minGapFactor * (e.width + 2 * e.apron), a = Math.ceil(Math.PI * Math.max(t, i) / k.spacing);
+	let i = j.minGapFactor * (e.width + 2 * e.apron), a = Math.ceil(Math.PI * Math.max(t, i) / j.spacing);
 	for (let t = 0; t < n; t++) for (let o = 0; o < n; o++) {
 		let s = Math.abs(t - o);
-		if (!(Math.min(s, n - s) <= a) && w(e.centreX[t] - e.centreX[o], e.centreY[t] - e.centreY[o]) < i) {
+		if (!(Math.min(s, n - s) <= a) && E(e.centreX[t] - e.centreX[o], e.centreY[t] - e.centreY[o]) < i) {
 			r.push({
 				kind: "too close to another part",
 				sample: t
@@ -970,7 +970,7 @@ function N(e, t, n, r) {
 		(t < s || o < 0) && (s = t, o = e);
 	};
 	if (r === void 0) for (let e = 0; e < i; e++) c(e);
-	else for (let e = -k.searchWindow; e <= k.searchWindow; e++) c(x(r + e, i));
+	else for (let e = -j.searchWindow; e <= j.searchWindow; e++) c(C(r + e, i));
 	let l = t - e.centreX[o], u = n - e.centreY[o];
 	return {
 		sample: o,
@@ -979,7 +979,7 @@ function N(e, t, n, r) {
 	};
 }
 function ve(e, t, n) {
-	let r = Math.cos(t.heading), i = Math.sin(t.heading), a = k.carLength / 2, o = k.carWidth / 2;
+	let r = Math.cos(t.heading), i = Math.sin(t.heading), a = j.carLength / 2, o = j.carWidth / 2;
 	return [
 		[a, o],
 		[a, -o],
@@ -991,14 +991,14 @@ function ve(e, t, n) {
 	});
 }
 // src/race/generate.ts
-var P = T.generate.levels;
-function ye(e, t) {
-	let n = T.generate.stretch, r = t.points[0] + e.below(t.points[1] - t.points[0] + 1), i = 2 * Math.PI / r, a = Array.from({ length: r }, (n, r) => (r + e.between(-t.jitter, t.jitter) / 2) * i), o = Array.from({ length: r }, () => e.between(t.radius[0], t.radius[1]));
+var ye = D.generate.levels;
+function P(e, t) {
+	let n = D.generate.stretch, r = t.points[0] + e.below(t.points[1] - t.points[0] + 1), i = 2 * Math.PI / r, a = Array.from({ length: r }, (n, r) => (r + e.between(-t.jitter, t.jitter) / 2) * i), o = Array.from({ length: r }, () => e.between(t.radius[0], t.radius[1]));
 	return a.map((e, t) => [n * o[t] * Math.cos(e), o[t] * Math.sin(e)]);
 }
-function F(e, t) {
-	let n = e, r = M(n, t.width);
-	for (let e = 0; e < T.generate.easeRounds; e++) {
+function be(e, t) {
+	let n = e, r = ge(n, t.width);
+	for (let e = 0; e < D.generate.easeRounds; e++) {
 		let e = /* @__PURE__ */ new Set();
 		if (r.curvature.forEach((i, a) => {
 			if (Math.abs(i) <= 1 / t.minBendRadius) return;
@@ -1011,39 +1011,39 @@ function F(e, t) {
 		let i = n.length, a = n;
 		n = a.map((t, n) => {
 			if (!e.has(n)) return t;
-			let r = a[(n - 1 + i) % i], o = a[(n + 1) % i], s = (r[0] + o[0]) / 2, c = (r[1] + o[1]) / 2, l = T.generate.easeShare;
+			let r = a[(n - 1 + i) % i], o = a[(n + 1) % i], s = (r[0] + o[0]) / 2, c = (r[1] + o[1]) / 2, l = D.generate.easeShare;
 			return [t[0] + l * (s - t[0]), t[1] + l * (c - t[1])];
-		}), r = M(n, t.width);
+		}), r = ge(n, t.width);
 	}
 	return r;
 }
-function be(e, t) {
+function F(e, t) {
 	let n = t.dirtStretches[0] + e.below(t.dirtStretches[1] - t.dirtStretches[0] + 1);
 	if (n === 0) return [];
 	let r = 1 / n, i = t.dirtShare / n;
 	return Array.from({ length: n }, (t, n) => n * r + e.between(0, r - i)).map((e) => [e, e + i]);
 }
 function xe(e, t) {
-	let n = P[t], r = new O(e);
-	for (let e = 0; e < T.generate.maxAttempts; e++) {
-		let e = F(ye(r, n), n);
+	let n = ye[t], r = new fe(e);
+	for (let e = 0; e < D.generate.maxAttempts; e++) {
+		let e = be(P(r, n), n);
 		if (_e(e, n.minBendRadius).length === 0) return {
 			...e,
-			dirt: be(r, n)
+			dirt: F(r, n)
 		};
 	}
-	throw Error(`No ${t} track from seed ${e} in ${T.generate.maxAttempts} attempts`);
+	throw Error(`No ${t} track from seed ${e} in ${D.generate.maxAttempts} attempts`);
 }
 // src/race/handmade.ts
 function Se() {
-	return T.handmade.map((e) => ({
+	return D.handmade.map((e) => ({
 		name: e.name,
 		level: e.level,
-		track: M(e.control, P[e.level].width, e.dirt)
+		track: ge(e.control, ye[e.level].width, e.dirt)
 	}));
 }
 // src/race/cones.ts
-var I = T.cones;
+var I = D.cones;
 function Ce(e, t, n) {
 	let r = e.centreX.length, i = t * e.width / 2, a = new Float64Array(r + 1), o = new Float64Array(r + 1);
 	for (let t = 0; t <= r; t++) {
@@ -1051,27 +1051,27 @@ function Ce(e, t, n) {
 		a[t] = e.centreX[n] + i * e.normalX[n], o[t] = e.centreY[n] + i * e.normalY[n];
 	}
 	let s = new Float64Array(r + 1);
-	for (let e = 1; e <= r; e++) s[e] = s[e - 1] + w(a[e] - a[e - 1], o[e] - o[e - 1]);
-	let c = s[r], l = Math.max(C(c / n), 1), u = new Float64Array(l);
+	for (let e = 1; e <= r; e++) s[e] = s[e - 1] + E(a[e] - a[e - 1], o[e] - o[e - 1]);
+	let c = s[r], l = Math.max(T(c / n), 1), u = new Float64Array(l);
 	for (let e = 0; e < l; e++) u[e] = c / l * e;
-	return [j(u, s, a), j(u, s, o)];
+	return [M(u, s, a), M(u, s, o)];
 }
 function we(e, t) {
 	let [n, r] = Ce(e, 1, t), [i, a] = Ce(e, -1, t), o = new Float64Array(n.length + i.length), s = new Float64Array(o.length);
 	return o.set(n), o.set(i, n.length), s.set(r), s.set(a, r.length), [o, s];
 }
-function L(e, t, n) {
-	let r = e.conesX[t] - n.x, i = e.conesY[t] - n.y, a = Math.cos(n.heading), o = Math.sin(n.heading);
-	return Math.abs(r * a + i * o) <= k.carLength / 2 + I.coneRadius && Math.abs(-r * o + i * a) <= k.carWidth / 2 + I.coneRadius;
-}
 function Te(e, t, n) {
-	let r = [], i = k.carLength / 2 + k.carWidth / 2 + I.coneRadius;
-	for (let a = 0; a < e.conesX.length; a++) t[a] !== 1 && (Math.abs(e.conesX[a] - n.x) > i || Math.abs(e.conesY[a] - n.y) > i || L(e, a, n) && r.push(a));
+	let r = e.conesX[t] - n.x, i = e.conesY[t] - n.y, a = Math.cos(n.heading), o = Math.sin(n.heading);
+	return Math.abs(r * a + i * o) <= j.carLength / 2 + I.coneRadius && Math.abs(-r * o + i * a) <= j.carWidth / 2 + I.coneRadius;
+}
+function L(e, t, n) {
+	let r = [], i = j.carLength / 2 + j.carWidth / 2 + I.coneRadius;
+	for (let a = 0; a < e.conesX.length; a++) t[a] !== 1 && (Math.abs(e.conesX[a] - n.x) > i || Math.abs(e.conesY[a] - n.y) > i || Te(e, a, n) && r.push(a));
 	return r;
 }
 function Ee() {
 	return I.lots.map(({ name: e, control: t }) => {
-		let n = M(t, I.width, [], I.apron), [r, i] = we(n, I.coneGap);
+		let n = ge(t, I.width, [], I.apron), [r, i] = we(n, I.coneGap);
 		return {
 			name: e,
 			track: n,
@@ -1081,7 +1081,7 @@ function Ee() {
 	});
 }
 // src/race/driftScore.ts
-var R = T.driftScore;
+var R = D.driftScore;
 function De() {
 	return {
 		run: 0,
@@ -1090,24 +1090,24 @@ function De() {
 	};
 }
 function Oe(e) {
-	return ce(e) > R.driftingShare && Math.abs(e.vx) > R.minSpeed;
+	return oe(e) > R.driftingShare && Math.abs(e.vx) > R.minSpeed;
 }
 function ke(e) {
-	return Math.min(1 + Math.floor(e * E.dt / R.stepSeconds), R.most);
-}
-function Ae(e, t) {
-	return !t && e.run > 0 && e.lapse < R.switchSeconds / E.dt;
+	return Math.min(1 + Math.floor(e * O.dt / R.stepSeconds), R.most);
 }
 function z(e, t) {
+	return !t && e.run > 0 && e.lapse < R.switchSeconds / O.dt;
+}
+function Ae(e, t) {
 	if (t) {
 		let t = e.run > 0 ? e.run + e.lapse + 1 : 1;
 		return {
 			run: t,
 			lapse: 0,
-			bonus: e.bonus + R.rate * E.dt * ke(t)
+			bonus: e.bonus + R.rate * O.dt * ke(t)
 		};
 	}
-	return Ae(e, t) ? {
+	return z(e, t) ? {
 		...e,
 		lapse: e.lapse + 1
 	} : {
@@ -1120,20 +1120,20 @@ function je(e, t) {
 	return e - t;
 }
 // src/race/surface.ts
-var B = T.surface, Me = [
+var B = D.surface, Me = [
 	B.asphalt,
 	B.dirt,
 	B.grass
 ];
 function V(e, t) {
-	let n = x(t / e.length, 1);
+	let n = C(t / e.length, 1);
 	return e.dirt.some(([e, t]) => e <= t ? n >= e && n < t : n >= e || n < t);
 }
-function Ne(e, t) {
+function H(e, t) {
 	return e.apron > 0 ? 0 : Math.abs(t.offset) > e.width / 2 ? 2 : +!!V(e, t.along);
 }
-function Pe(e, t, n, r) {
-	let [i, a, o, s] = pe(t), c = Me[Ne(e, N(e, i, a, n))], l = Me[Ne(e, N(e, o, s, n))];
+function Ne(e, t, n, r) {
+	let [i, a, o, s] = de(t), c = Me[H(e, N(e, i, a, n))], l = Me[H(e, N(e, o, s, n))];
 	return {
 		frontGrip: c.grip * r,
 		rearGrip: l.grip * r,
@@ -1141,14 +1141,14 @@ function Pe(e, t, n, r) {
 	};
 }
 // src/race/observe.ts
-var H = T.observe, Fe = 7 + H.rayAngles.length + H.bendsAhead.length + 3;
-function Ie(e, t, n) {
-	return x(t + C(n / e.distance[1]), e.centreX.length);
+var U = D.observe, Pe = 7 + U.rayAngles.length + U.bendsAhead.length + 3;
+function Fe(e, t, n) {
+	return C(t + T(n / e.distance[1]), e.centreX.length);
 }
-function Le(e, t, n, r) {
+function Ie(e, t, n, r) {
 	let { car: i } = t, a = e.centreX.length, o = Math.ceil(r / e.distance[1]) + 2, s = e.width / 2, c = [[], []], l = [[], []];
 	for (let n = -o; n <= o; n++) {
-		let r = x(t.sample + n, a);
+		let r = C(t.sample + n, a);
 		for (let [t, n] of [[0, 1], [1, -1]]) c[t].push(e.centreX[r] + n * s * e.normalX[r]), l[t].push(e.centreY[r] + n * s * e.normalY[r]);
 	}
 	return n.map((e) => {
@@ -1165,16 +1165,16 @@ function Le(e, t, n, r) {
 		return Math.min(r, a);
 	});
 }
-function Re(e, t, n) {
-	let { car: r } = t, i = N(e, r.x, r.y, t.sample), a = Math.atan2(e.tangentY[i.sample], e.tangentX[i.sample]), o = x(r.heading - a + Math.PI, 2 * Math.PI) - Math.PI, s = [
-		r.vx / H.speedScale,
-		r.vy / H.sideSpeedScale,
-		r.yawRate / H.yawRateScale,
-		me(r),
-		r.steer / E.maxSteer,
+function Le(e, t, n) {
+	let { car: r } = t, i = N(e, r.x, r.y, t.sample), a = Math.atan2(e.tangentY[i.sample], e.tangentX[i.sample]), o = C(r.heading - a + Math.PI, 2 * Math.PI) - Math.PI, s = [
+		r.vx / U.speedScale,
+		r.vy / U.sideSpeedScale,
+		r.yawRate / U.yawRateScale,
+		A(r),
+		r.steer / O.maxSteer,
 		i.offset / (e.width / 2),
 		o
-	], c = Le(e, t, H.rayAngles, H.rayLength).map((e) => e / H.rayLength), l = H.bendsAhead.map((n) => e.curvature[Ie(e, t.sample, n)] * H.bendScale), u = Pe(e, r, t.sample, n), d = V(e, e.distance[Ie(e, t.sample, H.gripAhead)]) ? B.dirt.grip : B.asphalt.grip;
+	], c = Ie(e, t, U.rayAngles, U.rayLength).map((e) => e / U.rayLength), l = U.bendsAhead.map((n) => e.curvature[Fe(e, t.sample, n)] * U.bendScale), u = Ne(e, r, t.sample, n), d = V(e, e.distance[Fe(e, t.sample, U.gripAhead)]) ? B.dirt.grip : B.asphalt.grip;
 	return Float64Array.from([
 		...s,
 		...c,
@@ -1185,12 +1185,12 @@ function Re(e, t, n) {
 	]);
 }
 // src/race/network.ts
-var U = 3;
+var Re = 3;
 function ze(e, t) {
 	let n = [
-		Fe,
+		Pe,
 		...t,
-		U
+		Re
 	], r = new DataView(e), i = n.slice(1).reduce((e, t, r) => e + n[r] * t + t, 0);
 	if (e.byteLength !== 4 * i) throw Error(`A driver of sizes ${n.join(", ")} needs ${4 * i} bytes, not ${e.byteLength}.`);
 	let a = 0, o = (e) => {
@@ -1208,7 +1208,7 @@ function ze(e, t) {
 		};
 	}) };
 }
-function Be(e, t) {
+function W(e, t) {
 	let n = t;
 	return e.layers.forEach((t, r) => {
 		let i = new Float64Array(t.outputs);
@@ -1220,49 +1220,52 @@ function Be(e, t) {
 		n = i;
 	}), n;
 }
-function Ve(e) {
+function Be(e) {
 	return {
-		steer: S(e[0], -1, 1),
-		throttle: S(e[1], -1, 1),
+		steer: w(e[0], -1, 1),
+		throttle: w(e[1], -1, 1),
 		handbrake: +(e[2] > 0)
 	};
 }
-function He(e, t, n, r) {
-	return Ve(Be(e, Re(t, n, r)));
+function Ve(e, t, n, r) {
+	return Be(W(e, Le(t, n, r)));
 }
-function Ue(e, t) {
+function He(e, t) {
 	let n;
-	return (r, i, a) => ((n === void 0 || i.steps % t === 0) && (n = He(e, r, i, a)), n);
+	return (r, i, a) => ((n === void 0 || i.steps % t === 0) && (n = Ve(e, r, i, a)), n);
 }
 // src/shell/trophies.ts
-var We = 200;
-function Ge(e) {
+var Ue = 200;
+function We(e) {
 	if (e === null) return /* @__PURE__ */ new Set();
 	try {
 		let t = JSON.parse(e);
-		return Array.isArray(t) ? new Set(t.filter((e) => typeof e == "string").slice(0, We)) : /* @__PURE__ */ new Set();
+		return Array.isArray(t) ? new Set(t.filter((e) => typeof e == "string").slice(0, Ue)) : /* @__PURE__ */ new Set();
 	} catch {
 		return /* @__PURE__ */ new Set();
 	}
 }
-function Ke(e) {
+function Ge(e) {
 	try {
 		return e.localStorage;
 	} catch {
 		return;
 	}
 }
-var qe = class {
+var Ke = class {
 	constructor(e, t) {
 		_(this, "storage", void 0), _(this, "key", void 0), _(this, "won", void 0), this.storage = t, this.key = `${e}:trophies`;
 		let n = null;
 		try {
 			n = t?.getItem(this.key) ?? null;
 		} catch {}
-		this.won = Ge(n);
+		this.won = We(n);
 	}
 	has(e) {
 		return this.won.has(e);
+	}
+	countWhere(e) {
+		return [...this.won].filter(e).length;
 	}
 	count(e) {
 		return e.filter((e) => this.won.has(e.id)).length;
@@ -1275,64 +1278,39 @@ var qe = class {
 		} catch {}
 		return !0;
 	}
-}, Je = "http://www.w3.org/2000/svg", Ye = "M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z";
-function Xe(e) {
-	let t = e.createElementNS(Je, "svg");
+}, qe = "http://www.w3.org/2000/svg", Je = "M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z";
+function Ye(e) {
+	let t = e.createElementNS(qe, "svg");
 	t.setAttribute("viewBox", "0 0 24 24"), t.setAttribute("class", "ag-trophy-cup"), t.setAttribute("aria-hidden", "true");
-	let n = e.createElementNS(Je, "path");
-	return n.setAttribute("d", Ye), t.append(n), t;
-}
-var Ze = "\n.ai-game .ag-trophies { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }\n.ai-game .ag-trophy { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ag-muted); }\n.ai-game .ag-trophy-cup { width: 20px; height: 20px; flex: none; fill: var(--ag-raised); stroke: var(--ag-line); stroke-width: 1; }\n.ai-game .ag-trophy.ag-won { color: var(--ag-ink); }\n.ai-game .ag-trophy.ag-won .ag-trophy-cup { fill: var(--ag-warn); stroke: var(--ag-warn); }\n";
-function Qe(e) {
-	e.getElementById("ag-trophy-css") || e.head.append(y("style", { id: "ag-trophy-css" }, Ze));
-}
-function $e(e, t, n, r) {
-	Qe(e);
-	let i = y("p", { class: "ag-muted" }), a = y("ul", { class: "ag-trophies" }), o = n.map((t) => {
-		let n = y("span", { class: "ag-sr-only" }), r = y("li", { class: "ag-trophy" }, Xe(e), y("span", {}, t.label), n);
-		return a.append(r), {
-			o: t,
-			item: r,
-			state: n
-		};
-	}), s = () => {
-		for (let { o: e, item: n, state: r } of o) {
-			let i = t.has(e.id);
-			n.classList.toggle("ag-won", i), n.title = i ? "Beaten" : "Not beaten yet", r.textContent = i ? ", beaten" : ", not beaten yet";
-		}
-		i.textContent = `${t.count(n)} of ${n.length} beaten`;
-	};
-	return s(), {
-		element: ne("Trophies", i, a, y("p", { class: "ag-muted" }, `${r} Your trophies are kept in this browser only, so they stay on this device and nothing is sent anywhere.`)),
-		refresh: s
-	};
+	let n = e.createElementNS(qe, "path");
+	return n.setAttribute("d", Je), t.append(n), t;
 }
 // src/race/control.ts
-var W = T.control;
-function et(e) {
-	return x(e + Math.PI, 2 * Math.PI) - Math.PI;
+var G = D.control;
+function Xe(e) {
+	return C(e + Math.PI, 2 * Math.PI) - Math.PI;
 }
-function tt(e, t, n) {
-	let r = e.centreX.length, i = e.distance[1], a = Math.trunc(W.preview / i), o = 1e400;
+function Ze(e, t, n) {
+	let r = e.centreX.length, i = e.distance[1], a = Math.trunc(G.preview / i), o = 1e400;
 	for (let s = 0; s <= a; s++) {
-		let a = x(t + s, r), c = (V(e, e.distance[a]) ? B.dirt.grip : B.asphalt.grip) * n * E.grip * E.gravity * W.cornerMargin, l = Math.sqrt(c / Math.max(Math.abs(e.curvature[a]), 1e-6));
-		o = Math.min(o, Math.sqrt(l * l + 2 * W.brakeDecel * (s * i)));
+		let a = C(t + s, r), c = (V(e, e.distance[a]) ? B.dirt.grip : B.asphalt.grip) * n * O.grip * O.gravity * G.cornerMargin, l = Math.sqrt(c / Math.max(Math.abs(e.curvature[a]), 1e-6));
+		o = Math.min(o, Math.sqrt(l * l + 2 * G.brakeDecel * (s * i)));
 	}
 	return o;
 }
-function nt(e, t, n) {
-	let r = t.car, i = e.centreX.length, a = S(W.lookaheadTime * Math.abs(r.vx), W.lookaheadMin, W.lookaheadMax), o = x(t.sample + C(a / e.distance[1]), i), s = r.heading + me(r), c = et(Math.atan2(e.centreY[o] - r.y, e.centreX[o] - r.x) - s), l = E.cgToFront + E.cgToRear, u = Math.atan(2 * l * Math.sin(c) / a), d = N(e, r.x, r.y, t.sample).offset, f = S(u / (E.maxSteer / (1 + (r.vx / E.steerSpeed) ** 2)) - W.offsetGain * d, -1, 1), p = S(W.speedGain * (tt(e, t.sample, n) - r.vx), -1, 1);
-	return Math.abs(me(r)) > W.slideSlip && (p = Math.min(p, W.slideThrottle)), {
+function Qe(e, t, n) {
+	let r = t.car, i = e.centreX.length, a = w(G.lookaheadTime * Math.abs(r.vx), G.lookaheadMin, G.lookaheadMax), o = C(t.sample + T(a / e.distance[1]), i), s = r.heading + A(r), c = Xe(Math.atan2(e.centreY[o] - r.y, e.centreX[o] - r.x) - s), l = O.cgToFront + O.cgToRear, u = Math.atan(2 * l * Math.sin(c) / a), d = N(e, r.x, r.y, t.sample).offset, f = w(u / (O.maxSteer / (1 + (r.vx / O.steerSpeed) ** 2)) - G.offsetGain * d, -1, 1), p = w(G.speedGain * (Ze(e, t.sample, n) - r.vx), -1, 1);
+	return Math.abs(A(r)) > G.slideSlip && (p = Math.min(p, G.slideThrottle)), {
 		steer: f,
 		throttle: p,
 		handbrake: 0
 	};
 }
 // src/race/race.ts
-function G(e) {
+function $e(e) {
 	let t = Math.atan2(e.tangentY[0], e.tangentX[0]);
 	return {
-		car: se(e.centreX[0], e.centreY[0], t),
+		car: ae(e.centreX[0], e.centreY[0], t),
 		sample: 0,
 		along: 0,
 		progress: 0,
@@ -1341,17 +1319,17 @@ function G(e) {
 		lapSteps: -1
 	};
 }
-function K(e) {
+function et(e) {
 	return e.lapSteps >= 0;
 }
-function q(e) {
-	return !K(e) && !e.disqualified;
+function tt(e) {
+	return !et(e) && !e.disqualified;
 }
-function rt(e, t, n) {
-	return x(n - t + e.length / 2, e.length) - e.length / 2;
+function nt(e, t, n) {
+	return C(n - t + e.length / 2, e.length) - e.length / 2;
 }
-function it(e, t, n, r, i = 1) {
-	let a = fe(t.car, n, Pe(e, t.car, t.sample, r)), o = N(e, a.x, a.y, t.sample), s = q(t), c = s ? t.progress + rt(e, t.along, o.along) : t.progress, l = t.disqualified || s && ve(e, a, o.sample), u = t.steps + 1, d = s && !l && c >= i * e.length;
+function rt(e, t, n, r, i = 1) {
+	let a = ue(t.car, n, Ne(e, t.car, t.sample, r)), o = N(e, a.x, a.y, t.sample), s = tt(t), c = s ? t.progress + nt(e, t.along, o.along) : t.progress, l = t.disqualified || s && ve(e, a, o.sample), u = t.steps + 1, d = s && !l && c >= i * e.length;
 	return {
 		car: a,
 		sample: o.sample,
@@ -1362,13 +1340,13 @@ function it(e, t, n, r, i = 1) {
 		lapSteps: d ? u : t.lapSteps
 	};
 }
-var at = [
+var it = [
 	1,
 	2,
 	3,
 	5
-], ot = .7, st = 1200;
-function ct(e, t, n = nt, r = 1, i = void 0) {
+], at = .7, ot = 1200;
+function st(e, t, n = Qe, r = 1, i = void 0) {
 	let a = i?.conesX.length ?? 0;
 	return {
 		track: e,
@@ -1378,8 +1356,8 @@ function ct(e, t, n = nt, r = 1, i = void 0) {
 		flights: /* @__PURE__ */ new Map(),
 		grip: t,
 		laps: r,
-		you: G(e),
-		ghost: G(e),
+		you: $e(e),
+		ghost: $e(e),
 		ghostDriver: n,
 		started: !1,
 		steps: 0,
@@ -1390,26 +1368,26 @@ function ct(e, t, n = nt, r = 1, i = void 0) {
 		ghostDrift: De()
 	};
 }
-function J(e, t = 1) {
-	return K(e) ? "finished" : e.disqualified ? "disqualified" : e.steps * E.dt >= 180 * t ? "out of time" : "racing";
+function K(e, t = 1) {
+	return et(e) ? "finished" : e.disqualified ? "disqualified" : e.steps * O.dt >= 180 * t ? "out of time" : "racing";
+}
+function ct(e) {
+	return K(e.you, e.laps) !== "racing" && K(e.ghost, e.laps) !== "racing";
+}
+function q(e) {
+	return Oe(e.car) && tt(e);
 }
 function lt(e) {
-	return J(e.you, e.laps) !== "racing" && J(e.ghost, e.laps) !== "racing";
-}
-function ut(e) {
-	return Oe(e.car) && q(e);
-}
-function dt(e) {
 	let t = e.car;
 	return {
-		x: t.x - E.cgToRear * Math.cos(t.heading),
-		y: t.y - E.cgToRear * Math.sin(t.heading),
+		x: t.x - O.cgToRear * Math.cos(t.heading),
+		y: t.y - O.cgToRear * Math.sin(t.heading),
 		gap: !1
 	};
 }
-function ft(e) {
-	let t = e.marks, n = ut(e.you) && J(e.you, e.laps) === "racing";
-	if (n || Ae(e.yourDrift, n)) t.push(dt(e.you)), t.length > st && t.splice(0, t.length - st);
+function ut(e) {
+	let t = e.marks, n = q(e.you) && K(e.you, e.laps) === "racing";
+	if (n || z(e.yourDrift, n)) t.push(lt(e.you)), t.length > ot && t.splice(0, t.length - ot);
 	else {
 		let e = t[t.length - 1];
 		e !== void 0 && !e.gap && t.push({
@@ -1419,12 +1397,12 @@ function ft(e) {
 		});
 	}
 	let r = e.yourDrift;
-	e.yourDrift = z(r, n), n && (e.driftSteps += r.lapse + 1, e.longestRun = Math.max(e.longestRun, e.yourDrift.run)), e.ghostDrift = z(e.ghostDrift, ut(e.ghost) && J(e.ghost, e.laps) === "racing");
+	e.yourDrift = Ae(r, n), n && (e.driftSteps += r.lapse + 1, e.longestRun = Math.max(e.longestRun, e.yourDrift.run)), e.ghostDrift = Ae(e.ghostDrift, q(e.ghost) && K(e.ghost, e.laps) === "racing");
 }
-function Y(e) {
+function J(e) {
 	return e.reduce((e, t) => e + t, 0);
 }
-function pt(e, t, n) {
+function dt(e, t, n) {
 	let r = e.car, i = Math.cos(r.heading), a = Math.sin(r.heading), o = t - r.x, s = n - r.y, c = I.knock.speedShare * (r.vx * i - r.vy * a - r.yawRate * s), l = I.knock.speedShare * (r.vx * a + r.vy * i + r.yawRate * o);
 	return {
 		x: t,
@@ -1436,18 +1414,18 @@ function pt(e, t, n) {
 		launch: Math.hypot(c, l)
 	};
 }
-function mt(e) {
+function ft(e) {
 	for (let t of e.flights.values()) {
 		let e = Math.hypot(t.vx, t.vy);
 		if (e === 0) continue;
-		let n = Math.max(e - I.knock.friction * E.dt, 0);
-		t.vx *= n / e, t.vy *= n / e, t.x += t.vx * E.dt, t.y += t.vy * E.dt, t.angle += t.launch > 0 ? t.spin * n * E.dt / t.launch : 0;
+		let n = Math.max(e - I.knock.friction * O.dt, 0);
+		t.vx *= n / e, t.vy *= n / e, t.x += t.vx * O.dt, t.y += t.vy * O.dt, t.angle += t.launch > 0 ? t.spin * n * O.dt / t.launch : 0;
 	}
 }
-function ht(e) {
+function pt(e) {
 	let t = e.lot;
 	if (t !== void 0) {
-		mt(e);
+		ft(e);
 		for (let [n, r, i] of [[
 			e.you,
 			e.yourCones,
@@ -1456,67 +1434,67 @@ function ht(e) {
 			e.ghost,
 			e.ghostCones,
 			!1
-		]]) if (J(n, e.laps) === "racing") for (let a of Te(t, r, n.car)) r[a] = 1, i && e.flights.set(a, pt(n, t.conesX[a], t.conesY[a]));
+		]]) if (K(n, e.laps) === "racing") for (let a of L(t, r, n.car)) r[a] = 1, i && e.flights.set(a, dt(n, t.conesX[a], t.conesY[a]));
 	}
 }
-function gt(e, t) {
+function mt(e, t) {
 	if (!e.started) return;
 	let { track: n, grip: r, laps: i } = e, a = {
 		steer: 0,
 		throttle: 0,
 		handbrake: 1
-	}, o = J(e.you, i) === "out of time" || K(e.you) ? a : t;
-	e.you = it(n, e.you, o, r, i);
-	let s = q(e.ghost) ? e.ghostDriver(n, e.ghost, r) : a;
-	e.ghost = it(n, e.ghost, s, r, i), e.steps += 1, ft(e), ht(e);
+	}, o = K(e.you, i) === "out of time" || et(e.you) ? a : t;
+	e.you = rt(n, e.you, o, r, i);
+	let s = tt(e.ghost) ? e.ghostDriver(n, e.ghost, r) : a;
+	e.ghost = rt(n, e.ghost, s, r, i), e.steps += 1, ut(e), pt(e);
 }
-function _t(e) {
-	return e.steps * E.dt;
+function ht(e) {
+	return e.steps * O.dt;
 }
-function vt(e) {
-	return K(e) ? e.lapSteps * E.dt : void 0;
+function gt(e) {
+	return et(e) ? e.lapSteps * O.dt : void 0;
 }
-function yt(e, t) {
+function _t(e, t) {
 	return Math.min(Math.max(t.progress / (e.laps * e.track.length), 0), 1);
 }
-function bt(e, t) {
+function vt(e, t) {
 	return Math.min(Math.floor(Math.max(t.progress, 0) / e.track.length) + 1, e.laps);
 }
-function xt(e, t, n, r = 0) {
-	let i = vt(e);
+function yt(e, t, n, r = 0) {
+	let i = gt(e);
 	if (i !== void 0) return (n ? je(i, t.bonus) : i) + r * I.penalty;
 }
+function bt(e, t) {
+	return yt(e.you, e.yourDrift, t, J(e.yourCones));
+}
+function xt(e, t) {
+	return yt(e.ghost, e.ghostDrift, t, J(e.ghostCones));
+}
 function St(e, t) {
-	return xt(e.you, e.yourDrift, t, Y(e.yourCones));
-}
-function Ct(e, t) {
-	return xt(e.ghost, e.ghostDrift, t, Y(e.ghostCones));
-}
-function wt(e, t) {
-	let n = St(e, t);
-	if (n === void 0 || J(e.ghost, e.laps) === "racing") return !1;
-	let r = Ct(e, t);
+	let n = bt(e, t);
+	if (n === void 0 || K(e.ghost, e.laps) === "racing") return !1;
+	let r = xt(e, t);
 	return r === void 0 || n < r;
 }
-function Tt(e, t, n = !1, r = nt, i = 1, a = void 0) {
-	let o = ct(e, t, r, i, a);
+function Ct(e, t, n = !1, r = Qe, i = 1, a = void 0) {
+	let o = st(e, t, r, i, a);
 	o.started = !0;
 	let s = {
 		steer: 0,
 		throttle: 0,
 		handbrake: 0
 	};
-	for (; J(o.ghost, i) === "racing";) gt(o, s);
-	return Ct(o, n);
+	for (; K(o.ghost, i) === "racing";) mt(o, s);
+	return xt(o, n);
 }
-function Et(e) {
-	let t = Math.round(100 * e.dirt.reduce((e, [t, n]) => e + x(n - t, 1), 0));
+function wt(e) {
+	let t = Math.round(100 * e.dirt.reduce((e, [t, n]) => e + C(n - t, 1), 0));
 	return {
 		road: 100 - t,
 		dirt: t
 	};
 }
-function Dt() {
+function Tt() {
 	return {
 		left: !1,
 		right: !1,
@@ -1525,14 +1503,14 @@ function Dt() {
 		handbrake: !1
 	};
 }
-function Ot(e) {
+function Et(e) {
 	return {
 		steer: +!!e.left - !!e.right,
 		throttle: e.brake ? -1 : +!!e.gas,
 		handbrake: +!!e.handbrake
 	};
 }
-function kt(e) {
+function Dt(e) {
 	switch (e) {
 		case "ArrowLeft":
 		case "KeyA": return "left";
@@ -1546,43 +1524,111 @@ function kt(e) {
 		default: return;
 	}
 }
-function X(e) {
+function Y(e) {
 	return `${e.toFixed(1)} s`;
 }
 // src/drift/ghosts.ts
-var At = [
+var X = [
 	"ppo",
 	"imitation",
 	"rule"
-], jt = {
+], Ot = {
 	ppo: "Self-taught",
 	imitation: "Copycat",
 	rule: "Rule driver"
 };
-function Mt(e, t) {
-	return t ? `${e}:drift` : e;
-}
-var Nt = [!1, !0].flatMap((e) => At.map((t) => ({
-	id: Mt(t, e),
-	label: e ? `${jt[t]}, drift mode` : jt[t]
-})));
-function Pt(e, t) {
+function kt(e, t) {
 	return e === "rule" ? [] : e === "ppo" ? t ? ["ppo-drift"] : ["ppo", "ppo-all"] : [e];
 }
-function Ft(e, t, n, r, i, a = 1, o = void 0) {
-	for (let s of At.slice(At.indexOf(r))) {
-		let r = Pt(s, n), c = r.length === 0 ? [nt] : r.map((e) => i[e]);
-		for (let r of c) {
+function At(e, t, n, r, i, a = 1, o = void 0) {
+	let s = [];
+	for (let c of X.slice(X.indexOf(r))) {
+		let r = kt(c, n), l = r.length === 0 ? [Qe] : r.map((e) => i[e]), u = !1;
+		for (let r of l) {
 			if (r === void 0) continue;
-			let i = Tt(e, t, n, r, a, o);
-			if (i !== void 0 || s === "rule") return {
-				name: s,
+			u = !0;
+			let i = Ct(e, t, n, r, a, o);
+			if (i !== void 0 || c === "rule") return {
+				name: c,
 				driver: r,
-				lap: i
+				lap: i,
+				offTrack: s
 			};
 		}
+		u && l.every((e) => e !== void 0) && s.push(c);
 	}
 	throw Error("The rule driver is always last, so a ghost is always picked.");
+}
+// src/drift/trophies.ts
+var jt = [
+	{
+		id: "dry",
+		label: "Dry",
+		wet: !1,
+		drift: !1
+	},
+	{
+		id: "wet",
+		label: "Wet",
+		wet: !0,
+		drift: !1
+	},
+	{
+		id: "drift",
+		label: "Drift mode",
+		wet: !1,
+		drift: !0
+	},
+	{
+		id: "drift-wet",
+		label: "Drift mode, wet",
+		wet: !0,
+		drift: !0
+	}
+];
+function Mt(e, t) {
+	return jt.find((n) => n.wet === e && n.drift === t);
+}
+function Nt(e, t, n) {
+	return `${e}|${t.id}|${n}`;
+}
+function Pt(e, t) {
+	return `${e}|${t.id}|all`;
+}
+function Ft(e) {
+	return `${e}|gold`;
+}
+function It(e, t, n, r) {
+	return {
+		ghosts: r.filter((r) => e.award(Nt(t, n, r))),
+		silver: X.every((r) => e.has(Nt(t, n, r))) && e.award(Pt(t, n)),
+		gold: jt.every((n) => e.has(Pt(t, n))) && e.award(Ft(t))
+	};
+}
+// src/drift/trophyBoard.ts
+function Lt(e, t, n, r) {
+	let i = `${r}, ${t ? "won" : "not won yet"}`;
+	return y("span", {
+		class: `dr-cup dr-cup-${n}${t ? " dr-won" : ""}`,
+		title: i
+	}, Ye(e), y("span", { class: "ag-sr-only" }, i));
+}
+function Rt(e, t) {
+	let n = y("p", { class: "dr-gold-line" }), r = y("table", { class: "dr-trophies" }), i = y("p", { class: "ag-muted" });
+	return {
+		element: ee("Trophies on this track", n, r, i, y("p", { class: "ag-muted" }, "You win a ghost's cup by finishing ahead of it, or by finishing when it goes off the track, in any number of laps. Each track has a cup for every ghost in the dry, in the wet, in drift mode and in drift mode in the wet, and beating all the ghosts in one of them wins its silver trophy. All four silvers win the track's gold trophy. Your trophies are kept in this browser only, so they stay on this device and nothing is sent anywhere.")),
+		show: (a, o) => {
+			let s = t.has(Ft(a));
+			n.replaceChildren(Lt(e, s, "gold", "Gold trophy for this track"), s ? "You hold the gold trophy for this track." : "Win all four silvers on this track for its gold trophy.");
+			let c = y("tr", {}, y("th", {}, ""), ...X.map((e) => y("th", {}, Ot[e])), y("th", {}, "Silver")), l = jt.map((n) => y("tr", n.id === o.id ? {
+				class: "dr-now",
+				"aria-current": "true"
+			} : {}, y("th", { scope: "row" }, n.label), ...X.map((r) => y("td", {}, Lt(e, t.has(Nt(a, n, r)), "ghost", `${Ot[r]}, ${n.label.toLowerCase()}`))), y("td", {}, Lt(e, t.has(Pt(a, n)), "silver", `Silver trophy, ${n.label.toLowerCase()}`))));
+			r.replaceChildren(y("thead", {}, c), y("tbody", {}, ...l));
+			let u = t.countWhere((e) => e.endsWith("|gold"));
+			i.textContent = u === 0 ? "" : `You hold gold trophies on ${u} ${u === 1 ? "track" : "tracks"}.`;
+		}
+	};
 }
 // src/drift/draw.ts
 var Z = {
@@ -1617,19 +1663,19 @@ var Z = {
 	dash: 1.6,
 	cone: .3,
 	coneLying: [.75, .32]
-}, It = 110, Lt = 5, Rt = .5, zt = 20, Bt = {
+}, zt = 110, Bt = 5, Vt = .5, Ht = 20, Ut = {
 	dash: 3,
 	gap: 3,
 	width: .25,
 	clear: 2
-}, Vt = 8;
-function Ht(e, t, n) {
+}, Wt = 8;
+function Gt(e, t, n) {
 	let r = e.centreX.length, i = new Path2D();
 	i.moveTo(e.centreX[t % r], e.centreY[t % r]);
 	for (let a = t + 1; a <= n; a++) i.lineTo(e.centreX[a % r], e.centreY[a % r]);
 	return i;
 }
-function Ut(e, t) {
+function Kt(e, t) {
 	let n = e.centreX.length, r = new Path2D();
 	for (let i = 0; i < n; i++) {
 		let n = e.centreX[i] + t * e.normalX[i], a = e.centreY[i] + t * e.normalY[i];
@@ -1637,10 +1683,10 @@ function Ut(e, t) {
 	}
 	return r.closePath(), r;
 }
-function Wt(e, t, n) {
+function qt(e, t, n) {
 	return Math.abs(N(e, t, n).offset) > e.width / 2 + e.apron + Q.clear;
 }
-function Gt(e, t, n, r, i, a) {
+function Jt(e, t, n, r, i, a) {
 	for (let o = n + Q.bayWidth; o + Q.bayWidth <= r - Q.bayWidth; o += Q.bayWidth) {
 		let n = i + a * Q.bayDepth;
 		[
@@ -1648,35 +1694,35 @@ function Gt(e, t, n, r, i, a) {
 			[o, n],
 			[o + Q.bayWidth, i],
 			[o + Q.bayWidth, n]
-		].every(([t, n]) => Wt(e, t, n)) && (t.moveTo(o, i), t.lineTo(o, n), t.moveTo(o + Q.bayWidth, i), t.lineTo(o + Q.bayWidth, n));
+		].every(([t, n]) => qt(e, t, n)) && (t.moveTo(o, i), t.lineTo(o, n), t.moveTo(o + Q.bayWidth, i), t.lineTo(o + Q.bayWidth, n));
 	}
 }
-function Kt(e, t) {
+function Yt(e, t) {
 	let n = new Path2D();
 	n.rect(t.minX, t.minY, t.maxX - t.minX, t.maxY - t.minY);
-	let r = Ut(e, e.width / 2 + e.apron);
-	r.addPath(Ut(e, -(e.width / 2 + e.apron)));
+	let r = Kt(e, e.width / 2 + e.apron);
+	r.addPath(Kt(e, -(e.width / 2 + e.apron)));
 	let i = new Path2D();
-	Gt(e, i, t.minX, t.maxX, t.maxY, -1), Gt(e, i, t.minX, t.maxX, t.minY, 1);
-	for (let n = t.minY + Q.rowSpacing; n + Q.bayDepth < t.maxY - Q.bayDepth; n += Q.rowSpacing) Gt(e, i, t.minX, t.maxX, n, 1), Gt(e, i, t.minX, t.maxX, n, -1);
+	Jt(e, i, t.minX, t.maxX, t.maxY, -1), Jt(e, i, t.minX, t.maxX, t.minY, 1);
+	for (let n = t.minY + Q.rowSpacing; n + Q.bayDepth < t.maxY - Q.bayDepth; n += Q.rowSpacing) Jt(e, i, t.minX, t.maxX, n, 1), Jt(e, i, t.minX, t.maxX, n, -1);
 	return {
 		slab: n,
 		apron: r,
 		bays: i
 	};
 }
-function qt(e, t = void 0) {
-	let n = e.centreX.length, r = Ht(e, 0, n - 1);
+function Xt(e, t = void 0) {
+	let n = e.centreX.length, r = Gt(e, 0, n - 1);
 	r.closePath();
 	let i = e.distance[1], a = e.dirt.map(([t, r]) => {
 		let a = Math.floor(t * e.length / i), o = Math.ceil(r * e.length / i);
-		return o < a && (o += n), Ht(e, a, o);
+		return o < a && (o += n), Gt(e, a, o);
 	}), o = new Path2D(), s = !1;
 	for (let t = 0; t <= n; t++) {
 		let r = e.distance[t % n], i = ![
-			-Bt.clear,
+			-Ut.clear,
 			0,
-			Bt.clear
+			Ut.clear
 		].some((t) => V(e, (r + t + e.length) % e.length));
 		i && s ? o.lineTo(e.centreX[t % n], e.centreY[t % n]) : i && o.moveTo(e.centreX[t % n], e.centreY[t % n]), s = i;
 	}
@@ -1702,22 +1748,22 @@ function qt(e, t = void 0) {
 		bounds: h
 	} : {
 		road: r,
-		lot: Kt(e, h),
+		lot: Yt(e, h),
 		dirt: a,
 		line: new Path2D(),
 		start: l,
 		bounds: h
 	};
 }
-function Jt(e, t) {
-	let n = e.car, r = Math.cos(n.heading), i = Math.sin(n.heading), a = (e) => Math.max(-20, Math.min(zt, e));
+function Zt(e, t) {
+	let n = e.car, r = Math.cos(n.heading), i = Math.sin(n.heading), a = (e) => Math.max(-20, Math.min(Ht, e));
 	return {
-		x: n.x + a(Rt * (n.vx * r - n.vy * i)),
-		y: n.y + a(Rt * (n.vx * i + n.vy * r)),
-		scale: Math.max(t / It, Lt)
+		x: n.x + a(Vt * (n.vx * r - n.vy * i)),
+		y: n.y + a(Vt * (n.vx * i + n.vy * r)),
+		scale: Math.max(t / zt, Bt)
 	};
 }
-function Yt(e, t, n) {
+function Qt(e, t, n) {
 	let { minX: r, maxX: i, minY: a, maxY: o } = e.bounds;
 	return {
 		x: (r + i) / 2,
@@ -1725,15 +1771,15 @@ function Yt(e, t, n) {
 		scale: Math.min(t / (i - r), n / (o - a))
 	};
 }
-function Xt(e, t, n, r, i) {
+function $t(e, t, n, r, i) {
 	let a = t.scale * n;
 	e.setTransform(a, 0, 0, -a, n * (r[0] + i[0] / 2) - t.x * a, n * (r[1] + i[1] / 2) + t.y * a);
 }
-function Zt(e, t, n, r) {
+function en(e, t, n, r) {
 	let i = n.lot;
-	e.fillStyle = Z.lot, e.fill(i.slab), e.strokeStyle = Z.lotEdge, e.lineWidth = Math.max(.4, 2 * r), e.stroke(i.slab), e.lineCap = "butt", e.strokeStyle = Z.bay, e.lineWidth = Math.max(Q.paint * .75, r), e.stroke(i.bays), e.lineJoin = "round", e.strokeStyle = Z.rubber, e.lineWidth = t.width, e.stroke(n.road), e.strokeStyle = Z.apron, e.lineWidth = Math.max(Q.paint, r), e.setLineDash([Q.dash, Q.dash]), e.stroke(i.apron), e.setLineDash([]), tn(e, n.start);
+	e.fillStyle = Z.lot, e.fill(i.slab), e.strokeStyle = Z.lotEdge, e.lineWidth = Math.max(.4, 2 * r), e.stroke(i.slab), e.lineCap = "butt", e.strokeStyle = Z.bay, e.lineWidth = Math.max(Q.paint * .75, r), e.stroke(i.bays), e.lineJoin = "round", e.strokeStyle = Z.rubber, e.lineWidth = t.width, e.stroke(n.road), e.strokeStyle = Z.apron, e.lineWidth = Math.max(Q.paint, r), e.setLineDash([Q.dash, Q.dash]), e.stroke(i.apron), e.setLineDash([]), an(e, n.start);
 }
-function Qt(e, t, n, r) {
+function tn(e, t, n, r) {
 	let i = Math.max(Q.cone, 2.4 * r), a = new Path2D(), o = new Path2D();
 	for (let e = 0; e < t.conesX.length; e++) {
 		if (n[e] === 1) continue;
@@ -1742,71 +1788,71 @@ function Qt(e, t, n, r) {
 	}
 	e.fillStyle = Z.cone, e.fill(a), e.strokeStyle = Z.coneEdge, e.lineWidth = Math.max(.05, .8 * r), e.stroke(a), e.fillStyle = Z.coneBand, e.fill(o);
 }
-function $t(e, t, n) {
+function nn(e, t, n) {
 	let r = Math.max(1, 2.4 * n / Q.cone), [i, a] = Q.coneLying.map((e) => e * r);
 	for (let r of t.values()) e.save(), e.translate(r.x, r.y), e.rotate(r.angle), e.beginPath(), e.moveTo(i / 2, 0), e.lineTo(-i / 2, a / 2), e.lineTo(-i / 2, -a / 2), e.closePath(), e.fillStyle = Z.cone, e.fill(), e.strokeStyle = Z.coneEdge, e.lineWidth = Math.max(.05, .8 * n), e.stroke(), e.fillStyle = Z.coneBand, e.fillRect(-i * .05, -a * .3, i * .16, a * .6), e.restore();
 }
-function en(e, t, n, r) {
-	if (n.lot !== void 0) Zt(e, t, n, r);
+function rn(e, t, n, r) {
+	if (n.lot !== void 0) en(e, t, n, r);
 	else {
 		e.lineJoin = "round", e.lineCap = "butt", e.strokeStyle = Z.edge, e.lineWidth = t.width + Math.max(.5, 2 * r), e.stroke(n.road), e.strokeStyle = Z.asphalt, e.lineWidth = t.width, e.stroke(n.road), e.strokeStyle = Z.dirt;
 		for (let t of n.dirt) e.stroke(t);
-		e.strokeStyle = Z.line, e.lineWidth = Math.max(Bt.width, r), e.setLineDash([Bt.dash, Bt.gap]), e.stroke(n.line), e.setLineDash([]), tn(e, n.start);
+		e.strokeStyle = Z.line, e.lineWidth = Math.max(Ut.width, r), e.setLineDash([Ut.dash, Ut.gap]), e.stroke(n.line), e.setLineDash([]), an(e, n.start);
 	}
 }
-function tn(e, [t, n, r, i]) {
-	let a = Math.hypot(r - t, i - n) / Vt;
+function an(e, [t, n, r, i]) {
+	let a = Math.hypot(r - t, i - n) / Wt;
 	e.save(), e.translate(t, n), e.rotate(Math.atan2(i - n, r - t));
-	for (let t = 0; t < 2; t++) for (let n = 0; n < Vt; n++) e.fillStyle = (t + n) % 2 == 0 ? Z.start : Z.check, e.fillRect(n * a, (t - 1) * a, a, a);
+	for (let t = 0; t < 2; t++) for (let n = 0; n < Wt; n++) e.fillStyle = (t + n) % 2 == 0 ? Z.start : Z.check, e.fillRect(n * a, (t - 1) * a, a, a);
 	e.restore();
 }
-function nn(e, t) {
+function on(e, t) {
 	if (t.length < 2) return;
-	e.strokeStyle = Z.marks, e.lineWidth = k.carWidth * .8, e.lineCap = "round", e.beginPath();
+	e.strokeStyle = Z.marks, e.lineWidth = j.carWidth * .8, e.lineCap = "round", e.beginPath();
 	let n = !1;
 	for (let r of t) r.gap ? n = !1 : (n ? e.lineTo(r.x, r.y) : e.moveTo(r.x, r.y), n = !0);
 	e.stroke();
 }
-function rn(e, t, n, r, i) {
+function sn(e, t, n, r, i) {
 	let a = t.car;
 	e.save(), e.globalAlpha = r, e.translate(a.x, a.y), e.rotate(a.heading), e.fillStyle = t.disqualified ? Z.out : n;
-	let o = k.carLength, s = k.carWidth;
+	let o = j.carLength, s = j.carWidth;
 	e.fillRect(-o / 2, -s / 2, o, s), e.strokeStyle = "#0b1118", e.lineWidth = 1.5 * i, e.strokeRect(-o / 2, -s / 2, o, s), e.fillStyle = "rgba(11, 17, 24, 0.6)", e.fillRect(o * .08, -s * .38, o * .2, s * .76), e.restore();
 }
-function an(e, t, n, r) {
+function cn(e, t, n, r) {
 	let i = Math.min(r[0] * .26, 150), a = [r[0] - i - 8, 8];
 	e.setTransform(n, 0, 0, n, 0, 0), e.fillStyle = Z.shade, e.fillRect(a[0], a[1], i, i);
-	let o = Yt(t.paths, i - 8, i - 8);
-	Xt(e, o, n, a, [i, i]);
+	let o = Qt(t.paths, i - 8, i - 8);
+	$t(e, o, n, a, [i, i]);
 	let s = 1 / o.scale;
 	e.strokeStyle = Z.edge, e.lineWidth = Math.max(t.track.width, 3 * s), e.stroke(t.paths.road);
 	for (let [n, r] of [[t.ghost, Z.ghost], [t.you, Z.you]]) e.fillStyle = n.disqualified ? Z.out : r, e.beginPath(), e.arc(n.car.x, n.car.y, 4 * s, 0, 2 * Math.PI), e.fill();
 }
-function on(e, t, n, r) {
+function ln(e, t, n, r) {
 	e.setTransform(r, 0, 0, r, 0, 0), e.fillStyle = Z.grass, e.fillRect(0, 0, n[0], n[1]);
-	let i = t.whole ? Yt(t.paths, n[0], n[1]) : Jt(t.you, n[0]);
-	if (Xt(e, i, r, [0, 0], n), en(e, t.track, t.paths, 1 / i.scale), nn(e, t.marks), t.lot !== void 0 && ($t(e, t.flights, 1 / i.scale), Qt(e, t.lot, t.knocked, 1 / i.scale)), rn(e, t.ghost, Z.ghost, .6, 1 / i.scale), t.glow > 0 && (e.save(), e.globalAlpha = t.glow, e.shadowColor = "#ffffff", e.shadowBlur = 14 * r, e.strokeStyle = "#ffffff", e.lineWidth = 2 / i.scale, e.translate(t.you.car.x, t.you.car.y), e.rotate(t.you.car.heading), e.strokeRect(-k.carLength / 2, -k.carWidth / 2, k.carLength, k.carWidth), e.restore()), rn(e, t.you, Z.you, 1, 1 / i.scale), e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", e.textAlign = "left", e.textBaseline = "top", t.readout.forEach((t, n) => {
+	let i = t.whole ? Qt(t.paths, n[0], n[1]) : Zt(t.you, n[0]);
+	if ($t(e, i, r, [0, 0], n), rn(e, t.track, t.paths, 1 / i.scale), on(e, t.marks), t.lot !== void 0 && (nn(e, t.flights, 1 / i.scale), tn(e, t.lot, t.knocked, 1 / i.scale)), sn(e, t.ghost, Z.ghost, .6, 1 / i.scale), t.glow > 0 && (e.save(), e.globalAlpha = t.glow, e.shadowColor = "#ffffff", e.shadowBlur = 14 * r, e.strokeStyle = "#ffffff", e.lineWidth = 2 / i.scale, e.translate(t.you.car.x, t.you.car.y), e.rotate(t.you.car.heading), e.strokeRect(-j.carLength / 2, -j.carWidth / 2, j.carLength, j.carWidth), e.restore()), sn(e, t.you, Z.you, 1, 1 / i.scale), e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", e.textAlign = "left", e.textBaseline = "top", t.readout.forEach((t, n) => {
 		let r = 8 + n * 20;
 		e.fillStyle = Z.shade, e.fillRect(8, r, e.measureText(t).width + 12, 19), e.fillStyle = Z.label, e.fillText(t, 14, r + 2);
-	}), t.whole || an(e, t, r, n), t.banner !== "") {
+	}), t.whole || cn(e, t, r, n), t.banner !== "") {
 		e.setTransform(r, 0, 0, r, 0, 0), e.font = "600 16px system-ui, -apple-system, sans-serif", e.textAlign = "center", e.textBaseline = "middle";
 		let i = Math.min(e.measureText(t.banner).width + 28, n[0] - 16);
 		e.fillStyle = Z.shade, e.fillRect((n[0] - i) / 2, n[1] - 52, i, 36), e.fillStyle = Z.label, e.fillText(t.banner, n[0] / 2, n[1] - 34, n[0] - 28);
 	}
 }
 // src/drift/view.ts
-var $ = "drift-racers", sn = [
+var $ = "drift-racers", un = [
 	.25,
 	.5,
 	1,
 	2,
 	4
-], cn = 40, ln = 560, un = 3, dn = 4, fn = {
+], dn = 40, fn = 560, pn = 3, mn = 4, hn = {
 	ppo: "self-taught ghost",
 	imitation: "copycat ghost",
 	rule: "rule driver"
-}, pn = `On a cone lot the whole lot is asphalt and the cones mark the course, so you can run wide and keep a drift going, but every cone you knock over adds ${I.penalty} s to your result and going more than ${I.apron} m past them puts you out.`, mn = "\n.ai-game--drift-racers .dr-trophy { color: var(--ag-warn); font-weight: 600; }\n.ai-game--drift-racers .dr-trophy:empty { display: none; }\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
-function hn() {
+}, gn = `On a cone lot the whole lot is asphalt and the cones mark the course, so you can run wide and keep a drift going, but every cone you knock over adds ${I.penalty} s to your result and going more than ${I.apron} m past them puts you out.`, _n = "\n.ai-game--drift-racers .dr-trophy { color: var(--ag-warn); font-weight: 600; }\n.ai-game--drift-racers .dr-trophy:empty { display: none; }\n.ai-game--drift-racers .dr-trophies { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }\n.ai-game--drift-racers .dr-trophies th, .ai-game--drift-racers .dr-trophies td { padding: 3px 4px; text-align: center; font-weight: 400; color: var(--ag-muted); }\n.ai-game--drift-racers .dr-trophies th[scope=\"row\"] { text-align: left; white-space: nowrap; }\n.ai-game--drift-racers .dr-trophies tr.dr-now th, .ai-game--drift-racers .dr-trophies tr.dr-now td { background: var(--ag-raised); color: var(--ag-ink); }\n.ai-game--drift-racers .dr-cup { display: inline-flex; vertical-align: middle; }\n.ai-game--drift-racers .dr-cup .ag-trophy-cup { width: 20px; height: 20px; fill: var(--ag-raised); stroke: var(--ag-line); stroke-width: 1; }\n.ai-game--drift-racers .dr-cup.dr-won .ag-trophy-cup { fill: #cd8a4a; stroke: #cd8a4a; }\n.ai-game--drift-racers .dr-cup-silver.dr-won .ag-trophy-cup { fill: #c9d3de; stroke: #c9d3de; }\n.ai-game--drift-racers .dr-cup-gold .ag-trophy-cup { width: 28px; height: 28px; }\n.ai-game--drift-racers .dr-cup-gold.dr-won .ag-trophy-cup { fill: var(--ag-warn); stroke: var(--ag-warn); }\n.ai-game--drift-racers .dr-gold-line { display: flex; align-items: center; gap: 8px; }\n.ai-game--drift-racers .dr-canvas {\n  display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 240px; max-height: 70vh;\n  border-radius: var(--ag-radius); background: #2c4a2f; touch-action: none;\n}\n.ai-game--drift-racers .dr-pads { display: none; justify-content: space-between; gap: 8px; }\n.ai-game--drift-racers .dr-pads .ag-row { flex-wrap: nowrap; flex: 1 1 0; gap: 6px; }\n.ai-game--drift-racers .dr-pads .ag-row + .ag-row { flex-grow: 1.6; }\n.ai-game--drift-racers .dr-pad {\n  min-width: 0; flex: 1 1 0; min-height: 56px; padding: 8px 6px; font-size: 16px; user-select: none; -webkit-user-select: none;\n  touch-action: none; -webkit-touch-callout: none;\n}\n.ai-game--drift-racers .dr-pad[data-held=\"true\"] { background: var(--ag-accent); border-color: var(--ag-accent); }\n@media (hover: none) and (pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n@media (any-pointer: coarse) {\n  .ai-game--drift-racers .dr-pads { display: flex; }\n}\n.ai-game--drift-racers .dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.ai-game--drift-racers .dr-table th { text-align: left; color: var(--ag-muted); font-weight: 400; padding: 2px 4px; }\n.ai-game--drift-racers .dr-table td { padding: 4px; font-variant-numeric: tabular-nums; }\n.ai-game--drift-racers .dr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }\n.ai-game--drift-racers .dr-out { color: var(--ag-bad); font-weight: 600; }\n.ai-game--drift-racers p { margin: 0; line-height: 1.45; }\n.ai-game--drift-racers .dr-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.ai-game--drift-racers .dr-times .ag-stat strong { font-size: 22px; }\n.ai-game--drift-racers .dr-new { color: var(--ag-good); }\n";
+function vn() {
 	let e = {
 		easy: "Easy",
 		medium: "Medium",
@@ -1814,7 +1860,7 @@ function hn() {
 		expert: "Expert"
 	};
 	return {
-		generated: Object.keys(P).map((t) => ({
+		generated: Object.keys(ye).map((t) => ({
 			id: `level:${t}`,
 			label: e[t],
 			level: t
@@ -1832,10 +1878,10 @@ function hn() {
 		}))
 	};
 }
-function gn() {
+function yn() {
 	return 1 + Math.floor(Math.random() * 99999);
 }
-function _n(e, t) {
+function bn(e, t) {
 	for (let n = 0; n < 20; n++) try {
 		return {
 			track: xe(t + n, e),
@@ -1844,37 +1890,37 @@ function _n(e, t) {
 	} catch {}
 	throw Error(`No ${e} track near seed ${t}`);
 }
-function vn(e, t) {
+function xn(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
-	s(n, $, mn);
-	let i = re(e, $);
-	e.dataset.version = "2c5dab6";
-	let a = hn(), o = [
+	s(n, $, _n);
+	let i = te(e, $);
+	e.dataset.version = "9e6a0c3";
+	let a = vn(), o = [
 		...a.generated,
 		...a.handmade,
 		...a.lots
-	], c = a.handmade[0], l = 0, u = !1, d = !1, f = 1, m = "ppo", h = {}, g = !1, _, v = !1, ee = 1, x = Dt(), S = ct(c.track, 1), C = qt(S.track), w = (() => {
+	], c = a.handmade[0], l = 0, u = !1, d = !1, f = 1, m = "ppo", h = {}, g = !1, _, v = !1, x = 1, C = Tt(), w = st(c.track, 1), T = Xt(w.track), E = (() => {
 		try {
 			return r.localStorage;
 		} catch {
 			return;
 		}
-	})(), ae = (e) => {
-		let t = Number(w?.getItem(`drift-racers:best:${e}`) ?? NaN);
+	})(), re = (e) => {
+		let t = Number(E?.getItem(`drift-racers:best:${e}`) ?? NaN);
 		return Number.isFinite(t) && t > 0 ? t : void 0;
-	}, oe = (e, t) => {
+	}, ie = (e, t) => {
 		try {
-			w?.setItem(`${$}:best:${e}`, t.toFixed(3));
+			E?.setItem(`${$}:best:${e}`, t.toFixed(3));
 		} catch {}
-	}, T = () => Number(w?.getItem("drift-racers:runs") ?? 0) || 0, se = T(), ce, le = () => {
-		if (ce !== S && S.started) {
-			ce = S, se = T();
+	}, D = () => Number(E?.getItem("drift-racers:runs") ?? 0) || 0, ae = D(), oe, se = () => {
+		if (oe !== w && w.started) {
+			oe = w, ae = D();
 			try {
-				w?.setItem(`${$}:runs`, String(se + 1));
+				E?.setItem(`${$}:runs`, String(ae + 1));
 			} catch {}
 		}
-	}, ue = () => se >= un ? 0 : Math.min(Math.max(dn - _t(S), 0), 1), D = !1, de = "", fe = m, pe = new qe($, Ke(r)), me = $e(n, pe, Nt, "You win a ghost's trophy by finishing ahead of it, or by finishing when it goes off the track, and drift mode has its own trophies scored on the drift score."), O = y("p", { class: "dr-trophy" }), k = te("dr-track"), A = y("select", {
-		id: k,
+	}, ce = () => ae >= pn ? 0 : Math.min(Math.max(mn - ht(w), 0), 1), k = !1, le = "", ue = m, de = [], A = new Ke($, Ge(r)), fe = Rt(n, A), j = y("p", { class: "dr-trophy" }), pe = S("dr-track"), M = y("select", {
+		id: pe,
 		class: "ag-select"
 	});
 	for (let [e, t] of [
@@ -1883,63 +1929,69 @@ function vn(e, t) {
 		["Cone lots", a.lots]
 	]) {
 		let n = y("optgroup", { label: e });
-		for (let e of t) n.append(y("option", { value: e.id }, e.label));
-		A.append(n);
+		for (let e of t) n.append(y("option", {
+			value: e.id,
+			"data-label": e.label
+		}, e.label));
+		M.append(n);
 	}
-	A.value = c.id;
-	let j = b("New track", () => {
-		l = gn(), U();
-	}), he = y("span", { class: "ag-muted ag-numbers" }), ge = y("span", { class: "ag-muted ag-numbers" }), M = b("Wet track", () => {
-		u = !u, U(!1);
-	}, { "aria-pressed": "false" }), _e = b("Drift mode", () => {
-		d = !d, Ve(), U(!1);
-	}, { "aria-pressed": "false" }), N = b("Reset", () => He(), { class: "ag-button ag-primary" }), ve = te("dr-laps"), P = y("select", {
-		id: ve,
-		class: "ag-select"
-	});
-	for (let e of at) P.append(y("option", { value: String(e) }, String(e)));
-	P.value = "1";
-	let ye = te("dr-ghost"), F = y("select", {
+	M.value = c.id;
+	let me = b("New track", () => {
+		l = yn(), W();
+	}), he = y("span", { class: "ag-muted ag-numbers" }), ge = y("span", { class: "ag-muted ag-numbers" }), _e = b("Wet track", () => {
+		u = !u, W(!1);
+	}, { "aria-pressed": "false" }), N = b("Drift mode", () => {
+		d = !d, We(), W(!1);
+	}, { "aria-pressed": "false" }), ve = b("Reset", () => qe(), { class: "ag-button ag-primary" }), ye = S("dr-laps"), P = y("select", {
 		id: ye,
 		class: "ag-select"
 	});
-	for (let e of At) F.append(y("option", { value: e }, jt[e]));
+	for (let e of it) P.append(y("option", { value: String(e) }, String(e)));
+	P.value = "1";
+	let be = S("dr-ghost"), F = y("select", {
+		id: be,
+		class: "ag-select"
+	});
+	for (let e of X) F.append(y("option", {
+		value: e,
+		"data-label": Ot[e]
+	}, Ot[e]));
 	F.value = m, i.top.append(y("div", { class: "ag-row" }, y("label", {
-		for: k,
+		for: pe,
 		class: "ag-muted"
-	}, "Track"), A, j, he, ge), y("div", { class: "ag-row" }, y("label", {
-		for: ye,
+	}, "Track"), M, me, he, ge), y("div", { class: "ag-row" }, y("label", {
+		for: be,
 		class: "ag-muted"
 	}, "Ghost"), F, y("label", {
-		for: ve,
+		for: ye,
 		class: "ag-muted"
-	}, "Laps"), P, M, _e, N));
-	let be = y("strong", {}, "None yet"), xe = y("span", {}, "Your best on this track"), Se = y("strong", {}, ""), Ce = y("span", {}, "The ghost's lap"), we = y("div", { class: "ag-stats dr-times" }, y("div", { class: "ag-stat" }, be, xe), y("div", { class: "ag-stat" }, Se, Ce)), L = y("canvas", {
+	}, "Laps"), P, _e, N, ve));
+	let xe = y("strong", {}, "None yet"), Se = y("span", {}, "Your best on this track"), Ce = y("strong", {}, ""), we = y("span", {}, "The ghost's lap"), Te = y("div", { class: "ag-stats dr-times" }, y("div", { class: "ag-stat" }, xe, Se), y("div", { class: "ag-stat" }, Ce, we)), L = y("canvas", {
 		class: "dr-canvas",
 		tabindex: "0",
 		"aria-label": "The race track, seen from above"
-	}), Te = L.getContext("2d");
-	if (Te === null) throw Error("This browser cannot draw on a canvas.");
-	let Ee = b("Pause", () => We(!v), { "aria-pressed": "false" }), R = b("Step", () => {
-		S.started = !0, gt(S, Ot(x));
-	}), De = te("dr-speed"), Oe = y("select", {
-		id: De,
+	}), Ee = L.getContext("2d");
+	if (Ee === null) throw Error("This browser cannot draw on a canvas.");
+	let R = b("Pause", () => Je(!v), { "aria-pressed": "false" }), De = b("Step", () => {
+		w.started = !0, mt(w, Et(C));
+	}), Oe = S("dr-speed"), z = y("select", {
+		id: Oe,
 		class: "ag-select"
 	});
-	for (let e of sn) Oe.append(y("option", { value: String(e) }, `${e}x`));
-	Oe.value = "1";
+	for (let e of un) z.append(y("option", { value: String(e) }, `${e}x`));
+	z.value = "1";
 	let Ae = b("Follow car", () => {
-		_ = !(_ ?? st()), Ae.setAttribute("aria-pressed", String(!_)), Re();
-	}, { "aria-pressed": "false" }), z = (e, t, n) => {
+		_ = !(_ ?? pt()), Ae.setAttribute("aria-pressed", String(!_)), Re();
+	}, { "aria-pressed": "false" }), je = (e, t, n) => {
 		let r = y("button", {
 			type: "button",
 			class: "ag-button dr-pad",
 			"aria-label": n
 		}, e), i = (e) => (n) => {
-			n.preventDefault(), x = {
-				...x,
+			n.preventDefault(), C = {
+				...C,
 				[t]: e
-			}, r.setAttribute("data-held", String(e)), e && (S.started = !0);
+			}, r.setAttribute("data-held", String(e)), e && (w.started = !0);
 		};
 		r.addEventListener("pointerdown", i(!0));
 		for (let e of [
@@ -1948,184 +2000,203 @@ function vn(e, t) {
 			"pointerleave"
 		]) r.addEventListener(e, i(!1));
 		return r.addEventListener("contextmenu", (e) => e.preventDefault()), r;
-	}, je = y("div", { class: "dr-pads" }, y("div", { class: "ag-row" }, z("◀", "left", "Steer left"), z("▶", "right", "Steer right")), y("div", { class: "ag-row" }, z("Brake", "brake", "Brake"), z("Slide", "handbrake", "Handbrake"), z("Gas", "gas", "Gas"))), B = y("p", { class: "ag-muted" }, y("span", { class: "ag-keys-only" }, "You drive the orange car and the ghost is the pale blue one. Drive with the arrow keys or WASD and press space to pull the handbrake, so the back steps out into a slide. Hold down or S to brake, and keep holding it once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it. In drift mode every second of drifting takes time off your lap, and the longer one drift lasts the more each second is worth. Press R to reset and P to pause.", " ", pn), y("span", { class: "ag-touch-only" }, "You drive the orange car and the ghost is the pale blue one. Hold the buttons under the track to drive and hold Slide to pull the handbrake, so the back steps out into a slide. Keep holding Brake once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it. In drift mode every second of drifting takes time off your lap, and the longer one drift lasts the more each second is worth.", " ", pn));
-	i.stage.append(we, L, je, y("div", { class: "ag-row" }, Ee, R, y("label", {
-		for: De,
+	}, B = y("div", { class: "dr-pads" }, y("div", { class: "ag-row" }, je("◀", "left", "Steer left"), je("▶", "right", "Steer right")), y("div", { class: "ag-row" }, je("Brake", "brake", "Brake"), je("Slide", "handbrake", "Handbrake"), je("Gas", "gas", "Gas"))), Me = y("p", { class: "ag-muted" }, y("span", { class: "ag-keys-only" }, "You drive the orange car and the ghost is the pale blue one. Drive with the arrow keys or WASD and press space to pull the handbrake, so the back steps out into a slide. Hold down or S to brake, and keep holding it once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it. In drift mode every second of drifting takes time off your lap, and the longer one drift lasts the more each second is worth. Press R to reset and P to pause.", " ", gn), y("span", { class: "ag-touch-only" }, "You drive the orange car and the ghost is the pale blue one. Hold the buttons under the track to drive and hold Slide to pull the handbrake, so the back steps out into a slide. Keep holding Brake once the car has stopped to back up. A held slide grips harder than a turning tyre, so drifting through a bend is the fast way round. Turn in with the gas held, or lift or brake as you turn in, and the back steps out. Keep the gas held and the drift lasts, steer to tighten or open it, and lift off to end it. In drift mode every second of drifting takes time off your lap, and the longer one drift lasts the more each second is worth.", " ", gn));
+	i.stage.append(Te, L, B, y("div", { class: "ag-row" }, R, De, y("label", {
+		for: Oe,
 		class: "ag-muted"
-	}, "Speed"), Oe, Ae), B);
-	let Me = y("p", {
+	}, "Speed"), z, Ae), Me);
+	let V = y("p", {
 		class: "ag-status",
 		role: "status"
-	}), V = {
+	}), H = {
 		you: y("tr"),
 		ghost: y("tr")
-	}, Ne = y("tr"), Pe = y("table", { class: "dr-table" }, y("thead", {}, Ne), y("tbody", {}, V.you, V.ghost)), H = y("p", { class: "ag-muted ag-numbers" }), Fe = y("p", { class: "ag-muted ag-numbers" }), Ie = y("p", { class: "ag-muted" });
-	i.side.append(ne("Race", Pe, Me, O, H, Fe), ne("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. Its fastest network goes off on many hard tracks, and then a second one races instead, since that one trained on every level and in the wet and finishes them all. In drift mode a network trained on the drift score races in its place, and if it goes off the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), Ie, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you, and on a cone lot the ghost has its own set of cones and pays for every one it knocks over too.")), me.element);
+	}, Ne = y("tr"), U = y("table", { class: "dr-table" }, y("thead", {}, Ne), y("tbody", {}, H.you, H.ghost)), Pe = y("p", { class: "ag-muted ag-numbers" }), Fe = y("p", { class: "ag-muted ag-numbers" }), Ie = y("p", { class: "ag-muted" });
+	i.side.append(ee("Race", U, V, j, Pe, Fe), ee("The ghosts", y("p", {}, "The self-taught ghost is a network that learned by racing on its own and was rewarded for fast laps, so it drifts hard and is seconds quicker than the others. Its fastest network goes off on many hard tracks, and then a second one races instead, since that one trained on every level and in the wet and finishes them all. In drift mode a network trained on the drift score races in its place, and if it goes off the next easier ghost races instead."), y("p", {}, "The copycat ghost is a network that learned by copying the rule driver, so it drives much like it and finishes almost every track. The rule driver aims at a point on the middle of the track ahead and brakes for each bend early enough to keep its grip, and it never drifts on purpose."), Ie, y("p", { class: "ag-muted" }, "No ghost ever touches your car, so you race its time and not its line. All four wheels on the grass means a DQ for either of you, and on a cone lot the ghost has its own set of cones and pays for every one it knocks over too.")), fe.element);
 	function Le() {
 		return `${c.id}:${l}:${u ? "wet" : "dry"}${d ? ":drift" : ""}${f > 1 ? `:laps${f}` : ""}`;
 	}
 	function Re() {
 		L.focus({ preventScroll: !0 });
 	}
-	function U(e = !0, t = !0) {
-		c = o.find((e) => e.id === A.value) ?? c;
+	function W(e = !0, t = !0) {
+		c = o.find((e) => e.id === M.value) ?? c;
 		let n;
 		if (c.level !== void 0) {
 			if (e || l === 0) {
-				let e = _n(c.level, l === 0 ? gn() : l);
+				let e = bn(c.level, l === 0 ? yn() : l);
 				l = e.seed, n = e.track;
-			} else n = S.track;
+			} else n = w.track;
 			he.textContent = `Track ${l}`;
 		} else l = 0, n = c.track, he.textContent = "";
-		j.disabled = c.level === void 0, M.setAttribute("aria-pressed", String(u)), _e.setAttribute("aria-pressed", String(d));
+		me.disabled = c.level === void 0, _e.setAttribute("aria-pressed", String(u)), N.setAttribute("aria-pressed", String(d));
 		let r = f > 1 ? ` over ${f} laps` : "";
-		xe.textContent = d ? `Your best drift score${r}` : f > 1 ? `Your best${r}` : "Your best on this track", Ce.textContent = d ? `The ghost's drift score${r}` : f > 1 ? `The ghost's time${r}` : "The ghost's lap";
-		let i = u ? ot : 1, a = Ft(n, i, d, m, h, f, c.lot);
-		S = ct(n, i, a.driver, f, c.lot), C = qt(n, c.lot);
-		let s = Et(n);
-		ge.textContent = c.lot === void 0 ? s.dirt === 0 ? "100% road" : `${s.road}% road, ${s.dirt}% dirt` : `${c.lot.conesX.length} cones on asphalt`, Se.textContent = a.lap === void 0 ? "Does not finish" : X(a.lap), Ie.textContent = Be(a.name), fe = a.name, D = !1, de = "", O.textContent = "", t && Re();
+		Se.textContent = d ? `Your best drift score${r}` : f > 1 ? `Your best${r}` : "Your best on this track", we.textContent = d ? `The ghost's drift score${r}` : f > 1 ? `The ghost's time${r}` : "The ghost's lap";
+		let i = u ? at : 1, a = At(n, i, d, m, h, f, c.lot);
+		w = st(n, i, a.driver, f, c.lot), T = Xt(n, c.lot);
+		let s = wt(n);
+		ge.textContent = c.lot === void 0 ? s.dirt === 0 ? "100% road" : `${s.road}% road, ${s.dirt}% dirt` : `${c.lot.conesX.length} cones on asphalt`, Ce.textContent = a.lap === void 0 ? "Does not finish" : Y(a.lap), Ie.textContent = Ue(a.name), ue = a.name, de = a.offTrack, Ve(), k = !1, le = "", j.textContent = "", t && Re();
 	}
-	function Be(e) {
-		if (e === m) return "";
-		let t = `so the ${fn[e]} races instead`;
-		return g ? `The learned ghosts could not be loaded, ${t}.` : Pt(m, d).every((e) => h[e] === void 0) ? `The ${fn[m]} is still loading, ${t} for now.` : `The ${fn[m]} goes off on this track, ${t}.`;
+	function Be() {
+		return c.level === void 0 ? c.id : `${c.id}:${l}`;
 	}
 	function Ve() {
-		for (let e of At.slice(At.indexOf(m)).flatMap((e) => Pt(e, d))) h[e] === void 0 && t.entry(e).then((n) => {
+		let e = Be(), t = Mt(u, d);
+		fe.show(e, t);
+		let n = (e) => e ? " 🏆" : "";
+		for (let r of F.options) r.textContent = r.dataset.label + n(A.has(Nt(e, t, r.value)));
+		for (let e of M.options) o.find((t) => t.id === e.value)?.level === void 0 && (e.textContent = e.dataset.label + n(A.has(Ft(e.value))));
+		c.level !== void 0 && (he.textContent = `Track ${l}${n(A.has(Ft(e)))}`);
+	}
+	function Ue(e) {
+		if (e === m) return "";
+		let t = `so the ${hn[e]} races instead`;
+		return g ? `The learned ghosts could not be loaded, ${t}.` : kt(m, d).every((e) => h[e] === void 0) ? `The ${hn[m]} is still loading, ${t} for now.` : `The ${hn[m]} goes off on this track, ${t}.`;
+	}
+	function We() {
+		for (let e of X.slice(X.indexOf(m)).flatMap((e) => kt(e, d))) h[e] === void 0 && t.entry(e).then((n) => {
 			let r = n.settings ?? {}, i = Array.from({ length: r.depth ?? 0 }, () => r.width ?? 0);
-			return t.load(e, (e) => Ue(ze(e, i), r.hold ?? 1));
+			return t.load(e, (e) => He(ze(e, i), r.hold ?? 1));
 		}).then((t) => {
-			h[e] = t, S.started || U(!1, !1);
+			h[e] = t, w.started || W(!1, !1);
 		}).catch(() => {
-			g = !0, S.started || U(!1, !1);
+			g = !0, w.started || W(!1, !1);
 		});
 	}
-	function He() {
-		S = ct(S.track, S.grip, S.ghostDriver, S.laps, S.lot), D = !1, de = "", O.textContent = "", Re();
+	function qe() {
+		w = st(w.track, w.grip, w.ghostDriver, w.laps, w.lot), k = !1, le = "", j.textContent = "", Re();
 	}
-	function We(e) {
-		v = e, Ee.textContent = v ? "Resume" : "Pause", Ee.setAttribute("aria-pressed", String(v)), R.disabled = !v;
+	function Je(e) {
+		v = e, R.textContent = v ? "Resume" : "Pause", R.setAttribute("aria-pressed", String(v)), De.disabled = !v;
 	}
-	A.addEventListener("change", () => {
+	M.addEventListener("change", () => {
 		l = 0;
 		let e = c.lot !== void 0;
-		o.find((e) => e.id === A.value)?.lot !== void 0 && !e && !d && (d = !0, Ve()), U();
+		o.find((e) => e.id === M.value)?.lot !== void 0 && !e && !d && (d = !0, We()), W();
 	}), P.addEventListener("change", () => {
-		f = Number(P.value), U(!1);
+		f = Number(P.value), W(!1);
 	}), F.addEventListener("change", () => {
-		m = F.value, Ve(), U(!1);
-	}), Oe.addEventListener("change", () => {
-		ee = Number(Oe.value), Re();
+		m = F.value, We(), W(!1);
+	}), z.addEventListener("change", () => {
+		x = Number(z.value), Re();
 	});
-	function Ge(e, t, n, r, i, a) {
-		let o = J(r, S.laps), s = xt(r, i, d, a), c = o === "finished" ? "Finished" : o === "disqualified" ? "DQ" : o === "out of time" ? "Out of time" : S.laps > 1 ? `Lap ${bt(S, r)} of ${S.laps}` : `${Math.floor(100 * yt(S, r))}%`, l = X(s === void 0 ? Math.min(r.steps * E.dt, 180 * S.laps) : s);
+	function Ye(e, t, n, r, i, a) {
+		let o = K(r, w.laps), s = yt(r, i, d, a), c = o === "finished" ? "Finished" : o === "disqualified" ? "DQ" : o === "out of time" ? "Out of time" : w.laps > 1 ? `Lap ${vt(w, r)} of ${w.laps}` : `${Math.floor(100 * _t(w, r))}%`, l = Y(s === void 0 ? Math.min(r.steps * O.dt, 180 * w.laps) : s);
 		e.replaceChildren(y("td", {}, y("span", {
 			class: "dr-dot",
 			style: `background:${n}`
-		}), t), y("td", o === "disqualified" ? { class: "dr-out" } : {}, c), y("td", {}, l), ...S.lot === void 0 ? [] : [y("td", {}, String(a))]);
+		}), t), y("td", o === "disqualified" ? { class: "dr-out" } : {}, c), y("td", {}, l), ...w.lot === void 0 ? [] : [y("td", {}, String(a))]);
 	}
-	function Je() {
-		let e = J(S.you, S.laps), t = J(S.ghost, S.laps), n = St(S, d), r = Ct(S, d);
-		if (e === "disqualified" && S.lot !== void 0) return `You are out because all four wheels went more than ${I.apron} m past the cones, so press Reset to race again.`;
+	function G() {
+		let e = K(w.you, w.laps), t = K(w.ghost, w.laps), n = bt(w, d), r = xt(w, d);
+		if (e === "disqualified" && w.lot !== void 0) return `You are out because all four wheels went more than ${I.apron} m past the cones, so press Reset to race again.`;
 		if (e === "disqualified") return "You are out because all four wheels left the track, so press Reset to race again.";
 		if (e === "out of time") return "The time ran out before the finish, so press Reset to try again.";
 		if (n !== void 0 && r !== void 0) {
 			let e = Math.abs(n - r);
-			return n < r ? `You beat the ghost by ${X(e)}.` : n > r ? `The ghost beat you by ${X(e)}.` : "You tied with the ghost.";
+			return n < r ? `You beat the ghost by ${Y(e)}.` : n > r ? `The ghost beat you by ${Y(e)}.` : "You tied with the ghost.";
 		}
 		return n !== void 0 && t === "disqualified" ? "You finished and the ghost went off the track." : n === void 0 ? r === void 0 ? "" : "The ghost has finished, so the clock is now yours to beat." : "You finished, and the ghost is still racing.";
 	}
-	function Ye() {
-		Ae.setAttribute("aria-pressed", String(!(_ ?? st()))), Ne.replaceChildren(y("th", {}, "Car"), y("th", {}, "Lap"), y("th", {}, "Time"), ...S.lot === void 0 ? [] : [y("th", {}, "Cones")]), Ge(V.you, "You", "#e0a43a", S.you, S.yourDrift, Y(S.yourCones)), Ge(V.ghost, "Ghost", "#8fb5e4", S.ghost, S.ghostDrift, Y(S.ghostCones));
-		let e = Je();
-		Me.textContent = e;
-		let t = J(S.you, S.laps);
-		Me.classList.toggle("ag-error", t === "disqualified" || t === "out of time");
-		let n = St(S, d), r = Le();
-		n !== void 0 && !D && (ae(r) ?? 1e400) > n && (oe(r, n), D = !0, i.live.textContent = `New best ${d ? "drift score" : "lap"} of ${X(n)}.`);
-		let a = X(S.driftSteps * E.dt), o = X(S.longestRun * E.dt), s = Y(S.yourCones);
-		Fe.textContent = s === 0 ? "" : `You knocked over ${s} ${s === 1 ? "cone" : "cones"}, which adds ${X(s * I.penalty)} to your ${d ? "drift score" : "time"}.`, H.textContent = S.driftSteps === 0 ? "" : d ? `You drifted for ${a}, ${o} at most in one go, and drifting took ${X(S.yourDrift.bonus)} off your time.` : `You drifted for ${a} of this ${S.laps > 1 ? "race" : "lap"}, and ${o} at most in one go.`;
-		let c = ae(r);
-		be.textContent = c === void 0 ? "None yet" : X(c), be.classList.toggle("dr-new", D), e !== de && (de = e, e !== "" && (i.live.textContent = e)), wt(S, d) && pe.award(Mt(fe, d)) && (me.refresh(), O.textContent = `New trophy for beating the ${fn[fe]}${d ? " in drift mode" : ""}.`, i.live.textContent = `${e} ${O.textContent}`);
-	}
 	function Xe() {
-		let e = S.yourDrift, t = e.run > 0 ? [`Drift ${X(e.run * E.dt)}${d ? ` x${ke(e.run)}` : ""}`] : [];
-		return d && e.bonus >= .05 ? [...t, `-${X(e.bonus)}`] : t;
+		Ae.setAttribute("aria-pressed", String(!(_ ?? pt()))), Ne.replaceChildren(y("th", {}, "Car"), y("th", {}, "Lap"), y("th", {}, "Time"), ...w.lot === void 0 ? [] : [y("th", {}, "Cones")]), Ye(H.you, "You", "#e0a43a", w.you, w.yourDrift, J(w.yourCones)), Ye(H.ghost, "Ghost", "#8fb5e4", w.ghost, w.ghostDrift, J(w.ghostCones));
+		let e = G();
+		V.textContent = e;
+		let t = K(w.you, w.laps);
+		V.classList.toggle("ag-error", t === "disqualified" || t === "out of time");
+		let n = bt(w, d), r = Le();
+		n !== void 0 && !k && (re(r) ?? 1e400) > n && (ie(r, n), k = !0, i.live.textContent = `New best ${d ? "drift score" : "lap"} of ${Y(n)}.`);
+		let a = Y(w.driftSteps * O.dt), o = Y(w.longestRun * O.dt), s = J(w.yourCones);
+		Fe.textContent = s === 0 ? "" : `You knocked over ${s} ${s === 1 ? "cone" : "cones"}, which adds ${Y(s * I.penalty)} to your ${d ? "drift score" : "time"}.`, Pe.textContent = w.driftSteps === 0 ? "" : d ? `You drifted for ${a}, ${o} at most in one go, and drifting took ${Y(w.yourDrift.bonus)} off your time.` : `You drifted for ${a} of this ${w.laps > 1 ? "race" : "lap"}, and ${o} at most in one go.`;
+		let c = re(r);
+		xe.textContent = c === void 0 ? "None yet" : Y(c), xe.classList.toggle("dr-new", k), e !== le && (le = e, e !== "" && (i.live.textContent = e)), Ze(e);
 	}
-	function Ze() {
-		let e = Y(S.yourCones);
-		return S.lot !== void 0 && e > 0 ? [`Cones ${e} +${X(e * I.penalty)}`] : [];
+	function Ze(e) {
+		let t = [];
+		if (St(w, d) && t.push(ue), K(w.you, w.laps) === "finished" && t.push(...de), t.length === 0) return;
+		let n = Mt(u, d), r = It(A, Be(), n, t);
+		if (r.ghosts.length === 0) return;
+		let a = r.ghosts.map((e) => `the ${hn[e]}`), o = `New cup for beating ${a.length === 1 ? a[0] : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`} on this track (${n.label.toLowerCase()}).`;
+		r.silver && (o += " Every ghost is beaten here in this condition, so the silver trophy is yours."), r.gold && (o += " That was the last silver on this track, so you win its gold trophy."), j.textContent = o, i.live.textContent = `${e} ${o}`, Ve();
 	}
 	function Qe() {
-		let e = r.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? !1;
-		return S.started ? v ? "Paused" : S.you.disqualified ? "You are out, so press Reset to race again" : lt(S) ? "The race is over, so press Reset to race again" : "" : e ? "Hold Gas to start the race" : "Press up or W to start the race";
+		let e = w.yourDrift, t = e.run > 0 ? [`Drift ${Y(e.run * O.dt)}${d ? ` x${ke(e.run)}` : ""}`] : [];
+		return d && e.bonus >= .05 ? [...t, `-${Y(e.bonus)}`] : t;
 	}
-	function W() {
+	function $e() {
+		let e = J(w.yourCones);
+		return w.lot !== void 0 && e > 0 ? [`Cones ${e} +${Y(e * I.penalty)}`] : [];
+	}
+	function et() {
+		let e = r.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? !1;
+		return w.started ? v ? "Paused" : w.you.disqualified ? "You are out, so press Reset to race again" : ct(w) ? "The race is over, so press Reset to race again" : "" : e ? "Hold Gas to start the race" : "Press up or W to start the race";
+	}
+	function tt() {
 		let t = n.activeElement;
 		return t instanceof HTMLSelectElement || t instanceof HTMLInputElement ? !1 : p(e) || t !== null && e.contains(t);
 	}
-	let et = (e) => {
-		if (e.ctrlKey || e.metaKey || e.altKey || !W()) return;
-		let t = kt(e.code);
-		t === void 0 ? e.code === "KeyR" && !e.repeat ? (e.preventDefault(), He()) : e.code === "KeyP" && !e.repeat && (e.preventDefault(), We(!v)) : (e.preventDefault(), x = {
-			...x,
+	let nt = (e) => {
+		if (e.ctrlKey || e.metaKey || e.altKey || !tt()) return;
+		let t = Dt(e.code);
+		t === void 0 ? e.code === "KeyR" && !e.repeat ? (e.preventDefault(), qe()) : e.code === "KeyP" && !e.repeat && (e.preventDefault(), Je(!v)) : (e.preventDefault(), C = {
+			...C,
 			[t]: !0
-		}, t !== "handbrake" && (S.started = !0));
-	}, tt = (e) => {
-		let t = kt(e.code);
-		t !== void 0 && (W() && e.preventDefault(), x = {
-			...x,
+		}, t !== "handbrake" && (w.started = !0));
+	}, rt = (e) => {
+		let t = Dt(e.code);
+		t !== void 0 && (tt() && e.preventDefault(), C = {
+			...C,
 			[t]: !1
 		});
-	}, nt = () => {
-		x = Dt();
+	}, ot = () => {
+		C = Tt();
 	};
-	r.addEventListener("keydown", et), r.addEventListener("keyup", tt), r.addEventListener("blur", nt);
-	let G = 0, K, q = 0, rt = 0, it = (e) => {
-		let t = K === void 0 ? 0 : Math.min((e - K) / 1e3, .25);
-		if (K = e, le(), !v && S.started) {
-			G += t * ee;
+	r.addEventListener("keydown", nt), r.addEventListener("keyup", rt), r.addEventListener("blur", ot);
+	let q = 0, lt, ut = 0, dt = 0, ft = (e) => {
+		let t = lt === void 0 ? 0 : Math.min((e - lt) / 1e3, .25);
+		if (lt = e, se(), !v && w.started) {
+			q += t * x;
 			let e = 0;
-			for (; G >= E.dt && e < cn;) gt(S, Ot(x)), G -= E.dt, e += 1;
-			e === cn && (G = 0);
-		} else G = 0;
-		ut(), rt += 1, rt % 4 == 0 && Ye(), q = r.requestAnimationFrame(it);
+			for (; q >= O.dt && e < dn;) mt(w, Et(C)), q -= O.dt, e += 1;
+			e === dn && (q = 0);
+		} else q = 0;
+		gt(), dt += 1, dt % 4 == 0 && Xe(), ut = r.requestAnimationFrame(ft);
 	};
-	function st() {
-		return L.getBoundingClientRect().width >= ln;
+	function pt() {
+		return L.getBoundingClientRect().width >= fn;
 	}
-	function ut() {
+	function gt() {
 		let e = L.getBoundingClientRect(), t = Math.min(r.devicePixelRatio || 1, 2), n = Math.max(1, Math.round(e.width)), i = Math.max(1, Math.round(e.height));
 		(L.width !== Math.round(n * t) || L.height !== Math.round(i * t)) && (L.width = Math.round(n * t), L.height = Math.round(i * t));
-		let a = Math.round(Math.hypot(S.you.car.vx, S.you.car.vy) * 3.6);
-		on(Te, {
-			track: S.track,
-			paths: C,
-			lot: S.lot,
-			knocked: S.yourCones,
-			flights: S.flights,
-			you: S.you,
-			ghost: S.ghost,
-			marks: S.marks,
-			whole: _ ?? st(),
+		let a = Math.round(Math.hypot(w.you.car.vx, w.you.car.vy) * 3.6);
+		ln(Ee, {
+			track: w.track,
+			paths: T,
+			lot: w.lot,
+			knocked: w.yourCones,
+			flights: w.flights,
+			you: w.you,
+			ghost: w.ghost,
+			marks: w.marks,
+			whole: _ ?? pt(),
 			readout: [
-				`${X(_t(S))}`,
+				`${Y(ht(w))}`,
 				`${a} km/h`,
-				...Xe(),
-				...Ze()
+				...Qe(),
+				...$e()
 			],
-			banner: Qe(),
-			glow: ue()
+			banner: et(),
+			glow: ce()
 		}, [n, i], t);
 	}
-	return We(!1), U(!0, !1), Ve(), Ye(), q = r.requestAnimationFrame(it), { destroy() {
-		r.cancelAnimationFrame(q), r.removeEventListener("keydown", et), r.removeEventListener("keyup", tt), r.removeEventListener("blur", nt), ie(e, $);
+	return Je(!1), W(!0, !1), We(), Xe(), ut = r.requestAnimationFrame(ft), { destroy() {
+		r.cancelAnimationFrame(ut), r.removeEventListener("keydown", nt), r.removeEventListener("keyup", rt), r.removeEventListener("blur", ot), ne(e, $);
 	} };
 }
 // src/games/drift-racers.ts
-var yn = new v(new URL(
+var Sn = new v(new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-)), bn = u($, (e) => vn(e, yn));
-export { bn as mount };
+)), Cn = u($, (e) => xn(e, Sn));
+export { Cn as mount };
