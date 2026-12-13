@@ -2290,23 +2290,30 @@ var sn = [
 	rule: "Rule driver"
 };
 function ln(e, t) {
-	return e === "rule" ? [] : e === "ppo" ? t ? ["ppo-drift"] : ["ppo", "ppo-all"] : [e];
+	return e === "rule" ? [] : e === "ppo" ? t ? ["ppo-drift"] : ["ppo-race", "ppo-all"] : [e];
 }
 function un(e, t, n, r, i, a = 1, o = void 0) {
 	let s = [];
 	for (let c of sn.slice(sn.indexOf(r))) {
-		let r = ln(c, n), l = r.length === 0 ? [wt] : r.map((e) => i[e]), u = !1;
+		let r = ln(c, n), l = r.length === 0 ? [wt] : r.map((e) => i[e]), u = !1, d;
 		for (let r of l) {
 			if (r === void 0) continue;
 			u = !0;
 			let i = tn(e, t, n, r, a, o);
-			if (i !== void 0 || c === "rule") return {
+			if (c === "rule") return {
 				name: c,
 				driver: r,
 				lap: i,
 				offTrack: s
 			};
+			i !== void 0 && (d === void 0 || !n && d.lap !== void 0 && i < d.lap) && (d = {
+				name: c,
+				driver: r,
+				lap: i,
+				offTrack: s
+			});
 		}
+		if (d !== void 0) return d;
 		u && l.every((e) => e !== void 0) && s.push(c);
 	}
 	throw Error("The rule driver is always last, so a ghost is always picked.");
@@ -4503,7 +4510,7 @@ function Xi(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
 	s(n, Pi, Ui);
 	let i = ne(e, Pi);
-	e.dataset.version = "d23634a";
+	e.dataset.version = "0a3920b";
 	let a = Ki(), o = [
 		...a.generated,
 		...a.handmade,
