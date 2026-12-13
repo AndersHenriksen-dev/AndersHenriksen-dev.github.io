@@ -2725,7 +2725,7 @@ function Tt(e, t) {
 	return (r, i, a) => ((n === void 0 || i.steps % t === 0) && (n = wt(e, r, i, a)), n);
 }
 // src/shell/trophies.ts
-var Et = 200;
+var Et = 2e4;
 function Dt(e) {
 	if (e === null) return /* @__PURE__ */ new Set();
 	try {
@@ -7149,7 +7149,7 @@ function ks(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
 	s(n, us, xs + ne);
 	let i = re(e, us);
-	e.dataset.version = "803ee04";
+	e.dataset.version = "ef86b20";
 	let a = Ts(), o = a.flatMap((e) => e.tracks), c = (e) => a.find((t) => t.tracks.includes(e)), l = a[0].tracks[0], u = 0, d, f = !1, m = !1, h = 1, g = "ppo", _ = {}, v = !1, x, C = !1, w = 1, ae = yn(), T = Zt(l.track, 1), oe = co(T.track), se = new Bn(), E = new ls(), ce = new ns(), le = new es(), ue = new Xn(), de = [
 		ce,
 		...os(),
