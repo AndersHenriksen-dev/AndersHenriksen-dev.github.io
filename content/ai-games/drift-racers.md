@@ -29,7 +29,7 @@ There are four levels of tracks made from a seed and 12 tracks drawn by hand, an
 road and how much is dirt. Nine cone lots are built for drifting, where the whole lot is asphalt and a lane of cones
 marks the course, so you can swing wide and keep a drift going, and every cone you knock over adds half a second to
 your result. They run from long flowing bends to quick left-right swaps and tight hairpins where you have to slow down
-inside the drift to keep it off the cones, and three have no long straights at all, so every bend runs into the next. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
+inside the drift to keep it off the cones, and three have no long straights at all, so every bend runs into the next. Random lot makes you a new one every time you press New track, all bends and no long straights, but it has no cups to win. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
 a later version.
 
 Every hand-made track and cone lot has a cup for each ghost in the dry, in the wet, in drift mode and in drift mode
