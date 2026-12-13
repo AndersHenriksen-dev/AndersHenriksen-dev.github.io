@@ -2268,7 +2268,11 @@ var K = {
 	chargeSparks: 8,
 	fizzle: .25,
 	windup: 1.6,
-	pullOut: .55,
+	pullOut: .7,
+	punch: .18,
+	punchIn: .07,
+	punchWobble: 1.3,
+	punchSettle: 4.5,
 	dim: .5,
 	crouch: .3,
 	rumble: 5,
@@ -2300,7 +2304,11 @@ var on = class {
 		}), _(this, "time", 0), _(this, "winAge", void 0), _(this, "calm", !1);
 	}
 	advance(e, t, n) {
-		this.hold = Math.max(0, this.hold - e), this.calm = n.calm, this.winAge !== void 0 && this.winAge < K.windup && (this.winAge += e, this.winAge >= K.windup ? this.hit(tn.win, n) : this.shakeLeft = Math.max(this.shakeLeft, K.rumble * this.windup() ** 2)), this.time += e, this.charge.fading = Math.max(0, this.charge.fading - e), this.lastCone += e, this.squash.age += e, this.flash !== void 0 && (this.flash.age += e, this.flash.age > K.flashLife && (this.flash = void 0));
+		if (this.hold = Math.max(0, this.hold - e), this.calm = n.calm, this.winAge !== void 0) {
+			let t = this.winding();
+			this.winAge = Math.min(this.winAge + e, K.windup + 10), t && !this.winding() ? this.hit(tn.win, n) : this.winding() && (this.shakeLeft = Math.max(this.shakeLeft, K.rumble * this.windup() ** 2));
+		}
+		this.time += e, this.charge.fading = Math.max(0, this.charge.fading - e), this.lastCone += e, this.squash.age += e, this.flash !== void 0 && (this.flash.age += e, this.flash.age > K.flashLife && (this.flash = void 0));
 		for (let t of this.rings) t.age += e;
 		this.rings = this.rings.filter((e) => e.age < K.ringLife), this.shakeLeft *= Math.exp(-K.shakeDecay * e);
 		let { session: r } = n, i = r.yourDrift, a = {
@@ -2351,9 +2359,18 @@ var on = class {
 		return this.hold > 0 || this.winding();
 	}
 	zoom() {
-		if (this.calm) return 1;
-		let e = this.windup(), t = e * e * (3 - 2 * e);
-		return 1 - (1 - K.pullOut) * t;
+		if (this.calm || this.winAge === void 0) return 1;
+		if (this.winding()) {
+			let e = this.windup(), t = e * e * (3 - 2 * e);
+			return 1 - (1 - K.pullOut) * t;
+		}
+		let e = this.winAge - K.windup;
+		if (e < K.punchIn) {
+			let t = 1 - (1 - e / K.punchIn) ** 3;
+			return K.pullOut + (1 + K.punch - K.pullOut) * t;
+		}
+		let t = e - K.punchIn;
+		return 1 + K.punch * Math.exp(-K.punchSettle * t) * Math.cos(2 * Math.PI * K.punchWobble * t);
 	}
 	revealed() {
 		return !this.winding();
@@ -2997,7 +3014,7 @@ function nr(e, t) {
 	let n = e.ownerDocument, r = n.defaultView ?? window;
 	s(n, $, Yn);
 	let i = te(e, $);
-	e.dataset.version = "321c8c4";
+	e.dataset.version = "91938f8";
 	let a = Qn(), o = [
 		...a.generated,
 		...a.handmade,
