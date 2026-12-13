@@ -19,10 +19,11 @@ the more each second is worth, so the best score comes from holding one drift fo
 
 You pick the ghost you race. The self-taught ghost is a small network that learned by racing on its own and was
 rewarded for fast laps, so it drifts hard and laps 3 to 6 seconds faster than the others. It still goes off on many
-tracks, and then the next easier ghost races instead. The copycat ghost learned by copying the rule driver and finishes
+tracks, and then the next easier ghost races instead. In drift mode a second self-taught network races in its place,
+trained on the drift score instead of the lap time. The copycat ghost learned by copying the rule driver and finishes
 almost every track, and the rule driver aims at a point on the middle of the track ahead and brakes early enough for
 each bend to keep its grip. Both networks run in your browser.
 
 There are four levels of tracks made from a seed and 12 tracks drawn by hand, and each shows how much of the lap is
-road and how much is dirt. Your best lap on each track is kept in your browser. A ghost trained on drift mode's
-score comes in a later version, along with drawing your own track.
+road and how much is dirt. Your best lap on each track is kept in your browser. Drawing your own track comes in
+a later version.
