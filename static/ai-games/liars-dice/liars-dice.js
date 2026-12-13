@@ -289,15 +289,88 @@ function oe(t, n) {
 function se(e, t) {
 	e.replaceChildren(), e.classList.remove("ai-game", `ai-game--${t}`);
 }
+// src/shell/trophies.ts
+var ce = 200;
+function le(e) {
+	if (e === null) return /* @__PURE__ */ new Set();
+	try {
+		let t = JSON.parse(e);
+		return Array.isArray(t) ? new Set(t.filter((e) => typeof e == "string").slice(0, ce)) : /* @__PURE__ */ new Set();
+	} catch {
+		return /* @__PURE__ */ new Set();
+	}
+}
+function ue(e) {
+	try {
+		return e.localStorage;
+	} catch {
+		return;
+	}
+}
+var de = class {
+	constructor(e, t) {
+		o(this, "storage", void 0), o(this, "key", void 0), o(this, "won", void 0), this.storage = t, this.key = `${e}:trophies`;
+		let n = null;
+		try {
+			n = t?.getItem(this.key) ?? null;
+		} catch {}
+		this.won = le(n);
+	}
+	has(e) {
+		return this.won.has(e);
+	}
+	count(e) {
+		return e.filter((e) => this.won.has(e.id)).length;
+	}
+	award(e) {
+		if (this.won.has(e)) return !1;
+		this.won.add(e);
+		try {
+			this.storage?.setItem(this.key, JSON.stringify([...this.won]));
+		} catch {}
+		return !0;
+	}
+}, fe = "http://www.w3.org/2000/svg", pe = "M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z";
+function me(e) {
+	let t = e.createElementNS(fe, "svg");
+	t.setAttribute("viewBox", "0 0 24 24"), t.setAttribute("class", "ag-trophy-cup"), t.setAttribute("aria-hidden", "true");
+	let n = e.createElementNS(fe, "path");
+	return n.setAttribute("d", pe), t.append(n), t;
+}
+var he = "\n.ai-game .ag-trophies { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }\n.ai-game .ag-trophy { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ag-muted); }\n.ai-game .ag-trophy-cup { width: 20px; height: 20px; flex: none; fill: var(--ag-raised); stroke: var(--ag-line); stroke-width: 1; }\n.ai-game .ag-trophy.ag-won { color: var(--ag-ink); }\n.ai-game .ag-trophy.ag-won .ag-trophy-cup { fill: var(--ag-warn); stroke: var(--ag-warn); }\n";
+function ge(t) {
+	t.getElementById("ag-trophy-css") || t.head.append(e("style", { id: "ag-trophy-css" }, he));
+}
+function _e(t, r, i, a) {
+	ge(t);
+	let o = e("p", { class: "ag-muted" }), s = e("ul", { class: "ag-trophies" }), c = i.map((n) => {
+		let r = e("span", { class: "ag-sr-only" }), i = e("li", { class: "ag-trophy" }, me(t), e("span", {}, n.label), r);
+		return s.append(i), {
+			o: n,
+			item: i,
+			state: r
+		};
+	}), l = () => {
+		for (let { o: e, item: t, state: n } of c) {
+			let i = r.has(e.id);
+			t.classList.toggle("ag-won", i), t.title = i ? "Beaten" : "Not beaten yet", n.textContent = i ? ", beaten" : ", not beaten yet";
+		}
+		o.textContent = `${r.count(i)} of ${i.length} beaten`;
+	};
+	return l(), {
+		element: n("Trophies", o, s, e("p", { class: "ag-muted" }, `${a} Your trophies are kept in this browser only, so they stay on this device and nothing is sent anywhere.`)),
+		refresh: l
+	};
+}
 // src/liars/charts.ts
-var ce = "http://www.w3.org/2000/svg", _ = 320, v = {
+var ve = "http://www.w3.org/2000/svg", _ = 320, v = {
 	left: 40,
 	right: 16,
 	top: 8,
 	bottom: 22
 };
 function y(e, t) {
-	let n = document.createElementNS(ce, e);
+	let n = document.createElementNS(ve, e);
 	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
 	return n;
 }
@@ -312,7 +385,7 @@ function b(e, t, n, r = "start") {
 function x(e) {
 	return e >= 1e9 ? `${e / 1e9}B` : e >= 1e6 ? `${e / 1e6}M` : e >= 1e3 ? `${e / 1e3}K` : e < .001 ? `1e${Math.round(Math.log10(e))}` : String(Number(e.toPrecision(3)));
 }
-function le(e, t, n, r = 180) {
+function ye(e, t, n, r = 180) {
 	let i = y("svg", {
 		class: "ag-chart",
 		viewBox: `0 0 ${_} ${r + Math.ceil(e.length / 2) * 16 + 14}`,
@@ -611,7 +684,7 @@ var S = {
 	}
 };
 // src/liars/results.ts
-function ue(e, t) {
+function be(e, t) {
 	let n = e[t];
 	if (!n) throw Error(`No results for ${t}.`);
 	return {
@@ -654,14 +727,14 @@ function A(e, t) {
 function j(e, t, n) {
 	return t.filter((t) => t === n || e.onesWild && t === 1 && n !== 1).length;
 }
-function de(e, t, n) {
+function xe(e, t, n) {
 	let [r, i] = D(e, t);
 	return j(e, n[0], i) + j(e, n[1], i) >= r;
 }
-function fe(e, t, n) {
+function Se(e, t, n) {
 	if (!O(e, t) || t.length < 2) throw Error(`${t.join(",")} is not a finished round`);
 	let r = k(t.slice(0, -1));
-	return (de(e, t[t.length - 2], n) ? r : 1 - r) === 1 ? 1 : -1;
+	return (xe(e, t[t.length - 2], n) ? r : 1 - r) === 1 ? 1 : -1;
 }
 function M(e, t) {
 	let n = [], r = (i, a) => {
@@ -681,7 +754,7 @@ function P(e, t) {
 	return r / e.faces ** t.length;
 }
 // src/liars/bots.ts
-var pe = class {
+var Ce = class {
 	constructor(e) {
 		o(this, "game", void 0), this.game = e;
 	}
@@ -691,22 +764,22 @@ var pe = class {
 		return n;
 	}
 };
-function me(e, t) {
+function we(e, t) {
 	let n = 1;
 	for (let r = 1; r <= t; r++) n = n * (e - t + r) / r;
 	return n;
 }
-function he(e, t, n) {
+function Te(e, t, n) {
 	if (n <= 0) return 1;
 	let r = 0;
-	for (let i = n; i <= e; i++) r += me(e, i) * t ** i * (1 - t) ** (e - i);
+	for (let i = n; i <= e; i++) r += we(e, i) * t ** i * (1 - t) ** (e - i);
 	return r;
 }
 function F(e, t, n) {
 	let [r, i] = D(e, n), a = (e.onesWild && i !== 1 ? 2 : 1) / e.faces;
-	return he(C(e) - t.length, a, r - j(e, t, i));
+	return Te(C(e) - t.length, a, r - j(e, t, i));
 }
-var ge = class {
+var Ee = class {
 	constructor(e, t, n) {
 		o(this, "game", void 0), o(this, "callBelow", void 0), o(this, "bluffRate", void 0), this.game = e, this.callBelow = t, this.bluffRate = n;
 	}
@@ -726,7 +799,7 @@ var ge = class {
 function I(e) {
 	return 2 * e.faces + 2 * T(e) + 3;
 }
-function _e(e, t, n, r) {
+function De(e, t, n, r) {
 	let i = e.faces, a = T(e), o = new Float32Array(I(e));
 	for (let e = 1; e <= i; e++) o[e - 1] = n.filter((t) => t === e).length / n.length;
 	for (let e of r) o[i + e] = 1;
@@ -740,7 +813,7 @@ function _e(e, t, n, r) {
 function L(e) {
 	return e.join("");
 }
-function ve(e) {
+function Oe(e) {
 	let t = 0;
 	for (let n = e; n; n &= n - 1) t++;
 	return t;
@@ -748,13 +821,13 @@ function ve(e) {
 function R(e, t) {
 	return t === 0 ? e : e - t + 1;
 }
-var ye = class {
+var ke = class {
 	constructor(e, t) {
 		o(this, "game", void 0), o(this, "bytes", void 0), o(this, "bids", void 0), o(this, "hands", void 0), o(this, "offsets", [[], []]), o(this, "ranks", []), o(this, "acting", []), this.game = e, this.bytes = new Uint8Array(t), this.bids = T(e), this.hands = [0, 1].map((t) => new Map(M(e, t).map((e, t) => [L(e), t])));
 		for (let e = 0; e <= this.bids; e++) {
 			let t = e === 0 ? 1 : 2 ** (e - 1), n = e === 0 ? 0 : 2 ** (e - 1), r = new Int32Array(t), i = [0, 0];
 			for (let e = 0; e < t; e++) {
-				let t = ve(n + e) % 2;
+				let t = Oe(n + e) % 2;
 				r[e] = i[t], i[t] += 1;
 			}
 			this.ranks.push(r), this.acting.push(i);
@@ -775,11 +848,11 @@ var ye = class {
 		}), d;
 	}
 };
-function be(e) {
+function Ae(e) {
 	let t = e & 32768 ? -1 : 1, n = e >> 10 & 31, r = e & 1023;
 	return n === 0 ? t * 2 ** -14 * (r / 1024) : n === 31 ? r ? NaN : t * 1e400 : t * 2 ** (n - 15) * (1 + r / 1024);
 }
-var xe = class {
+var je = class {
 	constructor(e, t, n, r) {
 		o(this, "game", void 0), o(this, "layers", []), this.game = e;
 		let i = [
@@ -790,7 +863,7 @@ var xe = class {
 		if (a.byteLength !== 2 * s) throw Error(`The network file has ${a.byteLength} bytes, expected ${2 * s}.`);
 		let c = 0, l = (e) => {
 			let t = new Float32Array(e);
-			for (let n = 0; n < e; n++) t[n] = be(a.getUint16(2 * (c + n), !0));
+			for (let n = 0; n < e; n++) t[n] = Ae(a.getUint16(2 * (c + n), !0));
 			return c += e, t;
 		};
 		for (let e = 1; e < i.length; e++) {
@@ -804,7 +877,7 @@ var xe = class {
 		}
 	}
 	probabilities(e, t) {
-		let n = _e(this.game, k(t), e, t);
+		let n = De(this.game, k(t), e, t);
 		this.layers.forEach((e, t) => {
 			let r = new Float32Array(e.outputs);
 			r.set(e.bias);
@@ -840,17 +913,23 @@ function V(e, t, n, r, i) {
 		s + j(e, t, o) >= a && (c += i[n]);
 	}), c;
 }
-function Se(e, t, n) {
+function Me(e, t, n) {
 	let r = M(e, t);
 	return Array.from({ length: e.faces }, (t, i) => r.reduce((t, r, a) => t + (j(e, r, i + 1) > 0 ? n[a] : 0), 0));
 }
+function Ne(e) {
+	return e.you >= 5 && e.you > e.bot;
+}
+function H(e, t) {
+	return `${e}:${t}`;
+}
 // src/liars/styles.ts
-var Ce = "\n.ai-game--liars-dice {\n  --ld-die: #e9eef5;\n  --ld-pip: #0d141d;\n  --ld-hidden: var(--ag-raised);\n}\n.ai-game--liars-dice .ld-table {\n  display: flex; flex-direction: column; gap: 10px; padding: var(--ag-gap);\n  border-radius: var(--ag-radius); background: var(--ag-bg);\n}\n.ai-game--liars-dice .ld-hand { display: flex; align-items: center; gap: 8px; min-height: 44px; }\n.ai-game--liars-dice .ld-who { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-die { width: 40px; height: 40px; flex: none; }\n.ai-game--liars-dice .ld-die-small { width: 18px; height: 18px; vertical-align: -4px; }\n.ai-game--liars-dice .ld-log {\n  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-height: 28px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-log li { display: flex; gap: 8px; align-items: center; }\n.ai-game--liars-dice .ld-log .ld-by { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-odds { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-liar { color: var(--ag-warn); font-weight: 600; }\n.ai-game--liars-dice .ld-grid { display: grid; gap: 4px; }\n.ai-game--liars-dice .ld-grid .ag-button {\n  min-height: 36px; padding: 4px 2px; display: flex; align-items: center; justify-content: center; gap: 2px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }\n.ai-game--liars-dice .ld-score { font-variant-numeric: tabular-nums; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-score strong { color: var(--ag-ink); }\n.ai-game--liars-dice .ld-hint { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-bars { display: grid; grid-template-columns: 22px minmax(0, 1fr) 42px; gap: 4px 8px; align-items: center; }\n.ai-game--liars-dice .ld-bars.ld-named { grid-template-columns: 112px minmax(0, 1fr) 42px; }\n.ai-game--liars-dice .ld-bars.ld-named > span:nth-child(3n + 1) { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-bars .ag-meter > span { transition: width 250ms ease; }\n.ai-game--liars-dice .ld-bars .ld-pct { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-win { color: var(--ag-good); }\n.ai-game--liars-dice .ld-loss { color: var(--ag-bad); }\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--liars-dice .ld-bars .ag-meter > span { transition: none; }\n}\n";
-function we(e) {
-	h(e, "liars-dice", Ce);
+var Pe = "\n.ai-game--liars-dice {\n  --ld-die: #e9eef5;\n  --ld-pip: #0d141d;\n  --ld-hidden: var(--ag-raised);\n}\n.ai-game--liars-dice .ld-table {\n  display: flex; flex-direction: column; gap: 10px; padding: var(--ag-gap);\n  border-radius: var(--ag-radius); background: var(--ag-bg);\n}\n.ai-game--liars-dice .ld-trophy { color: var(--ag-warn); font-weight: 600; }\n.ai-game--liars-dice .ld-trophy:empty { display: none; }\n.ai-game--liars-dice .ld-hand { display: flex; align-items: center; gap: 8px; min-height: 44px; }\n.ai-game--liars-dice .ld-who { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-die { width: 40px; height: 40px; flex: none; }\n.ai-game--liars-dice .ld-die-small { width: 18px; height: 18px; vertical-align: -4px; }\n.ai-game--liars-dice .ld-log {\n  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-height: 28px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-log li { display: flex; gap: 8px; align-items: center; }\n.ai-game--liars-dice .ld-log .ld-by { width: 76px; font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-odds { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-log .ld-liar { color: var(--ag-warn); font-weight: 600; }\n.ai-game--liars-dice .ld-grid { display: grid; gap: 4px; }\n.ai-game--liars-dice .ld-grid .ag-button {\n  min-height: 36px; padding: 4px 2px; display: flex; align-items: center; justify-content: center; gap: 2px;\n  font-variant-numeric: tabular-nums;\n}\n.ai-game--liars-dice .ld-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }\n.ai-game--liars-dice .ld-score { font-variant-numeric: tabular-nums; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-score strong { color: var(--ag-ink); }\n.ai-game--liars-dice .ld-hint { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-bars { display: grid; grid-template-columns: 22px minmax(0, 1fr) 42px; gap: 4px 8px; align-items: center; }\n.ai-game--liars-dice .ld-bars.ld-named { grid-template-columns: 112px minmax(0, 1fr) 42px; }\n.ai-game--liars-dice .ld-bars.ld-named > span:nth-child(3n + 1) { font-size: 13px; color: var(--ag-muted); }\n.ai-game--liars-dice .ld-bars .ag-meter > span { transition: width 250ms ease; }\n.ai-game--liars-dice .ld-bars .ld-pct { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }\n.ai-game--liars-dice .ld-win { color: var(--ag-good); }\n.ai-game--liars-dice .ld-loss { color: var(--ag-bad); }\n@media (prefers-reduced-motion: reduce) {\n  .ai-game--liars-dice .ld-bars .ag-meter > span { transition: none; }\n}\n";
+function Fe(e) {
+	h(e, "liars-dice", Pe);
 }
 // src/liars/page.ts
-var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
+var U = "liars-dice", Ie = 600, W = S.games, Le = S.bots, G = [
 	{
 		id: "easy",
 		label: "Easy",
@@ -875,7 +954,7 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 		bot: "trained",
 		about: "Expert is the trained bot, which bluffs as often as the training found it should and works out what your bids say about your dice."
 	}
-], G = [
+], K = [
 	"zero",
 	"one",
 	"two",
@@ -887,7 +966,7 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 	"eight",
 	"nine",
 	"ten"
-], K = [
+], q = [
 	"",
 	"one",
 	"two",
@@ -898,7 +977,7 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 	"seven",
 	"eight",
 	"nine"
-], q = [
+], J = [
 	"",
 	"ones",
 	"twos",
@@ -909,7 +988,7 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 	"sevens",
 	"eights",
 	"nines"
-], J = {
+], Y = {
 	cfr_plus: "CFR+",
 	external: "MCCFR external",
 	outcome: "MCCFR outcome",
@@ -917,20 +996,20 @@ var H = "liars-dice", Te = 600, U = S.games, Ee = S.bots, W = [
 	truthful: "Truthful",
 	probabilist: "Probabilist",
 	random: "Random"
-}, De = {
+}, Re = {
 	cfr_plus: 1,
 	external: 2,
 	outcome: 3,
 	deep_cfr: 4
 };
-function Y(e, t) {
+function X(e, t) {
 	let [n, r] = D(e, t);
-	return `${G[n] ?? n} ${n === 1 ? K[r] : q[r]}`;
+	return `${K[n] ?? n} ${n === 1 ? q[r] : J[r]}`;
 }
-function X(e) {
+function Z(e) {
 	return `${Math.round(100 * e)}%`;
 }
-var Oe = {
+var ze = {
 	1: [[20, 20]],
 	2: [[12, 12], [28, 28]],
 	3: [
@@ -960,7 +1039,7 @@ var Oe = {
 		[28, 30]
 	]
 };
-function Z(e, t = !1) {
+function Q(e, t = !1) {
 	let n = "http://www.w3.org/2000/svg", r = document.createElementNS(n, "svg");
 	r.setAttribute("viewBox", "0 0 40 40"), r.setAttribute("class", t ? "ld-die ld-die-small" : "ld-die"), r.setAttribute("aria-hidden", "true");
 	let i = document.createElementNS(n, "rect");
@@ -972,7 +1051,7 @@ function Z(e, t = !1) {
 		rx: 8
 	})) i.setAttribute(e, String(t));
 	i.setAttribute("fill", e === null ? "var(--ld-hidden)" : "var(--ld-die)"), r.append(i);
-	let a = e === null ? void 0 : Oe[e];
+	let a = e === null ? void 0 : ze[e];
 	if (a) for (let [e, t] of a) {
 		let i = document.createElementNS(n, "circle");
 		i.setAttribute("cx", String(e)), i.setAttribute("cy", String(t)), i.setAttribute("r", "3.8"), i.setAttribute("fill", "var(--ld-pip)"), r.append(i);
@@ -990,11 +1069,11 @@ function Z(e, t = !1) {
 	}
 	return r;
 }
-function Q(e, t) {
+function Be(e, t) {
 	let n = new Uint32Array(e);
 	return crypto.getRandomValues(n), Array.from(n, (e) => e % t + 1).sort((e, t) => e - t);
 }
-function ke(e) {
+function Ve(e) {
 	let t = Math.random(), n = 0;
 	for (let r = 0; r < e.length; r++) {
 		let i = e[r];
@@ -1013,7 +1092,7 @@ function $(t, n = 1, r = !1) {
 	}
 	return i;
 }
-var Ae = class {
+var He = class {
 	constructor(r, i) {
 		o(this, "root", void 0), o(this, "frame", void 0), o(this, "loader", void 0), o(this, "trained", /* @__PURE__ */ new Map()), o(this, "variant", "1v1"), o(this, "level", "easy"), o(this, "round", null), o(this, "roundsPlayed", 0), o(this, "humanSeat", 0), o(this, "score", {
 			you: 0,
@@ -1031,7 +1110,7 @@ var Ae = class {
 			class: "ld-grid",
 			role: "group",
 			"aria-label": "Your bid"
-		})), o(this, "liarButton", t("Liar!", () => this.humanAct(E(this.game)), { class: "ag-button ag-primary" })), o(this, "dealButton", t("Deal", () => void this.deal(), {})), o(this, "beliefPanel", e("div", { class: "ag-panel-body" })), o(this, "oddsPanel", e("div", { class: "ag-panel-body" })), o(this, "learnedPanel", e("div", { class: "ag-panel-body" })), o(this, "onKey", (e) => {
+		})), o(this, "liarButton", t("Liar!", () => this.humanAct(E(this.game)), { class: "ag-button ag-primary" })), o(this, "dealButton", t("Deal", () => void this.deal(), {})), o(this, "beliefPanel", e("div", { class: "ag-panel-body" })), o(this, "oddsPanel", e("div", { class: "ag-panel-body" })), o(this, "learnedPanel", e("div", { class: "ag-panel-body" })), o(this, "trophies", void 0), o(this, "shelf", null), o(this, "trophyLine", e("p", { class: "ld-trophy" })), o(this, "onKey", (e) => {
 			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
 			let t = e.target;
 			if (t instanceof Element && t.closest("input, textarea, select")) return;
@@ -1039,13 +1118,13 @@ var Ae = class {
 			if (!(n !== null && this.root.contains(n)) && !ae(this.root)) return;
 			let r = e.key.toLowerCase();
 			r === "l" && this.humanToAct && this.round.history.length ? (e.preventDefault(), this.humanAct(E(this.game))) : r === "n" && (this.round === null || this.over) && (e.preventDefault(), this.deal());
-		}), this.root = r, this.loader = new s(i), this.frame = oe(r, H);
+		}), this.root = r, this.loader = new s(i), this.frame = oe(r, U), this.trophies = new de(U, ue(r.ownerDocument.defaultView ?? window));
 		let a = e("div", {
 			class: "ag-row",
 			role: "group",
 			"aria-label": "Game"
 		});
-		for (let [e, n] of Object.entries(U)) {
+		for (let [e, n] of Object.entries(W)) {
 			let r = t(n.label, () => this.setVariant(e), { "aria-pressed": "false" });
 			this.variantButtons.set(e, r), a.append(r);
 		}
@@ -1054,22 +1133,22 @@ var Ae = class {
 			role: "group",
 			"aria-label": "Opponent"
 		});
-		for (let e of W) {
+		for (let e of G) {
 			let n = t(e.label, () => this.setLevel(e.id), { "aria-pressed": "false" });
 			this.levelButtons.set(e.id, n), c.append(n);
 		}
 		this.frame.top.append(a, this.scoreText);
 		let l = e("div", { class: "ld-table" }, this.botHand, this.log, this.yourHand);
-		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Each bid has to be higher than the last one, either more dice or the same number of a higher face. Call liar when you think the last bid is false, and whoever was wrong loses the round. You can also press L to call liar and N to deal.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
+		this.frame.stage.append(e("div", { class: "ld-levels" }, e("span", { class: "ld-hint" }, "Opponent"), c), this.levelText, l, this.status, this.trophyLine, this.grid, e("div", { class: "ag-row" }, this.liarButton, this.dealButton), e("p", { class: "ld-hint" }, "Each bid has to be higher than the last one, either more dice or the same number of a higher face. Call liar when you think the last bid is false, and whoever was wrong loses the round. You can also press L to call liar and N to deal.")), this.frame.side.append(n("What the bot believes", this.beliefPanel), n("Your odds", this.oddsPanel), n("How the bot learned", this.learnedPanel)), r.ownerDocument.addEventListener("keydown", this.onKey), this.setVariant("1v1");
 	}
 	destroy() {
-		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, H);
+		clearTimeout(this.timer), this.root.ownerDocument.removeEventListener("keydown", this.onKey), se(this.root, U);
 	}
 	get game() {
-		return ue(U, this.variant);
+		return be(W, this.variant);
 	}
 	get results() {
-		return U[this.variant];
+		return W[this.variant];
 	}
 	get botSeat() {
 		return 1 - this.humanSeat;
@@ -1077,14 +1156,14 @@ var Ae = class {
 	setVariant(e) {
 		this.variant = e;
 		for (let [t, n] of this.variantButtons) n.setAttribute("aria-pressed", String(t === e));
-		this.renderLearned();
+		this.renderLearned(), this.renderShelf();
 		let t = this.levelButtons.get("expert");
 		t.disabled = !this.hasTrained, t.title = this.hasTrained ? "" : this.results.note, this.setLevel(this.level === "expert" && !this.hasTrained ? "hard" : this.level);
 	}
 	setLevel(e) {
 		this.level = e;
 		for (let [t, n] of this.levelButtons) n.setAttribute("aria-pressed", String(t === e));
-		let t = W.find((t) => t.id === e).about;
+		let t = G.find((t) => t.id === e).about;
 		this.levelText.textContent = this.hasTrained ? t : `${t} There is no Expert bot for this game yet. ${this.results.note}`, this.restart();
 	}
 	get hasTrained() {
@@ -1094,15 +1173,15 @@ var Ae = class {
 		clearTimeout(this.timer), this.round = null, this.score = {
 			you: 0,
 			bot: 0
-		}, this.roundsPlayed = 0, this.render(), this.describeDownload();
+		}, this.roundsPlayed = 0, this.trophyLine.textContent = "", this.render(), this.describeDownload();
 	}
 	get usesTrained() {
 		return this.level === "expert";
 	}
 	opponent() {
 		if (this.usesTrained) return this.trained.get(this.variant);
-		let e = Ee[W.find((e) => e.id === this.level).bot];
-		return e ? new ge(this.game, e.callBelow, e.bluffRate) : new pe(this.game);
+		let e = Le[G.find((e) => e.id === this.level).bot];
+		return e ? new Ee(this.game, e.callBelow, e.bluffRate) : new Ce(this.game);
 	}
 	async describeDownload() {
 		let e = this.variant;
@@ -1117,7 +1196,7 @@ var Ae = class {
 		let n = this.game;
 		this.loading = !0, this.render();
 		try {
-			let t = await this.loader.entry(e), r = await this.loader.load(e, (e) => t.settings ? new xe(n, e, t.settings.hidden, t.settings.hiddenLayers) : new ye(n, e), (e, t) => this.setStatus(`Loading the bot: ${c(e)} of ${c(t)}`, !1));
+			let t = await this.loader.entry(e), r = await this.loader.load(e, (e) => t.settings ? new je(n, e, t.settings.hidden, t.settings.hiddenLayers) : new ke(n, e), (e, t) => this.setStatus(`Loading the bot: ${c(e)} of ${c(t)}`, !1));
 			return this.trained.set(e, r), r;
 		} catch (e) {
 			return this.setStatus(e instanceof Error ? e.message : "The bot could not be loaded.", !0), null;
@@ -1131,7 +1210,7 @@ var Ae = class {
 		if (!await this.strategy() || e !== this.variant || t !== this.level) return;
 		let n = this.game;
 		this.humanSeat = this.roundsPlayed % 2, this.round = {
-			hands: [Q(n.dice[0], n.faces), Q(n.dice[1], n.faces)],
+			hands: [Be(n.dice[0], n.faces), Be(n.dice[1], n.faces)],
 			history: [],
 			botOdds: /* @__PURE__ */ new Map()
 		}, this.setStatus("", !1), this.render(), this.scheduleBot();
@@ -1151,24 +1230,37 @@ var Ae = class {
 		e && !this.over && k(e.history) === this.botSeat && (clearTimeout(this.timer), this.timer = window.setTimeout(() => {
 			let t = this.opponent();
 			if (!t || this.round !== e) return;
-			let n = t.probabilities(e.hands[this.botSeat], e.history), r = ke(n);
+			let n = t.probabilities(e.hands[this.botSeat], e.history), r = Ve(n);
 			e.botOdds.set(e.history.length, n[r]), e.history.push(r), this.afterMove();
-		}, Te));
+		}, Ie));
 	}
 	afterMove() {
 		let e = this.round;
 		if (this.over) {
-			let t = fe(this.game, e.history, e.hands), n = (this.humanSeat === 0 ? t : -t) > 0;
-			n ? this.score.you += 1 : this.score.bot += 1, this.roundsPlayed += 1, this.setStatus(this.outcome(n), !1), this.frame.live.textContent = this.status.textContent;
+			let t = Se(this.game, e.history, e.hands), n = (this.humanSeat === 0 ? t : -t) > 0;
+			n ? this.score.you += 1 : this.score.bot += 1, this.roundsPlayed += 1, this.setStatus(this.outcome(n), !1), this.frame.live.textContent = this.status.textContent, this.awardTrophy();
 		} else {
 			let t = e.history[e.history.length - 1], n = k(e.history) === this.humanSeat ? "The bot" : "You";
-			this.frame.live.textContent = `${n} bid ${Y(this.game, t)}.`;
+			this.frame.live.textContent = `${n} bid ${X(this.game, t)}.`;
 		}
 		this.render(), this.scheduleBot();
 	}
+	renderShelf() {
+		let e = this.results.label, t = G.filter((e) => e.id !== "expert" || this.hasTrained).map((e) => ({
+			id: H(this.variant, e.id),
+			label: e.label
+		})), n = _e(this.root.ownerDocument, this.trophies, t, `These are the trophies for the ${e.toLowerCase()} game, and each game has its own. You win a bot's trophy once you have won 5 rounds against it and are ahead on the score, which starts again from zero when you change the game or the opponent.`);
+		this.shelf ? this.shelf.element.replaceWith(n.element) : this.frame.side.append(n.element), this.shelf = n;
+	}
+	awardTrophy() {
+		if (!Ne(this.score) || !this.trophies.award(H(this.variant, this.level))) return;
+		this.shelf?.refresh();
+		let e = G.find((e) => e.id === this.level).label;
+		this.trophyLine.textContent = `New trophy for beating ${e} in the ${this.results.label.toLowerCase()} game.`, this.frame.live.textContent = `${this.status.textContent} ${this.trophyLine.textContent}`;
+	}
 	outcome(e) {
-		let t = this.round, n = this.game, r = t.history[t.history.length - 2], [i, a] = D(n, r), o = j(n, t.hands[0], a) + j(n, t.hands[1], a), s = k(t.history.slice(0, -1)) === this.humanSeat ? "You" : "The bot", c = `${G[o] ?? o} ${o === 1 ? K[a] : q[a]}`, l = o >= i ? "so the bid was true" : "so the bid was false";
-		return `${s} called liar on ${Y(n, r)}. The table shows ${c}, ${l}. ${e ? "You win the round." : "The bot wins the round."}`;
+		let t = this.round, n = this.game, r = t.history[t.history.length - 2], [i, a] = D(n, r), o = j(n, t.hands[0], a) + j(n, t.hands[1], a), s = k(t.history.slice(0, -1)) === this.humanSeat ? "You" : "The bot", c = `${K[o] ?? o} ${o === 1 ? q[a] : J[a]}`, l = o >= i ? "so the bid was true" : "so the bid was false";
+		return `${s} called liar on ${X(n, r)}. The table shows ${c}, ${l}. ${e ? "You win the round." : "The bot wins the round."}`;
 	}
 	setStatus(e, t) {
 		this.status.textContent = e, this.status.classList.toggle("ag-error", t);
@@ -1177,7 +1269,7 @@ var Ae = class {
 		let t = this.game, n = this.round;
 		this.scoreText.replaceChildren("You ", e("strong", {}, String(this.score.you)), " : ", e("strong", {}, String(this.score.bot)), " Bot");
 		let r = n !== null && this.over, i = n ? n.hands[this.botSeat] : Array(t.dice[this.botSeat]).fill(0), a = n ? n.hands[this.humanSeat] : Array(t.dice[this.humanSeat]).fill(0);
-		this.botHand.replaceChildren(e("span", { class: "ld-who" }, "Bot"), ...i.map((e) => Z(r ? e : null)), e("span", { class: "ag-sr-only" }, r ? `The bot held ${i.join(", ")}.` : `The bot holds ${i.length} hidden dice.`)), this.yourHand.replaceChildren(e("span", { class: "ld-who" }, "You"), ...a.map((e) => Z(n ? e : null)), e("span", { class: "ag-sr-only" }, n ? `You hold ${a.join(", ")}.` : "No dice dealt yet.")), this.renderLog(), this.renderGrid(), this.liarButton.disabled = !this.humanToAct || n.history.length === 0;
+		this.botHand.replaceChildren(e("span", { class: "ld-who" }, "Bot"), ...i.map((e) => Q(r ? e : null)), e("span", { class: "ag-sr-only" }, r ? `The bot held ${i.join(", ")}.` : `The bot holds ${i.length} hidden dice.`)), this.yourHand.replaceChildren(e("span", { class: "ld-who" }, "You"), ...a.map((e) => Q(n ? e : null)), e("span", { class: "ag-sr-only" }, n ? `You hold ${a.join(", ")}.` : "No dice dealt yet.")), this.renderLog(), this.renderGrid(), this.liarButton.disabled = !this.humanToAct || n.history.length === 0;
 		let o = !this.loading && (n === null || this.over);
 		if (this.dealButton.disabled = !o, this.opponent() && (this.dealButton.textContent = n === null ? "Deal" : "Next round"), this.dealButton.classList.toggle("ag-primary", o), n && !this.over) {
 			let e = this.humanSeat === 0 ? "You open." : "The bot opens.";
@@ -1197,13 +1289,13 @@ var Ae = class {
 			if (i === E(n)) o.append(e("span", { class: "ld-liar" }, "Liar!"));
 			else {
 				let [t, r] = D(n, i);
-				o.append(e("span", {}, `${t} × `), Z(r, !0), e("span", { class: "ag-sr-only" }, Y(n, i)));
+				o.append(e("span", {}, `${t} × `), Q(r, !0), e("span", { class: "ag-sr-only" }, X(n, i)));
 			}
 			let s = t.botOdds.get(a);
 			return r && s !== void 0 && o.append(e("span", {
 				class: "ld-odds",
 				title: "How often the bot makes this move with the dice it held"
-			}, `(chose this ${X(s)} of the time)`)), o;
+			}, `(chose this ${Z(s)} of the time)`)), o;
 		}));
 	}
 	renderGrid() {
@@ -1211,8 +1303,8 @@ var Ae = class {
 		this.grid.style.gridTemplateColumns = `repeat(${i}, minmax(0, 1fr))`;
 		let a = [];
 		for (let n = 0; n < T(e); n++) {
-			let [i, o] = D(e, n), s = t(`${i}×`, () => this.humanAct(n), { "aria-label": `Bid ${Y(e, n)}` });
-			s.append(Z(o, !0)), s.disabled = !r.has(n), a.push(s);
+			let [i, o] = D(e, n), s = t(`${i}×`, () => this.humanAct(n), { "aria-label": `Bid ${X(e, n)}` });
+			s.append(Q(o, !0)), s.disabled = !r.has(n), a.push(s);
 		}
 		this.grid.replaceChildren(...a);
 	}
@@ -1226,16 +1318,16 @@ var Ae = class {
 			this.beliefPanel.replaceChildren(e("p", { class: "ag-muted" }, "The bot assumes you play the way it would, and since some dice make a bid more likely than others, it updates its guess at your dice after every bid you make."));
 			return;
 		}
-		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Se(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `How likely the bot thinks it is that you hold at least one of each face${r.onesWild ? ", counting ones as every face" : ""}, judging from your bids so far.` : "You made a bid that the bot itself would never make, so it cannot learn anything from your bids and goes back to the plain odds of the roll."), $(o.map((e, t) => ({
-			label: Z(t + 1, !0),
+		let i = z(r, n, this.humanSeat, t.history), a = i ?? B(r, n, this.humanSeat, t.history), o = Me(r, this.humanSeat, a), s = [e("p", { class: "ag-muted" }, i ? `How likely the bot thinks it is that you hold at least one of each face${r.onesWild ? ", counting ones as every face" : ""}, judging from your bids so far.` : "You made a bid that the bot itself would never make, so it cannot learn anything from your bids and goes back to the plain odds of the roll."), $(o.map((e, t) => ({
+			label: Q(t + 1, !0),
 			value: e,
-			text: X(e)
+			text: Z(e)
 		})))];
 		if (this.over) {
 			let i = [...t.history.keys()].filter((e) => e % 2 === this.humanSeat && t.history[e] !== E(r)).pop();
 			if (i !== void 0) {
 				let a = t.history[i], o = B(r, n, this.humanSeat, t.history.slice(0, i + 1)), c = V(r, a, t.hands[this.botSeat], this.humanSeat, o);
-				s.push(e("p", {}, `Holding ${t.hands[this.botSeat].join(" and ")}, the bot thought there was a ${X(1 - c)} chance that your bid of ${Y(r, a)} was a bluff.`));
+				s.push(e("p", {}, `Holding ${t.hands[this.botSeat].join(" and ")}, the bot thought there was a ${Z(1 - c)} chance that your bid of ${X(r, a)} was a bluff.`));
 			}
 		}
 		this.beliefPanel.replaceChildren(...s);
@@ -1247,23 +1339,23 @@ var Ae = class {
 			return;
 		}
 		let a = t.history[i[i.length - 1]], o = t.hands[this.humanSeat], s = Float64Array.from(M(r, this.botSeat), (e) => P(r, e)), c = B(r, n, this.botSeat, t.history), l = V(r, a, o, this.botSeat, s), u = V(r, a, o, this.botSeat, c);
-		this.oddsPanel.replaceChildren(e("p", {}, `The bot's last bid was ${Y(r, a)}, and this is the chance that it is true.`), $([{
+		this.oddsPanel.replaceChildren(e("p", {}, `The bot's last bid was ${X(r, a)}, and this is the chance that it is true.`), $([{
 			label: "Odds only",
 			value: l,
-			text: X(l)
+			text: Z(l)
 		}, {
 			label: "With habits",
 			value: u,
-			text: X(u)
+			text: Z(u)
 		}], 1, !0), e("p", { class: "ld-hint" }, "Odds only uses your dice and the odds of the roll. With habits also weighs how likely the bot was to make this bid with each hand it could be holding, which is why the two numbers can be far apart."));
 	}
 	renderLearned() {
 		let t = this.results, n = [];
 		if (!this.hasTrained) {
 			n.push(e("p", {}, t.note)), t.matches && n.push(e("p", { class: "ld-hint" }, "This is the share of rounds the held-back network won against each hand-written bot, where Random is Easy, Truthful is Medium and Probabilist is Hard."), $(t.matches.map(([e, t]) => ({
-				label: J[String(e)] ?? String(e),
+				label: Y[String(e)] ?? String(e),
 				value: Number(t),
-				text: X(Number(t))
+				text: Z(Number(t))
 			})), 1, !0)), this.learnedPanel.replaceChildren(...n);
 			return;
 		}
@@ -1278,36 +1370,36 @@ var Ae = class {
 		}
 		if (t.curves) {
 			let r = Object.entries(t.curves).map(([e, t]) => ({
-				name: J[e] ?? e,
-				colour: De[e] ?? 1,
+				name: Y[e] ?? e,
+				colour: Re[e] ?? 1,
 				points: t
 			}));
-			n.push(e("p", { class: "ld-hint" }, "Exploitability is how many points per round the best possible counter-strategy would win against a solver, so lower is better and zero cannot be beaten. The chart shows how it fell for each solver as it visited more game states, and both axes are logarithmic so that the whole fall fits on one chart."), le(r, "game states visited", "exploitability"));
+			n.push(e("p", { class: "ld-hint" }, "Exploitability is how many points per round the best possible counter-strategy would win against a solver, so lower is better and zero cannot be beaten. The chart shows how it fell for each solver as it visited more game states, and both axes are logarithmic so that the whole fall fits on one chart."), ye(r, "game states visited", "exploitability"));
 		}
 		if (t.ladder) {
 			let r = Math.max(...t.ladder.map((e) => Number(e[1]) - 1e3));
 			n.push(e("p", { class: "ld-hint" }, "These are Elo ratings from head-to-head matches, the same kind of rating chess uses, with the random bot (Easy) fixed at 1000, so a higher number is a stronger bot. Truthful is Medium and Probabilist is Hard."), $(t.ladder.map(([e, t]) => ({
-				label: J[String(e)] ?? String(e),
+				label: Y[String(e)] ?? String(e),
 				value: Number(t) - 1e3,
 				text: String(Math.round(Number(t)))
 			})), r, !0));
 		}
 		t.matches && !t.ladder && n.push(e("p", { class: "ld-hint" }, "This is the share of rounds the network wins against each fixed bot."), $(t.matches.map(([e, t]) => ({
-			label: J[String(e)] ?? String(e),
+			label: Y[String(e)] ?? String(e),
 			value: Number(t),
-			text: X(Number(t))
+			text: Z(Number(t))
 		})), 1, !0)), this.learnedPanel.replaceChildren(...n);
 	}
 };
-function je(e, t, n) {
-	we(e.ownerDocument);
-	let r = new Ae(e, t.modelBase ?? n);
+function Ue(e, t, n) {
+	Fe(e.ownerDocument);
+	let r = new He(e, t.modelBase ?? n);
 	return { destroy: () => r.destroy() };
 }
 // src/games/liars-dice.ts
-var Me = new URL(
+var We = new URL(
 	/* @vite-ignore */
 	"./models/",
 	import.meta.url
-), Ne = ne(H, (e, t) => je(e, t, Me));
-export { Ne as mount };
+), Ge = ne(U, (e, t) => Ue(e, t, We));
+export { Ge as mount };
