@@ -53,7 +53,8 @@ function d(r, i, u) {
 			h.replaceChildren("Medals ", d("b", {}, String(s)), `/${g}`);
 			let S = c(d, "ui-hero", `Race on ${n.continueOn.name}`, n.continueLine, [], "Continue"), C = c(d, "", "Drift", `On ${n.drift.name}`), w = c(d, "", "Medals", `${n.medals.gold.won} gold · ${n.medals.silver.won} silver · ${n.medals.bronze.won} bronze`, [d("span", { class: "ui-big" }, `${v}%`), d("span", { class: "ui-bar dr-hub-bar" }, d("i", { style: `width: ${v}%` }))]);
 			w.title = `Gold ${f(n.medals.gold)}, silver ${f(n.medals.silver)}, bronze ${f(n.medals.bronze)}`;
-			let T = c(d, "ui-accent", "Build a track", "Draw anything, share a link", [d("span", { class: "ui-big dr-plus" }, "+")]), E = n.gallery.count > 0 ? c(d, "", "Gallery", `${n.gallery.count} picked ${n.gallery.count === 1 ? "level" : "levels"}`) : l(d, "Gallery", "Levels picked from players"), D = d("canvas", { class: "dr-garage-art" }), O = c(d, "", "Garage", "Paint, decals, underglow, lights", [D]), k = l(d, "Two player", "Split keys or a pad each", [d("span", { class: "dr-duo" }, d("span", {}, "You", d("b", {}, "1")), d("span", {}, "P2", d("b", {}, "2")))]), A = [
+			let T = c(d, "ui-accent", "Build a track", "Draw anything, share a link", [d("span", { class: "ui-big dr-plus" }, "+")]), E = n.gallery.count > 0 ? c(d, "", "Gallery", `${n.gallery.count} picked ${n.gallery.count === 1 ? "level" : "levels"}`) : l(d, "Gallery", "Levels picked from players"), D = d("canvas", { class: "dr-garage-art" }), O = c(d, "", "Garage", "Paint, decals, underglow, lights", [D]), k = l(d, "Two player", "Split keys or a pad each", [d("span", { class: "dr-duo" }, d("span", {}, "You", d("b", {}, "1")), d("span", {}, "P2", d("b", {}, "2")))]), A = n.daily === void 0 ? void 0 : c(d, "", "Today's track", n.daily.line, [], n.daily.tag), j = [
+				...A === void 0 ? [] : [[A, "daily"]],
 				[S, "continue"],
 				[C, "drift"],
 				[w, "medals"],
@@ -61,23 +62,24 @@ function d(r, i, u) {
 				[E, "gallery"],
 				[O, "garage"]
 			];
-			for (let [e, t] of A) e.addEventListener("click", () => u(t));
-			let j = [
+			for (let [e, t] of j) e.addEventListener("click", () => u(t));
+			let M = [
 				S,
 				C,
 				w,
 				T,
 				E,
 				O,
-				k
+				A ?? k
 			];
-			j.forEach((e, t) => e.style.animationDelay = `${t * 40}ms`), _.replaceChildren(...j), r.classList.add("dr-in-hub"), y.hidden = !1;
-			let M = [
+			M.forEach((e, t) => e.style.animationDelay = `${t * 40}ms`), _.replaceChildren(...M), r.classList.add("dr-in-hub"), y.hidden = !1;
+			let N = [
 				[S, n.continueOn],
 				[C, n.drift],
-				[E, n.gallery.first]
+				[E, n.gallery.first],
+				...A === void 0 ? [] : [[A, n.daily]]
 			];
-			for (let [e, t] of M) {
+			for (let [e, t] of N) {
 				if (t === void 0 || e.classList.contains("dr-soon")) continue;
 				let n = e.getBoundingClientRect();
 				n.width > 0 && e.prepend(a(i, m, t.key, t.track, t.lot, n.width, n.height));
