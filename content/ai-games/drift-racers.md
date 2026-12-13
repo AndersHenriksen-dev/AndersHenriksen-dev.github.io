@@ -25,7 +25,9 @@ almost every track, and the rule driver aims at a point on the middle of the tra
 each bend to keep its grip. Both networks run in your browser.
 
 There are four levels of tracks made from a seed and 12 tracks drawn by hand, and each shows how much of the lap is
-road and how much is dirt. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
+road and how much is dirt. Three cone lots are built for drifting, where the whole lot is asphalt and a lane of cones
+marks the course, so you can swing wide and keep a drift going, and every cone you knock over adds half a second to
+your result. A race can be 1, 2, 3 or 5 laps, and your best time for each track and race length is kept in your browser. Drawing your own track comes in
 a later version.
 
 Each ghost has a trophy you win by finishing ahead of it, or by finishing when it goes off the track, and drift mode
